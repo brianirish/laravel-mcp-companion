@@ -708,7 +708,7 @@ By default, the ` imports ` table has a ` user_id ` column. That column is const
 $table->foreignId('user_id')->constrained()->cascadeOnDelete();
 ```
 
-In the ` Import ` model, the ` user() ` relationship is defined as a ` BelongsTo ` relationship to the ` App\Models\User ` model. If the ` App\Models\User ` model does not exist, or you want to use a different one, you can bind a new ` Authenticatable ` model to the container in a service provider's ` register() ` method:
+By default, the ` Import ` model's ` user() ` relationship is a ` BelongsTo ` relationship to ` App\Models\User `. To use a different owner model, bind it to ` Illuminate\Contracts\Auth\Authenticatable ` in a service provider's ` register() ` method:
 
 ```php
 use App\Models\Admin;
@@ -716,6 +716,8 @@ use Illuminate\Contracts\Auth\Authenticatable;
 
 $this->app->bind(Authenticatable::class, Admin::class);
 ```
+
+If your application uses multiple authenticatable models, we recommend using a [polymorphic user relationship](https://filamentphp.com/docs/5.x/actions/import.md#using-a-polymorphic-user-relationship) instead, even if only one model can own imports.
 
 If your authenticatable model uses a different table to ` users `, you should pass that table name to ` constrained() `:
 
@@ -725,7 +727,7 @@ $table->foreignId('user_id')->constrained('admins')->cascadeOnDelete();
 
 ### Using a polymorphic user relationship
 
-If you want to associate imports with multiple user models, you can use a polymorphic ` MorphTo ` relationship instead. To do this, you need to replace the ` user_id ` column in the ` imports ` table:
+A polymorphic ` MorphTo ` relationship stores the owner model type on each import, allowing imports to belong to different user models. To use it, replace the ` user_id ` column in the ` imports ` table with morph columns:
 
 ```php
 $table->morphs('user');
@@ -760,7 +762,7 @@ As well as allowing a static value, the ` maxRows() ` method also accepts a func
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -799,7 +801,7 @@ As well as allowing a static value, the ` chunkSize() ` method also accepts a fu
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -843,7 +845,7 @@ As well as allowing a static value, the ` csvEncoding() ` method also accepts a 
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -883,7 +885,7 @@ As well as allowing a static value, the ` csvDelimiter() ` method also accepts a
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -902,6 +904,8 @@ As well as allowing a static value, the ` csvDelimiter() ` method also accepts a
 
 
 You can only specify a single character, otherwise an exception will be thrown.
+
+Filament reads and writes CSV using doubled double quotes inside quoted fields, with PHP's proprietary backslash escape disabled. If you use a custom League CSV reader or writer to exchange CSV with Filament, call ` setEscape('') ` on it.
 
 ## Changing the column header offset
 
@@ -924,7 +928,7 @@ As well as allowing a static value, the ` headerOffset() ` method also accepts a
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1171,7 +1175,7 @@ As well as allowing a static value, the ` fileRules() ` method also accepts a fu
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1329,6 +1333,14 @@ public function view(User $user, Import $import): bool
 
 ## Security
 
+### Rechecking panel access
+
+For queued imports started while a Filament panel is current, Filament restores the originating panel and importing user and rechecks ` canAccessPanel() ` before processing each chunk. If the user no longer has access, the chunk fails without processing its rows. As with panel authentication, users who do not implement ` FilamentUser ` are only allowed in the ` local ` environment.
+
+Tenant-aware panel imports with a current tenant additionally recheck ` canAccessTenant() `, as described in [importing tenant-aware records](https://filamentphp.com/docs/5.x/actions/import.md#importing-tenant-aware-records). Imports started outside a Filament panel do not receive either of these panel checks.
+
+If your application needs additional authorization revocation checks, add [custom importer job middleware](https://filamentphp.com/docs/5.x/actions/import.md#customizing-the-import-job-middleware).
+
 ### Per-record authorization
 
 The import system does not perform per-record authorization checks when creating or updating records. Each row from the CSV is processed by the importer's ` resolveRecord() `, ` fillRecord() `, and ` saveRecord() ` methods without consulting your application's [Laravel policies](https://laravel.com/docs/authorization#creating-policies). This means that if a user is allowed to trigger an import, they can create or update any record that the importer supports, regardless of whether they would normally be authorized to do so through your application's UI.
@@ -1340,7 +1352,7 @@ If you need per-record authorization during import, you should add checks in you
 
 ### Importing tenant-aware records
 
-When you start an import using ` ImportAction ` in a tenant-aware panel with a current tenant, Filament restores that panel and tenant for each import chunk. This applies the resources' tenant global scopes and new-record association. Each chunk checks that the tenant still exists and the importing user can still access it.
+When you start an import using ` ImportAction ` in a tenant-aware panel with a current tenant, Filament restores that panel and tenant for each import chunk. This applies the resources' tenant global scopes and new-record association. In addition to rechecking ` canAccessPanel() `, each chunk checks that the tenant still exists and the importing user can still access it using ` canAccessTenant() `. If either access check is denied, the chunk fails without processing its rows.
 
 This does not apply custom ` Resource::getEloquentQuery() ` restrictions or replace [per-record authorization](https://filamentphp.com/docs/5.x/actions/import.md#per-record-authorization). Models without a tenant-scoped resource in the panel, queries that remove tenant scopes, and imports started outside this context need your own tenant constraints and associations.
 
@@ -1348,7 +1360,7 @@ The restored context covers row processing and importer lifecycle hooks, not cus
 
 ### CSV formula injection
 
-When rows fail validation during import, Filament compiles them into a downloadable CSV for the user to review. This failure CSV contains the original data from the uploaded file exactly as it was submitted, without any transformation. If the uploaded CSV contains values beginning with characters like ` = `, ` + `, ` - `, or ` @ `, they will appear unchanged in the failure CSV. When opened in spreadsheet software such as Microsoft Excel or Google Sheets, these values may be interpreted as formulas, which could pose a security risk if the original CSV was provided by an untrusted source. You should ensure that your users are aware of this risk when reviewing failure CSVs, or implement sanitization in your importer's lifecycle hooks to neutralize potentially dangerous values before they are stored as failed rows.
+When rows fail validation during import, Filament compiles them into a downloadable CSV for the user to review. This failure CSV uses the original row values, rather than any transformations made by your importer. By default, if the uploaded CSV contains values beginning with characters like ` = `, ` + `, ` - `, or ` @ `, they will appear unchanged in the failure CSV. When opened in spreadsheet software such as Microsoft Excel or Google Sheets, these values may be interpreted as formulas, which could pose a security risk if the original CSV was provided by an untrusted source. You should ensure that your users are aware of this risk when reviewing failure CSVs. Changing ` $this->data ` in importer lifecycle hooks does not sanitize the failure CSV.
 
 Alternatively, you may opt in to Filament's built-in protection for the failure CSV. When enabled, any cell that begins with a formula-triggering character (` = `, ` + `, ` - `, ` @ `, a tab, or a carriage return) is prefixed with a single quote (` ' `) so that spreadsheet software treats it as plain text. Purely numeric strings beginning with ` + ` or ` - `, such as ` +42 ` or ` -5 `, remain unchanged. Because the failure CSV includes every column from the uploaded file — even columns that are not mapped to an ` ImportColumn ` — this protection is applied to the whole file rather than to individual columns.
 

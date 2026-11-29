@@ -68,7 +68,7 @@ The ` modalEyebrow() ` method also accepts a function to dynamically calculate t
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -136,7 +136,7 @@ As well as allowing a static value, the ` schema() ` method also accepts a funct
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -155,6 +155,25 @@ As well as allowing a static value, the ` schema() ` method also accepts a funct
 
 
 
+
+#### Using the current operation in a modal schema
+
+By default, a modal schema's operation is the action name used to mount it. For example, ` EditAction::make() ` uses ` edit `, while ` EditAction::make('updateAuthor') ` uses ` updateAuthor `, not ` edit `.
+
+For [nested actions](https://filamentphp.com/docs/5.x/actions/modals.md#opening-another-modal-from-an-extra-footer-action), the operation includes the mounted parent action names, separated by dots. An ` edit ` action opened inside a ` manage ` action uses ` manage.edit `. A further ` confirm ` action opened inside it uses ` manage.edit.confirm `.
+
+A schema has one operation, and operation conditions match the entire value. For example, ` disabledOn('edit') ` does not disable a field in a ` manage.edit ` modal. To support both standalone and nested edit modals, list both operations:
+
+```php
+use Filament\Forms\Components\TextInput;
+
+TextInput::make('reference')
+    ->disabledOn(['edit', 'manage.edit'])
+```
+
+The same exact matching applies to ` hiddenOn() `, ` visibleOn() `, and ` readOnlyOn() `. The operation is based on the mounted action names, not the action classes or the resource page containing the action.
+
+When you inject ` $operation ` into a schema component's callback, or read ` $operation ` in its Blade view, you receive this same value. This differs from [injecting ` $schemaOperation ` into an action callback](https://filamentphp.com/docs/5.x/actions/overview.md#injecting-utilities-from-a-schema), which reads the operation of the schema containing the action, not its own modal schema.
 
 #### Rendering a form in a modal
 
@@ -215,7 +234,7 @@ The ` fillForm() ` method also accepts a function to dynamically calculate the d
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -323,7 +342,7 @@ The ` modalIcon() ` method also accepts a function to dynamically calculate the 
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -365,7 +384,7 @@ The ` modalIconColor() ` method also accepts a function to dynamically calculate
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -411,7 +430,7 @@ The ` modalAlignment() ` method also accepts a function to dynamically calculate
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -488,7 +507,7 @@ The ` modalContent() ` method also accepts a function to dynamically calculate t
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -543,7 +562,7 @@ The ` modalContentFooter() ` method also accepts a function to dynamically calcu
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -661,7 +680,7 @@ The ` modalWidth() ` method also accepts a function to dynamically calculate the
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -757,7 +776,7 @@ The ` extraModalFooterActions() ` method also accepts a function to dynamically 
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1054,7 +1073,7 @@ The ` closeModalByClickingAway() ` method also accepts a function to dynamically
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1105,7 +1124,7 @@ The ` closeModalByEscaping() ` method also accepts a function to dynamically cal
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1155,7 +1174,7 @@ The ` unsavedChangesAlert() ` method also accepts a function to dynamically calc
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1200,7 +1219,7 @@ The ` modalCloseButton() ` method also accepts a function to dynamically calcula
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1258,7 +1277,7 @@ The ` modalClickThrough() ` method also accepts a function to dynamically calcul
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1301,7 +1320,7 @@ The ` modalAutofocus() ` method also accepts a function to dynamically calculate
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1436,7 +1455,7 @@ The ` modalHidden() ` method also accepts a function to dynamically calculate th
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1473,7 +1492,7 @@ As well as allowing a static value, the ` extraModalWindowAttributes() ` method 
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |
@@ -1513,7 +1532,7 @@ As well as allowing a static value, the ` extraModalOverlayAttributes() ` method
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |

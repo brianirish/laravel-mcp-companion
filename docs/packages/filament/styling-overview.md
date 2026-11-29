@@ -9,6 +9,9 @@ Source: https://filamentphp.com/docs/5.x/styling/overview.md
 
 In the [configuration](https://filamentphp.com/docs/5.x/panel-configuration.md), you can easily change the colors that are used. Filament ships with 6 predefined colors that are used everywhere within the framework. They are customizable as follows:
 
+> [!WARNING]
+> The ` colors() ` method accepts trusted application configuration. Palette names, shade keys, and shade values are not sanitized for CSS and can inject additional declarations or rules into the global stylesheet if you pass unvalidated user content. Map user selections to application-defined palettes, or strictly validate user-controlled input before passing it to ` colors() `, including values read from a database. See [color registration security](https://filamentphp.com/docs/5.x/styling/colors.md#customizing-the-default-colors).
+
 ```php
 use Filament\Panel;
 use Filament\Support\Colors\Color;
@@ -32,7 +35,7 @@ The ` Filament\Support\Colors\Color ` class contains color options for all [Tail
 
 
 
-You can also pass in a function to ` register() ` which will only get called when the app is getting rendered. This is useful if you are calling ` register() ` from a service provider, and want to access objects like the currently authenticated user, which are initialized later in middleware.
+You can also pass a function to ` colors() ` to calculate the palette when the panel boots, rather than when the panel is configured. This is useful if your palette depends on application state that is not available when configuring the panel.
 
 Alternatively, you may pass your own palette in as an array of OKLCH colors:
 

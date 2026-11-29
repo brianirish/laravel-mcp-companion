@@ -82,7 +82,7 @@ As well as allowing a static value, the ` defaultItems() ` method also accepts a
 
 An action button is displayed below the repeater to allow the user to add a new item.
 
-## Setting the add action button's label
+### Setting the add action button's label
 
 You may set a label to customize the text that should be displayed in the button for adding a repeater item, using the ` addActionLabel() ` method:
 
@@ -149,7 +149,7 @@ As well as allowing a static value, the ` addActionAlignment() ` method also acc
 
 ### Preventing the user from adding items
 
-You may prevent the user from adding items to the repeater using the ` addable(false) ` method:
+You may prevent the user from adding items through the built-in add action using the ` addable(false) ` method:
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -177,6 +177,9 @@ As well as allowing a static value, the ` addable() ` method also accepts a func
 | Record | ` Illuminate\Database\Eloquent\Model\|array<string, mixed>\|null ` | ` $record ` | The Eloquent record or custom data array for the current schema. |
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
+
+> [!WARNING]
+> ` addable() ` controls the built-in add action, not server-side authorization or validation of relationship state. Defaults and items produced by an enabled clone action share the same relationship persistence path. Use [` maxItems() `](https://filamentphp.com/docs/5.x/forms/repeater.md#number-of-items-validation) to validate the submitted item count. To reject relationship creation, [return ` null ` from ` mutateRelationshipDataBeforeCreateUsing() `](https://filamentphp.com/docs/5.x/forms/repeater.md#mutating-related-item-data-before-creating) or enforce authorization checks or policies in your application.
 
 ## Deleting items
 
@@ -446,6 +449,9 @@ Repeater::make('qualifications')
         // ...
     ])
 ```
+
+> [!WARNING]
+> Related record primary keys must contain only Unicode letters, combining marks, numbers, or the characters ` _ `, ` - `, ` @ `, ` + `, ` , `, ` = `, and ` ~ `. Integer IDs, UUIDs, and ULIDs are supported. Keys containing other characters, such as spaces, quotes, ampersands, or backslashes, are rejected rather than modified, to preserve record identity.
 
 ### Reordering items in a relationship
 
@@ -1145,6 +1151,8 @@ As well as allowing static values, the ` minItems() ` and ` maxItems() ` methods
 | Record | ` Illuminate\Database\Eloquent\Model\|array<string, mixed>\|null ` | ` $record ` | The Eloquent record or custom data array for the current schema. |
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
+
+These rules validate item counts. In particular, ` minItems() ` does not authorize individual relationship deletions.
 
 > [!NOTE]
 > ` maxItems() ` is a validation rule. Filament builds item schemas before evaluating the rule, and Livewire requests can render items without running form validation. To avoid long processing times if your application accidentally creates too many items, you can [limit item processing](https://filamentphp.com/docs/5.x/forms/repeater.md#limiting-item-processing) separately.

@@ -365,6 +365,9 @@ The ` modifyQueryUsing ` argument can inject various utilities into the function
 | Table | ` Filament\Tables\Table ` | ` $table ` | The current table instance. |
 
 
+> [!NOTE]
+> Group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply. If you return a new query, keep the relationship's existing constraints. If you select specific columns, include the related key. The default lookup rejects an option whose key does not match the selected value, but does not fix the query itself.
+
 ### Customizing the relationship option labels
 
 If you'd like to customize the label of each option, maybe to be more descriptive, or to concatenate a first and last name, you could use a virtual column in your database migration:

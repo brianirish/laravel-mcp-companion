@@ -246,6 +246,10 @@ You can inject various utilities into the function passed to ` getUploadedFileNa
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
 
+Return a file name relative to the field's ` directory() ` (or the disk root if none is configured). Nested paths such as ` invoices/receipt.pdf ` are supported. Absolute paths and paths that resolve outside this directory throw an ` InvalidArgumentException `. Use ` directory() ` to select a different upload directory.
+
+This check applies to new uploads, including preserved file names, not [previously stored path values](https://filamentphp.com/docs/5.x/forms/file-upload.md#authorizing-existing-file-paths).
+
 ### Storing original file names independently
 
 You can keep the randomly generated file names, while still storing the original file name, using the ` storeFileNamesIn() ` method:
