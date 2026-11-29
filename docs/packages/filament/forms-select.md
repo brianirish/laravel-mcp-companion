@@ -697,6 +697,9 @@ The ` modifyQueryUsing ` argument can inject various utilities into the function
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
 
+> [!NOTE]
+> Group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply. If you return a new query, keep the relationship's existing constraints. If you select specific columns, include the related key. The default lookup rejects an option whose key does not match the selected value, but does not fix the query itself.
+
 ### Customizing the relationship option labels
 
 If you'd like to customize the label of each option, maybe to be more descriptive, or to concatenate a first and last name, you could use a virtual column in your database migration:
@@ -1098,6 +1101,9 @@ The ` modifyOptionsQueryUsing() ` method can inject various utilities into the f
 | Record | ` Illuminate\Database\Eloquent\Model\|array<string, mixed>\|null ` | ` $record ` | The Eloquent record or custom data array for the current schema. |
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
+
+> [!NOTE]
+> Group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply. If you return a new query, keep the relationship's existing constraints. If you select specific columns, include the related key. The default lookup rejects an option whose key does not match the selected value, but does not fix the query itself.
 
 > [!TIP]
 > Many of the same options in the select field are available for ` MorphToSelect `, including ` searchable() `, ` preload() `, ` native() `, ` allowHtml() `, and ` optionsLimit() `.
@@ -1568,6 +1574,9 @@ ModalTableSelect::make('category_id')
     ->relationship('category', 'name')
     ->tableConfiguration(CategoriesTable::class)
 ```
+
+> [!NOTE]
+> When customizing the ` relationship() ` query, group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply. If you return a new query, keep the relationship's existing constraints. If you select specific columns, include the related key. The default lookup rejects an option whose key does not match the selected value, but does not fix the query itself.
 
 You can also use the ` multiple() ` method with a multiple relationship such as ` BelongsToMany `:
 

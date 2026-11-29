@@ -47,7 +47,7 @@ As well as ` $data `, the ` mutateRecordDataUsing() ` function can inject variou
 | --- | --- | --- | --- |
 | Action | ` Filament\Actions\Action ` | ` $action ` | The current action instance. |
 | Arguments | ` array<string, mixed> ` | ` $arguments ` | The array of arguments passed to the action when it was triggered. |
-| Data | ` array<string, mixed> ` | ` $data ` | The array of data submitted from form fields in the action's modal. It will be empty before the modal form is submitted. |
+| Data | ` array<string, mixed> ` | ` $data ` | The data currently assigned to the action, which may be empty or previously assigned during availability checks. Validated modal form values are assigned before the action callback runs. |
 | Livewire | ` Livewire\Component ` | ` $livewire ` | The Livewire component instance. |
 | Eloquent model FQN | ` ?string<Illuminate\Database\Eloquent\Model> ` | ` $model ` | The Eloquent model FQN for the current action, if one is attached. |
 | Mounted actions | ` array<Filament\Actions\Action> ` | ` $mountedActions ` | The array of actions that are currently mounted in the Livewire component. This is useful for accessing data from parent actions. |

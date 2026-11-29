@@ -150,6 +150,8 @@ Inside the Blade view, you may access the current operation, usually ` create `,
 </p>
 ```
 
+In an [action modal schema](https://filamentphp.com/docs/5.x/actions/modals.md#using-the-current-operation-in-a-modal-schema), ` $operation ` is the full mounted action name chain, such as ` edit ` or ` manage.edit `. Compare the exact full string, not just its suffix or the action's class.
+
 ### Accessing the current Livewire component instance in the Blade view
 
 Inside the Blade view, you may access the current Livewire component instance using ` $this `:
@@ -161,7 +163,7 @@ Inside the Blade view, you may access the current Livewire component instance us
 
 <p>
     @if ($this instanceof PostsRelationManager)
-        You are editing posts the of a user.
+        You are editing a user's posts.
     @endif
 </p>
 ```
