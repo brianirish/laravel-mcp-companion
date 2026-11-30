@@ -87,6 +87,12 @@ jobs:
 
       - name: Fetch the documentation and report on it
         id: sync
+        env:
+          # GitHub's API allows 60 requests an hour without a token, counted
+          # against the runner's address, which other jobs share. This is the
+          # workflow's own read-only token and not PAT_FOR_WORKFLOWS: the
+          # step runs code over what it downloads.
+          DOCS_GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           source .venv/bin/activate

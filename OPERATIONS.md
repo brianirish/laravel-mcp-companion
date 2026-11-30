@@ -44,9 +44,9 @@ Every version stays available whatever `--version` says; it sets the default.
 | `--rate-limit RPS` | MCP requests/second accepted in HTTP mode (env: `RATE_LIMIT_RPS`) | none (no limiting) |
 | `--rate-limit-burst N` | Token-bucket burst capacity (env: `RATE_LIMIT_BURST`) | `max(10, 2×RPS)` |
 
-Two settings are environment variables only: `AUTH_STATIC_TOKENS`, described under
-[Authentication](#authentication), and `LARAVEL_MCP_COMPANION_HOME`, described under
-[Fetching without a new image](#fetching-without-a-new-image).
+Three settings are environment variables only: `AUTH_STATIC_TOKENS`, described under
+[Authentication](#authentication), and `LARAVEL_MCP_COMPANION_HOME` and `DOCS_GITHUB_TOKEN`,
+described under [Fetching without a new image](#fetching-without-a-new-image).
 
 ## Tool listing modes
 
@@ -116,6 +116,16 @@ An update fetches only from GitHub and the documentation sites named in
 [What the nightly sync does](#what-the-nightly-sync-does). A redirect to any other host, or to
 plain `http`, is refused. A page over 20 MB is refused, and so is an archive over 100 MB or one
 that would unpack to more than 200 MB.
+
+An update asks GitHub's API which commit each Laravel version is at, whether the tool started it
+or `--update-docs` did. GitHub allows 60 such requests an hour from one address without a token,
+and an office or a CI runner shares its address with others. If the server's log says
+`GitHub API rate limit exceeded`, set `DOCS_GITHUB_TOKEN` to a GitHub token: with Docker,
+`-e DOCS_GITHUB_TOKEN=...`; otherwise in the `env` of the server's entry in your client's
+configuration. A token with no scopes or permissions is enough, since it only reads a public
+repository. It is sent to `api.github.com` and to no other host. A `GITHUB_TOKEN` or `GH_TOKEN`
+already in the environment is not used: it was put there for another tool, and the server sends
+only a token you gave it for this.
 
 Where the fetched documentation is kept depends on how you run the server.
 

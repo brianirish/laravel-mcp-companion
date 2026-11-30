@@ -147,6 +147,15 @@ class TestDocsUpdate:
         assert "secrets.PAT_FOR_WORKFLOWS" in workflow
         assert "persist-credentials: false" in workflow
 
+    def test_asks_github_with_the_token_that_can_only_read(self):
+        """Without a token the API allows 60 requests an hour from the
+        runner's address, which other people's jobs share. The fetch runs
+        code over what it downloads, so it gets the workflow's read-only
+        token and never the one that can push."""
+        steps = [step for job in load("docs-update.yaml")["jobs"].values() for step in job["steps"]]
+        fetch = next(step for step in steps if "docs_updater --all-versions" in step.get("run", ""))
+        assert fetch["env"] == {"DOCS_GITHUB_TOKEN": "${{ github.token }}"}
+
     def test_tags_by_date_and_does_not_publish_a_release(self):
         script = run_scripts(load("docs-update.yaml"))
         assert "docs-$(date -u +%Y-%m-%d)" in script
