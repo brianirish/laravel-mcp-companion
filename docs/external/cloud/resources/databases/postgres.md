@@ -35,7 +35,7 @@ You do not configure storage up front. Storage autoscales with the data your app
 
 ### Postgres versions
 
-Laravel Serverless Postgres supports Postgres 17 and 18. New database clusters use Postgres 18 by default.
+Laravel Serverless Postgres supports Postgres 17, 18, and 19. New database clusters use Postgres 19 by default.
 
 ### Available regions
 
