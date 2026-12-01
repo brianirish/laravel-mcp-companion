@@ -123,7 +123,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Managed queues require Laravel 11.55.0, 12.63.0, 13.19.0, or newer and the `aws/aws-sdk-php` package in your `composer.json`:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer update laravel/framework
 > composer require aws/aws-sdk-php
 > ```
@@ -148,13 +148,13 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Symfony applications use the [`laravel/laravel-cloud-symfony`](https://github.com/laravel/laravel-cloud-symfony) package, which provides a `cloud` Messenger transport:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer require laravel/laravel-cloud-symfony
 > ```
 >
 > Register its bundle in `config/bundles.php`:
 >
-> ```php theme={null}
+> ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > return [
 >     // ...
 >     Laravel\Cloud\Symfony\LaravelCloudBundle::class => ['all' => true],
@@ -169,7 +169,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > The package provides a `cloud` Messenger transport with no DSN configuration required. Route messages to it in `config/packages/messenger.yaml`:
 >
-> ```yaml theme={null}
+> ```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > framework:
 >     messenger:
 >         routing:
@@ -182,7 +182,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Use `CloudQueueStamp` to dispatch a Symfony message to a named queue. Without a stamp, messages use the environment's default queue:
 >
-> ```php theme={null}
+> ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > use Laravel\Cloud\Symfony\Queue\Messenger\CloudQueueStamp;
 > use Symfony\Component\Messenger\MessageBusInterface;
 >
@@ -191,7 +191,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Use `CloudFifoStamp` with a `.fifo` queue when you need to set its ordering or deduplication key:
 >
-> ```php theme={null}
+> ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > use Laravel\Cloud\Symfony\Queue\Messenger\CloudFifoStamp;
 > use Laravel\Cloud\Symfony\Queue\Messenger\CloudQueueStamp;
 >
@@ -212,7 +212,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Symfony Messenger controls retries for the `cloud` transport:
 >
-> ```yaml theme={null}
+> ```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > framework:
 >     messenger:
 >         transports:
@@ -230,7 +230,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Override the `cloud` transport in your `dev` environment to process messages inline without SQS:
 >
-> ```yaml theme={null}
+> ```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > when@dev:
 >     framework:
 >         messenger:
@@ -246,19 +246,15 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Rails applications use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem, which provides a `:cloud` Active Job adapter for Rails 7.1 or newer:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > bundle add laravel-cloud-rails
 > ```
->
-> > [!NOTE]
-> >
-> > Rails managed queues must be enabled for your organization.
 >
 > ### Queue adapter
 >
 > Set the `:cloud` adapter in `config/environments/production.rb`:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > config.active_job.queue_adapter = :cloud
 > ```
 >
@@ -268,7 +264,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Laravel Cloud sends each job to the managed queue that matches its queue name. Jobs on Active Job's default queue go to the environment's default managed queue:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > class ProcessReportJob < ApplicationJob
 >   queue_as :critical
 > end
@@ -283,7 +279,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > To set a message group ID or a deduplication ID, include `LaravelCloud::Queue::MessageAttributes`. On a `.fifo` queue, the message group ID controls ordering and the deduplication ID prevents duplicate jobs:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > class ProcessOrderJob < ApplicationJob
 >   include LaravelCloud::Queue::MessageAttributes
 >
@@ -304,7 +300,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > Managed queues exist only on Laravel Cloud, so use another adapter in `config/environments/development.rb`:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > config.active_job.queue_adapter = :async
 > ```
 >

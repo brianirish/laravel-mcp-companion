@@ -50,7 +50,7 @@ Go applications use the Go runtime. Laravel Cloud detects a Go application from 
 
 Cloud reads the `go` directive in `go.mod` at each deployment commit and uses the lowest supported version that satisfies this minimum:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 go 1.25
 ```
 
@@ -66,7 +66,7 @@ Django, FastAPI, Flask, and other Python applications use the Python runtime. La
 
 Cloud reads your Python version at each deployment commit. A `.python-version` file pins the major and minor version. When that file does not declare a version, Cloud uses the lowest supported version satisfying the `requires-python` constraint in `pyproject.toml`:
 
-```toml theme={null}
+```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 [project]
 requires-python = ">=3.12"
 ```
@@ -91,7 +91,7 @@ Laravel Cloud checks version declarations in this order:
 
 For example, a `.ruby-version` file may contain:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 3.4
 ```
 
@@ -105,7 +105,7 @@ axum, Actix Web, Rocket, warp, and other Rust applications use the Rust runtime.
 
 Cloud builds your application with a recent stable Rust release, so there is no version to select. To use a specific toolchain, pin it with a `rust-toolchain.toml` file at the root of your repository:
 
-```toml theme={null}
+```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 [toolchain]
 channel = "1.90.0"
 ```
@@ -123,8 +123,8 @@ channel = "1.90.0"
 | Custom domains | | | | | | | | | | | |
 | Object storage | | | | | | | | | | | |
 | Worker clusters | | | | | | | | | | | |
-| Managed queues | | | — | — | — | — | — | — | — | When enabled for your organization | — |
+| Managed queues | | | — | — | — | — | — | — | — | | — |
 | Scheduled tasks | | | — | — | — | — | — | — | — | — | — |
 | Runtime extensions | PHP extensions | PHP extensions | npm packages | npm packages | npm packages | npm packages | Go modules | pip, uv, Pipenv, or Poetry packages | Bundler gems | Bundler gems | Cargo crates |
 
-For Rails job backends such as Solid Queue, Sidekiq, and GoodJob, use [custom background processes](https://laravel.com/cloud/docs/deploy-guides/ruby#caches-and-background-jobs). Rails [managed queues](https://laravel.com/cloud/docs/queues) use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem and must be enabled for your organization. Rails recurring tasks use your job backend's scheduler rather than Laravel Cloud's Laravel or Symfony scheduler controls.
+For Rails job backends such as Solid Queue, Sidekiq, and GoodJob, use [custom background processes](https://laravel.com/cloud/docs/deploy-guides/ruby#caches-and-background-jobs). Rails [managed queues](https://laravel.com/cloud/docs/queues) use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. Rails recurring tasks use your job backend's scheduler rather than Laravel Cloud's Laravel or Symfony scheduler controls.
