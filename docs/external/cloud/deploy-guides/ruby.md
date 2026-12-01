@@ -12,7 +12,7 @@ Cloud detects a Ruby application when it finds a `Gemfile` in your application d
 
 Your application runs on Linux with ARM64 processors. If your lockfile only lists the platforms for your development machine, add Cloud's platform locally and commit the updated lockfile:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle lock --add-platform aarch64-linux
 ```
 
@@ -26,7 +26,7 @@ If your application lives in a [monorepo](https://laravel.com/cloud/docs/monorep
 
 Cloud supports Ruby 3.3, 3.4, and 4.0, with Ruby 4.0 as the default. The simplest way to choose your version is with a `.ruby-version` file:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 3.4
 ```
 
@@ -44,7 +44,7 @@ Cloud installs gems using Bundler's deployment and frozen modes. Update your dep
 
 By default, Cloud skips the `development` and `test` groups. You may change which groups are installed using your [environment variables](https://laravel.com/cloud/docs/environments#environment-variables) or [linked secrets](https://laravel.com/cloud/docs/secrets):
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 BUNDLE_WITHOUT=development:test
 BUNDLE_WITH=production
 ```
@@ -55,7 +55,7 @@ If you need every ordinary group installed, set `BUNDLE_WITHOUT` to an empty val
 
 When Cloud detects Propshaft or Sprockets in a Rails application that isn't configured as API-only, it pre-fills the following build command:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
 ```
 
@@ -71,7 +71,7 @@ The `SECRET_KEY_BASE_DUMMY=1` setting only applies to asset compilation. Your re
 
 Cloud pre-fills your Rails start command using your application's binstub, when it exists:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec bin/rails server -b '::' -p $PORT
 ```
 
@@ -81,13 +81,13 @@ Your server must listen on the port set by the `PORT` environment variable, whic
 
 If you would rather start Puma directly, replace the `port` or `bind` directive in your `config/puma.rb` file with the following:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bind "tcp://[::]:#{ENV.fetch('PORT', '3000')}"
 ```
 
 Then, set your start command to:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec puma -C config/puma.rb
 ```
 
@@ -97,7 +97,7 @@ Puma should have a single listener for your application's port, so remove any ot
 
 If your repository includes a `Procfile`, Cloud uses its `web` command as your initial start command instead of the framework default. For example:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 web: bundle exec puma -C config/puma.rb
 worker: bundle exec sidekiq
 release: bin/rails db:prepare
@@ -111,7 +111,7 @@ You should configure Puma's process and thread counts based on your instance's C
 
 For example, you might add the following settings to your existing `config/puma.rb` file:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 thread_count = Integer(ENV.fetch("RAILS_MAX_THREADS", "3"))
 threads thread_count, thread_count
 workers Integer(ENV.fetch("WEB_CONCURRENCY", "0"))
@@ -168,7 +168,7 @@ You should always use a managed database in production. Since your environment's
 
 TLS settings depend on the database endpoint and its client library. Keep the hostname Cloud provides for your attached database. If you use a [public endpoint](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#laravel-mysql-ssl-connections), configure certificate and hostname verification in `config/database.yml`:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 default: &default
   adapter: mysql2
   encoding: utf8mb4
@@ -189,7 +189,7 @@ For a private endpoint, confirm its TLS support and connection policy before cha
 
 After deploying, check the connection from the Cloud console:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 ActiveRecord::Base.connection.select_all("SHOW SESSION STATUS LIKE 'Ssl_cipher'").to_a
 ```
 
@@ -201,7 +201,7 @@ Rails applications may use separate production connections named `cache`, `queue
 
 For example, a Postgres application using all three Solid components might have the following configuration:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 default: &default
   adapter: postgresql
   pool: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>
@@ -247,7 +247,7 @@ Cloud waits for your attached databases to become available before deploying. Ke
 
 Database preparation belongs in your environment's [deploy commands](https://laravel.com/cloud/docs/environments#deploy-commands):
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bin/rails db:prepare
 ```
 
@@ -263,7 +263,7 @@ When you attach a [Laravel Valkey](https://laravel.com/cloud/docs/resources/cach
 
 To use Rails' Redis cache store, include the `redis` gem and add the following to your `config/environments/production.rb` file:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.cache_store = :redis_cache_store, { url: ENV.fetch("REDIS_URL") }
 ```
 
@@ -271,13 +271,13 @@ If your application uses Solid Cache, you may keep your existing database cache 
 
 ### Managed queues
 
-If Rails managed queues are enabled for your organization, Rails applications can run Active Job on Cloud [managed queues](https://laravel.com/cloud/docs/queues) with the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. Install the gem and set its adapter in `config/environments/production.rb`:
+Rails applications can run Active Job on Cloud [managed queues](https://laravel.com/cloud/docs/queues) with the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. Install the gem and set its adapter in `config/environments/production.rb`:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle add laravel-cloud-rails
 ```
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.active_job.queue_adapter = :cloud
 ```
 
@@ -289,14 +289,14 @@ For a small application, running jobs inside the web process can reduce the memo
 
 If your installed Solid Queue version supports [async mode](https://github.com/rails/solid_queue#fork-vs-async-mode), add the following to `config/puma.rb`, replacing any existing Solid Queue plugin configuration:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"] == "true"
 solid_queue_mode :async if ENV["SOLID_QUEUE_IN_PUMA"] == "true"
 ```
 
 Set `SOLID_QUEUE_IN_PUMA=true` and `WEB_CONCURRENCY=0` in Cloud. In `config/queue.yml`, start with a single worker thread:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 production:
   dispatchers:
     - polling_interval: 1
@@ -311,7 +311,7 @@ Set `config.active_job.queue_adapter = :solid_queue` in `config/environments/pro
 
 For Sidekiq 7 or later, [embedding](https://github.com/sidekiq/sidekiq/wiki/Embedding) is another option. With Puma 7 or later in single-process mode, add the following to `config/puma.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "sidekiq"
 
 workers 0
@@ -355,7 +355,7 @@ Use [Cloud Scheduler](https://laravel.com/cloud/docs/scheduled-tasks#other-stack
 
 For example, to execute a job named `CleanupJob` directly, add this command:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec bin/rails runner 'CleanupJob.perform_now'
 ```
 
@@ -371,7 +371,7 @@ For user uploads, you should use [object storage](https://laravel.com/cloud/docs
 
 First, add the `aws-sdk-s3` gem to your production `Gemfile`, run `bundle install` locally, and commit the updated lockfile. Then, add the following service to your `config/storage.yml` file:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 cloud:
   service: S3
   access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
@@ -386,7 +386,7 @@ cloud:
 
 Finally, select the service in your `config/environments/production.rb` file:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.active_storage.service = :cloud
 ```
 
@@ -404,7 +404,7 @@ Setting `public: true` on Rails' S3 service adds a `public-read` object ACL and 
 
 Create `lib/active_storage/service/r2_service.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "active_storage/service/s3_service"
 require "erb"
 
@@ -426,7 +426,7 @@ end
 
 Add a separate service in `config/storage.yml`, reusing the private service's connection and checksum settings with a YAML anchor:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 cloud: &cloud
   service: S3
   access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
@@ -452,7 +452,7 @@ Cloud's attached bucket credentials belong to R2. Its injected `AWS_REGION` is `
 
 For example, create an SQS client in `config/initializers/sqs.rb` with a region-specific AWS endpoint and its own credentials:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "aws-sdk-sqs"
 
 Rails.application.config.x.sqs = Aws::SQS::Client.new(
@@ -473,7 +473,7 @@ Active Storage schedules analysis and purge work through Active Job. Configure a
 
 The Ruby runtime includes libvips for image variants. See the [Ruby base image reference](https://laravel.com/cloud/docs/base-images#ruby) for included system packages and tools. Add `image_processing` to your production bundle and select the processor in `config/environments/production.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.active_storage.variant_processor = :vips
 ```
 
@@ -485,11 +485,11 @@ Video previews require FFmpeg, and PDF previews require Poppler or a suitable Im
 
 You can attach [Cloud WebSockets](https://laravel.com/cloud/docs/resources/websockets#ruby) to your Rails environment to run Action Cable on a managed Laravel Reverb cluster. Install the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem and set its `cloud` adapter in `config/cable.yml`:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle add laravel-cloud-rails
 ```
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 production:
   adapter: cloud
 ```
@@ -504,7 +504,7 @@ Each message sent to a browser must be smaller than about 9.5 KB. The adapter do
 
 Without an attached WebSocket application, Rails can serve Action Cable WebSockets through the same Puma server as HTTP requests. Keep the default `/cable` mount, or mount `ActionCable.server` at that path in `config/routes.rb` if your application removed it. Configure the public URL and allowed browser origins in `config/environments/production.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 app_url = ENV.fetch("APP_URL").delete_suffix("/")
 config.action_cable.url = "#{app_url.sub(/\Ahttps:/, 'wss:')}/cable"
 config.action_cable.allowed_request_origins = [app_url]
@@ -515,7 +515,7 @@ Add every browser origin that legitimately connects, including custom domains. K
 
 Use a shared production subscription adapter across replicas. For Redis, include the `redis` gem and configure `config/cable.yml`:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 production:
   adapter: redis
   url: <%= ENV["REDIS_URL"] %>
@@ -530,7 +530,7 @@ Turbo Streams uses Action Cable's connection, so you can keep your existing `tur
 
 Attach a [Cloud email resource](https://laravel.com/cloud/docs/resources/email) to provide `RESEND_API_KEY` and sender variables. Add the `resend` gem to your production bundle and configure its Rails adapter in `config/environments/production.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 Resend.api_key = ENV.fetch("RESEND_API_KEY")
 config.action_mailer.delivery_method = :resend
 ```
@@ -539,7 +539,7 @@ Rails doesn't automatically select a mail adapter from Cloud's `MAIL_MAILER` var
 
 Set the URL used for links in messages:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "uri"
 
 app_uri = URI.parse(ENV.fetch("APP_URL"))
@@ -553,7 +553,7 @@ config.action_mailer.raise_delivery_errors = true
 
 Set your verified sender in `app/mailers/application_mailer.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 class ApplicationMailer < ActionMailer::Base
   default from: ENV.fetch("MAIL_FROM_ADDRESS", "notifications@example.com")
   layout "mailer"
@@ -572,7 +572,7 @@ Cloud captures everything your application writes to stdout and stderr and displ
 
 Recent Rails applications already log to stdout. If you are deploying an older application that only writes to a log file, configure its logger in your `config/environments/production.rb` file:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.logger = ActiveSupport::TaggedLogging.new(ActiveSupport::Logger.new($stdout))
 config.log_tags = [
   :request_id,
@@ -589,7 +589,7 @@ Cloud also provides `LARAVEL_CLOUD_DEPLOY_UUID` for the deployment and `LARAVEL_
 
 Add `sentry-ruby` and `sentry-rails` to your production bundle, and define `SENTRY_DSN` in Cloud. Create `config/initializers/sentry.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 Sentry.init do |config|
   config.dsn = ENV["SENTRY_DSN"]
   config.release = ENV["LARAVEL_CLOUD_COMMIT_SHA"]
@@ -613,7 +613,7 @@ Datadog's Ruby tracer sends traces to a Datadog Agent. Cloud doesn't provide an 
 
 Add the `datadog` gem to your production bundle and create `config/initializers/datadog.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "datadog"
 
 Datadog.configure do |config|
@@ -633,7 +633,7 @@ For Ruby applications that don't use Rails, Cloud uses the `web` command from yo
 
 For a Rack entrypoint such as `config.ru`, Cloud pre-fills the following start command:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec rack-start.rb config.ru
 ```
 
