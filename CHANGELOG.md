@@ -65,6 +65,14 @@ called out under Changed.
 - **A string argument longer than 1,000 characters, or a list longer than 100
   items, is refused with `invalid_argument`.**
 
+### Added
+- **`DOCS_GITHUB_TOKEN`: a GitHub token for the updater's API requests.**
+  Without one GitHub allows 60 an hour from one address, and the nightly sync
+  ran on a runner whose address had none left: five Laravel versions went
+  unchecked and the run failed. The token is sent to `api.github.com` only, and
+  a `GITHUB_TOKEN` already in the environment is not used. The nightly sync
+  now sets it.
+
 ## [1.0.0-rc1] - 2026-11-18
 
 The first release candidate for 1.0.0. It changes no tool, argument or result

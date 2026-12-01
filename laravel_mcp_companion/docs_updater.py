@@ -6,6 +6,7 @@ This module handles automatic fetching and updating of Laravel documentation
 from the official GitHub repository.
 """
 
+import os
 import sys
 import logging
 import argparse
@@ -151,6 +152,22 @@ GITHUB_API_URL = "https://api.github.com"
 LARAVEL_DOCS_REPO = "laravel/docs"
 USER_AGENT = "Laravel-MCP-Companion (+https://github.com/brianirish/laravel-mcp-companion)"
 
+# GitHub allows 60 API requests an hour from one address without a token, and
+# an address is often shared: a CI runner, an office. A token set here is sent
+# with requests to api.github.com and to nothing else. It is a variable of the
+# updater's own so that a GITHUB_TOKEN left in the environment for another
+# tool is never picked up.
+GITHUB_TOKEN_VARIABLE = "DOCS_GITHUB_TOKEN"
+
+
+def github_api_headers() -> Dict[str, str]:
+    """Headers for a request to GitHub's API, with the token when one is set."""
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github.v3+json"}
+    token = os.environ.get(GITHUB_TOKEN_VARIABLE, "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
 # Default cache file path (relative to this script)
 VERSIONS_CACHE_FILE = resource_path("docs") / ".versions_cache.json"
 
@@ -207,7 +224,12 @@ class RedirectGuard(urllib.request.HTTPRedirectHandler):
                 f"refused a redirect to {target.scheme}://{target.hostname}, which is not a documentation host",
                 headers, fp,
             )
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        followed = super().redirect_request(req, fp, code, msg, headers, newurl)
+        # urllib carries every header over to the new address. A token is for
+        # the host it was sent to.
+        if followed is not None and target.hostname != urllib.parse.urlsplit(req.full_url).hostname:
+            followed.remove_header("Authorization")
+        return followed
 
 
 # Every request in this module goes through urllib.request.urlopen, which uses
@@ -680,13 +702,7 @@ def get_supported_versions(cache_file: Path | None = None) -> list[str]:
     url = f"{GITHUB_API_URL}/repos/{LARAVEL_DOCS_REPO}/branches"
 
     try:
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/vnd.github.v3+json"
-            }
-        )
+        request = urllib.request.Request(url, headers=github_api_headers())
 
         with urllib.request.urlopen(request, timeout=VERSIONS_REQUEST_TIMEOUT) as response:
             branches = json.loads(read_limited(response).decode())
@@ -1168,13 +1184,7 @@ class DocsUpdater:
         last_exception: Optional[Exception] = None
         for attempt in range(max_retries + 1):
             try:
-                request = urllib.request.Request(
-                    url,
-                    headers={
-                        "User-Agent": USER_AGENT,
-                        "Accept": "application/vnd.github.v3+json"
-                    }
-                )
+                request = urllib.request.Request(url, headers=github_api_headers())
                 
                 with urllib.request.urlopen(request, timeout=DEFAULT_REQUEST_TIMEOUT) as response:
                     data = json.loads(read_limited(response).decode())
