@@ -24,7 +24,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Typically, your Laravel build command will install your Composer and npm dependencies and compile your application's assets:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer install --no-dev && npm run build
 > ```
 >
@@ -36,7 +36,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > To install private Composer packages, configure your application's Composer HTTP authentication credentials for each package using the `composer config` command. Add this command to your build commands before `composer install`:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer config http-basic.composer.fluxui.dev your-username your-license-key
 >
 > composer install --no-dev
@@ -46,7 +46,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Typically, your Symfony build command will install Composer dependencies and compile your application's assets:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer install --no-dev && php bin/console asset-map:compile
 > ```
 >
@@ -54,7 +54,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > To install private Composer packages, configure your application's Composer HTTP authentication credentials for each package using the `composer config` command. Add this command to your build commands before `composer install`:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer config http-basic.example.com your-username your-license-key
 >
 > composer install --no-dev
@@ -64,7 +64,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Typically, your Next.js build command will install Node dependencies and compile your application:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci && npm run build
 > ```
 
@@ -72,7 +72,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Typically, your Nuxt build command will install Node dependencies and compile your application:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci && npm run build
 > ```
 
@@ -80,7 +80,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Typically, your Node.js build command will install dependencies and compile your application:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci && npm run build
 > ```
 
@@ -88,7 +88,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Laravel Cloud pre-fills your Go build command for the detected entrypoint. An application with its `main` package at the repository root and no detected cgo requirements uses:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .
 > ```
 >
@@ -104,7 +104,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Laravel Cloud installs gems automatically using `Gemfile.lock`. Rails applications with detected assets receive an asset compilation command, preceded by JavaScript dependency installation when needed:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
 > ```
 >
@@ -114,7 +114,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 >
 > Laravel Cloud downloads your crates automatically and pre-fills the following build command:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > cargo build --release
 > ```
 >
@@ -128,7 +128,7 @@ Build commands let you customize how Laravel Cloud builds your application durin
 
 For Laravel and Symfony applications, Laravel Cloud writes your environment's variables to a `.env` file in the build context. You may append a derived value for your application to read:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 # Adding a dynamic environment variable
 echo "MY_DYNAMIC_VAR=value" >> .env
 ```
@@ -141,14 +141,14 @@ echo "MY_DYNAMIC_VAR=value" >> .env
 
 For Laravel and Symfony applications, your build and deploy commands can read your environment's variables directly, but the scripts and tools those commands run cannot. To pass a variable to a script, `export` it first:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 export SENTRY_AUTH_TOKEN
 npm run build
 ```
 
 You may export several variables at once:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 export SENTRY_AUTH_TOKEN SENTRY_ORG SENTRY_PROJECT
 ./scripts/upload-sourcemaps.sh
 ```
@@ -179,7 +179,39 @@ Laravel Cloud either handles the following commands automatically, or they shoul
 * `php artisan optimize:clear`: This command clears the cache and can cause unexpected behavior, especially with the queue.
 * `php artisan storage:link`: The symbolic link won't persist, because Laravel Cloud does not save changes that deploy commands make. Use [Laravel Object Storage](https://laravel.com/cloud/docs/resources/object-storage) for persistent file storage instead.
 
-Typically, your deploy commands should only include database migrations and other essential post-deployment tasks.
+Typically, your deploy commands should only include database migrations and other essential tasks that must finish before your new deployment goes live. Work that should wait until the new deployment is serving traffic belongs in your [post-deploy commands](#post-deploy-commands).
+
+### Post-deploy commands
+
+Laravel Cloud runs your environment's **Post-deploy commands** once your new deployment is live. By the time they start, every new web instance has passed its health checks and Cloud has switched traffic to the new release. This makes post-deploy commands a good place for work that should only begin after a release ships, such as warming caches or syncing a search index.
+
+You may define post-deploy commands in the **Post deployment** section of your environment's **Deployments** settings. For example, to sync a search index:
+
+```shell Laravel PHP theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+php artisan scout:sync-index-settings
+```
+
+```shell Django theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+python manage.py update_index
+```
+
+```shell Rails theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+bin/rails runner "Product.reindex"
+```
+
+```shell Node.js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+node scripts/sync-search-index.js
+```
+
+Cloud runs your post-deploy commands once per deployment, on a separate, short-lived instance built from your new release. Like deploy commands, they do not persist their filesystem changes, and scripts they run can only read variables you [export](#exposing-variables-to-scripts).
+
+Your deployment succeeds as soon as it goes live, so a failed post-deploy command never rolls back your deployment. Instead, Cloud marks the post-deploy step as failed on the deployment's page and sends a `deployment.post_deploy_failed` event to any [deployment webhooks](https://laravel.com/cloud/docs/deployments#deployment-webhooks) that subscribe to it. If you start a new deployment while the previous deployment's post-deploy commands are still running, Cloud stops them and reports them as failed.
+
+> [!WARNING]
+>
+> Post-deploy commands time out if they run for too long, and Cloud reports a timed-out command as failed. For long-running tasks, such as large data backfills, dispatch queued jobs from your post-deploy commands and let your [queues](https://laravel.com/cloud/docs/queues) or [workers](https://laravel.com/cloud/docs/workers) process them.
+
+Post-deploy commands are not available for static websites.
 
 ## Environment settings
 
@@ -233,7 +265,7 @@ Laravel Cloud also makes your environment's variables available during builds. L
 
 A custom variable's value may refer to another variable with `${NAME}`:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 API_HOST=api.example.com
 API_BASE_URL="https://${API_HOST}/v1"
 CALLBACK_URL="${APP_URL}/auth/callback"
@@ -252,7 +284,7 @@ Variable names in references must use uppercase letters, digits, and underscores
 
 To keep a literal `$` in a value, such as a password, wrap the value in single quotes in the custom environment variables editor:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SMTP_PASSWORD='pa$Sw0rd'
 ```
 
@@ -286,14 +318,14 @@ You may select an environment's PHP version on the environment's General Setting
 
 #### Node.js, Bun, and Deno runtimes
 
-Next.js, Nuxt, TanStack Start, Express, and Hono applications run on the Node.js, Bun, or Deno runtime. Laravel Cloud detects the runtime automatically from the configuration files in your repository. See [Runtimes](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno) for detection rules and supported versions.
+Next.js, Nuxt, TanStack Start, Express, Hono, NestJS, and other Node.js applications run on the Node.js, Bun, or Deno runtime. Laravel Cloud detects the runtime automatically from the configuration files in your repository. See [Runtimes](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno) for detection rules and supported versions.
 
 You may select the Node.js, Bun, or Deno version on the environment's General Settings page. After you change it, redeploy the environment for the change to take effect.
 
 
 #### Go and Python runtimes
 
-Laravel Cloud detects Go and Python applications automatically from your repository: a `go.mod` file for Go, or a `pyproject.toml`, `requirements.txt`, `Pipfile`, or `setup.py` file for Python. Rather than using a dashboard setting, Laravel Cloud reads the language version straight from your repository. For Go, it reads the `go` directive in `go.mod`. For Python, it reads a `.python-version` file or the `requires-python` constraint in `pyproject.toml`. See [Runtimes](https://laravel.com/cloud/docs/runtimes) for supported versions and what happens when a detected version isn't one Laravel Cloud publishes.
+Laravel Cloud detects Go and Python applications automatically from your repository: a `go.mod` file for Go, or a `pyproject.toml`, `requirements.txt`, `Pipfile`, or `setup.py` file for Python. For Go, Laravel Cloud reads the language version from the `go` directive in `go.mod`. For Python, it reads a `.python-version` file or the `requires-python` constraint in `pyproject.toml`, and when your repository doesn't declare a version, you may select one in **General Settings**. See [Runtimes](https://laravel.com/cloud/docs/runtimes) for supported versions and what happens when a detected version isn't one Laravel Cloud publishes.
 
 #### Ruby runtime
 
@@ -333,7 +365,7 @@ Laravel Cloud allocates PHP memory dynamically based on a percentage of your ins
 
 You can override the default memory limit by adding configuration directly in your application code. The most common method is to update your `public/index.php` and your `artisan` file:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <?php
 
 // Set memory limit to 512 MB...
@@ -345,7 +377,7 @@ ini_set('memory_limit', -1);
 
 Or, you can set the memory limit in your build commands to avoid modifying your project's source code:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 # Add memory_limit to the top of the public/index.php file...
 sed -i 's/<?php/<?php\nini_set('\''memory_limit'\'', '\''512M'\'');/g' public/index.php
 
@@ -428,7 +460,11 @@ Environment filesystems are **ephemeral**, meaning files may not persist across 
 
 The total disk space available on each replica is proportional to the cluster's RAM. Every 1GB of RAM gives 512MB of disk space. For example, a cluster with 2GB of RAM will have 1GB of ephemeral disk space available to it. If you exceed the available disk space, your application may crash and the deployment may need to restart.
 
-For persistent cache and session storage, PHP applications should use the `redis` or `database` drivers with a [cache](./resources/caches) or [database](./resources/databases/laravel-mysql) resource. JavaScript applications should use their framework's equivalent persistent session and cache adapter backed by one of these resources. Go, Python, and Rust applications should connect directly to a cache or database resource using the injected `REDIS_URL` or `DATABASE_URL` connection string. For persistent file storage, use [Laravel Cloud Object Storage](./resources/object-storage).
+For persistent cache and session storage, Laravel PHP applications should use the `redis` or `database` drivers with a [cache](./resources/caches) or [database](./resources/databases/laravel-mysql) resource. JavaScript applications should use their framework's equivalent persistent session and cache adapter backed by one of these resources. Go, Python, Ruby, and Rust applications should connect directly to a cache or database resource using the injected `REDIS_URL` or `DATABASE_URL` connection string. For persistent file storage, use [Laravel Cloud Object Storage](./resources/object-storage).
+
+#### Application path
+
+Your application runs from `/workspace`. Environments built before their region moved to Cloud's current build system ran from `/var/www/html`, which remains a link to `/workspace` so existing scripts and configuration that reference it keep working.
 
 ## Nightwatch integration
 
@@ -443,7 +479,7 @@ Laravel Cloud environments have built-in support for [Laravel Nightwatch](https:
 
 Install the Laravel Nightwatch package in your application locally using [Composer](https://packagist.org/packages/laravel/nightwatch):
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require laravel/nightwatch
 ```
 

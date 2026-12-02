@@ -992,7 +992,7 @@ The `<Form>` component includes built-in support for [Laravel Precognition](http
 
 > [!NOTE]
 >
-> Precognition requires server-side support. Laravel users should see the
+> Precognition requires server-side support. Laravel PHP users should see the
 > [Laravel Precognition documentation](https://laravel.com/docs/precognition)
 > for setup instructions. For other frameworks, see the [protocol
 > page](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#request-headers) for implementation
@@ -1554,7 +1554,7 @@ const { progress } = useForm({ ... })
 
 ### Form Errors
 
-If there are form validation errors, they are available via the `errors` property. When building Laravel-powered Inertia applications, form errors will automatically be populated when your application throws instances of `ValidationException`, such as when using `{'$request->validate()'}`.
+If there are form validation errors, they are available via the `errors` property. When building Laravel-powered Inertia applications, form errors are automatically populated when validation fails, such as when throwing a `ValidationException` via `$request->validate()`, such as when validating with `Valid<T>`, `request.validate::<T>()`, or `invalid!`.
 
 ```vue Vue icon="vuejs" theme={null}
 <div v-if="form.errors.email">{{ form.errors.email }}</div>
@@ -1903,7 +1903,7 @@ Just like the `<Form>` component, the `useForm` helper supports [Precognition](#
 
 > [!NOTE]
 >
-> Precognition requires server-side support. Laravel users should see the
+> Precognition requires server-side support. Laravel PHP users should see the
 > [Laravel Precognition documentation](https://laravel.com/docs/precognition)
 > for setup instructions. For other frameworks, see the [protocol
 > page](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#request-headers) for implementation
@@ -2176,9 +2176,9 @@ With Precognition enabled, you may call `submit()` without arguments to dispatch
 
 ## Server-Side Responses
 
-When using Inertia, you don't typically inspect form responses client-side like you would with traditional XHR/fetch requests. Instead, your server-side route or controller issues a [redirect](https://inertiajs.com/docs/v3/the-basics/redirects.md) response after processing the form, often redirecting to a success page.
+When using Inertia, you don't typically inspect form responses client-side like you would with traditional XHR/fetch requests. Instead, your server-side route, controller, or handler issues a [redirect](https://inertiajs.com/docs/v3/the-basics/redirects.md) response after processing the form, often redirecting to a success page.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class UsersController extends Controller
 {
     public function index()
@@ -2198,6 +2198,37 @@ class UsersController extends Controller
 
         return to_route('users.index');
     }
+}
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use laravel::model::create;
+use laravel::prelude::*;
+
+use crate::models::User;
+
+#[laravel::input(fills = User)]
+#[validate(anyone)]
+pub struct StoreUser {
+    #[validate(required, max_length(50))]
+    pub first_name: String,
+    #[validate(required, max_length(50))]
+    pub last_name: String,
+    #[validate(required, max_length(50), email)]
+    pub email: String,
+}
+
+pub async fn index() -> laravel::Result<Page> {
+    let users = User::all().await?;
+
+    Ok(inertia::render("Users/Index", props! { users }))
+}
+
+pub async fn store(Valid(input): Valid<StoreUser>) -> laravel::Result<Redirect> {
+    create!(User { ..input }).await?;
+
+    Ok(redirect!(index))
 }
 ```
 

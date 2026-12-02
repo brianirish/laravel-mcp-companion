@@ -40,15 +40,17 @@ Laravel Cloud gives you complete control over your RDS configuration. When you c
 
 Laravel Cloud supports both m8g and m7g instances (depending on your desired region). The amount of RAM your RDS database cluster has determines how many simultaneous connections it can support:
 
-| Instance size | MySQL connection limit |
-| - | - |
-| large (8GiB RAM) | \~630 |
-| xlarge (16GiB RAM) | \~1,260 |
-| 2xlarge (32GiB RAM) | \~2,520 |
-| 4xlarge (64GiB RAM) | \~5,040 |
-| 8xlarge (128GiB RAM) | \~10,080 |
-| 12xlarge (192GiB RAM) | \~15,120 |
-| 16xlarge (256GiB RAM) | \~20,160 |
+| Instance size | MySQL connection limit | Postgres connection limit |
+| - | - | - |
+| large (8GiB RAM) | \~630 | \~831 |
+| xlarge (16GiB RAM) | \~1,260 | \~1,663 |
+| 2xlarge (32GiB RAM) | \~2,520 | \~3,326 |
+| 4xlarge (64GiB RAM) | \~5,040 | 5,000 |
+| 8xlarge (128GiB RAM) | \~10,080 | 5,000 |
+| 12xlarge (192GiB RAM) | \~15,120 | 5,000 |
+| 16xlarge (256GiB RAM) | \~20,160 | 5,000 |
+
+These limits come from the default AWS parameter groups for MySQL 8.4 and Postgres 18. The Postgres default caps the limit at 5,000 connections, so 4xlarge and larger instances share the same limit.
 
 You can update your compute size at any point. Changing the compute size restarts the instance and causes a short period of downtime. On a Multi-AZ deployment, applying the change triggers a failover to the standby instance, which typically takes 60 to 120 seconds.
 
@@ -85,7 +87,7 @@ Laravel Cloud supports the following RDS deployment options:
 
 ### From your application
 
-When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables, including `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE`. You may view these variables under **Environment > Settings > General > Injected variables**.
+When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables. Laravel PHP applications receive `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. Every other application, including Laravel Rust, Laravel Go, Symfony, and applications in other languages, receives a single `DATABASE_URL` connection string instead. You may view these variables under **Environment > Settings > General > Injected variables**.
 
 ### From your local machine
 
@@ -102,13 +104,13 @@ Traffic is encrypted between your client and Laravel Cloud's proxy layer. The pr
 
 Laravel applications should set the `MYSQL_ATTR_SSL_CA` [environment variable](https://laravel.com/cloud/docs/environments#environment-variables), which Laravel passes to PDO (`Pdo\Mysql::ATTR_SSL_CA` on PHP 8.4 and later):
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 MYSQL_ATTR_SSL_CA="/etc/ssl/certs/ca-certificates.crt"
 ```
 
 To verify the server's identity from the `mysql` client, connect with `VERIFY_IDENTITY` mode and point `--ssl-ca` at your system CA bundle:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 mysql --host=<host> --port=<port> --user=<username> --password \
   --ssl-mode=VERIFY_IDENTITY \
   --ssl-ca=/etc/ssl/certs/ca-certificates.crt
@@ -118,13 +120,13 @@ mysql --host=<host> --port=<port> --user=<username> --password \
 
 To verify the server's identity from the `psql` client (libpq 16 and later), connect with `sslmode=verify-full` and the system trust store:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 psql "host=<host> port=<port> user=<username> dbname=<database> sslmode=verify-full sslrootcert=system"
 ```
 
 ## Database users
 
-Laravel Cloud creates every RDS database cluster with a default user and injects that user's credentials into your environment as the `DB_USERNAME` and `DB_PASSWORD` [environment variables](https://laravel.com/cloud/docs/environments#environment-variables). You may also create additional users with their own credentials and access level. For example, you might create a read-only user for a reporting tool or a scoped user for a background service. RDS MySQL, RDS Postgres, and [Laravel MySQL](https://laravel.com/cloud/docs/resources/databases/laravel-mysql) clusters all support database users.
+Laravel Cloud creates every RDS database cluster with a default user and injects that user's credentials into your environment's [environment variables](https://laravel.com/cloud/docs/environments#environment-variables): `DB_USERNAME` and `DB_PASSWORD` for Laravel PHP applications, and `DATABASE_URL` for every other application. You may also create additional users with their own credentials and access level. For example, you might create a read-only user for a reporting tool or a scoped user for a background service. RDS MySQL, RDS Postgres, and [Laravel MySQL](https://laravel.com/cloud/docs/resources/databases/laravel-mysql) clusters all support database users.
 
 ### Creating a database user
 

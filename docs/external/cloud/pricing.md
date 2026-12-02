@@ -117,6 +117,28 @@ Unlimited
 </tr>
 
 <tr>
+<td>
+[Build add-ons](https://laravel.com/cloud/docs/build-add-ons) (Software installed into your build image. Higher plans unlock more add-ons.)
+</td>
+
+<td>
+[Basic](https://laravel.com/cloud/docs/build-add-ons#starter)
+</td>
+
+<td>
+[Standard](https://laravel.com/cloud/docs/build-add-ons#growth)
+</td>
+
+<td>
+[Advanced](https://laravel.com/cloud/docs/build-add-ons#business)
+</td>
+
+<td>
+[All](https://laravel.com/cloud/docs/build-add-ons#enterprise)
+</td>
+</tr>
+
+<tr>
 <td>Background processes</td>
 
 <td />
@@ -609,7 +631,7 @@ Laravel Cloud bills Serverless Postgres database clusters to the second for the 
 
 ### Laravel Valkey
 
-A managed, Redis-compatible cache for caching, queueing, sessions, and other application data. Laravel applications can use it as a cache, queue, or session driver.
+A managed, Redis-compatible cache for caching, queueing, sessions, and other application data. Any Redis client can connect to it, and Laravel applications can use it as a cache, queue, or session driver.
 
 ### Managed queues
 
@@ -769,7 +791,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 
 ### Laravel Object Storage
 
-S3-compatible object storage buckets powered by [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/). Laravel applications can use it as a file storage driver.
+S3-compatible object storage buckets powered by [Cloudflare R2](https://www.cloudflare.com/developer-platform/products/r2/). Any S3-compatible SDK can use it, and Laravel applications can use it as a file storage driver.
 
 <table>
 <thead>

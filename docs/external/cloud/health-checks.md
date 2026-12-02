@@ -8,7 +8,7 @@ Configure startup, readiness, and liveness health checks so Laravel Cloud knows 
 
 Laravel Cloud runs health checks against your application's instances. These checks decide when a new deployment has finished starting, when it may begin receiving traffic, and when Laravel Cloud should restart an instance that has stopped responding.
 
-By default, Laravel Cloud uses built-in checks that work for every application. You may also point these checks at a health endpoint in your application, such as Laravel's `/up` route, so a deployment goes live only once your application can serve requests.
+By default, Laravel Cloud uses built-in checks that work for every application. You may also point these checks at a health endpoint in your application, such as the `/up` route that Laravel Rust, Laravel Go, Laravel PHP, and Rails applications include, so a deployment goes live only once your application can serve requests.
 
 Health checks apply to your environment's App cluster. Worker clusters and queue workers do not receive web traffic, so Laravel Cloud does not run health checks against them.
 
@@ -71,15 +71,15 @@ When you set only an endpoint, Laravel Cloud requests it through its web server 
 
 If you specify a different port, Laravel Cloud connects to your application on that port directly. This is useful if your application serves its health endpoint on a separate management port. Laravel Cloud's network uses IPv6, so your application must listen on all IPv6 interfaces for this port. Bind to `::` rather than `0.0.0.0`, `127.0.0.1`, or `localhost`:
 
-```js Node.js theme={null}
+```js Node.js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 app.listen(9090, '::');
 ```
 
-```shell Uvicorn theme={null}
+```shell Uvicorn theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 uvicorn main:app --host :: --port 9090
 ```
 
-```shell Puma theme={null}
+```shell Puma theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec puma -b 'tcp://[::]:9090'
 ```
 
@@ -91,6 +91,8 @@ When you create a new environment, Laravel Cloud looks for your framework's heal
 
 | Framework | Detected endpoint | Detected when |
 | - | - | - |
+| Laravel Rust | `/up`, or your custom path | Your `src/app.rs` file registers a path with `.health(...)`. |
+| Laravel Go | `/up`, or your custom path | Your `bootstrap/app.go` file sets a `Health` path. |
 | Laravel 11+ | `/up`, or your custom path | Your `bootstrap/app.php` file passes a `health` path to `withRouting`. |
 | Rails 7.1+ | `/up`, or your custom path | Your `config/routes.rb` file routes a path to `rails/health#show` at the top level of the routes block. |
 
@@ -102,7 +104,7 @@ A liveness check should confirm only that your application's process is running 
 
 Suppose your liveness endpoint checks your database and that database becomes slow or briefly unavailable. Every instance fails its liveness check at the same time, and Laravel Cloud restarts all of them. Restarting your application does not fix the database, so your instances can become stuck in a restart loop and turn a brief slowdown into an outage.
 
-Laravel's `/up` route and Rails' `/up` route are good liveness endpoints because they confirm only that the application booted. If you want an instance to stop receiving traffic while a dependency is unavailable, check that dependency in your readiness endpoint instead. A failing readiness check stops traffic to the instance without restarting it.
+The `/up` routes that Laravel Rust, Laravel Go, Laravel PHP, and Rails include are good liveness endpoints because they confirm only that the application booted. In other frameworks, a route that returns a `200` response without touching your database or cache works the same way. If you want an instance to stop receiving traffic while a dependency is unavailable, check that dependency in your readiness endpoint instead. A failing readiness check stops traffic to the instance without restarting it.
 
 ## Health checks and scale to zero
 
@@ -130,7 +132,7 @@ If a liveness check keeps failing during a deployment, Laravel Cloud restarts th
 
 You may also manage health checks using the `probes` attribute when [updating an instance](https://laravel.com/cloud/docs/api/instances/update-instance) through the Laravel Cloud API. Each check accepts the `path`, `port`, `delay`, `interval`, `timeout`, and `tries` keys, all of which are optional:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
     "probes": {
         "startup": {"path": "/up", "tries": 60},

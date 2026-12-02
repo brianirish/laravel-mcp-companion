@@ -32,7 +32,7 @@ Retrieve your internal URL from the environment's canvas or from **Settings > Ne
 
 The internal hostname follows the format `env-{uuid}.private.laravel.cloud`, for example:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 env-0a116d4f-6fe4-4ce7-9c00-89b527a63eb5.private.laravel.cloud
 ```
 

@@ -10,7 +10,7 @@ When you add a custom domain to Laravel Cloud, Cloud needs to confirm that you o
 
 Add your records at the provider that serves DNS for your domain. That provider is not always where you purchased the domain. For example, if you registered at GoDaddy but pointed your nameservers to Cloudflare, you must add records in Cloudflare. Run the following command to check:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 dig NS example.com +short
 ```
 
@@ -105,7 +105,7 @@ Laravel Cloud automatically retries verification checks for approximately 12 hou
 
 You can verify that your DNS records are publicly visible by running `dig` commands in your terminal. Replace `example.com` with your actual domain:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 # Which DNS provider is responsible for your domain?
 dig NS example.com +short
 

@@ -141,13 +141,23 @@ WebSockets settings are available for frameworks that support Laravel Reverb.
 
 Enable HTTP basic authentication for every preview created by the automation. Visitors enter the username `admin` and the password you set before traffic reaches your application. HTTP basic authentication guards preview links shared in pull requests and keeps automated bots from waking sleeping previews. HTTP basic authentication is available on the [Growth plan](https://laravel.com/cloud/docs/pricing) or higher.
 
+#### Error monitoring
+
+Choose whether previews created by the automation capture [errors](https://laravel.com/cloud/docs/issues):
+
+* **Inherit from target environment** (default): Previews capture errors only when the target environment does.
+* **Enabled**: Previews always capture errors.
+* **Disabled**: Previews never capture errors.
+
+Previews always copy the target environment's [capture settings](https://laravel.com/cloud/docs/issues#capture-settings), such as request payload capture and redacted fields. This option appears only for Laravel PHP applications in organizations that have error monitoring.
+
 #### Environment variables
 
 Preview environments do not inherit environment variables from the target environment. Each automation defines its own complete set of variables.
 
-Laravel Cloud prefills a Laravel automation with a freshly generated `APP_KEY`, a Symfony automation with an `APP_SECRET`, a Django automation with a `SECRET_KEY`, and a Rails automation with a `SECRET_KEY_BASE`. For Django applications, Cloud also prefills `DJANGO_SETTINGS_MODULE` when it detects your settings module. Every preview the automation creates shares these values, so production secrets do not reach preview environments.
+Laravel Cloud prefills a Laravel Rust, Laravel Go, or Laravel PHP automation with a freshly generated `APP_KEY`, a Symfony automation with an `APP_SECRET`, a Django automation with a `SECRET_KEY`, and a Rails automation with a `SECRET_KEY_BASE`. For Django applications, Cloud also prefills `DJANGO_SETTINGS_MODULE` when it detects your settings module. Every preview the automation creates shares these values, so production secrets do not reach preview environments.
 
-When you configure an automation, set any additional variables and secrets your previews need. JavaScript, Go, Flask, and generic Python applications may require framework-specific configuration. Subject to your role's permissions, you can view the target environment's variables to see which keys to set, but Cloud never copies their values automatically.
+When you configure an automation, set any additional variables and secrets your previews need. Other applications may require framework-specific configuration. Subject to your role's permissions, you can view the target environment's variables to see which keys to set, but Cloud never copies their values automatically.
 
 If your Rails application uses [encrypted credentials](https://laravel.com/cloud/docs/deploy-guides/ruby#encrypted-credentials), add the matching `RAILS_MASTER_KEY` to the automation's environment variables or linked [secrets](https://laravel.com/cloud/docs/secrets). The generated `SECRET_KEY_BASE` does not decrypt those credentials.
 
@@ -161,6 +171,14 @@ If your Rails application uses [encrypted credentials](https://laravel.com/cloud
 #### Injected variables
 
 Cloud automatically injects variables into every preview, such as the credentials for its replicated resources. The variable names and connection settings depend on the attached resources and your application's runtime. These variables are read-only, but you can override any of them by defining a variable with the same name in the automation's environment variables.
+
+## Previewing open pull requests
+
+Automations create previews for pull requests opened after the automation exists, but you may also create previews for pull requests that are already open. Cloud lists the open pull requests against the target environment's branch, leaving out pull requests from forks.
+
+When you create an automation, Cloud lists the open pull requests that match its rules. Select the ones you want, and Cloud creates a preview for each one as soon as the automation is created.
+
+Once the environment has at least one preview automation, you may also create a preview for a single pull request. Every preview uses an automation's settings, so you need to [create an automation](#configuring-preview-environments) first. Then navigate to **Settings > Preview environments** and find the pull request in the **Open pull requests** list. Click its menu, then click **Create preview**. You may create a preview for any open pull request, including one that your automations' filters don't match. In that case, choose the automation whose settings the preview should use, and Cloud creates a one-time preview with those settings. These previews work like any other: they redeploy on new commits when push to deploy is enabled, and follow the automation's **Delete on merge or close** setting.
 
 ## Managing automations
 

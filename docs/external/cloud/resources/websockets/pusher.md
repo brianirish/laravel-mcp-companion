@@ -12,7 +12,7 @@ Laravel Cloud WebSocket clusters speak the Pusher protocol, so you may connect t
 
 To get started, [create a WebSocket cluster](https://laravel.com/cloud/docs/resources/websockets#creating-clusters), attach a WebSocket application to your environment, and redeploy. Laravel Cloud injects the following variables into JavaScript, Python, Go, Ruby, and Java applications, as well as PHP applications that don't use Laravel or Symfony:
 
-```dotenv theme={null}
+```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 PUSHER_APP_ID=10001
 PUSHER_APP_KEY=********
 PUSHER_APP_SECRET=********
@@ -25,7 +25,7 @@ These variables point to your Laravel Cloud cluster rather than Pusher's hosted 
 
 For PHP applications, Laravel Cloud writes these variables to an injected `.env` file, and your application is responsible for loading it. The [PHP example](#php) uses [PHP dotenv](https://github.com/vlucas/phpdotenv) to load the file. The other examples read their variables directly from the process environment.
 
-Laravel and Symfony applications receive `REVERB_*` variables instead. If you're using one of those frameworks, follow the [connection instructions](https://laravel.com/cloud/docs/resources/websockets#connecting-your-application) for your framework.
+Laravel Rust, Laravel Go, Laravel PHP, and Symfony applications receive `REVERB_*` variables instead. If you're using one of those frameworks, follow the [connection instructions](https://laravel.com/cloud/docs/resources/websockets#connecting-your-application) for your framework.
 
 ## Publishing events
 
@@ -35,13 +35,13 @@ Pusher's HTTP SDKs publish events by sending signed requests from your server to
 
 To publish events from PHP, install Pusher's [PHP HTTP SDK](https://github.com/pusher/pusher-http-php) along with PHP dotenv:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require pusher/pusher-php-server vlucas/phpdotenv
 ```
 
 Then, place the following script in your project's root directory, next to the injected `.env` file and your `vendor` directory:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <?php
 
 require __DIR__.'/vendor/autoload.php';
@@ -71,13 +71,13 @@ If your application already loads its `.env` file, you may remove the `Dotenv` c
 
 To publish events from Node.js, install Pusher's [Node.js HTTP SDK](https://github.com/pusher/pusher-http-node):
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm install pusher
 ```
 
 Then, save the following script as `publish.cjs` and run it using `node publish.cjs`:
 
-```javascript theme={null}
+```javascript theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 const Pusher = require('pusher');
 
 const pusher = new Pusher({
@@ -107,13 +107,13 @@ The `pusher` package only publishes events from your server. To receive events i
 
 To publish events from Python, install Pusher's [Python HTTP SDK](https://github.com/pusher/pusher-http-python):
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 pip install pusher
 ```
 
 Then, create a client using the injected variables and trigger an event:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
 
 import pusher
@@ -136,13 +136,13 @@ client.trigger("notifications", "message-sent", {
 
 To publish events from Go, install Pusher's [Go HTTP SDK](https://github.com/pusher/pusher-http-go):
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 go get github.com/pusher/pusher-http-go/v5
 ```
 
 The Go SDK expects the port to be included in its `Host` field, so the following example joins `PUSHER_HOST` and `PUSHER_PORT` together:
 
-```go theme={null}
+```go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 package main
 
 import (
@@ -177,13 +177,13 @@ Rails applications use the [`laravel-cloud-rails`](https://github.com/laravel/la
 
 To publish events from other Ruby applications, add Pusher's [Ruby HTTP SDK](https://github.com/pusher/pusher-http-ruby) to your application's `Gemfile` and run `bundle install`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 gem "pusher"
 ```
 
 Then, create a client using the injected variables and trigger an event:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 require "pusher"
 
 client = Pusher::Client.new(
@@ -204,7 +204,7 @@ client.trigger("notifications", "message-sent", {
 
 To publish events from Java, add Pusher's [Java HTTP SDK](https://github.com/pusher/pusher-http-java) to your Maven dependencies:
 
-```xml theme={null}
+```xml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <dependency>
     <groupId>com.pusher</groupId>
     <artifactId>pusher-http-java</artifactId>
@@ -214,7 +214,7 @@ To publish events from Java, add Pusher's [Java HTTP SDK](https://github.com/pus
 
 Then, configure the client's host and encryption settings and trigger an event:
 
-```java theme={null}
+```java theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import com.pusher.rest.Pusher;
 import com.pusher.rest.data.Result;
 import java.util.Collections;
@@ -252,13 +252,13 @@ While the HTTP SDKs can only publish events, Pusher's WebSocket SDKs hold open a
 
 To receive events in the browser, install Pusher's [JavaScript WebSocket SDK](https://github.com/pusher/pusher-js):
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm install pusher-js
 ```
 
 Then, create a client in your browser application. In the following example, replace the placeholder key and hostname with the `PUSHER_APP_KEY` and `PUSHER_HOST` values from your attached WebSocket application:
 
-```javascript theme={null}
+```javascript theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import Pusher from 'pusher-js';
 
 const pusher = new Pusher('your-app-key', {
@@ -292,7 +292,7 @@ Pusher's Java WebSocket SDK doesn't send an `Origin` header, nor does it provide
 
 Once your allowed origins are updated, add Pusher's [Java WebSocket SDK](https://github.com/pusher/pusher-websocket-java) to your Maven dependencies:
 
-```xml theme={null}
+```xml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <dependency>
     <groupId>com.pusher</groupId>
     <artifactId>pusher-java-client</artifactId>
@@ -302,7 +302,7 @@ Once your allowed origins are updated, add Pusher's [Java WebSocket SDK](https:/
 
 Then, connect using your application's key and WebSocket host and subscribe to the channel:
 
-```java theme={null}
+```java theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import com.pusher.client.Pusher;
 import com.pusher.client.PusherOptions;
 import com.pusher.client.channel.Channel;

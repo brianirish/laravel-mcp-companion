@@ -31,7 +31,7 @@ First, configure Horizon in your Laravel Cloud application to run with a single 
 
 Be mindful of how many workers you have defined in your `config/horizon.php` file via the `maxProcesses` key. When Horizon starts, it spawns processes based on this value for each supervisor you define. Too many workers can use more memory than your instance has.
 
-```php {4} theme={null}
+```php {4} theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 'environments' => [
     'production' => [
         'supervisor-1' => [

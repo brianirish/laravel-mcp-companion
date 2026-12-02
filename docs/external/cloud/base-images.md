@@ -137,71 +137,44 @@ Static site generators use their language's image during the build. The final im
 
 Only the generated web root carries over from the build stage. Language tools, application dependencies, and add-ons from the build stage do not carry over to the serving image. Plain HTML sites use the Node.js serving image without a language build step.
 
-## Optional add-ons
+## Build add-ons
 
-FFmpeg, Chromium, and wkhtmltopdf are not default tools in the images described here. An add-on can provide software that your base image does not include.
-
-Available add-ons appear under **General Settings > Build configuration > Add-ons**. Cloud filters this list by your environment's language and organization. Saving an add-on selection requires a redeployment to install it in your application's image.
-
-Your build commands run without root privileges, so they cannot install system packages with `apt-get`. If a required tool is missing and no suitable add-on is available, use an alternative dependency or perform that processing in a separate service.
-
-Add-ons marked **Private Cloud** are available to all Private Cloud organizations. Add-ons marked **On request** require Laravel to grant your organization access. Organizations outside Private Cloud need that access for every add-on, including those marked **Private Cloud**. If an add-on you need does not appear in your environment's settings, [contact support](https://laravel.com/cloud/docs/support) to request access.
-
-### Shared add-ons
-
-The following add-ons support PHP-FPM, Octane, Node.js, Bun, Deno, Go, Python, Ruby, and Rust:
-
-| Add-on | Access |
-| - | - |
-| Puppeteer | Private Cloud |
-| FFmpeg | Private Cloud |
-| wkhtmltopdf | Private Cloud |
-| MuPDF | On request |
-| qpdf | On request |
-| LibreOffice | On request |
-| c2patool | On request |
-
-The Puppeteer add-on supplies Chromium with browser libraries and fonts. Your application still declares its own Puppeteer package dependency.
-
-### PHP-FPM and Octane
-
-PHP environments also support the following language-specific add-ons:
-
-| Add-on | Access |
-| - | - |
-| ImageMagick | Private Cloud |
-| Kafka | Private Cloud |
-| Datadog | On request |
-| Oracle DB | On request |
-| GnuPG | On request |
-| FFI | On request |
-| Valkey Glide | On request |
-
-The PHP base images already include the ImageMagick 7 command-line tools. The ImageMagick add-on adds the `imagick` PHP extension so your application can call ImageMagick from PHP code. The PHP Datadog add-on provides the Datadog PHP tracer and trace agent.
-
-### Ruby
-
-Ruby also supports a separate Datadog add-on (`datadog-ruby`). This add-on is available on request.
-
-### Static sites
-
-Plain HTML sites do not support build add-ons. For static site generators, selected add-ons apply only during the language build. They do not carry over to the final serving image.
+FFmpeg, Chromium, and wkhtmltopdf are not default tools in the images described here. To install software that your base image does not include, select a [build add-on](https://laravel.com/cloud/docs/build-add-ons). If no suitable add-on is available, use an alternative dependency or perform that processing in a separate service.
 
 ## Inspect your environment
 
 The exact installed inventory includes inherited packages, resolved dependencies, and any selected add-ons. From your environment's [**Commands** tab](https://laravel.com/cloud/docs/environments#commands), you may list installed operating system packages and their versions:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 dpkg-query -W
 ```
 
-This command lists packages tracked by `dpkg`. It does not list tools copied into the image or compiled from source, such as Composer or the PHP image's ImageMagick installation. Check those tools directly, for example in a PHP environment:
+This command lists packages tracked by `dpkg`. It does not list tools copied into the image or compiled from source, such as Composer or the PHP image's ImageMagick installation. Check those tools directly, for example:
 
-```sh theme={null}
+```sh PHP theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php --version
 composer --version
-node --version
 magick --version
+```
+
+```sh Node.js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+node --version
+```
+
+```sh Python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+python --version
+```
+
+```sh Go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+go version
+```
+
+```sh Ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+ruby --version
+```
+
+```sh Rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+cargo --version
 ```
 
 Your application's Composer, npm, pip, Bundler, or Cargo dependencies are separate from the base image inventory.

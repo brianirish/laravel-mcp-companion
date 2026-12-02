@@ -8,9 +8,9 @@ This page outlines how an adapter is structured and which practices to follow, w
 
 ## The Reference Implementation
 
-The official [Laravel adapter](https://github.com/inertiajs/inertia-laravel) is the reference implementation of the protocol, and every example in this documentation uses it. Where the protocol leaves a choice to the server, follow the Laravel adapter unless your framework has a strong reason to differ.
+The official [Laravel PHP adapter](https://github.com/inertiajs/inertia-laravel) is the reference implementation of the protocol. Where the protocol leaves a choice to the server, follow it unless your framework has a strong reason to differ.
 
-| Concern | Laravel Source |
+| Concern | Laravel PHP Source |
 | :- | :- |
 | Rendering responses | [`Response.php`](https://github.com/inertiajs/inertia-laravel/blob/3.x/src/Response.php), [`ResponseFactory.php`](https://github.com/inertiajs/inertia-laravel/blob/3.x/src/ResponseFactory.php) |
 | Resolving props | [`PropsResolver.php`](https://github.com/inertiajs/inertia-laravel/blob/3.x/src/PropsResolver.php) |
@@ -77,7 +77,7 @@ For broader coverage, you may port the controllers of the [demo application](htt
 
 Once the basics work, you may add any of the following features.
 
-| Feature | Laravel API | Specification |
+| Feature | Laravel PHP API | Specification |
 | :- | :- | :- |
 | Optional and deferred props | `Inertia::optional()`, `Inertia::defer()` | [Deferred and optional props](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#deferred-and-optional-props) |
 | Always props | `Inertia::always()` | [Always props](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#always-props) |
@@ -115,7 +115,7 @@ Encode the `errors` prop and each error bag as JSON objects, even when they are 
 
 ### Render Error Pages Through Inertia
 
-Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like the Laravel adapter's [`Inertia::handleExceptionsUsing()`](https://inertiajs.com/docs/v3/advanced/error-handling) method.
+Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like Laravel PHP's [`Inertia::handleExceptionsUsing()`](https://inertiajs.com/docs/v3/advanced/error-handling) method or Laravel Rust's `HandleInertiaRequests::error_page()` method.
 
 ### Run Post-Response Work for Client Redirects
 

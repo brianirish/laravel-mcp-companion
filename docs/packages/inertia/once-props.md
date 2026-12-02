@@ -6,12 +6,24 @@ Some data rarely changes, is expensive to compute, or is simply large. Rather th
 
 ## Creating Once Props
 
-To create a once prop, use the `Inertia::once()` method when returning your response. This method receives a callback that returns the prop data.
+To create a once prop, use `Inertia::once()``inertia::once()` when returning your response. This receives a callback that returns the prop data.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all()),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+
+use crate::models::Plan;
+
+pub async fn index() -> Page {
+    inertia::render("Billing", props! {
+        plans => inertia::once(async || Plan::all().await),
+    })
+}
 ```
 
 After the client has received this prop, subsequent requests will skip resolving the callback and exclude the prop from the response. The client only remembers once props while navigating between pages that include them.
@@ -22,18 +34,30 @@ Navigating to a page without the once prop will forget the remembered value, and
 
 You may force a once prop to be refreshed using the `fresh()` method.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all())->fresh(),
 ]);
 ```
 
-This method also accepts a boolean, allowing you to conditionally refresh the prop.
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Billing", props! {
+    plans => inertia::once(async || Plan::all().await).fresh(),
+})
+```
 
-```php theme={null}
+You may also refresh a once prop conditionally by passing a boolean to `fresh()`using `fresh_if()`.
+
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all())->fresh($condition),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Billing", props! {
+    plans => inertia::once(async || Plan::all().await).fresh_if(condition),
+})
 ```
 
 ## Refreshing from the Client
@@ -60,19 +84,32 @@ router.reload({ only: ["plans"] });
 
 ## Expiration
 
-You may set an expiration time using the `until()` method. This method accepts a `DateTimeInterface`, `DateInterval`, or an integer (seconds). The prop will be refreshed on a subsequent visit after the expiration time has passed.
+You may set an expiration time using the `until()` method, which accepts a `DateTimeInterface`, `DateInterval`, or an integer (seconds)a time span (such as `1.day()`) or a `std::time::Duration`. The prop will be refreshed on a subsequent visit after the expiration time has passed.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Dashboard', [
     'rates' => Inertia::once(fn () => ExchangeRate::all())->until(now()->addDay()),
 ]);
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use laravel::prelude::*;
+
+use crate::models::ExchangeRate;
+
+pub async fn index() -> Page {
+    inertia::render("Dashboard", props! {
+        rates => inertia::once(async || ExchangeRate::all().await).until(1.day()),
+    })
+}
+```
+
 ## Custom Keys
 
-You may assign a custom key to the prop using the `as()` method. This is useful when you want to share data across multiple pages while using different prop names.
+You may assign a custom key to the prop using `as()``once_as()`. This is useful when you want to share data across multiple pages while using different prop names.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 // Team member list...
 return Inertia::render('Team/Index', [
     'memberRoles' => Inertia::once(fn () => Role::all())->as('roles'),
@@ -84,31 +121,39 @@ return Inertia::render('Team/Invite', [
 ]);
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+// Team member list...
+inertia::render("Team/Index", props! {
+    memberRoles => inertia::once(async || Role::all().await).once_as("roles"),
+})
+
+// Invite form...
+inertia::render("Team/Invite", props! {
+    availableRoles => inertia::once(async || Role::all().await).once_as("roles"),
+})
+```
+
 Both pages share the same underlying data because they use the same custom key, so the prop is only resolved for whichever page you visit first.
 
 ## Sharing Once Props
 
-You may share once props globally using the `Inertia::share()` method.
+You may share once props globally using `Inertia::share()``HandleInertiaRequests::share` or `inertia::share()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::share('countries', Inertia::once(fn () => Country::all()));
 ```
 
-Or, for convenience, you may use the `shareOnce()` method.
-
-```php theme={null}
-Inertia::shareOnce('countries', fn () => Country::all());
+```rust Laravel Rust icon="rust" theme={null}
+inertia::share("countries", inertia::once(async || Country::all().await))?;
 ```
 
-You may also chain `as()`, `fresh()`, and `until()` onto the `shareOnce` method.
+You may also use the `shareOnce()` convenience method (which supports chaining `as()`, `fresh()`, and `until()`), or define a dedicated `shareOnce()` method in your middleware:
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::shareOnce('countries', fn () => Country::all())->until(now()->addDay());
 ```
 
-Additionally, you may define a dedicated `shareOnce()` method in your middleware. The middleware will evaluate both `share()` and `shareOnce()`, merging the results.
-
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function shareOnce(Request $request): array
@@ -126,7 +171,7 @@ Some shared data is mostly stable but changes at specific moments, like the auth
 
 Returning `null` on signed-out requests overwrites the remembered user on every response, while returning a once prop when authenticated lets the client remember the user across visits.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request): array
@@ -141,6 +186,24 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Props, props};
+use laravel::prelude::*;
+
+use crate::models::User;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    async fn share(&self, request: &Request) -> laravel::Result<Props> {
+        let auth = match request.user::<User>().await? {
+            Some(user) => inertia::once(async move || user),
+            None => inertia::null(),
+        };
+
+        Ok(props! { auth => auth })
+    }
+}
+```
+
 ## Prefetching
 
 Once props are compatible with [prefetching](https://inertiajs.com/docs/v3/data-props/prefetching.md). The client automatically includes any remembered once props in prefetched responses, so navigating to a prefetched page will already have the once props available.
@@ -151,10 +214,18 @@ Prefetched pages containing an expired once prop will be invalidated from the ca
 
 The `once()` modifier may be chained onto [deferred](https://inertiajs.com/docs/v3/data-props/deferred-props.md), [merge](https://inertiajs.com/docs/v3/data-props/merging-props.md), and [optional](https://inertiajs.com/docs/v3/data-props/partial-reloads.md#lazy-data-evaluation) props.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Dashboard', [
     'permissions' => Inertia::defer(fn () => Permission::all())->once(),
     'activity' => Inertia::merge(fn () => $user->recentActivity())->once(),
     'categories' => Inertia::optional(fn () => Category::all())->once(),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Dashboard", props! {
+    permissions => inertia::defer(async || Permission::all().await).once(),
+    activity => inertia::lazy(async move || user.recent_activity().await).merge().once(),
+    categories => inertia::optional(async || Category::all().await).once(),
+})
 ```

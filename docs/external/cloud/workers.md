@@ -32,9 +32,9 @@ You may also run background processes on your environment's App cluster. App clu
 To configure a background process, click the App or worker cluster in your environment's infrastructure canvas dashboard. In the **Background processes** section, click **New background process**, configure the process, then save and deploy your environment changes.
 
 
-### Laravel queue workers
+### Queue workers
 
-To run Laravel queue workers, choose the queue worker configuration and set the number of `queue:work` processes to run. Laravel Cloud restarts queue workers after each deployment, so you do not need to run `php artisan queue:restart`.
+Laravel Rust, Laravel Go, Laravel PHP, and Symfony applications can use the queue worker configuration. Choose it and set the number of worker processes to run. Laravel Cloud runs your framework's worker command, such as your binary's `queue:work` command for Laravel Rust or `php artisan queue:work` for Laravel PHP, and restarts the workers after each deployment, so you do not need to restart them yourself. For other runtimes, run your worker as a [custom background process](#custom-background-processes).
 
 
 ### Custom background processes
@@ -45,7 +45,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > For example, to run Laravel Horizon, use the following command and configure a single process:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php artisan horizon
 > ```
 
@@ -53,7 +53,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > For example, a Symfony Messenger worker might use the following command:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php bin/console messenger:consume async
 > ```
 
@@ -61,7 +61,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > Run the command that starts your application's background process. For example:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > node worker.js
 > ```
 
@@ -69,7 +69,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > Run your compiled binary with the arguments that start its background work. For example:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > ./app worker
 > ```
 
@@ -77,7 +77,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > Run the command that starts your application's background process. For example:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > python worker.py
 > ```
 
@@ -85,7 +85,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > Run the command for your application's job backend. For example, a Rails application with Solid Queue and its `bin/jobs` binstub uses:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > bundle exec bin/jobs
 > ```
 >
@@ -95,7 +95,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 >
 > Run your compiled binary with the arguments that start its background work. Your binaries are on the `PATH`, so you may refer to them by name. For example:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > my-app worker
 > ```
 
@@ -108,7 +108,7 @@ For arbitrary long-lived processes, select the **Custom worker** tab and provide
 
 Worker clusters can either stay awake at all times or follow the App cluster and sleep alongside it. Configure this behavior in the worker cluster's settings.
 
-If a worker cluster runs queue workers or other work that must not be interrupted, keep it awake. A worker cluster that follows an App cluster stops when the App cluster's sleep timeout elapses, even if a background process is still running. For Laravel queue workers, see [Queue workers and scale to zero](https://laravel.com/cloud/docs/queues#queue-workers-and-scale-to-zero).
+If a worker cluster runs queue workers or other work that must not be interrupted, keep it awake. A worker cluster that follows an App cluster stops when the App cluster's sleep timeout elapses, even if a background process is still running. For queue workers, see [Queue workers and scale to zero](https://laravel.com/cloud/docs/queues#queue-workers-and-scale-to-zero).
 
 ## Queue clusters (deprecated)
 

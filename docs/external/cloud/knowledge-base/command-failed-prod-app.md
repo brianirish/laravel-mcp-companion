@@ -6,7 +6,7 @@ Resolve production command failures in Laravel Cloud when commands prompt for co
 
 Some migration operations are destructive, which means they may cause you to lose data. All Laravel Cloud environments default to `APP_ENV=production`, so you may run into issues when you run one-off migrations from the **Commands** tab of your environment panel. These commands are not interactive, so a command fails if it tries to prompt you for input. This failure happens most often when you run migrations in a production environment.
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 
                            APPLICATION IN PRODUCTION.
 
@@ -20,13 +20,13 @@ If you accept the risks of running migrations in a production environment, pass 
 >
 > Append the `--force` flag to bypass the production prompt:
 >
-> ```bash theme={null}
+> ```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php artisan migrate --force
 > ```
 >
 > Related commands that may also require the `--force` flag include:
 >
-> ```bash theme={null}
+> ```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php artisan migrate:fresh --force
 > php artisan migrate:refresh --force
 > php artisan db:seed --force
@@ -36,13 +36,13 @@ If you accept the risks of running migrations in a production environment, pass 
 >
 > Append the `--no-interaction` flag to bypass the production prompt:
 >
-> ```bash theme={null}
+> ```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php bin/console doctrine:migrations:migrate --no-interaction
 > ```
 >
 > Related commands that may also require the `--no-interaction` flag include:
 >
-> ```bash theme={null}
+> ```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 > php bin/console doctrine:schema:update --no-interaction --force
 > ```

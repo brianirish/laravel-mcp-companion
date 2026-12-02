@@ -46,7 +46,7 @@ Your start command should always use a production server. Django's `runserver`, 
 
 Your server must listen on the port set by the `PORT` environment variable, which is `3000` by default. It must also accept IPv6 connections, since that is how Cloud's proxy and startup probes reach your application. The pre-filled Gunicorn command already takes care of this with `--bind [::]:$PORT`. If you are using Uvicorn, your start command should look like this:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 uvicorn main:app --host :: --port $PORT
 ```
 
@@ -62,6 +62,8 @@ If you are using a different server, make sure your start command still listens 
 
 Cloud sets the `WEB_CONCURRENCY` environment variable based on the resources allocated to your app instance. Django and Flask applications receive `(2 × whole CPU cores) + 1` workers, capped so that each worker has a 150 MiB memory budget. FastAPI applications receive one worker per whole CPU core. Either way, your application always receives at least one worker.
 
+If your repository includes a `gunicorn.conf.py` file, Cloud leaves your Gunicorn configuration in charge. It doesn't pass its own thread options, and `WEB_CONCURRENCY` is `(2 × whole CPU cores) + 1` workers, capped so that each worker has a 150 MiB memory budget, unless your configuration file sets `workers`. Laravel Cloud then [scales your application](https://laravel.com/cloud/docs/compute#memory-based-estimate) on its memory rather than on Gunicorn's thread pool.
+
 Gunicorn and Uvicorn read `WEB_CONCURRENCY` automatically. If you are using another server, you will need to set its worker count option yourself. To change the number of workers, you may override `WEB_CONCURRENCY` in your [environment variables](https://laravel.com/cloud/docs/environments#environment-variables) or pass your server's worker count flag directly. If your application uses a lot of memory per worker, you may want to lower the count.
 
 ### Shut down gracefully
@@ -76,11 +78,55 @@ Cloud handles TLS for you before forwarding requests to your application, so you
 
 For Django, add the following to your `settings.py` file so that `request.is_secure()` correctly recognizes HTTPS requests that arrive through Cloud's proxy:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 ```
 
 This setting also allows Django's HTTPS redirects and other secure request checks to use the original scheme. If you also run the same application behind a different proxy, be sure to review Django's [proxy setting documentation](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header) for its trust requirements.
+
+### Health checks
+
+Cloud's default health checks don't request a route in your application, and Cloud doesn't detect a health route for Django, Flask, or FastAPI applications. Instead, add a lightweight route such as `/up` that returns a `200` response once your application can serve requests. Then, point your environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at `/up` so a deployment goes live only once your application is ready.
+
+In Django, a health check request arrives with the instance's IP address as its `Host` header, which `ALLOWED_HOSTS` rejects. Answer the health route in a middleware that runs before Django validates the host, such as `myapp/middleware.py`:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+from django.http import HttpResponse
+
+class HealthCheckMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if request.path == "/up":
+            return HttpResponse("OK")
+
+        return self.get_response(request)
+```
+
+Then, add it to the top of `MIDDLEWARE` in your `settings.py` file, ahead of `CommonMiddleware`:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+MIDDLEWARE = [
+    "myapp.middleware.HealthCheckMiddleware",
+    # ...
+]
+```
+
+Cloud's default health checks don't reach Django, so you only need this middleware when you point your checks at a route in your application.
+
+### Logging
+
+Anything your application writes to standard output or standard error appears in your environment's [logs](https://laravel.com/cloud/docs/logs). Python's `logging` module and Gunicorn's error log write to standard error by default. However, when `DEBUG` is disabled, Django doesn't send its own errors to the console, so add a console handler to your `settings.py` file:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "INFO"},
+}
+```
 
 ## Django environment variables
 
@@ -88,7 +134,7 @@ New Django environments include a securely generated `SECRET_KEY`, which you are
 
 In addition, Cloud provides `DEBUG=false`, along with comma-separated `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` values based on your environment's active domains. However, Django doesn't read these variables on its own, so you will need to add the following to your `settings.py` file:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
 
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -115,7 +161,7 @@ When you attach a database or cache from the infrastructure canvas, Cloud inject
 
 Django doesn't read `DATABASE_URL` on its own, but the [dj-database-url](https://github.com/jazzband/dj-database-url) package makes it easy. Add it to your dependencies along with a driver for your database, such as [Psycopg](https://www.psycopg.org/psycopg3/) for Postgres, or [mysqlclient](https://github.com/PyMySQL/mysqlclient) or [PyMySQL](https://github.com/PyMySQL/PyMySQL) for MySQL, then configure your database like so:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import dj_database_url
 
 DATABASES = {"default": dj_database_url.config()}
@@ -123,7 +169,7 @@ DATABASES = {"default": dj_database_url.config()}
 
 If you are using PyMySQL, add `PyMySQL[rsa]` to your dependencies, then register it as Django's MySQL driver at the top of your `settings.py` file:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import pymysql
 
 pymysql.install_as_MySQLdb()
@@ -131,7 +177,7 @@ pymysql.install_as_MySQLdb()
 
 If you are using SQLAlchemy, you will need to tell it which driver you installed. For example, if you are using Psycopg 3 with a Postgres database:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
 
 from sqlalchemy import create_engine
@@ -145,7 +191,7 @@ If you are using PyMySQL with a MySQL database, use `mysql+pymysql` as the drive
 
 For Redis, [redis-py](https://redis.readthedocs.io/en/stable/connections.html) will automatically configure TLS when it sees the `rediss://` scheme:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
 
 import redis
@@ -159,7 +205,7 @@ Database migrations belong in your environment's [deploy commands](https://larav
 
 New Django environments start with a migration command that is commented out. When you connect a database, Cloud enables it for you automatically, as long as you haven't customized your deploy commands. If you have, add the migration step yourself:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 python manage.py migrate
 ```
 
@@ -171,14 +217,14 @@ If you are using Alembic or Flask-Migrate, your deploy command will be `alembic 
 
 Cloud provides the following environment variables to Django applications, both during the build and while your application is running:
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 STATIC_ROOT=/var/www/html/public/static
 STATIC_URL=/static/
 ```
 
 Since Django doesn't read these variables on its own, you should add the following to your `settings.py` file, using your project's existing `BASE_DIR`:
 
-```python theme={null}
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
 
 STATIC_ROOT = os.environ.get("STATIC_ROOT", BASE_DIR / "staticfiles")
@@ -187,7 +233,7 @@ STATIC_URL = os.environ.get("STATIC_URL", "/static/")
 
 The fallback values let you use the same settings on your local machine. Next, add the `collectstatic` command to your [build commands](https://laravel.com/cloud/docs/environments#build-commands) so Django collects your assets into `STATIC_ROOT`:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 python manage.py collectstatic --noinput
 ```
 
@@ -202,3 +248,39 @@ To serve files from outside the public directory, you may configure [WhiteNoise]
 ### Flask and FastAPI
 
 The environment variables described in the previous section only apply to Django. Flask serves its `static` directory at `/static` by default, while FastAPI requires you to mount a directory using [`StaticFiles`](https://fastapi.tiangolo.com/tutorial/static-files/). Neither framework needs any additional environment variables to serve static files.
+
+## Object storage
+
+For user uploads and other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html), be sure to pass the endpoint explicitly:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+import os
+
+import boto3
+
+s3 = boto3.client("s3", endpoint_url=os.environ["AWS_ENDPOINT_URL"])
+s3.upload_file("avatar.png", os.environ["AWS_BUCKET"], "avatars/avatar.png")
+```
+
+You don't need to pass the region or access keys yourself, since boto3 reads them from the environment automatically. If you use [django-storages](https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html), set its `AWS_STORAGE_BUCKET_NAME` and `AWS_S3_ENDPOINT_URL` settings from these variables.
+
+## Background workers
+
+To process jobs or run other long-lived work alongside your web server, add a [custom background process](https://laravel.com/cloud/docs/workers#custom-background-processes) to your App cluster or a worker cluster. For example, a Celery worker for a project named `proj` or an RQ worker might use:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+celery -A proj worker --loglevel=INFO
+rq worker
+```
+
+Both may use the cache you attach as their broker. Celery requires TLS settings for `rediss://` URLs, so set its `broker_use_ssl` option when you point it at `REDIS_URL`. RQ's `rq worker` command reads the `RQ_REDIS_URL` variable, so add `RQ_REDIS_URL="${REDIS_URL}"` to your [environment variables](https://laravel.com/cloud/docs/environments#environment-variables). Cloud restarts a background process if it exits unexpectedly.
+
+## Scheduled tasks
+
+To run recurring commands, use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks). Open your App cluster or a worker cluster on the infrastructure canvas, add a command and schedule under **Scheduled commands**, then save and deploy. For example, to remove expired Django sessions:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+python manage.py clearsessions
+```
+
+Laravel Cloud wakes a sleeping App cluster to run the command, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled.

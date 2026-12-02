@@ -4,6 +4,108 @@ Source: https://laravel.com/cloud/docs/changelog.md
 
 See the latest Laravel Cloud updates, improvements, and platform changes.
 
+**December 1, 2026**
+
+## Laravel Cloud for every framework
+
+
+Laravel Cloud is now tailored for the frameworks you use. Push a Rails, Django, FastAPI, Flask, Express, NestJS, Hono, Go or Rust app and Cloud detects the framework, fills in the build and start commands, and runs it with the same managed databases, caches, object storage and scale to zero that Laravel apps get.
+
+Every language also gets scheduled commands, startup, readiness and liveness health checks, structured logs with level labels, the in-browser console and more. New starter kits are available for Rails, Django, FastAPI, Express, Go, Next.js and Nuxt, to get you to a first deploy in one click.
+
+[Read the runtimes documentation](https://laravel.com/cloud/docs/runtimes) to learn more.
+
+## Cloud MCP server
+
+
+Connect Claude Code, Cursor, Codex, Amp and your tool of choice to Laravel Cloud, and your agent can create apps, add databases, caches and buckets, set environment variables, deploy, and read logs, metrics and exceptions for you, without leaving the conversation.
+
+Agents connect over OAuth and only see the organizations you grant, with Full access, Read and write, Read only or No access set for each one. Only Full access lets your agent delete applications, environments and resources. A built-in skill tool gives your agent step-by-step guidance for preparing, deploying and debugging apps in any framework Cloud supports.
+
+[Read the MCP server documentation](https://laravel.com/cloud/docs/mcp-server) to learn more.
+
+## Issues free in beta
+
+
+Track and investigate exceptions from your Laravel PHP app in the Cloud dashboard or via MCP. No installation required. Free during our extended beta.
+
+[Explore issues](https://laravel.com/cloud/docs/issues) to learn more.
+
+## Domain registration and DNS management
+
+
+You can now buy a domain without leaving Laravel Cloud. Domains registered through Cloud are hosted on Laravel Cloud's DNS, so attaching one to an environment writes the records and issues the SSL certificate for you, with no DNS changes on your part. Growth, Business, and Enterprise plans include one free domain registration on selected top-level domains.
+
+If you already own a domain, you can point its nameservers at Laravel Cloud and keep the registration where it is. Every domain hosted by Cloud includes a record editor for the records your other services rely on, and Cloud locks the records it manages for your environments so they can't be changed by mistake. If you prefer to keep your DNS where it is, adding a custom domain with records at your existing provider works exactly as it did before.
+
+[Read the domain registration documentation](https://laravel.com/cloud/docs/domain-registration) and the [DNS management documentation](https://laravel.com/cloud/docs/dns-management) to learn more.
+
+## Build add-ons
+
+
+Build add-ons are now available on every plan, at no extra cost. Add-ons install software that Laravel Cloud's base images don't include. Select one from your environment's **General** settings and redeploy, and Cloud installs it into your application's image, ready for your web instances, workers, and commands.
+
+Every plan includes GnuPG. Growth adds document, media, and browser tooling, such as Puppeteer, FFmpeg, wkhtmltopdf, LibreOffice, MuPDF, and qpdf, plus Valkey GLIDE. Business adds Datadog, Kafka, and Oracle DB, and Enterprise adds the ClamAV antivirus daemon.
+
+[Read the build add-ons documentation](https://laravel.com/cloud/docs/build-add-ons) to learn more.
+
+## Post-deploy commands
+
+Laravel Cloud can now run commands after a new deployment goes live. Post-deploy commands start once every new web instance has passed its health checks and Cloud is serving traffic from the new release, so they suit work like warming caches or syncing a search index.
+
+Cloud runs post-deploy commands once per deployment, on a separate, short-lived instance built from your new release. Your deployment succeeds as soon as it goes live, so a failed post-deploy command never rolls back your deployment. Instead, Cloud marks the post-deploy step as failed on the deployment's page. If you start a new deployment while the previous deployment's post-deploy commands are still running, Cloud stops them.
+
+Add post-deploy commands in the **Post deployment** section of your environment's **Deployments** settings. Post-deploy commands are not available for static websites.
+
+[Read the post-deploy commands documentation](https://laravel.com/cloud/docs/environments#post-deploy-commands) to learn more.
+
+## Deployment webhooks
+
+Laravel Cloud can now notify your own systems, such as a status page or a CI pipeline, when a deployment goes live, succeeds, fails, or its post-deploy commands fail. Cloud sends a signed `POST` request to each of your HTTPS endpoints as these events happen, so you don't need to poll the Cloud API for deployment status.
+
+Each environment can have up to five webhooks. Create them from your environment's **Settings > Deployments** page, the [Cloud API](https://laravel.com/cloud/docs/api/introduction), or the [Laravel Cloud MCP server](https://laravel.com/cloud/docs/mcp-server). Every request carries a signature you can verify with the webhook's signing secret, and Cloud retries deliveries that fail. Each webhook keeps its 50 most recent deliveries, so you can inspect your endpoint's responses and resend any delivery from the dashboard.
+
+[Read the webhooks guide](https://laravel.com/cloud/docs/api/webhooks) to learn more.
+
+## Health checks
+
+You can now configure health checks for your App cluster, so a deployment only goes live once your application can serve requests. Laravel Cloud supports startup, readiness, and liveness checks. A startup check tells Cloud when a new release has finished booting, a readiness check controls when an instance receives traffic, and a liveness check restarts an instance that stops responding.
+
+Point each check at a path in your application, such as Laravel's or Rails' `/up` route, or choose **Custom TCP check** to pass as soon as a connection to a port succeeds. You can also tune each check's port, timeout, delay, interval, and tries. New Laravel 11+ and Rails 7.1+ environments detect your framework's health endpoint automatically. Any check you leave empty uses Cloud's built-in default.
+
+When a health check fails during a deployment, your previous release keeps serving traffic, and the deployment page names the check that failed, the request Cloud made, and what went wrong. Configure health checks from your environment's **Settings > Deployments** page, or with the `probes` attribute in the [Cloud API](https://laravel.com/cloud/docs/api/instances/update-instance).
+
+[Read the health checks documentation](https://laravel.com/cloud/docs/health-checks) to learn more.
+
+## Per-runtime HTTP autoscaling
+
+HTTP traffic autoscaling now scales your App cluster based on how many requests each replica of your runtime can serve. Gunicorn and Puma applications scale on their full thread pools, Octane applications on their worker count, and Laravel Rust, Laravel Go, Go, Rust, Node.js, Bun, Deno, and FastAPI applications on capacities measured in load tests of each runtime.
+
+PHP-FPM applications scale on a memory-based estimate of their workers and add replicas once 70% of them are busy. Applications that hold requests open, such as server-sent event streams or long polling, can set `HTTP_AUTOSCALING_DISABLED=true` to scale on CPU and memory only.
+
+When an App cluster has no CPU threshold of its own, the default threshold now accounts for the vCPUs your runtime can use. For example, a Node.js application on a 2 vCPU instance scales at 30% CPU instead of 60%. App clusters also scale up faster, adding up to 10 replicas or tripling their replica count every 15 seconds.
+
+[Read the HTTP traffic autoscaling documentation](https://laravel.com/cloud/docs/compute#http-traffic-autoscaling) to learn more.
+
+## On-demand preview environments
+
+
+Preview environments can now be created for pull requests that were already open when you set up your automation. When you create a preview automation, Laravel Cloud lists the open pull requests that match its rules. Pick the ones you want and each one gets a preview as soon as the automation is created.
+
+Your environment's automations page also lists every open pull request, so you can create a preview for any of them at any time. This includes pull requests your automation's filter doesn't match. Each preview uses the automation's settings, updates on every push, and follows the automation's cleanup rules when the pull request is merged or closed.
+
+[Read the preview environments documentation](https://laravel.com/cloud/docs/preview-environments#previewing-open-pull-requests) to learn more.
+
+**November 30, 2026**
+
+## Application path on the new build system
+
+Laravel Cloud is moving every region to a new build system. Applications built with it run from `/workspace` instead of `/var/www/html`. Each environment switches on its first deployment after its region moves. `/var/www/html` remains a link to `/workspace`, so hardcoded paths keep working, but `base_path()`, `__DIR__`, and stack traces now report `/workspace` paths.
+
+If your application stores absolute file paths in a cache, database, or other store that outlives a deployment, such as Statamic's Stache in an attached cache, clear that store once after the first deployment on the new build system.
+
+[Read the filesystem documentation](https://laravel.com/cloud/docs/environments#application-path) to learn more.
+
 **November 23, 2026**
 
 ## Read-only repository access
@@ -24,9 +126,9 @@ The Laravel Cloud GitHub app now requests GitHub's new **Repository creation** p
 
 **October 27, 2026**
 
-## Cloud Scheduler
+## Scheduled tasks
 
-Non-Laravel applications can now run commands on a schedule with Cloud Scheduler, whether they're written in Python, Node.js, Go, Ruby, or any other language Laravel Cloud supports. Add a command to your App cluster or a worker cluster, choose a schedule, and deploy. Cloud runs the command for you, so you don't need to install cron or run a scheduling process inside your application.
+Non-Laravel applications can now run scheduled tasks, whether they're written in Python, Node.js, Go, Ruby, or any other language Laravel Cloud supports. Add a command to your App cluster or a worker cluster, choose a schedule, and deploy. Cloud runs the command for you, so you don't need to install cron or run a scheduling process inside your application.
 
 Presets cover hourly, daily, weekly, and monthly schedules. When you create a command with a preset, Cloud picks a random start time and keeps it for every run. Random start times keep commands across the platform from all starting at the top of the hour. To run a command at an exact time, select **Custom** and enter a cron expression. Cloud validates the expression and describes it in plain language as you type.
 

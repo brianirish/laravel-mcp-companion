@@ -126,9 +126,13 @@ This example uses the [Inertia form helper](https://inertiajs.com/docs/v3/the-ba
 
 ## Multipart Limitations
 
-Uploading files using a `multipart/form-data` request is not natively supported in some server-side frameworks when using the `PUT`, `PATCH`, or `DELETE` HTTP methods. The simplest workaround for this limitation is to simply upload files using a `POST` request instead.
+Uploading files using a `multipart/form-data` request is not natively supported in some server-side frameworks — including PHP — when using the `PUT`, `PATCH`, or `DELETE` HTTP methods. The simplest workaround for this limitation is to upload files using a `POST` request instead.
 
-However, some frameworks, such as [Laravel](https://laravel.com/docs/routing#form-method-spoofing) and [Rails](https://guides.rubyonrails.org/form_helpers.html#how-do-forms-with-patch-put-or-delete-methods-work-questionmark), support form method spoofing, which allows you to upload the files using `POST`, but have the framework handle the request as a `PUT` or `PATCH` request. This is done by including a `_method` attribute in the data of your request.
+However, frameworks such as [Laravel](https://laravel.com/docs/routing#form-method-spoofing) and [Rails](https://guides.rubyonrails.org/form_helpers.html#how-do-forms-with-patch-put-or-delete-methods-work-questionmark) support form method spoofing, which allows you to upload the files using `POST`, while having the framework handle the request as a `PUT` or `PATCH` request. This is done by including a `_method` attribute in the data of your request.
+
+> [!NOTE]
+>
+> This limitation does not apply to Laravel Rust, which natively parses `multipart/form-data` requests for `PUT`, `PATCH`, and `DELETE` routes without requiring `_method` spoofing.
 
 ```js Vue icon="vuejs" theme={null}
 import { router } from "@inertiajs/vue3";

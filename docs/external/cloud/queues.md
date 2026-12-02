@@ -2,19 +2,19 @@ Source: https://laravel.com/cloud/docs/queues.md
 
 # Managed Queues
 
-Process Laravel, Symfony, and Rails jobs with fully managed queues.
+Process Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails jobs with fully managed queues.
 
 ## Introduction
 
 Background jobs allow your application to defer slow or expensive work, such as sending email, generating PDFs, calling external APIs, or processing media, so that it can respond to web requests quickly.
 
-Managed queues are available for Laravel, Symfony, and Rails applications. To run custom background processes on any supported runtime, see [Workers](https://laravel.com/cloud/docs/workers).
+Managed queues are available for Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails applications. To run custom background processes on any supported runtime, see [Workers](https://laravel.com/cloud/docs/workers).
 
 Managed queues isolate background jobs from your web traffic and run them on dedicated workers that scale with the work waiting to be processed. Flex workers scale to zero when idle, so you pay for compute only while jobs run. The Queues dashboard provides metrics, failed-job visibility, and retry controls.
 
 ## Managed queues vs. workers
 
-Managed queues are the preferred choice for all new and existing Laravel, Symfony, and Rails applications. Laravel Cloud provisions and operates the queue infrastructure, so you do not need to manage queue workers or drivers yourself.
+Managed queues are the preferred choice for all new and existing Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails applications. Laravel Cloud provisions and operates the queue infrastructure, so you do not need to manage queue workers or drivers yourself.
 
 Use [Workers](https://laravel.com/cloud/docs/workers) when your application needs a custom long-running process or must continue using a self-managed queue driver, such as Redis or a database queue. Workers are available for every supported runtime, but you configure the command, process count, autoscaling, and operational behavior yourself.
 
@@ -85,7 +85,7 @@ Each managed queue worker runs on an instance with configurable memory, and CPU 
 | Business | 256 MiB to 2 GiB | 256 MiB to 8 GiB |
 | Enterprise | 256 MiB to 2 GiB | 256 MiB to 16 GiB |
 
-If a job exceeds its worker's memory allocation, the worker restarts and Laravel Cloud redelivers the job. The failure usually appears as a PHP fatal error reporting that the allowed memory size was exhausted. When workers restart repeatedly, check the **Memory** chart on the Queues dashboard.
+If a job exceeds its worker's memory allocation, the worker restarts and Laravel Cloud redelivers the job. In Laravel PHP, the failure usually appears as a fatal error reporting that the allowed memory size was exhausted. When workers restart repeatedly, check the **Memory** chart on the Queues dashboard.
 
 See the [queue worker memory sizing guide](https://laravel.com/cloud/docs/knowledge-base/sizing-queue-worker-memory) for guidance on selecting a size.
 
@@ -117,7 +117,22 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 
 ## Connect your application
 
-> [tab] Laravel
+> [tab] Laravel Rust
+>
+> Managed queues require the `sqs` Cargo feature on your `laravel-rust` dependency. New Laravel Rust applications enable it by default:
+>
+> ```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> [dependencies]
+> laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs"] }
+> ```
+>
+> When you attach a managed queue, Laravel Cloud sets `QUEUE_CONNECTION=cloud` and the queue's configuration, so jobs your application dispatches go to the managed queue without further configuration. Failed jobs appear in the Queues dashboard, where you may retry them. See the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust#queues) to learn more.
+
+> [tab] Laravel Go
+>
+> When you attach a managed queue, Laravel Cloud sets `QUEUE_CONNECTION=cloud` and the queue's configuration, so jobs your application dispatches go to the managed queue without further configuration. Failed jobs appear in the Queues dashboard, where you may retry them. See the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go#queues) to learn more.
+
+> [tab] Laravel PHP
 >
 > ### Requirements
 >
@@ -330,7 +345,7 @@ The environment's [Logs](https://laravel.com/cloud/docs/logs) tab under **Monito
 
 ### Pausing and purging
 
-Pause a queue from its canvas menu to stop processing while allowing in-flight jobs to finish. Laravel Cloud stops polling and scales workers to zero, so no worker or polling charges accrue while it is paused. New jobs remain in the queue until you resume it. The `queue:pause` Artisan command is not supported. Pause and purge actions require edit access to the environment.
+Pause a queue from its canvas menu to stop processing while allowing in-flight jobs to finish. Laravel Cloud stops polling and scales workers to zero, so no worker or polling charges accrue while it is paused. New jobs remain in the queue until you resume it. In Laravel PHP, the `queue:pause` Artisan command is not supported. Pause and purge actions require edit access to the environment.
 
 Purging removes every waiting job and cannot be undone. A purge may take up to 60 seconds and does not affect jobs that workers are already processing.
 
@@ -350,7 +365,7 @@ Standard queue operations cost **\$1 per 1 million operations** and FIFO operati
 
 See [Queue types](#queue-types) for the delivery, ordering, and delay guarantees of standard and FIFO queues.
 
-Laravel Horizon and the `queue:failed`, `queue:retry`, and `queue:clear` Artisan commands do not support managed queues. Use the Queues dashboard or Laravel Cloud API to manage failed jobs.
+In Laravel PHP, Laravel Horizon and the `queue:failed`, `queue:retry`, and `queue:clear` Artisan commands do not support managed queues. Use the Queues dashboard or Laravel Cloud API to manage failed jobs.
 
 ### Upgrading from earlier managed queues
 
@@ -368,6 +383,6 @@ For complete instructions, including migration to worker clusters, see [Migrate 
 
 ## Queue workers and scale to zero
 
-Queued jobs do not wake a Laravel environment that has [scaled to zero](https://laravel.com/cloud/docs/compute#scale-to-zero). A self-managed queue worker runs only while the environment is awake. Examples include `php artisan queue:work` running as a background process on your App cluster, or on a Worker cluster that sleeps alongside it. The worker processes jobs until the sleep timeout elapses, and any job still running at that point is interrupted. To run a self-managed worker periodically while your environment otherwise sleeps, configure a [manual wake interval](https://laravel.com/cloud/docs/compute#manual-wake-interval).
+Queued jobs do not wake an environment that has [scaled to zero](https://laravel.com/cloud/docs/compute#scale-to-zero). A self-managed queue worker runs only while the environment is awake. Examples include a worker such as `php artisan queue:work` or `celery worker` running as a background process on your App cluster, or on a Worker cluster that sleeps alongside it. The worker processes jobs until the sleep timeout elapses, and any job still running at that point is interrupted. To run a self-managed worker periodically while your environment otherwise sleeps, configure a [manual wake interval](https://laravel.com/cloud/docs/compute#manual-wake-interval).
 
 Use managed queues for queued jobs on environments that scale to zero. Managed queues run on their own compute and wake on their own when jobs arrive, so jobs keep processing while your environment sleeps. Alternatively, run your queue workers on a [Worker cluster](https://laravel.com/cloud/docs/workers#workers-and-scale-to-zero) that stays awake.

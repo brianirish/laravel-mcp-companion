@@ -11,7 +11,7 @@ settings can (and **must**) be configured via the Herd UI, while others require 
 ## Via Herd
 
 The most common configurations that usually require changes in your Nginx configuration are the maximum file upload size and the memory limit.
-You can change these settings via the Herd UI within the PHP settings section. You can either configure them for all
+You can change these settings via the Herd UI in the settings under "Runtimes" → "PHP". You can either configure them for all
 PHP versions or set specific values per PHP version.
 
 

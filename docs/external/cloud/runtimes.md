@@ -6,7 +6,7 @@ Laravel Cloud supports PHP, Node.js, Bun, Deno, Go, Python, Ruby, and Rust runti
 
 ## Overview
 
-Laravel Cloud supports **PHP** for Laravel and Symfony applications, **JavaScript** (Node.js, Bun, or Deno) for Next.js, Nuxt, TanStack Start, Express, Hono, NestJS, and other Node.js applications, **Go** for Go applications, **Python** for Django, FastAPI, Flask, and other Python applications, **Ruby** for Rails and other Ruby applications, and **Rust** for axum, Actix Web, Rocket, warp, and other Rust applications. Each runtime determines which versions, extensions, and platform features are available to your application.
+Laravel Cloud supports **Rust** for Laravel Rust, axum, Actix Web, Rocket, warp, and other Rust applications, **Go** for Laravel Go and other Go applications, **PHP** for Laravel PHP and Symfony applications, **JavaScript** (Node.js, Bun, or Deno) for Next.js, Nuxt, TanStack Start, Express, Hono, NestJS, and other Node.js applications, **Python** for Django, FastAPI, Flask, and other Python applications, and **Ruby** for Rails and other Ruby applications. Each runtime determines which versions, extensions, and platform features are available to your application.
 
 See the [base image reference](https://laravel.com/cloud/docs/base-images) for the system packages and bundled tools included with each runtime.
 
@@ -44,7 +44,7 @@ To select your Node.js, Bun, or Deno version, open your environment's **General 
 
 ## Go
 
-Go applications use the Go runtime. Laravel Cloud detects a Go application from a `go.mod` file at the root of your repository. There's no separate framework detection, since Cloud builds and runs a Go application as a single compiled binary.
+Laravel Go and other Go applications use the Go runtime. Laravel Cloud detects a Go application from a `go.mod` file at the root of your repository, and detects Laravel Go when `go.mod` requires `go.laravel.com`. Cloud builds and runs a Go application as a single compiled binary. See the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go) for Laravel Go applications.
 
 **Supported versions:** Go 1.25, 1.26, and 1.27. Go 1.27 is the default for new environments.
 
@@ -101,7 +101,7 @@ If your repository doesn't declare a version, you may choose a Ruby version in y
 
 ## Rust
 
-axum, Actix Web, Rocket, warp, and other Rust applications use the Rust runtime. Laravel Cloud detects a Rust application from a `Cargo.toml` file at the root of your repository, and further detects axum, Actix Web, Rocket, or warp when one of those crates appears in your dependencies. Cloud also supports applications that don't use a recognized framework as generic Rust applications.
+Laravel Rust, axum, Actix Web, Rocket, warp, and other Rust applications use the Rust runtime. Laravel Cloud detects a Rust application from a `Cargo.toml` file at the root of your repository, and further detects Laravel Rust, axum, Actix Web, Rocket, or warp when one of those crates appears in your dependencies. See the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust) for Laravel Rust applications. Cloud also supports applications that don't use a recognized framework as generic Rust applications.
 
 Cloud builds your application with a recent stable Rust release, so there is no version to select. To use a specific toolchain, pin it with a `rust-toolchain.toml` file at the root of your repository:
 
@@ -116,15 +116,15 @@ channel = "1.90.0"
 
 ## Feature availability
 
-| Feature | laravelLaravel | symfonySymfony | nextjsNext.js | nuxtNuxt | tanstackTanStack Start | nodejsNode.js | goGo | pythonPython | rubyRuby | railsRails | rustRust |
-| - | - | - | - | - | - | - | - | - | - | - | - |
-| Scale to zero | | | | | | | | | | | |
-| Preview environments | | | | | | | | | | | |
-| Custom domains | | | | | | | | | | | |
-| Object storage | | | | | | | | | | | |
-| Worker clusters | | | | | | | | | | | |
-| Managed queues | | | — | — | — | — | — | — | — | | — |
-| Scheduled tasks | | | — | — | — | — | — | — | — | — | — |
-| Runtime extensions | PHP extensions | PHP extensions | npm packages | npm packages | npm packages | npm packages | Go modules | pip, uv, Pipenv, or Poetry packages | Bundler gems | Bundler gems | Cargo crates |
+| Feature | laravelLaravel Rust | laravelLaravel Go | laravelLaravel PHP | symfonySymfony | nextjsNext.js | nuxtNuxt | tanstackTanStack Start | nodejsNode.js | goGo | pythonPython | rubyRuby | railsRails | rustRust |
+| - | - | - | - | - | - | - | - | - | - | - | - | - | - |
+| Scale to zero | | | | | | | | | | | | | |
+| Preview environments | | | | | | | | | | | | | |
+| Custom domains | | | | | | | | | | | | | |
+| Object storage | | | | | | | | | | | | | |
+| Worker clusters | | | | | | | | | | | | | |
+| Managed queues | | | | | — | — | — | — | — | — | — | | — |
+| Scheduled tasks | | | | | | | | | | | | | |
+| Runtime extensions | Cargo crates | Go modules | PHP extensions | PHP extensions | npm packages | npm packages | npm packages | npm packages | Go modules | pip, uv, Pipenv, or Poetry packages | Bundler gems | Bundler gems | Cargo crates |
 
-For Rails job backends such as Solid Queue, Sidekiq, and GoodJob, use [custom background processes](https://laravel.com/cloud/docs/deploy-guides/ruby#caches-and-background-jobs). Rails [managed queues](https://laravel.com/cloud/docs/queues) use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. Rails recurring tasks use your job backend's scheduler rather than Laravel Cloud's Laravel or Symfony scheduler controls.
+For Rails job backends such as Solid Queue, Sidekiq, and GoodJob, use [custom background processes](https://laravel.com/cloud/docs/deploy-guides/ruby#caches-and-background-jobs). Rails [managed queues](https://laravel.com/cloud/docs/queues) use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. For Rails recurring tasks, use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) or your job backend's scheduler. Laravel Rust, Laravel Go, Laravel PHP, and Symfony applications run their framework's scheduler with the **Scheduler** toggle instead.

@@ -66,15 +66,15 @@ createInertiaApp({
 
 ## Handling Mismatches
 
-When a CSRF token mismatch occurs, your server-side framework will likely throw an exception that results in an error response. For example, Laravel throws a `TokenMismatchException`, which results in a `419` error page. Since that isn't a valid Inertia response, the error is shown in a modal.
+When a CSRF token mismatch occurs, your server-side framework will likely return an error response. For example, Laravel returns a `419` error page when CSRF verification fails. Since that isn't a valid Inertia response, the error is shown in a modal.
 
 <video controls src="https://mintcdn.com/inertiajs/X4AKX_y_0pX0Y95-/mp4/csrf-mismatch-modal.mp4?fit=max&auto=format&n=X4AKX_y_0pX0Y95-&q=85&s=25545a6fdb2bc79216314e656dddcad6" />
 
 Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](https://inertiajs.com/docs/shared-data.md#flash-messages) with Inertia for this to work.
 
-When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, you may use the `respond` exception method in your application's `bootstrap/app.php` file.
+When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `bootstrap/app.php``src/app.rs`.
 
-```php theme={null}
+```php Laravel PHP icon="php" bootstrap/app.php theme={null}
 use Symfony\Component\HttpFoundation\Response;
 
 ->withExceptions(function (Exceptions $exceptions) {
@@ -88,6 +88,24 @@ use Symfony\Component\HttpFoundation\Response;
         return $response;
     });
 });
+```
+
+```rust Laravel Rust icon="rust" src/app.rs theme={null}
+use laravel::prelude::*;
+
+Application::configure()
+    .with_errors(|errors, _| {
+        errors.respond(|response, _error, request| {
+            if response.status() == 419 && request.header("X-Inertia").is_some() {
+                return Redirect::back()
+                    .status(303)
+                    .with("message", "The page expired, please try again.")
+                    .into_response();
+            }
+
+            response
+        });
+    })
 ```
 
 The result is a much better experience: instead of seeing the error modal, users see a message that the page has expired and are asked to try again.

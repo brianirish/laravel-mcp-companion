@@ -351,7 +351,7 @@ A background process on the App cluster still shares that instance's resources w
 
 ### Recurring tasks and scale to zero
 
-Use [Cloud Scheduler](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) to run recurring Rails commands. Open your App cluster, then add a command and schedule under **Scheduled commands**. Save the cluster settings and deploy the environment.
+Use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) to run recurring Rails commands. Open your App cluster, then add a command and schedule under **Scheduled commands**. Save the cluster settings and deploy the environment.
 
 For example, to execute a job named `CleanupJob` directly, add this command:
 
@@ -359,9 +359,9 @@ For example, to execute a job named `CleanupJob` directly, add this command:
 bundle exec bin/rails runner 'CleanupJob.perform_now'
 ```
 
-Set the schedule to `@hourly` to run hourly in UTC without writing a cron expression. Cloud Scheduler wakes a sleeping App cluster to run the command, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled without running a separate scheduling process.
+Set the schedule to `@hourly` to run hourly in UTC without writing a cron expression. Laravel Cloud wakes a sleeping App cluster to run the command, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled without running a separate scheduling process.
 
-If you move a task from Solid Queue's `config/recurring.yml` into Cloud Scheduler, remove its old entry so both schedulers don't run it. Cloud Scheduler uses the commands and schedules you configure in Cloud.
+If you move a task from Solid Queue's `config/recurring.yml` into a scheduled task, remove its old entry so both schedulers don't run it. Scheduled tasks use the commands and schedules you configure in Cloud.
 
 A command that calls `perform_later` enqueues work for a queue worker. Keep that worker running, such as on a [worker cluster that stays awake](https://laravel.com/cloud/docs/workers#workers-and-scale-to-zero), if queued jobs must continue processing while the App cluster sleeps. The `perform_now` example completes the job within the scheduled command.
 
@@ -477,7 +477,7 @@ The Ruby runtime includes libvips for image variants. See the [Ruby base image r
 config.active_storage.variant_processor = :vips
 ```
 
-Video previews require FFmpeg, and PDF previews require Poppler or a suitable ImageMagick installation. Cloud's Ruby runtime doesn't include those preview tools. Disable the affected previewers or perform that processing in a separate service. Test a real image upload and queued analysis job after deployment. See the [Active Storage guide](https://guides.rubyonrails.org/active_storage_overview.html) for queue configuration and preview requirements.
+Video previews require FFmpeg, and PDF previews require Poppler or MuPDF. Cloud's Ruby runtime doesn't include those preview tools. On the Growth plan or higher, the FFmpeg and MuPDF [build add-ons](https://laravel.com/cloud/docs/build-add-ons) install them. Otherwise, disable the affected previewers or perform that processing in a separate service. Test a real image upload and queued analysis job after deployment. See the [Active Storage guide](https://guides.rubyonrails.org/active_storage_overview.html) for queue configuration and preview requirements.
 
 ## WebSockets
 

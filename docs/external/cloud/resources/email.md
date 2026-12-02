@@ -111,7 +111,7 @@ After you attach email, the canvas displays an **Email** card with the sender ad
 
 Attaching email injects the following variables into the environment:
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 RESEND_API_KEY=re_xxxxxxxxxxxx
 RESEND_KEY=re_xxxxxxxxxxxx
 MAIL_MAILER=resend
@@ -127,11 +127,11 @@ This also means that if you defined any of these variables yourself before attac
 
 ### Configuring your application
 
-> [tab] Laravel
+> [tab] Laravel PHP
 >
 > Install Resend's Laravel package, which provides the `resend` mail transport and reads the injected `RESEND_API_KEY` variable:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer require resend/resend-laravel
 > ```
 >
@@ -139,7 +139,7 @@ This also means that if you defined any of these variables yourself before attac
 >
 > Once your application can read the key, send mail as you normally would:
 >
-> ```php theme={null}
+> ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > use Illuminate\Support\Facades\Mail;
 >
 > Mail::to($user)->send(new OrderShipped($order));
@@ -147,11 +147,11 @@ This also means that if you defined any of these variables yourself before attac
 
 > [tab] Other frameworks
 >
-> Laravel Cloud injects the same variables for every runtime, since `RESEND_API_KEY` is what your application needs regardless of the language it is written in. Read the key from your environment and pass it to [Resend's API](https://resend.com/docs/api-reference/introduction) or one of Resend's SDKs.
+> Laravel Cloud injects the same variables for every runtime, since `RESEND_API_KEY` is what your application needs regardless of the language it is written in. Read the key from your environment and pass it to [Resend's API](https://resend.com/docs/api-reference/introduction) or one of [Resend's SDKs](https://resend.com/docs/sdks), which are available for Node.js, Python, Go, Ruby, Rust, and more. Use `MAIL_FROM_ADDRESS` and `MAIL_FROM_NAME` as your sender.
 
 > [!TIP]
 >
-> If you queue your mail, a delivery problem may appear as a failed job rather than a failed request. [Laravel Nightwatch](https://nightwatch.laravel.com) traces your queued mail jobs and alerts you when they start failing.
+> If you queue your mail, a delivery problem may appear as a failed job rather than a failed request. In Laravel PHP applications, [Laravel Nightwatch](https://nightwatch.laravel.com) traces your queued mail jobs and alerts you when they start failing.
 
 ## Detaching and disconnecting
 

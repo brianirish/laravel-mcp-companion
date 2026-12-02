@@ -14,7 +14,7 @@ You can manage the compute resources assigned to an environment from the environ
 
 ## App cluster
 
-Your environment's App cluster represents the primary compute and infrastructure that will run your application. This compute cluster can serve web traffic, scale to zero, and manage long-running processes such as [queue workers](https://laravel.com/cloud/docs/queues). Laravel and Symfony applications can also run scheduled tasks.
+Your environment's App cluster represents the primary compute and infrastructure that will run your application. This compute cluster can serve web traffic, scale to zero, and manage long-running processes such as [queue workers](https://laravel.com/cloud/docs/queues). It can also run [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks).
 
 To scale or customize your environment's App cluster, click the cluster in your environment's infrastructure canvas dashboard.
 
@@ -48,7 +48,7 @@ When editing your App cluster, toggle on the "Use Inertia SSR" option. Then, sav
 
 In addition, if you are using one of Laravel's official [starter kits](https://laravel.com/docs/starter-kits), you should update your environment's build commands to use the `npm run build:ssr` command instead of `npm run build`:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm run build:ssr
 ```
 
@@ -56,7 +56,7 @@ npm run build:ssr
 
 Rails applications need the [`inertia_rails`](https://inertia-rails.dev) gem, version 3.20.0 or later, and its [Puma plugin](https://inertia-rails.dev/guide/server-side-rendering#puma-plugin), which starts the SSR server alongside Puma. Add the plugin to your `config/puma.rb` file:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 plugin :inertia_ssr
 ```
 
@@ -81,24 +81,91 @@ The maximum number of replicas depends on your [plan](https://laravel.com/cloud/
 After you adjust your environment's autoscaling strategy, redeploy the environment to apply the changes.
 
 
+App clusters can add up to 10 replicas or triple their replica count every 15 seconds, whichever adds more. When demand drops, Laravel Cloud waits 5 minutes, then removes one replica per minute.
+
+### Default CPU threshold
+
+When an App cluster has no CPU threshold of its own, Laravel Cloud adds replicas once CPU usage reaches 60% of the vCPUs your application can use. An application that serves requests from a single process can't use more than one vCPU, so Laravel Cloud lowers the threshold on larger instances:
+
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+cpu threshold = round(60 × usable_vcpus / instance_vcpus)
+```
+
+For example, a Node.js application on a 2 vCPU instance scales once CPU usage reaches 30%.
+
+Laravel Cloud counts the usable vCPUs for each runtime as follows:
+
+* **Node.js, Bun, and Deno:** Laravel Cloud counts one vCPU. With `deno serve --parallel`, it counts one vCPU per `DENO_JOBS` worker, or every vCPU when `DENO_JOBS` is unset.
+* **Rails:** With the start command Laravel Cloud generates, Laravel Cloud counts one vCPU per `WEB_CONCURRENCY` process, or one vCPU when `WEB_CONCURRENCY` is unset. With a custom start command, it counts every vCPU on the instance.
+* **Ruby without a framework:** Laravel Cloud counts one vCPU.
+* **Other runtimes:** Laravel Cloud counts every vCPU on the instance.
+
 ### HTTP traffic autoscaling
 
 For App clusters, Laravel Cloud automatically scales HTTP applications based on real-time traffic pressure in addition to your configured CPU and memory thresholds. Laravel Cloud scales based on whichever limit is reached first.
 
-Laravel Cloud's ingress layer continuously tracks active requests currently being processed by your application and adds replicas when demand exceeds available capacity.
+Laravel Cloud's ingress layer tracks the requests your application is processing. Laravel Cloud compares the highest number of in-flight requests from the last minute with the number of requests each replica can handle, and adds replicas when demand exceeds that capacity:
 
-For PHP applications, each replica's capacity is based on the amount of memory allocated to the application. Laravel Cloud estimates that each PHP worker uses approximately 30 MB of memory and can process one request at a time:
-
-```text theme={null}
-workers per replica = floor(memory_mb / 30)
-desired replicas = ceil(active_requests / workers_per_replica)
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+desired replicas = ceil(peak_in_flight_requests / requests_per_replica)
 ```
 
-For example, a 512 MB PHP application supports approximately 17 concurrent requests per replica. If active HTTP requests rise above that capacity, Laravel Cloud launches additional replicas. When traffic subsides, Laravel Cloud removes the excess replicas.
+When traffic subsides, Laravel Cloud removes the excess replicas. Because this scaling signal is based on active requests instead of trailing CPU or memory metrics, faster response times reduce the number of replicas needed to serve the same amount of traffic.
 
-JavaScript, Go, Python, and Rust applications use the same traffic-based scaling signal, but their per-replica capacity depends on the runtime, application configuration, and workload.
+Each replica's capacity depends on how your application serves requests.
 
-Because this scaling signal is based on active requests instead of trailing CPU or memory metrics, faster response times reduce the number of replicas needed to serve the same amount of traffic.
+#### Memory-based estimate
+
+PHP-FPM applications, and applications whose runtime has no estimate of its own, use a memory-based estimate. Laravel Cloud estimates that each worker uses approximately 30 MB of memory and processes one request at a time. Each replica runs between 10 and 1,000 workers, and Laravel Cloud adds replicas once 70% of them are busy:
+
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+workers per replica = floor(memory_mb / 30)
+requests per replica = floor(workers_per_replica × 0.7)
+```
+
+For example, a 512 MB PHP-FPM application runs 17 workers per replica, so Laravel Cloud adds replicas when a replica has more than 11 requests in flight.
+
+#### Octane
+
+When your App cluster runs [Laravel Octane](#laravel-octane), each Octane worker processes one request at a time, and Laravel Cloud adds replicas once every worker is busy. By default, each replica runs a third of the PHP-FPM worker count, so a 512 MB replica runs 5 Octane workers.
+
+To change the number of Octane workers, set the `LARAVEL_CLOUD_OCTANE_WORKERS` environment variable. Laravel Cloud caps the value at one less than the PHP-FPM worker count for the instance size.
+
+#### Gunicorn and Puma
+
+Gunicorn and Puma process one request per thread. When your application uses the start command Laravel Cloud generates, each replica's capacity is its full thread pool, and Laravel Cloud adds replicas once every thread is busy:
+
+* **Gunicorn:** The thread pool is `WEB_CONCURRENCY` workers multiplied by `GUNICORN_THREADS` threads.
+* **Puma:** The thread pool is `WEB_CONCURRENCY` processes multiplied by `RAILS_MAX_THREADS` threads. Laravel Cloud counts one process when `WEB_CONCURRENCY` is unset or `0`, and three threads when `RAILS_MAX_THREADS` is unset.
+
+If you use a custom start command, or configure Gunicorn through `GUNICORN_CMD_ARGS` or a `gunicorn.conf.py` file, Laravel Cloud uses the [memory-based estimate](#memory-based-estimate) instead.
+
+#### Event loop runtimes
+
+Laravel Rust, Laravel Go, Go, Rust, Node.js, Bun, Deno, and FastAPI applications serve many requests at once. Their capacity comes from load tests of each runtime, multiplied by the vCPUs the application can use and rounded down:
+
+| Runtime | Requests per vCPU | vCPUs used |
+| - | - | - |
+| Laravel Rust | 373 | Every vCPU on the instance |
+| Laravel Go | 348 | Every vCPU on the instance |
+| Go | 348 | Every vCPU on the instance |
+| Rust | 374 | Every vCPU on the instance |
+| FastAPI | 145 | One per Uvicorn worker, up to the instance's vCPUs |
+| Node.js | 181 | One |
+| Bun | 348 | One |
+| Deno | 275 | One, or one per `DENO_JOBS` worker with `deno serve --parallel` |
+
+For example, a Go application on a 2 vCPU instance handles 696 requests in flight per replica, while a Node.js application on the same instance handles 181, because Node.js runs your application in a single process.
+
+FastAPI uses these values only with the Uvicorn start command Laravel Cloud generates, which runs `WEB_CONCURRENCY` workers. With a custom start command or another server, FastAPI applications use the [memory-based estimate](#memory-based-estimate). Applications on other runtimes use the memory-based estimate as well.
+
+#### Disabling HTTP traffic autoscaling
+
+Requests that stay open, such as server-sent event streams and long polling, count as in-flight requests for as long as they remain open. An application holding many of them may add replicas even when it has spare capacity. To scale these applications on CPU and memory only, add the following variable to your [environment variables](https://laravel.com/cloud/docs/environments#environment-variables) and redeploy your environment:
+
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+HTTP_AUTOSCALING_DISABLED=true
+```
 
 ### Scheduled autoscaling
 
@@ -155,9 +222,9 @@ To enable scale to zero, click your environment's App cluster on the infrastruct
 
 ### Scheduled tasks and queues
 
-For Laravel applications, a sleeping environment wakes automatically to run [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks). For non-Laravel applications, [Cloud Scheduler](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) wakes the App cluster to run commands on the schedules you configure in Cloud.
+For Laravel Rust, Laravel Go, and Laravel PHP applications, a sleeping environment wakes automatically to run [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks). For applications that use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks), Cloud wakes the App cluster to run commands on the schedules you configure in Cloud.
 
-Queued jobs do not wake a sleeping environment. If your jobs must keep processing while your environment sleeps, use [managed queues](https://laravel.com/cloud/docs/queues#managed-queues) or a [worker cluster](https://laravel.com/cloud/docs/workers#workers-and-scale-to-zero) that stays awake. If you use Symfony's Scheduler component instead of Cloud Scheduler, run it on an always-awake worker cluster.
+Queued jobs do not wake a sleeping environment. If your jobs must keep processing while your environment sleeps, use [managed queues](https://laravel.com/cloud/docs/queues#managed-queues) or a [worker cluster](https://laravel.com/cloud/docs/workers#workers-and-scale-to-zero) that stays awake. If you use Symfony's Scheduler component instead of Laravel Cloud's scheduled tasks, run it on an always-awake worker cluster.
 
 When your environment wakes for a scheduled task or a manual wake interval, it stays awake for the duration of the sleep timeout. Any inbound request resets this timer. Make sure your scheduled tasks and background processes can complete within that window.
 
@@ -167,7 +234,7 @@ When your environment wakes for a scheduled task or a manual wake interval, it s
 
 ### Manual wake interval
 
-You may configure a manual wake interval to wake an environment on a fixed schedule, which is useful for background processes like self-managed `queue:work` processes that must run periodically. As with scheduled tasks, a wake interval shorter than your sleep timeout can keep the environment awake continuously.
+You may configure a manual wake interval to wake an environment on a fixed schedule, which is useful for self-managed background processes, such as queue workers, that must run periodically. As with scheduled tasks, a wake interval shorter than your sleep timeout can keep the environment awake continuously.
 
 ### Worker clusters
 
@@ -188,7 +255,7 @@ By default, Laravel uses the `file` driver for maintenance mode. If you run `php
 
 To keep the maintenance mode state consistent across your application and its replicas, set the maintenance mode driver to `cache` and use either a [database](https://laravel.com/cloud/docs/resources/databases/laravel-mysql) or [Laravel Valkey (Redis-compatible)](https://laravel.com/cloud/docs/resources/caches) as the maintenance mode state backend in your environment variables.
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 APP_MAINTENANCE_DRIVER=cache
 APP_MAINTENANCE_STORE=database
 ```

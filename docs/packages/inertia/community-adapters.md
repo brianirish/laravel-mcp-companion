@@ -4,7 +4,7 @@ Source: https://inertiajs.com/docs/v3/installation/community-adapters.md
 
 The [Inertia protocol](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md) is framework-agnostic, so Inertia isn't limited to Laravel. The community maintains adapters for many other frameworks, such as Rails, Django, and Phoenix.
 
-The official [Laravel](https://laravel.com/) adapter is the [reference implementation](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel. Each community adapter has its own documentation for installation and framework-specific APIs.
+The official [Laravel](https://laravel.com/) adapters (for Laravel PHP and Laravel Rust) are the [reference implementations](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel PHP and Laravel Rust. Each community adapter has its own documentation for installation and framework-specific APIs.
 
 > [!NOTE]
 >

@@ -28,7 +28,7 @@ When a job needs more memory than its worker has, it runs out of memory (often a
 
 For a quick estimate, run your worker in verbose mode while dispatching jobs locally:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php artisan queue:work -v
 ```
 
@@ -38,7 +38,7 @@ By default, a worker processes only the default queue. If you are sizing another
 
 For a true per-job reading, register a temporary listener in your `AppServiceProvider`'s `boot` method:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use Illuminate\Queue\Events\JobAttempted;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;

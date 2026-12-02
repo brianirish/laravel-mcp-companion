@@ -30,7 +30,7 @@ Most applications will upgrade without issues, but check the following:
 
 **`FLOAT` or `DOUBLE` with `AUTO_INCREMENT`.** MySQL 8.0 deprecated this combination, and MySQL 8.4 removes it entirely. If any of your tables have a column matching this combination, the upgrade will fail. Check with:
 
-```sql theme={null}
+```sql theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SELECT table_schema, table_name, column_name, data_type
 FROM information_schema.columns
 WHERE extra LIKE '%auto_increment%'

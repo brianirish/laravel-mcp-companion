@@ -53,4 +53,4 @@ Viewing metrics requires permission to view an environment's metrics. The Admin,
 
 ## Going deeper with Nightwatch
 
-Laravel Cloud's metrics tell you how your infrastructure is behaving. To understand why, such as which queries, jobs, or exceptions make a request slow, connect [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration) to your environment. Nightwatch traces individual requests, jobs, and commands through your application code.
+Laravel Cloud's metrics tell you how your infrastructure is behaving. To understand why in a Laravel PHP application, such as which queries, jobs, or exceptions make a request slow, connect [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration) to your environment. Nightwatch traces individual requests, jobs, and commands through your application code.

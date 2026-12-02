@@ -705,7 +705,7 @@ The `navigate` event is not cancelable.
 
 v3.6.0+
 
-The `location` event fires whenever Inertia is about to force a full-page navigation, either because the [asset version](https://inertiajs.com/docs/v3/advanced/asset-versioning.md) changed or because the server returned an `Inertia::location()` redirect. The event detail includes a `versionChange` boolean so you may tell an automatic asset version change apart from a manual redirect.
+The `location` event fires whenever Inertia is about to force a full-page navigation, either because the [asset version](https://inertiajs.com/docs/v3/advanced/asset-versioning.md) changed or because the server returned a location redirect (`Inertia::location()``inertia::location()`). The event detail includes a `versionChange` boolean so you may tell an automatic asset version change apart from a manual redirect.
 
 ```js Vue icon="vuejs" theme={null}
 import { router } from "@inertiajs/vue3";

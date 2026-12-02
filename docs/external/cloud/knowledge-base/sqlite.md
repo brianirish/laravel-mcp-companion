@@ -26,7 +26,7 @@ Both options need your database's connection details. To find them, navigate to 
 
 Run pgloader with the absolute path to your SQLite file and your Serverless Postgres connection string. pgloader creates the tables, converts SQLite's column types to Postgres types, and copies your data:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 pgloader sqlite:///absolute/path/to/database.sqlite "postgresql://user:password@ep-example-123456.us-east-2.pg.laravel.cloud/dbname?sslmode=require"
 ```
 
@@ -42,7 +42,7 @@ Confirm that row counts match across all tables, that foreign keys and unique co
 
 From your project directory, dump the database to SQL:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 sqlite3 database.sqlite .dump > dump.sql
 ```
 
@@ -58,7 +58,7 @@ PostgreSQL uses different syntax than SQLite. Edit `dump.sql` as needed:
 
 **3. Import the dump**
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 psql "postgresql://user:password@ep-example-123456.us-east-2.pg.laravel.cloud/dbname?sslmode=require" < dump.sql
 ```
 
@@ -70,7 +70,7 @@ Confirm that row counts match across all tables, that foreign keys and unique co
 
 **1. Export your SQLite data**
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 sqlite3 your_database.db .dump > dump.sql
 ```
 
@@ -89,7 +89,7 @@ Edit `dump.sql` for MySQL compatibility:
 
 **3. Import into MySQL**
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 mysql -u user -p target_db < dump.sql
 ```
 

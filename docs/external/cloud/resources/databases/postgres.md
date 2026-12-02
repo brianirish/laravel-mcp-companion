@@ -100,11 +100,13 @@ Laravel Serverless Postgres offers connection pooling through [pgbouncer](https:
 
 To connect to the pgbouncer endpoint of your database cluster, append `-pooler` to the first segment of the cluster's host name. For example, if your database cluster's host name is `ep-frosty-shadow-a57j6ubb.us-east-2.pg.laravel.cloud`, the corresponding pgbouncer endpoint is `ep-frosty-shadow-a57j6ubb-pooler.us-east-2.pg.laravel.cloud`.
 
-Then, add the new host name as the `DB_HOST` environment variable in your environment's General Settings:
+Then, point your application at the new host name in your environment's General Settings. For Laravel PHP applications, set the `DB_HOST` environment variable:
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 DB_HOST="ep-frosty-shadow-a57j6ubb-pooler.us-east-2.pg.laravel.cloud"
 ```
+
+For other applications, set `DATABASE_URL` to your database's connection string, with the pooler host name in place of the original host name.
 
 ## Scale to zero
 
@@ -149,7 +151,7 @@ Once the restore finishes, attach a database from the new cluster to your enviro
 
 ### From your application
 
-When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables, including `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE`. You may view these variables in your environment's General Settings.
+When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables. Laravel PHP applications receive `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. Every other application, including Laravel Rust, Laravel Go, Symfony, and applications in other languages, receives a single `DATABASE_URL` connection string instead. You may view these variables in your environment's General Settings.
 
 ### From your local machine
 
@@ -166,7 +168,7 @@ Neon, which powers Laravel Serverless Postgres, uses the [public ISRG Root X1 ce
 
 ### Too many connections
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SQLSTATE[08006] [7] ... FATAL:  sorry, too many clients already
 ```
 
@@ -176,4 +178,4 @@ To resolve this error, connect through the [connection pooler](#connection-poole
 
 ### High CPU usage
 
-If queries are slow and your cluster regularly runs at the maximum of its compute unit range, first look for slow or unindexed queries, which are a common cause. If the cluster still needs more compute, [raise the maximum](#editing-and-resizing-database-clusters) of its compute unit range. Changing the range restarts the cluster's compute and briefly drops existing connections, so make the change at a quiet time. A high [**Compute** total](https://laravel.com/cloud/docs/metrics/databases#serverless-postgres) on its own does not mean your cluster needs more compute. [Laravel Nightwatch](https://nightwatch.laravel.com) can show you which queries are slowest and where in your application they run.
+If queries are slow and your cluster regularly runs at the maximum of its compute unit range, first look for slow or unindexed queries, which are a common cause. If the cluster still needs more compute, [raise the maximum](#editing-and-resizing-database-clusters) of its compute unit range. Changing the range restarts the cluster's compute and briefly drops existing connections, so make the change at a quiet time. A high [**Compute** total](https://laravel.com/cloud/docs/metrics/databases#serverless-postgres) on its own does not mean your cluster needs more compute. For Laravel PHP applications, [Laravel Nightwatch](https://nightwatch.laravel.com) can show you which queries are slowest and where in your application they run.

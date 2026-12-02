@@ -10,7 +10,7 @@ Herd requires a specific nvm version and can't use existing nvm installations. I
 
 ## Via the GUI
 
-You may install and update the Node.js versions on your machine in the JavaScript tab of the Herd settings. Simply click on the button and Herd will take care of the rest.
+You may install and update the Node.js versions on your machine in the Herd settings under "Runtimes" → "JavaScript". Simply click on the button and Herd will take care of the rest.
 
 
 ## Via the CLI

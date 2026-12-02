@@ -22,7 +22,7 @@ Depending on your organization and plan, you may also see additional summary car
 
 * **Spending limit**: Shows the threshold you configured and how much remains in the current billing period.
 * **Bandwidth**: Shows how much of your accrued bandwidth allowance you have used so far.
-* **Credits**: Shows available credits that will apply to upcoming invoices.
+* **Credits**: Shows available credits that will apply to upcoming usage invoices. Credits do not apply to [domain registrations](https://laravel.com/cloud/docs/domain-registration#billing).
 
 If you have not configured a spending limit yet, the page includes a shortcut to set one up. For details, see [Spending limits](https://laravel.com/cloud/docs/spending-limits).
 

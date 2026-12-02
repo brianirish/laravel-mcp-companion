@@ -21,7 +21,7 @@ The **Resources** chart plots CPU and memory together, each as a percentage of w
 
 The CPU line shows how busy the cluster is overall. An average would hide a single replica running out of memory, so the memory line follows the busiest replica instead.
 
-Sustained high CPU usage means your application needs more processing power, either from more replicas or a larger [compute size](https://laravel.com/cloud/docs/compute#compute-classes). Memory that climbs steadily without dropping between deployments often points to a memory leak, especially with [Laravel Octane](https://laravel.com/cloud/docs/compute#laravel-octane), which keeps your application in memory between requests. Memory can briefly exceed 100% before the replica restarts.
+Sustained high CPU usage means your application needs more processing power, either from more replicas or a larger [compute size](https://laravel.com/cloud/docs/compute#compute-classes). Memory that climbs steadily without dropping between deployments often points to a memory leak, especially with runtimes that keep your application in memory between requests, such as Node.js, Puma, Gunicorn, and [Laravel Octane](https://laravel.com/cloud/docs/compute#laravel-octane). Memory can briefly exceed 100% before the replica restarts.
 
 ## Replicas
 

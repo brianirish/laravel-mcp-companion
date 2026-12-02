@@ -10,7 +10,7 @@ DevTools is a local development tool, designed to run alongside your local devel
 
 **1. Bump the client-side and server-side libraries**
 
-There is no separate package to install in your app. DevTools ships inside the libraries you already use, so you only need the client-side adapter at `^3.6` and the Laravel adapter at `^3.2`.
+There is no separate package to install in your app. DevTools ships inside the libraries you already use, so you only need the client-side adapter at `^3.6` and the Laravel PHP adapter (`inertiajs/inertia-laravel`) at `^3.2`.
 
 **2. Install the browser extension**
 
@@ -51,7 +51,7 @@ File references throughout the panel link directly to your editor. You may use t
 
 ## How It Works
 
-DevTools consists of two pieces that split the work across each request. The Laravel adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](https://inertiajs.com/docs/v3/advanced/devtools-protocol.md) that any server adapter may implement, with the Laravel adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
+DevTools consists of two pieces that split the work across each request. The server adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](https://inertiajs.com/docs/v3/advanced/devtools-protocol.md) that any server adapter may implement, with the Laravel PHP adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
 
 ## Enabling DevTools
 
@@ -76,7 +76,7 @@ To disable the panel itself, toggle the extension off from `chrome://extensions`
 
 ## Configuration
 
-The recorder is configured under the `devtools` key in your `config/inertia.php` file, with environment variables for the most common options.
+In Laravel PHP, the recorder is configured under the `devtools` key in your `config/inertia.php` file, with environment variables for the most common options.
 
 ### Redaction
 

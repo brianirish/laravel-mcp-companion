@@ -1,8 +1,8 @@
 Source: https://laravel.com/cloud/docs/deploy-guides/laravel.md
 
-# Laravel deploy guide
+# Laravel PHP deploy guide
 
-Configure your Laravel application for production on Laravel Cloud.
+Configure your Laravel PHP application for production on Laravel Cloud.
 
 The [Laravel quickstart](https://laravel.com/cloud/docs/quickstart#laravel) walks you through your first deployment to Laravel Cloud. Cloud already handles most of what a Laravel application needs in production. This guide focuses on the handful of decisions that are still yours to make, such as how you build your application, how you process jobs, and where your data lives. Each section links to the full documentation if you would like to dig deeper.
 
@@ -10,7 +10,7 @@ The [Laravel quickstart](https://laravel.com/cloud/docs/quickstart#laravel) walk
 
 Your environment's [build commands](https://laravel.com/cloud/docs/environments#build-commands) run each time you deploy. Typically, they install your production dependencies, compile your frontend assets, and cache your application's configuration:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer install --no-dev
 npm ci --audit false
 npm run build
@@ -39,7 +39,7 @@ Because Cloud resets your environment's filesystem on every deployment, SQLite i
 
 Most Laravel applications don't need a dedicated cache. For light to medium workloads, Laravel's `database` cache and session drivers work great. They also keep your infrastructure simple, since there's one less resource to manage and pay for. To use them, point both drivers at your database in your environment variables:
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 CACHE_STORE=database
 SESSION_DRIVER=database
 ```
@@ -50,7 +50,7 @@ If your application grows to the point where it needs a dedicated cache, you may
 
 Database migrations belong in your environment's [deploy commands](https://laravel.com/cloud/docs/environments#deploy-commands). Cloud runs these commands just before your new deployment goes live, so your database schema is ready by the time the new code starts serving requests:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php artisan migrate --force
 ```
 
@@ -64,7 +64,7 @@ Your environment's [filesystem](https://laravel.com/cloud/docs/environments#file
 
 For user uploads and any other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) to your environment. Cloud injects `FILESYSTEM_DISK` along with the bucket's S3-compatible credentials, so you can work with your files through Laravel's `Storage` facade just like you would locally. Before you do, add the `league/flysystem-aws-s3-v3` package to your application's dependencies:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
@@ -74,7 +74,7 @@ composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 
 When you deploy a managed queue, Cloud sets `QUEUE_CONNECTION=cloud` for your environment. From then on, any job dispatched without an explicit connection is sent to your managed queue, including jobs that the `database` or `redis` driver previously processed.
 
-If you would rather keep using your own queue driver, you may run `queue:work` processes on your App cluster or on a dedicated [worker cluster](https://laravel.com/cloud/docs/workers#laravel-queue-workers) instead.
+If you would rather keep using your own queue driver, you may run `queue:work` processes on your App cluster or on a dedicated [worker cluster](https://laravel.com/cloud/docs/workers#queue-workers) instead.
 
 ## Schedule tasks
 

@@ -135,6 +135,40 @@ herd studio
 herd studio my-app
 ```
 
+### herd processes
+
+List the dev processes of the current site: the `php artisan dev` stack, Vite, Pail and the queue worker that Herd runs for it, or the application of a [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) site with its command, folder, state and build progress. Use `--site` to pick another site, or `--all` to list the processes of all sites.
+
+```bash theme={null}
+herd processes
+herd processes --all
+```
+
+### herd processes:start
+
+Start one of the site's dev processes in the background: `app`, `dev`, `vite`, `pail` or `queue`. Use `app` for a Laravel for Rust application.
+
+```bash theme={null}
+herd processes:start app
+```
+
+### herd processes:stop
+
+Stop one of the site's dev processes. A Laravel for Rust application starts again with the next request, so stopping it is also how you rebuild it after a change.
+
+```bash theme={null}
+herd processes:stop app
+```
+
+### herd processes:output
+
+Show the recent output of one of the site's dev processes, for example the build output of a Laravel for Rust application. Use `--lines` to show more lines.
+
+```bash theme={null}
+herd processes:output app
+herd processes:output dev --lines=200
+```
+
 ## Workspaces
 
 [Workspaces](https://herd.laravel.com/docs/macos/sites/workspaces.md) are isolated copies of a site on their own git branch and domain.

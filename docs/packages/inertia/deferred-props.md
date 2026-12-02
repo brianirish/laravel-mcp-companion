@@ -6,9 +6,9 @@ Inertia's deferred props feature allows you to defer the loading of certain page
 
 ## Server-Side
 
-To defer a prop, you can use the `Inertia::defer()` method when returning your response. This method receives a callback that returns the prop data. The callback will be executed in a separate request after the initial page render.
+To defer a prop, you can use `Inertia::defer()``inertia::defer()` when returning your response. This receives a callback that returns the prop data. The callback will be executed in a separate request after the initial page render.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'users' => User::all(),
@@ -18,11 +18,28 @@ Route::get('/users', function () {
 });
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+
+use crate::models::{Permission, Role, User};
+
+pub async fn index() -> laravel::Result<Page> {
+    let users = User::all().await?;
+    let roles = Role::all().await?;
+
+    Ok(inertia::render("Users/Index", props! {
+        users,
+        roles,
+        permissions => inertia::defer(async || Permission::all().await),
+    }))
+}
+```
+
 ### Grouping Requests
 
-By default, all deferred props are fetched in a single request after the initial page is rendered. However, you may fetch props in parallel by grouping them.
+By default, all deferred props are fetched in a single request after the initial page is rendered. However, you may fetch props in parallel by grouping them. Pass the group name as the second argument to `Inertia::defer()`.Chain `.group(...)` onto `inertia::defer()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'users' => User::all(),
@@ -33,6 +50,26 @@ Route::get('/users', function () {
         'tasks' => Inertia::defer(fn () => Task::all(), 'attributes'),
     ]);
 });
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+
+use crate::models::{Permission, Project, Role, Task, Team, User};
+
+pub async fn index() -> laravel::Result<Page> {
+    let users = User::all().await?;
+    let roles = Role::all().await?;
+
+    Ok(inertia::render("Users/Index", props! {
+        users,
+        roles,
+        permissions => inertia::defer(async || Permission::all().await),
+        teams => inertia::defer(async || Team::all().await).group("attributes"),
+        projects => inertia::defer(async || Project::all().await).group("attributes"),
+        tasks => inertia::defer(async || Task::all().await).group("attributes"),
+    }))
+}
 ```
 
 In the example above, the `teams`, `projects`, and `tasks` props will be fetched in one request, while the `permissions` prop will be fetched in a separate request in parallel. Group names are arbitrary strings and can be anything you choose.
@@ -197,9 +234,9 @@ The `reloading` prop is `false` on the initial load and becomes `true` whenever 
 
 ## Error Handling
 
-By default, exceptions thrown while resolving a deferred prop result in an error response. You may instruct Inertia to rescue these exceptions by passing `rescue: true` to `Inertia::defer()`.
+By default, errors raised while resolving a deferred prop result in an error response. You may instruct Inertia to rescue these errors by passing `rescue: true` to `Inertia::defer()`chaining `.rescue()` onto `inertia::defer()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'permissions' => Inertia::defer(fn () => Permission::all(), rescue: true),
@@ -207,7 +244,19 @@ Route::get('/users', function () {
 });
 ```
 
-When a deferred prop is rescued, it is omitted from the response and the exception is reported via Laravel's exception handler.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+
+use crate::models::Permission;
+
+pub async fn index() -> Page {
+    inertia::render("Users/Index", props! {
+        permissions => inertia::defer(async || Permission::all().await).rescue(),
+    })
+}
+```
+
+When a deferred prop is rescued, it is omitted from the response and the error is reported via Laravel's error handler.
 
 On the client side, you may provide a `rescue` slot to the `Deferred` component to render a fallback UI when a prop fails to load.
 
@@ -286,10 +335,16 @@ The rescue state is preserved until you explicitly reload the rescued prop. The 
 
 You may chain the `once()` modifier onto a deferred prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Dashboard', [
     'stats' => Inertia::defer(fn () => Stats::generate())->once(),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Dashboard", props! {
+    stats => inertia::defer(async || Stats::generate().await).once(),
+})
 ```
 
 For more information on once props, see the [once props](https://inertiajs.com/docs/v3/data-props/once-props.md) documentation.

@@ -6,13 +6,15 @@ Configure your Rust application for production on Laravel Cloud.
 
 The [Rust quickstart](https://laravel.com/cloud/docs/quickstart#rust) walks you through your first deployment to Laravel Cloud. Once your application is up and running, this guide helps you get it ready for production. We'll cover how to compile your Rust application, start it, and configure it so that it runs smoothly on Cloud.
 
+If your application uses Laravel Rust, follow the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust) instead. Cloud configures Laravel Rust applications for you, so most of this guide doesn't apply to them.
+
 ## Build your application
 
 ### Choose a Rust version
 
 Cloud builds your application with a recent stable Rust release, and there is no version setting to manage. If you need a specific toolchain, pin it with a `rust-toolchain.toml` file at the root of your repository. The `rustup` tool installs the pinned toolchain during your build:
 
-```toml theme={null}
+```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 [toolchain]
 channel = "1.90.0"
 ```
@@ -21,7 +23,7 @@ channel = "1.90.0"
 
 Cloud detects your application from the `Cargo.toml` file at the root of your repository and recognizes axum, Actix Web, Rocket, and warp from your dependencies. Cloud downloads your crates automatically and pre-fills the following build command:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 cargo build --release
 ```
 
@@ -43,7 +45,7 @@ Release builds can take a while on larger applications. Build commands must comp
 
 Cloud detects which binary to run from your `Cargo.toml` and sets the start command when you create your environment. Cloud chooses the binary named by `default-run`, then the one built from `src/main.rs`, then the only binary if there is just one. If none of these apply, Cloud runs the first executable it finds in `/var/www/bin`, sorted alphabetically. To be explicit, set `default-run` in your manifest before you create the environment:
 
-```toml theme={null}
+```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 [package]
 name = "my-app"
 default-run = "my-app"
@@ -59,7 +61,7 @@ Since your binaries are on the `PATH`, you may refer to them by name in your sta
 
 Cloud routes traffic to your application on the port set by the `PORT` environment variable, which is `3000` by default. Have your application read this value and listen on the IPv6 wildcard address, `::`:
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use std::net::SocketAddr;
 
 let port: u16 = std::env::var("PORT")
@@ -83,7 +85,7 @@ If your application deploys successfully but still isn't reachable, take a look 
 
 When an instance stops, whether during a deployment or while scaling down, Cloud sends a `SIGTERM` signal to your process. To avoid cutting off requests that are still in progress, handle this signal in your application and wait for those requests to finish before exiting. The `tokio::signal::ctrl_c` function listens only for `SIGINT`, so also listen for `SIGTERM`. If you are using axum, you may use the following function with `with_graceful_shutdown`:
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use tokio::signal::unix::{signal, SignalKind};
 
 async fn shutdown_signal() {
@@ -110,11 +112,22 @@ Cloud handles TLS for you before forwarding requests to your application, so you
 
 Before relying on these headers to determine the request scheme or client IP address, configure your framework or middleware to trust them only when a request comes through Cloud's proxy. In general, avoid trusting forwarded headers from arbitrary sources, since clients can set them to any value they like.
 
+### Health checks
+
+Cloud's default health checks don't request a route in your application, and Cloud doesn't detect a health route for axum, Actix Web, Rocket, or warp applications. Instead, add a lightweight route such as `/up` that responds once your application can serve requests:
+
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+let app = Router::new()
+    .route("/up", axum::routing::get(|| async { "OK" }));
+```
+
+Then, point your environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at `/up` so a deployment goes live only once your application is ready.
+
 ### Logging
 
 Anything your application writes to standard output or standard error, including panic messages, appears in your environment's [logs](https://laravel.com/cloud/docs/logs). The [tracing-subscriber](https://docs.rs/tracing-subscriber) crate writes to standard output by default, so a single line of setup is enough:
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 tracing_subscriber::fmt().init();
 
 tracing::info!(order_id = 1234, "order shipped");
@@ -128,7 +141,7 @@ When you attach a database or cache from the infrastructure canvas, Cloud inject
 
 For Postgres and MySQL, [sqlx](https://docs.rs/sqlx) accepts the connection URL as is. Enable the `runtime-tokio` and `tls-rustls` features, along with the feature for your database (`postgres` or `mysql`):
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 let database_url = std::env::var("DATABASE_URL").expect("DATABASE_URL must be set");
 
 let pool = sqlx::postgres::PgPoolOptions::new()
@@ -139,7 +152,7 @@ let pool = sqlx::postgres::PgPoolOptions::new()
 
 For Redis, the [redis](https://docs.rs/redis) crate configures TLS automatically when it sees the `rediss://` scheme, provided you enable its `tokio-rustls-comp` feature:
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 let client = redis::Client::open(std::env::var("REDIS_URL")?)?;
 let mut connection = client.get_multiplexed_async_connection().await?;
 ```
@@ -150,7 +163,7 @@ Database migrations belong in your environment's [deploy commands](https://larav
 
 If you use sqlx, you may embed your migrations in a small binary that lives alongside your application at `src/bin/migrate.rs`, so there's no extra tooling to install. The binary needs sqlx's `migrate` and `macros` features, and this example uses Postgres. For MySQL, use `sqlx::MySqlPool` instead:
 
-```rust theme={null}
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 #[tokio::main]
 async fn main() -> Result<(), sqlx::Error> {
     let database_url = std::env::var("DATABASE_URL").expect("DATABASE_URL must be set");
@@ -164,10 +177,46 @@ async fn main() -> Result<(), sqlx::Error> {
 
 Because Cloud builds this binary with the rest of your package and adds it to your `PATH`, your deploy command is:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 migrate
 ```
 
 If you prefer a separate migration tool, install it during your build, then use its command here instead.
 
 Cloud records the output of your deploy commands with each deployment rather than in your environment's logs.
+
+## Object storage
+
+When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with the [AWS SDK for Rust](https://docs.rs/aws-sdk-s3), be sure to pass the endpoint explicitly:
+
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+let config = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
+
+let s3_config = aws_sdk_s3::config::Builder::from(&config)
+    .endpoint_url(std::env::var("AWS_ENDPOINT_URL")?)
+    .build();
+
+let client = aws_sdk_s3::Client::from_conf(s3_config);
+```
+
+You don't need to pass the region or access keys yourself, since the SDK reads them from the environment automatically.
+
+## Background workers
+
+To process jobs or run other long-lived work alongside your web server, add a [custom background process](https://laravel.com/cloud/docs/workers#custom-background-processes) to your App cluster or a worker cluster. Build your worker as its own binary, or give your application a subcommand that starts it. Since your binaries are on the `PATH`, you may refer to them by name:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+my-app worker
+```
+
+Cloud restarts a background process if it exits unexpectedly. If your worker consumes jobs from Redis, it may connect using the same `REDIS_URL` as your application.
+
+## Scheduled tasks
+
+To run recurring commands, use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks). Open your App cluster or a worker cluster on the infrastructure canvas, add a command and schedule under **Scheduled commands**, then save and deploy. For example, if your application builds a `prune-sessions` binary:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+prune-sessions
+```
+
+Laravel Cloud wakes a sleeping App cluster to run the command, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled.

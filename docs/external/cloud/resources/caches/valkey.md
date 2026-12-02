@@ -8,7 +8,7 @@ Fully managed, Redis-compatible cache for your application.
 
 Laravel Valkey is a fully managed, Redis-compatible cache for your application. Laravel Valkey comes in sizes starting at 250MB. It performs better and costs less than industry averages, and it can scale automatically. Flex sizes can also [scale to zero](#scale-to-zero) when idle. All Laravel Valkey instances support up to 10,000 concurrent connections.
 
-Caches can store application data, back queue systems, and manage sessions. You can also access a cache directly through the Redis API. Laravel applications can use Laravel's [cache](https://laravel.com/docs/cache), [queues](https://laravel.com/docs/queues), [sessions](https://laravel.com/docs/session), and [Redis API](https://laravel.com/docs/redis) integrations.
+Caches can store application data, back queue systems, and manage sessions. You can also access a cache directly through the Redis API. Any Redis client can connect to it, and Laravel applications can also use Laravel's [cache](https://laravel.com/docs/cache), [queues](https://laravel.com/docs/queues), [sessions](https://laravel.com/docs/session), and [Redis API](https://laravel.com/docs/redis) integrations.
 
 ## Creating a Laravel Valkey cache
 
@@ -23,7 +23,7 @@ Visit the [pricing](https://laravel.com/cloud/docs/pricing#laravel-valkey) docs 
 
 ### From your application
 
-When a cache is attached to an environment, Laravel Cloud automatically injects connection environment variables, including `REDIS_HOST` and `REDIS_PASSWORD`. Laravel applications can also use `CACHE_STORE` with the `Cache` facade. You may view these variables in your environment's General Settings.
+When a cache is attached to an environment, Laravel Cloud automatically injects connection environment variables. Laravel PHP applications receive `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, and related variables, and can use `CACHE_STORE` with the `Cache` facade. Every other application receives a single `REDIS_URL` connection string, using the `rediss://` scheme, that works with any Redis client. You may view these variables in your environment's General Settings.
 
 ### From your local machine
 
@@ -103,7 +103,7 @@ To view metrics such as storage usage, throughput, and cache hits and misses for
 
 ### Handling transient connection errors
 
-Your cache may restart as part of normal operations, such as feature updates and security updates. A restart may cause transient errors with some PHP clients, such as `Error while reading line from the server` or `read error on connection to tls`.
+Your cache may restart as part of normal operations, such as feature updates and security updates. A restart may cause transient errors with some clients, such as PHP's `Error while reading line from the server` or `read error on connection to tls`.
 
 These errors are expected because a TCP connection cannot survive a server restart.
 
@@ -112,7 +112,7 @@ To handle them, we recommend that your application:
 1. Catches transient errors.
 2. Automatically reconnects to the cache through a new, healthy connection.
 
-We recommend following the [retry and backoff best practices](https://laravel.com/docs/13.x/redis#retry-and-backoff-configuration) in the Laravel documentation.
+Most Redis clients can retry with backoff. In Laravel PHP, follow the [retry and backoff best practices](https://laravel.com/docs/13.x/redis#retry-and-backoff-configuration) in the Laravel documentation.
 
 ### Connection force-closed
 

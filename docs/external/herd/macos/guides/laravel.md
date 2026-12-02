@@ -8,6 +8,10 @@ Herd's main purpose is serving Laravel developers by providing a fully integrate
 
 This guide covers all steps that you need to follow to get up and running with a new Laravel application but also works if you replace the application creation step with checking out an existing git repository.
 
+> [!NOTE]
+>
+> Working with Laravel for Rust? Follow the [Laravel for Rust guide](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) instead.
+
 ## Code Directory
 
 Herd uses the concept of *parked paths* for serving sites via `.test` domains. By default, Herd creates and parks the `~/Herd` directory and every folder that you create in this directory is reachable via its own domain.

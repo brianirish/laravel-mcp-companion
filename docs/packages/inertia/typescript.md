@@ -111,7 +111,7 @@ setLayoutProps<{ collapsed: boolean }>('sidebar', { collapsed: true })
 >
 > The next version of [Laravel
 > Wayfinder](https://github.com/laravel/wayfinder/tree/next) may automatically
-> generate these types for you by analyzing your Laravel application. It
+> generate these types for you by analyzing your Laravel PHP application. It
 > generates TypeScript types for shared props, page props, form requests, and
 > Eloquent models. This version is currently in beta.
 

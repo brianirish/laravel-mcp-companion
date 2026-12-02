@@ -18,27 +18,51 @@ History encryption is an opt-in feature. There are several methods for enabling 
 
 ### Global Encryption
 
-If you'd like to enable history encryption globally, set the `inertia.history.encrypt` config value to `true`.
+If you'd like to enable history encryption globally, set the `inertia.history.encrypt` configuration value to `true`call `config.encrypt_history(true)` in `HandleInertiaRequests::configure`.
 
-You are able to opt out of encryption on specific pages by calling the `Inertia::encryptHistory()`method before returning the response.
+```php Laravel PHP icon="php" config/inertia.php theme={null}
+'history' => [
+    'encrypt' => true,
+],
+```
 
-```php theme={null}
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        config.encrypt_history(true)
+    }
+}
+```
+
+You are able to opt out of encryption on specific pages by passing `false` to `Inertia::encryptHistory()`calling `inertia::encrypt_history(false)?` or chaining `.encrypt_history(false)` onto `inertia::render()`.
+
+```php Laravel PHP icon="php" theme={null}
 Inertia::encryptHistory(false);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Dashboard", ()).encrypt_history(false)
 ```
 
 ### Per-request Encryption
 
-To encrypt the history of an individual request, simply call the `Inertia::encryptHistory()` method before returning the response.
+To encrypt the history of an individual request, call `Inertia::encryptHistory()` before returning the responsecall `inertia::encrypt_history(true)?` or chain `.encrypt_history(true)` onto `inertia::render()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::encryptHistory();
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Billing/Invoices", props! { invoices }).encrypt_history(true)
 ```
 
 ### Encrypt Middleware
 
 To encrypt a group of routes, you may use Inertia's included `EncryptHistory` middleware.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Route::middleware([Inertia\Middleware\EncryptHistory::class])->get('/', function() {
     //
 });
@@ -48,12 +72,25 @@ Route::middleware(['inertia::encrypt'])->get('/', function() {
 });
 ```
 
+In Laravel Rust, you can enable history encryption globally in `HandleInertiaRequests::configure` and opt out on specific pages with `.encrypt_history(false)`, or enable it per-request with `.encrypt_history(true)`.
+
 ## Clearing History
 
-To clear the history state, you can call the `Inertia::clearHistory()` method before returning the response.
+To clear the history state, call `Inertia::clearHistory()``inertia::clear_history()?` before returning the response.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::clearHistory();
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+use laravel::prelude::*;
+
+pub async fn logout() -> laravel::Result<Redirect> {
+    inertia::clear_history()?;
+
+    Ok(Redirect::to("/"))
+}
 ```
 
 Once the response has rendered on the client, the encryption key will be rotated, rendering the previous history state unreadable.

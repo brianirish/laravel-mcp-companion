@@ -16,7 +16,7 @@ For Laravel and Symfony applications, Laravel Cloud doesn't install these tools 
 
 If you would like to use Bun instead of npm, you can override the default build command in your environment's settings with the following:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm install -g bun
 bun install
 bun run build
@@ -26,7 +26,7 @@ bun run build
 
 To use Yarn instead of npm:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm install -g yarn
 yarn install
 yarn run build
@@ -36,7 +36,7 @@ yarn run build
 
 To use PNPM instead of npm:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm install -g pnpm
 pnpm install
 pnpm run build
@@ -48,7 +48,7 @@ PNPM blocks `postinstall` and other build scripts for dependencies it doesn't re
 
 Since Laravel Cloud's build step is non-interactive, approve these scripts locally first, then commit the resulting configuration so the approval is already in place when Cloud builds your application:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 pnpm approve-builds
 ```
 
