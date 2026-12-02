@@ -2,13 +2,33 @@ Source: https://laravel.com/cloud/docs/scheduled-tasks.md
 
 # Scheduled tasks
 
-Run recurring commands with Cloud Scheduler or your framework's task scheduler on Laravel Cloud.
+Run recurring commands on a schedule, or run your framework's task scheduler, on Laravel Cloud.
 
 ## Introduction
 
-Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastructure. Laravel applications use the framework's task scheduler. For non-Laravel applications, [Cloud Scheduler](#other-stacks) runs commands on a schedule you define in the dashboard.
+Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastructure. Laravel Rust, Laravel Go, Laravel PHP, and Symfony applications run their framework's task scheduler. For every other application, you define [scheduled tasks](#other-stacks) and their schedules in the dashboard.
 
-> [tab] Laravel
+> [tab] Laravel Rust
+>
+> Laravel Rust includes a task scheduler that runs your application's scheduled tasks. To enable it, click your environment's App cluster or a [worker cluster](https://laravel.com/cloud/docs/workers#worker-clusters) in the infrastructure canvas dashboard, enable the **Scheduler** toggle, then save and redeploy. Laravel Cloud runs your binary's `schedule:work` command, which runs your due tasks every minute.
+>
+> ## Scheduled tasks and scale to zero
+>
+> When an environment can [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero), it automatically wakes to run your scheduled tasks, so they continue to run on schedule even while the environment is sleeping.
+>
+> See the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust#task-scheduling) to learn more.
+
+> [tab] Laravel Go
+>
+> Laravel Go includes a task scheduler that runs your application's scheduled tasks. To enable it, click your environment's App cluster or a [worker cluster](https://laravel.com/cloud/docs/workers#worker-clusters) in the infrastructure canvas dashboard, enable the **Scheduler** toggle, then save and redeploy. Laravel Cloud runs `./app schedule:work`, which runs your due tasks every minute.
+>
+> ## Scheduled tasks and scale to zero
+>
+> When an environment can [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero), it automatically wakes to run your scheduled tasks, so they continue to run on schedule even while the environment is sleeping.
+>
+> See the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go#task-scheduling) to learn more.
+
+> [tab] Laravel PHP
 >
 > The Laravel framework includes a built-in "cron" system for [task scheduling](https://laravel.com/docs/scheduling) that runs tasks every minute, hour, day, or at another custom frequency. You can enable the scheduler from the Laravel Cloud dashboard.
 >
@@ -60,7 +80,7 @@ Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastr
 >
 > If your schedule uses `RecurringMessage::cron(...)`, explicitly require `dragonmantank/cron-expression` in your `composer.json`. The `symfony/scheduler` package lists it only as a `require-dev` dependency, so Composer does not install it for production builds:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer require dragonmantank/cron-expression
 > ```
 >
@@ -72,7 +92,7 @@ Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastr
 
 > [tab] Other stacks
 >
-> Cloud Scheduler runs recurring commands for non-Laravel applications. Define each command and its schedule in Cloud, and Cloud runs it on the selected compute cluster. You don't need to install cron or run a scheduling process inside your application.
+> If your framework doesn't have a scheduler that Laravel Cloud runs for you, define each command and its schedule in the dashboard, and Cloud runs it on the selected compute cluster. You don't need to install cron or run a scheduling process inside your application.
 >
 > ## Configure scheduled commands
 >
@@ -85,13 +105,13 @@ Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastr
 >
 > For example, if your repository contains an executable cleanup script at `scripts/cleanup.sh`, use:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > ./scripts/cleanup.sh
 > ```
 >
 > Commands can read your environment's variables, including your database credentials. You may chain commands with shell operators such as `&&`:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > python manage.py clearsessions && python manage.py cleanup_uploads
 > ```
 >
@@ -99,7 +119,7 @@ Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastr
 >
 > ## Schedules
 >
-> Cloud Scheduler has the following presets:
+> Scheduled tasks have the following presets:
 >
 > | Preset | When it runs |
 > | - | - |
@@ -126,7 +146,7 @@ Laravel Cloud runs scheduled tasks without requiring you to manage cron infrastr
 >
 > ## Scheduled commands and scale to zero
 >
-> Cloud Scheduler wakes a sleeping App cluster to run its scheduled commands, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled. You don't need to run a separate cron process in your application or configure a manual wake interval for these commands.
+> Laravel Cloud wakes a sleeping App cluster to run its scheduled commands, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled. You don't need to run a separate cron process in your application or configure a manual wake interval for these commands.
 >
 > If your command enqueues work instead of completing it directly, configure a worker to process that queue. A [worker cluster that stays awake](https://laravel.com/cloud/docs/workers#workers-and-scale-to-zero) can process queued work independently of the App cluster.
 >

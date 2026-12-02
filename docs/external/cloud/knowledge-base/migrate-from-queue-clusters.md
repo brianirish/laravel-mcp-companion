@@ -37,7 +37,7 @@ Open the queue cluster on your environment's infrastructure canvas and write dow
 
 If you are not sure which queue names your application dispatches to, check the `queue` value of your connection in `config/queue.php`, then search your code for explicit queue names:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 grep -rn "onQueue(" app/
 ```
 
@@ -77,7 +77,7 @@ For [memory](https://laravel.com/cloud/docs/queues#memory-allocation), start clo
 
 Deploying a managed queue sets `QUEUE_CONNECTION=cloud` for the environment. From that deployment on, every job dispatched without an explicit connection, including the jobs your queue cluster processes today, goes to managed queues. This is usually exactly what you want. If some jobs must stay on your previous driver, set `QUEUE_CONNECTION` back to it as a custom environment variable and dispatch managed-queue jobs on the `cloud` connection explicitly:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 ProcessPodcast::dispatch($podcast)->onConnection('cloud');
 ```
 
@@ -91,7 +91,7 @@ Deploy the environment. Laravel Cloud provisions each queue and starts its worke
 
 Leave the queue cluster running until the old connection is empty. Check from the Commands tab, substituting your own connection and queue names:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php artisan queue:monitor redis:emails,redis:notifications
 ```
 
@@ -124,7 +124,7 @@ On the infrastructure canvas, click **Add worker cluster**. Choose a compute siz
 
 Click the new worker cluster, then in the **Background processes** section click **New background process**. Copy the queue cluster's connection, queue names, and worker options (backoff, sleep, rest, timeout, tries, and force) into the worker form one-to-one. The queue field accepts the same comma-separated list, so one background process replaces one queue cluster. If your queue cluster relied on max-jobs or max-time, which the worker form does not expose, use the **Custom worker** tab instead and enter the full `php artisan queue:work` command with those flags:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php artisan queue:work redis --queue=emails,notifications --tries=3 --backoff=10 --timeout=90 --max-jobs=1000 --max-time=3600
 ```
 
@@ -156,7 +156,7 @@ Until you delete the queue cluster, rolling back means removing the worker clust
 
 An AI coding agent can help with this migration when it has this guide, your application's repository, and an authenticated [Laravel Cloud CLI](https://laravel.com/cloud/docs/api/cli). Ask the agent to assess the application first, then approve each billable or irreversible step yourself.
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 Read https://laravel.com/cloud/docs/knowledge-base/migrate-from-queue-clusters and assess this
 application's migration off its Laravel Cloud queue cluster. Make no changes yet.
 

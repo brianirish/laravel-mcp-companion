@@ -87,14 +87,27 @@ npm run dev
 
 The Vite plugin exposes a server endpoint that Laravel uses for rendering, complete with HMR support.
 
+SSR is disabled by default, so enable it in your `.env` file first:
+
+```ini .env theme={null}
+INERTIA_SSR=true
+```
+
 ### Production
 
 For production, build both bundles and start the SSR server.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 npm run build
 php artisan inertia:start-ssr
 ```
+
+```bash Laravel Rust icon="rust" theme={null}
+npm run build:ssr
+node bootstrap/ssr/app.js
+```
+
+Make sure `INERTIA_SSR=true` is set in your environment and that `bootstrap/ssr/app.js` is built before starting your application binary, because outside debug mode Laravel checks for the bundle once on startup.
 
 ### Clustering
 
@@ -368,15 +381,19 @@ createServer(page =>
 >
 > The SSR server is only required in production. During development, the [Vite plugin](#development-mode) handles SSR automatically.
 
-Once you have built both your client-side and server-side bundles, you may start the SSR server using the following Artisan command.
+Once you have built both your client-side and server-side bundles, you may start the SSR server.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:start-ssr
 ```
 
-By default, the SSR server uses `node` as its runtime. You may change this by setting the `runtime` option in your `config/inertia.php` file. An absolute path to the runtime binary is also supported.
+```bash Laravel Rust icon="rust" theme={null}
+node bootstrap/ssr/app.js
+```
 
-```php theme={null}
+The SSR server uses `node` as its runtime by default. You may change this by setting the `runtime` option in your `config/inertia.php` file. An absolute path to the runtime binary is also supported.
+
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 'ssr' => [
     'runtime' => env('INERTIA_SSR_RUNTIME', 'node'),
 ],
@@ -384,13 +401,19 @@ By default, the SSR server uses `node` as its runtime. You may change this by se
 
 The `--runtime` flag on the Artisan command overrides the configured value for a single invocation.
 
-```bash theme={null}
+You may also invoke the SSR bundle with another JavaScript runtime, such as Bun.
+
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:start-ssr --runtime=bun
+```
+
+```bash Laravel Rust icon="rust" theme={null}
+bun bootstrap/ssr/app.js
 ```
 
 You may also enable the `ensure_runtime_exists` option to verify the runtime binary exists before attempting to start the SSR server. The command will exit with an error if the binary cannot be found.
 
-```php theme={null}
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 'ssr' => [
     'ensure_runtime_exists' => (bool) env('INERTIA_SSR_ENSURE_RUNTIME_EXISTS', false),
 ],
@@ -406,7 +429,7 @@ Common SSR errors are automatically classified. Browser API errors (such as refe
 
 Inertia also dispatches an `SsrRenderFailed` event on the server. You may listen for this event to log failures or send them to an error tracking service.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Illuminate\Support\Facades\Log;
 use Inertia\Ssr\SsrRenderFailed;
 
@@ -415,13 +438,15 @@ Event::listen(SsrRenderFailed::class, function (SsrRenderFailed $event) {
 });
 ```
 
+SSR connection and render failures are logged via `tracing` before falling back to client-side rendering.
+
 ### Throwing on Error
 
 Since Inertia gracefully falls back to client-side rendering, SSR failures may go unnoticed. Your tests pass because the client-side render succeeds, but your users never receive server-rendered HTML. This is especially common in E2E tests with tools like Laravel Dusk or Pest Browser Testing.
 
 You may set the `throw_on_error` option in your `config/inertia.php` file to throw an exception instead of falling back silently, allowing you to catch SSR issues early.
 
-```php theme={null}
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 'ssr' => [
     'throw_on_error' => (bool) env('INERTIA_SSR_THROW_ON_ERROR', false),
 ],
@@ -433,17 +458,17 @@ You may set the `throw_on_error` option in your `config/inertia.php` file to thr
 
 You may set the environment variable in your `phpunit.xml` to enable this only during testing.
 
-```xml theme={null}
+```xml phpunit.xml theme={null}
 <env name="INERTIA_SSR_THROW_ON_ERROR" value="true"/>
 ```
 
 ## Configuring the SSR Request
 
-Laravel Adapter v3.4.0+
+Laravel PHP Adapter v3.4.0+
 
 The request to the SSR server uses Laravel's HTTP client defaults. You may set the `timeout` option in your `config/inertia.php` file so a slow or unresponsive SSR server doesn't delay your responses, as Inertia falls back to client-side rendering when the request fails.
 
-```php config/inertia.php theme={null}
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 'ssr' => [
     'timeout' => env('INERTIA_SSR_TIMEOUT'),
 ],
@@ -451,7 +476,7 @@ The request to the SSR server uses Laravel's HTTP client defaults. You may set t
 
 For more control, you may use the `Inertia::configureSsrRequestUsing()` method, typically from a service provider. The callback receives the `PendingRequest` before it is sent, so you may add retries, headers, or any other option supported by Laravel's HTTP client.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Illuminate\Http\Client\PendingRequest;
 use Inertia\Inertia;
 
@@ -466,6 +491,8 @@ Inertia::configureSsrRequestUsing(function (PendingRequest $request) {
 
 Both the timeout and the callback apply to the render request and the health check used by the [`inertia:check-ssr`](#deployment) command.
 
+Laravel Rust's built-in SSR gateway uses a 5-second timeout by default and falls back to client-side rendering when the request fails.
+
 ## Disabling SSR
 
 SSR has two layers: the **Vite plugin** serves SSR during development and builds the SSR bundle for production, while the **Laravel adapter** dispatches rendering requests to the SSR server. To fully disable SSR, you should disable both.
@@ -476,15 +503,19 @@ inertia({
 })
 ```
 
-```php config/inertia.php theme={null}
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 'ssr' => [
     'enabled' => false,
 ],
 ```
 
-You may also prevent the Laravel adapter from dispatching SSR requests programmatically using the `Inertia::disableSsr()` method. This is useful when you want to keep SSR in your build but [disable it during tests](https://inertiajs.com/docs/v3/advanced/testing.md#disabling-ssr-during-tests) or in specific environments.
+```ini Laravel Rust icon="rust" .env theme={null}
+INERTIA_SSR=false
+```
 
-```php theme={null}
+You may also prevent the adapter from dispatching SSR requests programmatically using the `Inertia::disableSsr()` method. This is useful when you want to keep SSR in your build but [disable it during tests](https://inertiajs.com/docs/v3/advanced/testing.md#disabling-ssr-during-tests) or in specific environments.
+
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 Inertia::disableSsr();
@@ -492,7 +523,7 @@ Inertia::disableSsr();
 
 A boolean or closure may be provided to disable SSR conditionally.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::disableSsr(app()->runningUnitTests());
 
 Inertia::disableSsr(fn () => app()->runningUnitTests());
@@ -502,11 +533,29 @@ Inertia::disableSsr(fn () => app()->runningUnitTests());
 
 Sometimes you may wish to skip server-side rendering for certain routes while keeping SSR enabled for the rest of your application.
 
+### Per-Request
+
+You may disable SSR for a single page or request. Set the `inertia.ssr.enabled` configuration value to `false`.Chain `without_ssr()` onto `inertia::render()`.
+
+```php Laravel PHP icon="php" theme={null}
+if (request()->is('admin/*')) {
+    config(['inertia.ssr.enabled' => false]);
+}
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page};
+
+pub async fn dashboard() -> Page {
+    inertia::render("Admin/Dashboard", ()).without_ssr()
+}
+```
+
 ### Via Middleware
 
-You may use the `$withoutSsr` property on your Inertia middleware to disable SSR for specific route patterns.
+In Laravel PHP, you may use the `$withoutSsr` property on your Inertia middleware to disable SSR for specific route patterns.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -525,22 +574,12 @@ class HandleInertiaRequests extends Middleware
 
 ### Via Facade
 
-You may also exclude specific routes using the `Inertia::withoutSsr()` method, typically called from a service provider.
+In Laravel PHP, you may also exclude specific routes using the `Inertia::withoutSsr()` method, typically called from a service provider.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 Inertia::withoutSsr(['admin/*', 'dashboard']);
-```
-
-### Per-Request
-
-You may disable SSR for the current request by setting the `inertia.ssr.enabled` configuration value to `false`.
-
-```php theme={null}
-if (request()->is('admin/*')) {
-    config(['inertia.ssr.enabled' => false]);
-}
 ```
 
 ## Client-Only Components
@@ -606,37 +645,43 @@ Note that `WhenMounted` only skips rendering on the server. The wrapped componen
 
 ## Deployment
 
-When deploying your SSR-enabled app to production, you'll need to build both the client-side (`app.js`) and server-side bundles (`ssr.js`), and then run the SSR server as a background process, typically using a process monitoring tool such as Supervisor.
+When deploying your SSR-enabled app to production, you'll need to build both the client-side and server-side bundles, and then run the SSR server as a background process, typically using a process monitoring tool such as Supervisor.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:start-ssr
 ```
 
-To stop the SSR server, for instance when you deploy a new version of your website, you may utilize the `inertia:stop-ssr` Artisan command. Your process monitor (such as Supervisor) should be responsible for automatically restarting the SSR server after it has stopped.
+```bash Laravel Rust icon="rust" theme={null}
+node bootstrap/ssr/app.js
+```
 
-```bash theme={null}
+Ensure `bootstrap/ssr/app.js` is built before starting your Laravel binary, as outside debug mode Laravel checks for the bundle once on startup.
+
+To stop the SSR server—for instance when you deploy a new version of your website—you may utilize the `inertia:stop-ssr` Artisan command. Your process monitor (such as Supervisor) should be responsible for automatically restarting the SSR server after it has stopped.
+
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:stop-ssr
 ```
 
-Laravel Adapter v3.4.0+
+Laravel PHP Adapter v3.4.0+
 
 By default, the command fails when the SSR server is not running. You may pass the `--graceful` option to return a successful exit code instead, making it ideal for deployment scripts where the SSR server is not yet running.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:stop-ssr --graceful
 ```
 
-Laravel Adapter v3.6.0+
+Laravel PHP Adapter v3.6.0+
 
 Before starting, the `inertia:start-ssr` command sends a shutdown request to the configured SSR URL to stop any server that is still running. Behind a load balancer, where several SSR servers share the same URL, this request may stop a different server that is still serving requests. You may pass the `--no-stop-before-start` option to skip the shutdown request.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:start-ssr --no-stop-before-start
 ```
 
 You may use the `inertia:check-ssr` Artisan command to verify that the SSR server is running. This can be helpful after deployment and works well as a Docker health check to ensure the server is responding as expected.
 
-```bash theme={null}
+```bash Laravel PHP icon="php" theme={null}
 php artisan inertia:check-ssr
 ```
 

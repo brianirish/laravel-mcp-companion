@@ -16,7 +16,7 @@ You may choose your Node.js, Bun, or Deno version from the Runtime section of yo
 
 Your environment's [build commands](https://laravel.com/cloud/docs/environments#build-commands) run each time you deploy. Typically, they install your dependencies and compile your application:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npm ci --audit false
 npm run build
 ```
@@ -28,6 +28,22 @@ If you prefer Yarn, pnpm, or Bun over npm, take a look at [Using Yarn, PNPM, or 
 Cloud starts your application by running the `start` script defined in your `package.json` file, which is usually `next start`. If you are using the Deno runtime, Cloud runs `deno task start` instead. You may override the start command from your environment's deployment settings if needed.
 
 Cloud routes traffic to your application on the port set by the `PORT` environment variable. The `next start` command reads this variable automatically, so most applications work without any changes. However, if you have replaced `next start` with a custom server, such as an Express server in a `server.js` file, make sure that server reads `PORT` rather than listening on a hardcoded port. Otherwise, your deployment succeeds but doesn't receive any traffic. The [deployment troubleshooting](https://laravel.com/cloud/docs/deployments#deployment-succeeds-but-serves-no-traffic) guide has more details.
+
+## Health checks
+
+Cloud's default health checks don't request a route in your application, and Cloud doesn't detect a health route for Next.js applications. Instead, add a lightweight route handler such as `app/up/route.js`:
+
+```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+export function GET() {
+  return new Response("OK");
+}
+```
+
+Then, point your environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at `/up` so a deployment goes live only once your application is ready.
+
+## Logging
+
+Anything your application's server writes to standard output or standard error, such as `console.log` calls in your route handlers and server components, appears in your environment's [logs](https://laravel.com/cloud/docs/logs). Logs from code that runs in the browser stay in the browser.
 
 ## Environment variables
 
@@ -49,7 +65,7 @@ The same applies to Next.js's own data cache and incremental static regeneration
 
 Database migrations belong in your environment's [deploy commands](https://laravel.com/cloud/docs/environments#deploy-commands). Cloud runs these commands just before your new deployment goes live. If one of them fails, Cloud cancels the rollout. For example, if you are using Prisma, your deploy command might look like this:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 npx prisma migrate deploy
 ```
 
@@ -59,7 +75,7 @@ Keep in mind that deploy commands must finish within 15 minutes, and Cloud does 
 
 For user uploads and any other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) to your environment as its default disk. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. When you create your S3 client with the AWS SDK for JavaScript, pass the endpoint explicitly:
 
-```js theme={null}
+```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import { S3Client } from "@aws-sdk/client-s3";
 
 const s3 = new S3Client({
@@ -67,3 +83,23 @@ const s3 = new S3Client({
   endpoint: process.env.AWS_ENDPOINT_URL,
 });
 ```
+
+## Background processes
+
+If your application needs a queue consumer or another long-running process alongside your web server, add it as a [custom background process](https://laravel.com/cloud/docs/workers#custom-background-processes) on your App cluster or a worker cluster. Cloud restarts a background process if it exits unexpectedly:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+node worker.js
+```
+
+The [Node.js deploy guide](https://laravel.com/cloud/docs/deploy-guides/nodejs#background-processes) shows how a BullMQ worker connects to your cache.
+
+## Scheduled tasks
+
+To run recurring commands, use [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks). Open your App cluster or a worker cluster on the infrastructure canvas, add a command and schedule under **Scheduled commands**, then save and deploy. For example, if your repository includes a cleanup script:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+node scripts/prune-sessions.js
+```
+
+Laravel Cloud wakes a sleeping App cluster to run the command, so you can keep [scale to zero](https://laravel.com/cloud/docs/compute#scale-to-zero) enabled.

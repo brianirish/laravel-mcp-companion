@@ -10,7 +10,7 @@ All of Inertia's server-side adapters provide a method to make shared data avail
 
 In Laravel applications, this is typically handled by the `HandleInertiaRequests` middleware that is automatically installed when installing the [server-side adapter](https://inertiajs.com/docs/v3/installation/server-side-setup.md#middleware).
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request)
@@ -28,9 +28,36 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
-Alternatively, you can manually share data using the `Inertia::share` method.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Props, props};
+use laravel::prelude::*;
 
-```php theme={null}
+use crate::models::User;
+
+pub struct HandleInertiaRequests;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    async fn share(&self, request: &Request) -> laravel::Result<Props> {
+        let user: Option<User> = request.user().await?;
+        let session = request.session()?.clone();
+
+        Ok(props! {
+            // Synchronously...
+            appName => laravel::config().app.name.clone(),
+            "auth.user" => user,
+
+            // Lazily...
+            cartCount => inertia::lazy(async move || {
+                session.get::<Vec<String>>("cart").unwrap_or_default().len()
+            }),
+        })
+    }
+}
+```
+
+Alternatively, you can manually share data using `Inertia::share()``inertia::share()`.
+
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 // Synchronously...
@@ -43,6 +70,25 @@ Inertia::share('user', fn (Request $request) => $request->user()
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page};
+use laravel::prelude::*;
+
+pub async fn index(request: Request) -> laravel::Result<Page> {
+    let session = request.session()?.clone();
+
+    // Synchronously...
+    inertia::share("appName", laravel::config().app.name.clone())?;
+
+    // Lazily...
+    inertia::share("cartCount", inertia::lazy(async move || {
+        session.get::<Vec<String>>("cart").unwrap_or_default().len()
+    }))?;
+
+    Ok(inertia::render("Dashboard", ()))
+}
+```
+
 Shared data should be used sparingly as all shared data is included with every response.
 
 Page props and shared data are merged together, so be sure to namespace your shared data appropriately to avoid collisions.
@@ -51,7 +97,7 @@ Page props and shared data are merged together, so be sure to namespace your sha
 
 You may share data that is resolved only once and remembered by the client across subsequent navigations using [once props](https://inertiajs.com/docs/v3/data-props/once-props.md).
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request)
@@ -63,9 +109,24 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Props, props};
+use laravel::prelude::*;
+
+use crate::models::Country;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    async fn share(&self, _request: &Request) -> laravel::Result<Props> {
+        Ok(props! {
+            countries => inertia::once(async || Country::all().await),
+        })
+    }
+}
+```
+
 Alternatively, you may define a dedicated `shareOnce()` method in the middleware. The middleware will evaluate both `share()` and `shareOnce()`, merging the results.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function shareOnce(Request $request): array
@@ -77,10 +138,14 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
-You may also share once props manually using the `Inertia::shareOnce()` method.
+You may also share once props manually using `Inertia::shareOnce()`by passing `inertia::once()` to `inertia::share()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 Inertia::shareOnce('countries', fn () => Country::all());
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::share("countries", inertia::once(async || Country::all().await))?;
 ```
 
 ## Accessing Shared Data

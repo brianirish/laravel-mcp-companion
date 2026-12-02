@@ -21,7 +21,7 @@ You have two options:
 
 To use the Eloquent driver, install it locally and follow the prompts to choose which repositories (such as entries, globals, and navigation) should move to the database:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require statamic/eloquent-driver
 php please install:eloquent-driver
 ```
@@ -38,7 +38,7 @@ Statamic writes files uploaded to an asset container to the container's filesyst
 
 Next, point your asset container at the bucket's [disk name](https://laravel.com/cloud/docs/resources/object-storage#bucket-disk-names). For example, if you named the disk `assets`, update your container's YAML file:
 
-```yaml content/assets/assets.yaml theme={null}
+```yaml content/assets/assets.yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 title: Assets
 disk: assets
 ```
@@ -49,11 +49,15 @@ If you use a public bucket, copy its `AWS_URL` from the bucket settings page int
 
 Statamic indexes your content in a cache called the Stache. If your content lives in your repository, refresh the Stache after each deployment so Statamic picks up new and changed files:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 php please stache:refresh
 ```
 
 Add this command to your environment's [deploy commands](https://laravel.com/cloud/docs/environments#deploy-commands). Deploy commands don't persist filesystem changes, so attach a [cache](https://laravel.com/cloud/docs/resources/caches/valkey) to your environment and use it as your application's cache store. Statamic then stores the Stache in the cache, where every replica can read it.
+
+> [!WARNING]
+>
+> The Stache records the absolute path of each content file. If your application's path changes, for example when your environment first deploys on Cloud's new build system and moves from `/var/www/html` to `/workspace`, Statamic can no longer find your collections until the cache is cleared. Run `php artisan cache:clear` once after that deployment, before `php please stache:refresh`.
 
 ## Enable static caching
 
@@ -65,7 +69,7 @@ The half measure strategy stores rendered pages in your application's cache stor
 
 Set the following environment variable and deploy:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 STATAMIC_STATIC_CACHING_STRATEGY=half
 ```
 
@@ -75,7 +79,7 @@ The full measure strategy writes each page as an HTML file to `public/static`. W
 
 Set the following environment variable and deploy:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 STATAMIC_STATIC_CACHING_STRATEGY=full
 ```
 

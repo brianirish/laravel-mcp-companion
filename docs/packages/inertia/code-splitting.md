@@ -52,7 +52,7 @@ resolve: name => {
 
 ## Preloading the Initial Page
 
-On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to the `@vite` directive in your root template, which preloads the page component and its dependencies alongside your main bundle.
+On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to Vite in your root template (`@vite``{{ vite(...) }}`), which preloads the page component and its dependencies alongside your main bundle.
 
 ```blade Vue icon="vuejs" theme={null}
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
@@ -66,15 +66,19 @@ On the first visit to your application, the browser must download and execute yo
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.svelte"])
 ```
 
-The `$page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).
+```html Laravel Rust icon="rust" resources/views/app.html theme={null}
+{{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+```
+
+The `$page``page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).
 
 ### Link Headers
 
-Laravel's `AddLinkHeadersForPreloadedAssets` middleware, included in the Laravel starter kits, adds every preloaded asset to a `Link` response header, allowing the browser to start downloading them before parsing the HTML. Since the dependencies of the page component are included as well, this header may exceed your web server's response header buffer on larger pages, causing the initial page load to fail. Subsequent Inertia visits are not affected, as they return JSON without rendering the root template.
+The `AddLinkHeadersForPreloadedAssets` middleware, included in the Laravel PHP starter kits, adds every preloaded asset to a `Link` response header, allowing the browser to start downloading them before parsing the HTML. Since the dependencies of the page component are included as well, this header may exceed your web server's response header buffer on larger pages, causing the initial page load to fail. Subsequent Inertia visits are not affected, as they return JSON without rendering the root template.
 
 You may limit the number of assets included in the header using the middleware's `using()` method, which is available as of Laravel 12.12.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 

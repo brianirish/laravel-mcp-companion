@@ -16,13 +16,13 @@ You may generate PDFs in Laravel Cloud with [Cloudflare's Browser Rendering API]
 
 First, install the package with Composer:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require spatie/laravel-pdf
 ```
 
 Then, add the following environment variables to your Cloud environment's environment variable settings:
 
-```dotenv theme={null}
+```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 LARAVEL_PDF_DRIVER=cloudflare
 CLOUDFLARE_API_TOKEN=your-api-token
 CLOUDFLARE_ACCOUNT_ID=your-account-id
@@ -30,7 +30,7 @@ CLOUDFLARE_ACCOUNT_ID=your-account-id
 
 Once you configure these variables, you may generate PDFs using the `Pdf` facade. For example, the following controller method renders a view as a PDF and streams it as a download to the browser:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use Spatie\LaravelPdf\Facades\Pdf;
 
 public function download()
@@ -49,13 +49,13 @@ Cashier's default invoice PDF renderer uses Dompdf, which does not work in Larav
 
 To generate Cashier invoices on Cloud, install Spatie's Laravel PDF package and configure the Cloudflare environment variables as described in [Using Laravel PDF](#using-laravel-pdf):
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require spatie/laravel-pdf
 ```
 
 Then, set Cashier to use its built-in Laravel PDF invoice renderer by adding the following environment variable to your Cloud environment's environment variable settings:
 
-```dotenv theme={null}
+```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 CASHIER_INVOICE_RENDERER=Laravel\Cashier\Invoices\LaravelPdfInvoiceRenderer
 ```
 
@@ -65,7 +65,7 @@ Cashier resolves this renderer at runtime and uses Spatie Laravel PDF to generat
 
 If you prefer to call the Cloudflare API directly without an additional dependency, add a `cloudflare` entry to your `services.php` config file:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 'cloudflare' => [
     'api_token' => env('CLOUDFLARE_API_TOKEN'),
     'account_id' => env('CLOUDFLARE_ACCOUNT_ID'),
@@ -76,7 +76,7 @@ Next, set these environment variables in your Cloud environment's environment va
 
 Now you may call the Cloudflare PDF API using Laravel's built-in `Http` facade. The following controller method renders a view to HTML and streams the response to the browser as a downloadable PDF:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use Illuminate\Support\Facades\Http;
 
 public function download()

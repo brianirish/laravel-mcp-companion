@@ -8,9 +8,9 @@ Live props are refreshed using [partial reloads](https://inertiajs.com/docs/v3/d
 
 ## Creating Live Props
 
-To create a live prop, use the `Inertia::live()` method and pass the event that should refresh it.
+To create a live prop, use `Inertia::live()`chain `.live(inertia::on(&event)?)` onto a prop, passing the broadcast event that should refresh it.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use App\Events\OrderUpdated;
 
 return Inertia::render('Orders/Show', [
@@ -18,14 +18,36 @@ return Inertia::render('Orders/Show', [
 ]);
 ```
 
-Inertia reads the channels from the event's `broadcastOn()` method, and the client reloads the `order` prop whenever the event is broadcast.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use laravel::prelude::*;
+
+use crate::events::OrderUpdated;
+use crate::models::Order;
+
+pub async fn show(Params(order_id): Params<i64>) -> laravel::Result<Page> {
+    Ok(inertia::render("Orders/Show", props! {
+        order => inertia::lazy(async move || Order::find(order_id).await)
+            .live(inertia::on(&OrderUpdated { order_id })?),
+    }))
+}
+```
+
+Inertia reads the channels from the event's `broadcastOn()``broadcast_on()` method, and the client reloads the `order` prop whenever the event is broadcast.
 
 Live props may be combined with [deferred](https://inertiajs.com/docs/v3/data-props/deferred-props.md), [once](https://inertiajs.com/docs/v3/data-props/once-props.md), [optional](https://inertiajs.com/docs/v3/data-props/partial-reloads.md#lazy-data-evaluation), and always props. An optional live prop is only refreshed after the page has loaded it. [Merge props](https://inertiajs.com/docs/v3/data-props/merging-props.md) may not be live.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Orders/Show', [
     'metrics' => Inertia::defer(fn () => $order->metrics())->live(on: new OrderUpdated($order)),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+Ok(inertia::render("Orders/Show", props! {
+    metrics => inertia::defer(async move || order.metrics().await)
+        .live(inertia::on(&OrderUpdated { order_id })?),
+}))
 ```
 
 ## Client Setup
@@ -143,9 +165,9 @@ createInertiaApp({
 
 ## Listening for Multiple Events
 
-You may pass an array of events to refresh a prop from more than one event. Each event uses its own channels.
+You may listen for more than one event to refresh a prop by passing an array of events to `on:`chaining `.live(...)` once for each event. Each event uses its own channels.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Orders/Show', [
     'order' => Inertia::live(fn () => $order, on: [
         new OrderUpdated($order),
@@ -154,21 +176,38 @@ return Inertia::render('Orders/Show', [
 ]);
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+Ok(inertia::render("Orders/Show", props! {
+    order => inertia::lazy(async move || Order::find(order_id).await)
+        .live(inertia::on(&OrderUpdated { order_id })?)
+        .live(inertia::on(&OrderShipped { order_id })?),
+}))
+```
+
 Props listening for the same event are refreshed together in a single request.
 
 ## Channels
 
-Live props listen on every channel your event [broadcasts on](https://laravel.com/docs/broadcasting#defining-broadcast-events). An event broadcasting on both `orders.1` and `orders` therefore refreshes the prop whenever any order changes. You may pass the `channel` argument to listen on a specific channel instead.
+Live props listen on every channel your event [broadcasts on](https://laravel.com/docs/broadcasting#defining-broadcast-events). An event broadcasting on both `orders.1` and `orders` therefore refreshes the prop whenever any order changes. You may specify a single channel instead using the `channel` argument`inertia::on_channel::<Event>(channel)`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Dashboard', [
     'metrics' => Inertia::live(fn () => Metrics::today(), on: OrderUpdated::class, channel: new PrivateChannel('orders')),
 ]);
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::broadcast::Channel;
+
+Ok(inertia::render("Dashboard", props! {
+    metrics => inertia::lazy(async || Metrics::today().await)
+        .live(inertia::on_channel::<OrderUpdated>(Channel::private("orders")?)),
+}))
+```
+
 You may also pass an event class name instead of an instance, as long as its channels and `broadcastAs()` name don't depend on the event's data, since Inertia creates the event without calling its constructor.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class OrderUpdated implements ShouldBroadcast
 {
     public function broadcastOn(): PrivateChannel
@@ -180,9 +219,11 @@ class OrderUpdated implements ShouldBroadcast
 Inertia::live(fn () => $order, on: OrderUpdated::class);
 ```
 
-A bare string is a public channel, and each channel class defines its own type.
+`inertia::on_channel::<Event>(channel)` subscribes without constructing an event value using the event name generated by `#[derive(Event)]`. If your event overrides `broadcast_as` manually, use `inertia::on(&event)?` instead.
 
-```php theme={null}
+Each channel type is defined by its channel class or constructor:
+
+```php Laravel PHP icon="php" theme={null}
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\EncryptedPrivateChannel;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -197,9 +238,20 @@ $channel = new EncryptedPrivateChannel('orders.1');   // encrypted private
 Inertia::live($value, on: $event, channel: $channel);
 ```
 
-Channels returned from `broadcastOn()` follow the same rules, so wrap non-public channel names in the appropriate channel class.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::broadcast::Channel;
 
-```php theme={null}
+let channel = Channel::public("stats")?;     // public
+let channel = Channel::private("orders.1")?; // private
+let channel = Channel::presence("room.1")?;  // presence
+
+inertia::lazy(async || value)
+    .live(inertia::on_channel::<OrderUpdated>(channel));
+```
+
+Channels returned from `broadcastOn()``broadcast_on()` follow the same rules, so wrap non-public channel names in the appropriate channel type.
+
+```php Laravel PHP icon="php" theme={null}
 public function broadcastOn(): array
 {
     return [
@@ -209,7 +261,20 @@ public function broadcastOn(): array
 }
 ```
 
-Private, presence, and encrypted private channels are [authorized](https://laravel.com/docs/broadcasting#authorizing-channels) through your `channels.php` routes as usual.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::broadcast::{Broadcast, Channel};
+
+impl Broadcast for OrderUpdated {
+    fn broadcast_on(&self) -> laravel::Result<Vec<Channel>> {
+        Ok(vec![
+            Channel::public("stats")?,
+            Channel::private("orders.1")?,
+        ])
+    }
+}
+```
+
+Private, presence, and encrypted private channels are [authorized](https://laravel.com/docs/broadcasting#authorizing-channels) through your channel routes (`channels.php``src/routes/channels.rs`) as usual.
 
 ## Throttling
 
@@ -247,10 +312,20 @@ createInertiaApp({
 
 A prop may also define its own throttle.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Dashboard', [
     'metrics' => Inertia::live(fn () => Metrics::today(), on: new MetricsUpdated, throttle: 5000),
 ]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::prelude::*;
+
+Ok(inertia::render("Dashboard", props! {
+    metrics => inertia::lazy(async || Metrics::today().await)
+        .live(inertia::on(&MetricsUpdated)?)
+        .throttle(5.seconds()),
+}))
 ```
 
 Each prop is throttled separately, so a busy prop never delays the rest of the page. Events received during the throttle window are collected into a single request once the window ends. Manual reloads using `router.reload()` are never throttled.
@@ -261,9 +336,9 @@ Refreshes pause while the browser tab is hidden and resume when the user returns
 
 ## Broadcasting Values
 
-By default, every listening page requests the new value from the server, so a dashboard open in a thousand tabs turns one event into a thousand requests. To avoid these requests, the event may broadcast the values itself using `Inertia::broadcastProps()`.
+By default, every listening page requests the new value from the server, so a dashboard open in a thousand tabs turns one event into a thousand requests. To avoid these requests, the event may broadcast the values itself using `Inertia::broadcastProps()``Broadcast::broadcast_props()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class OrderUpdated implements ShouldBroadcast
 {
     public function __construct(public Order $order) {}
@@ -285,13 +360,36 @@ class OrderUpdated implements ShouldBroadcast
 }
 ```
 
-Inertia writes these values into the page without making a request. Keys are prop names, using dot notation for nested props. Values are resolved like page props, so resources, `Arrayable` objects, and closures all work, but prop types such as `Inertia::optional()` do not.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::broadcast::{Broadcast, Channel};
+use laravel::event::Event;
+use serde_json::{Value, json};
+
+#[derive(Event)]
+#[event(broadcast)]
+pub struct OrderUpdated {
+    pub order_id: i64,
+    pub status: String,
+}
+
+impl Broadcast for OrderUpdated {
+    fn broadcast_on(&self) -> laravel::Result<Vec<Channel>> {
+        Ok(vec![Channel::private(format!("orders.{}", self.order_id))?])
+    }
+
+    fn broadcast_props(&self) -> laravel::Result<Value> {
+        Ok(json!({ "order": { "id": self.order_id, "status": self.status } }))
+    }
+}
+```
+
+Inertia writes these values into the page without making a request. Keys are prop names. Values are resolved like page props, supporting resources, `Arrayable` objects, and closures, but not prop types such as `Inertia::optional()`.Return a JSON object keyed by prop name.
 
 Props that don't listen for the event ignore its values, and props the event carries no value for are reloaded as usual. A prop that is already being reloaded also ignores the value, since that request may return newer data.
 
 > [!WARNING]
 >
-> Every subscriber of a channel receives the same payload, and channel authorization only runs when a user subscribes. Only broadcast values that every subscriber may see, and leave anything that depends on the user to a reload. Prefer resources over models, since a model broadcasts every attribute that isn't `$hidden`.
+> Every subscriber of a channel receives the same payload, and channel authorization only runs when a user subscribes. Only broadcast values that every subscriber may see, and leave anything that depends on the user to a reload. Avoid exposing private model fields in broadcast payloads.
 
 ## Tracking Refreshes
 
@@ -352,10 +450,18 @@ router.on("live", (event) => {
 
 ## Skipping the Current Connection
 
-Inertia sends the socket ID as an `X-Socket-Id` header on same-origin requests, so the user who triggers a broadcast using `toOthers()` doesn't receive it.
+Inertia sends the socket ID as an `X-Socket-Id` header on same-origin requests, so the user who triggers a broadcast using `toOthers()``to_others()` doesn't receive it.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 broadcast(new OrderUpdated($order))->toOthers();
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::broadcast;
+
+broadcast::event(OrderUpdated { order_id })
+    .to_others()
+    .await?;
 ```
 
 You may provide your own socket ID using `socketId.resolveUsing()`, which takes precedence over the transport's. Passing `null` disables the header.

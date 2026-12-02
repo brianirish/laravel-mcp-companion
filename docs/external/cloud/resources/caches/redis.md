@@ -26,13 +26,13 @@ Laravel Cloud offers an alternative cache through a partnership with Upstash. Re
 * Automatic upsizing.
 * Metrics and monitoring.
 
-You can use a cache to store application data, back queue systems, and manage sessions, or you can access it directly through the Redis API. Laravel applications can use Laravel's [cache](https://laravel.com/docs/cache), [queues](https://laravel.com/docs/queues), [sessions](https://laravel.com/docs/session), and [Redis API](https://laravel.com/docs/redis) integrations.
+You can use a cache to store application data, back queue systems, and manage sessions, or you can access it directly through the Redis API. Any Redis client can connect to it, and Laravel applications can also use Laravel's [cache](https://laravel.com/docs/cache), [queues](https://laravel.com/docs/queues), [sessions](https://laravel.com/docs/session), and [Redis API](https://laravel.com/docs/redis) integrations.
 
 ## Connecting to Redis by Upstash
 
 ### From your application
 
-When you attach a cache to an environment, Laravel Cloud automatically injects connection environment variables, including `REDIS_HOST` and `REDIS_PASSWORD`. Laravel applications can also use `CACHE_STORE` with the `Cache` facade. You may view these variables in your environment's **General Settings**.
+When you attach a cache to an environment, Laravel Cloud automatically injects connection environment variables. Laravel PHP applications receive `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, and related variables, and can use `CACHE_STORE` with the `Cache` facade. Every other application receives a single `REDIS_URL` connection string, using the `rediss://` scheme, that works with any Redis client. You may view these variables in your environment's **General Settings**.
 
 ### From your local machine
 

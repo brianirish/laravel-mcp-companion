@@ -119,7 +119,7 @@ The amount of RAM your database cluster has determines how many simultaneous con
 
 ### Queue workload considerations
 
-If your application runs queue workers with a low `--sleep` interval (such as `--sleep=1` or lower), expect high CPU usage. That's acceptable for development environments, but in production, we recommend a minimum of 2 vCPUs, possibly more for high-throughput jobs.
+If your application runs queue workers that poll the database frequently, such as Laravel's `queue:work` with `--sleep=1` or lower,, expect high CPU usage. That's acceptable for development environments, but in production, we recommend a minimum of 2 vCPUs, possibly more for high-throughput jobs.
 
 ### Backup retention planning
 
@@ -138,7 +138,7 @@ Planning to transfer or import a database? You may need to temporarily scale up 
 
 For smoother imports, consider using optimized dump commands:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 mysqldump -u USER -h HOSTNAME -p --single-transaction --set-gtid-purged=OFF --databases my_database > backup_my_database.sql
 ```
 
@@ -204,7 +204,7 @@ Laravel Cloud bills backups for the gigabyte-months they use. Each day, Laravel 
 
 ### From your application
 
-When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables, including `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`, and `DB_DATABASE`. You may view these variables in your environment's General Settings.
+When you attach a database to an environment, Laravel Cloud automatically injects database connection environment variables. Laravel PHP applications receive `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. Every other application, including Laravel Rust, Laravel Go, Symfony, and applications in other languages, receives a single `DATABASE_URL` connection string instead. You may view these variables in your environment's General Settings.
 
 ### From your local machine
 
@@ -225,19 +225,23 @@ Public endpoints present a certificate issued by a public certificate authority 
 
 Traffic is encrypted between your client and Laravel Cloud's proxy layer. The proxy's connection to the underlying database runs within Laravel Cloud's private network and is not separately encrypted.
 
-**Laravel applications**
+**Laravel PHP applications**
 
-Laravel applications that connect over SSL should add the following [environment variable](https://laravel.com/cloud/docs/environments#environment-variables), which Laravel passes to PDO as `MYSQL_ATTR_SSL_CA` (`Pdo\Mysql::ATTR_SSL_CA` on PHP 8.4 and later):
+Laravel PHP applications that connect over SSL should add the following [environment variable](https://laravel.com/cloud/docs/environments#environment-variables), which Laravel passes to PDO as `MYSQL_ATTR_SSL_CA` (`Pdo\Mysql::ATTR_SSL_CA` on PHP 8.4 and later):
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 MYSQL_ATTR_SSL_CA="/etc/ssl/certs/ca-certificates.crt"
 ```
+
+**Other applications**
+
+Point your MySQL driver's CA certificate option at `/etc/ssl/certs/ca-certificates.crt`, the operating system bundle in every Laravel Cloud base image.
 
 **MySQL command-line client**
 
 To verify the server's identity from the `mysql` client, connect with `VERIFY_IDENTITY` mode and point `--ssl-ca` at your system CA bundle:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 mysql --host=<host> --port=<port> --user=<username> --password \
   --ssl-mode=VERIFY_IDENTITY \
   --ssl-ca=/etc/ssl/certs/ca-certificates.crt
@@ -249,7 +253,7 @@ mysql --host=<host> --port=<port> --user=<username> --password \
 
 ## Database users
 
-Laravel Cloud creates every database cluster with a default user and injects its credentials into your environment as the `DB_USERNAME` and `DB_PASSWORD` [environment variables](https://laravel.com/cloud/docs/environments#environment-variables). You may also create additional users with their own credentials and access level. For example, you might create a read-only user for a reporting tool or a scoped user for a background service. Laravel MySQL clusters and [RDS MySQL and RDS Postgres](https://laravel.com/cloud/docs/private-cloud/rds) clusters all support database users.
+Laravel Cloud creates every database cluster with a default user and injects its credentials into your environment's [environment variables](https://laravel.com/cloud/docs/environments#environment-variables): `DB_USERNAME` and `DB_PASSWORD` for Laravel PHP applications, and `DATABASE_URL` for every other application. You may also create additional users with their own credentials and access level. For example, you might create a read-only user for a reporting tool or a scoped user for a background service. Laravel MySQL clusters and [RDS MySQL and RDS Postgres](https://laravel.com/cloud/docs/private-cloud/rds) clusters all support database users.
 
 ### Creating a database user
 
@@ -287,7 +291,7 @@ The database cluster must be running with no other operation in progress, and yo
 A rotation moves through the following stages:
 
 1. **Rotating.** Cloud creates a new default user with the same access as the previous one. If this fails, the cluster keeps its existing credentials.
-2. **Awaiting deployment.** The new user becomes the cluster's default user. New deployments receive its credentials in the `DB_USERNAME` and `DB_PASSWORD` [environment variables](https://laravel.com/cloud/docs/environments#environment-variables), and **View credentials** shows them. The database cluster card lists the environments that still need redeploying.
+2. **Awaiting deployment.** The new user becomes the cluster's default user. New deployments receive its credentials in their [environment variables](https://laravel.com/cloud/docs/environments#environment-variables) (`DB_USERNAME` and `DB_PASSWORD`, or `DATABASE_URL`), and **View credentials** shows them. The database cluster card lists the environments that still need redeploying.
 3. **Finalizing.** Once every connected environment has deployed successfully, Cloud deletes the previous user.
 
 > [!WARNING]
@@ -350,7 +354,7 @@ A drop of this kind is normal and does not mean data was lost. It is also why a 
 
 Laravel Cloud does not report binary log usage separately, so the storage figure is the total of both. To see how much of it is your data, query your table and index sizes:
 
-```sql theme={null}
+```sql theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SELECT table_name,
        ROUND((data_length + index_length) / 1024 / 1024, 1) AS mb
 FROM information_schema.tables

@@ -38,12 +38,12 @@ This release also includes several additional improvements:
 * [Form component generics](https://inertiajs.com/docs/v3/advanced/typescript.md#form-component) for type-safe errors and slot props
 * [Disable SSR per-route](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#disabling-ssr) via middleware or facade
 * [Improved SSR error messages](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#error-handling) with component names, URLs, and actionable hints
-* [Enum support](https://inertiajs.com/docs/v3/the-basics/responses.md) in `Inertia::render()` responses
+* [Enum support](https://inertiajs.com/docs/v3/the-basics/responses.md) in `Inertia::render()` responses (Laravel PHP)
 * [Page object in resolve callback](https://inertiajs.com/docs/v3/installation/client-side-setup.md#manual-setup) for context-aware component resolution
 * [Built-in HTTP interceptors](https://inertiajs.com/docs/v3/installation/client-side-setup.md#interceptors) without Axios
 * [Default layout](https://inertiajs.com/docs/v3/the-basics/layouts.md#default-layouts) option in `createInertiaApp`
 * [`preserveErrors`](https://inertiajs.com/docs/v3/data-props/partial-reloads#preserving-errors) option to preserve validation errors during partial reloads
-* [Blade components](https://inertiajs.com/docs/v3/installation/server-side-setup.md#setup-root-template) as an alternative to the `@inertia` and `@inertiaHead` directives, with SSR head fallback support
+* [Blade components](https://inertiajs.com/docs/v3/installation/server-side-setup.md#setup-root-template) as an alternative to the `@inertia` and `@inertiaHead` directives, with SSR head fallback support (Laravel PHP)
 
 ## Upgrade Dependencies
 
@@ -67,7 +67,7 @@ You may also install the new optional Vite plugin, which provides a simplified S
 npm install @inertiajs/vite@^3.0
 ```
 
-Next, upgrade the `inertiajs/inertia-laravel` package:
+Next, if you are using Laravel PHP, upgrade the `inertiajs/inertia-laravel` package:
 
 ```bash theme={null}
 composer require inertiajs/inertia-laravel:^3.0
@@ -93,7 +93,7 @@ php artisan view:clear
 
 #### PHP 8.2+ and Laravel 11+
 
-The Laravel adapter now requires PHP 8.2 and Laravel 11 at a minimum.
+The Laravel PHP adapter now requires PHP 8.2 and Laravel 11 at a minimum.
 
 #### React 19+
 
@@ -213,7 +213,7 @@ Initial page data is now always passed via a `<script type="application/json">` 
 
 ### Head Element Attributes
 
-The `inertia` attribute used on elements in your root Blade template's `<head>` section has been renamed to `data-inertia`. You should update any head elements that use this attribute:
+The `inertia` attribute used on elements in your root template's `<head>` section has been renamed to `data-inertia`. You should update any head elements that use this attribute:
 
 ```html theme={null}
 <!-- Before (v2) -->
@@ -246,7 +246,7 @@ The `useForm` helper now only resets `processing` and `progress` state in the `o
 
 ### LazyProp Removed
 
-The `Inertia::lazy()` method and `LazyProp` class, deprecated in v2, have been removed. Use `Inertia::optional()` instead, which provides the same functionality:
+In Laravel PHP, the `Inertia::lazy()` method and `LazyProp` class, deprecated in v2, have been removed. Use `Inertia::optional()` instead, which provides the same functionality:
 
 ```php theme={null}
 // Before (v2)
@@ -262,7 +262,7 @@ return Inertia::render('Users/Index', [
 
 ### Config File Restructuring
 
-The Laravel configuration file has been restructured. Page-related settings are now nested under `pages`, and the `testing` section has been simplified:
+The Laravel PHP configuration file has been restructured. Page-related settings are now nested under `pages`, and the `testing` section has been simplified:
 
 ```php theme={null}
 // Before (v2) - config/inertia.php
@@ -288,7 +288,7 @@ The updated config file should have already been republished as part of the [upg
 
 ### Testing Concerns Removed
 
-The deprecated `Inertia\Testing\Concerns\Has`, `Inertia\Testing\Concerns\Matching`, and `Inertia\Testing\Concerns\Debugging` traits have been removed. These traits were deprecated in v1 and replaced by the `AssertableInertia` class. No action is required unless your application references these traits directly.
+In Laravel PHP, the deprecated `Inertia\Testing\Concerns\Has`, `Inertia\Testing\Concerns\Matching`, and `Inertia\Testing\Concerns\Debugging` traits have been removed. These traits were deprecated in v1 and replaced by the `AssertableInertia` class. No action is required unless your application references these traits directly.
 
 ### React Arrow Function Layout Components
 
@@ -312,7 +312,7 @@ Function declaration components continue to work without any changes.
 
 ### Blade Components
 
-Inertia now provides `<x-inertia::head>` and `<x-inertia::app>` Blade components as an alternative to the `@inertiaHead` and `@inertia` directives. The head component accepts fallback content via its slot that only renders when SSR is not active, solving the long-standing issue of duplicate `<title>` tags in SSR applications.
+For Laravel PHP applications, Inertia now provides `<x-inertia::head>` and `<x-inertia::app>` Blade components as an alternative to the `@inertiaHead` and `@inertia` directives. The head component accepts fallback content via its slot that only renders when SSR is not active, solving the long-standing issue of duplicate `<title>` tags in SSR applications.
 
 ```blade resources/views/app.blade.php theme={null}
 <html>
@@ -336,11 +336,11 @@ When using the new `@inertiajs/vite` plugin, SSR works automatically during deve
 
 ### Middleware Priority
 
-The Inertia middleware is now automatically registered in Laravel's [middleware priority](https://laravel.com/docs/middleware#sorting-middleware) list, ensuring it runs before middleware like `ThrottleRequests`. This fixes an issue where `PUT`/`PATCH`/`DELETE` requests that were rate-limited could receive a `302` redirect instead of the correct `303`, causing the browser to retry the original request method on the redirect target. No action is required.
+In Laravel PHP, the Inertia middleware is now automatically registered in Laravel's [middleware priority](https://laravel.com/docs/middleware#sorting-middleware) list, ensuring it runs before middleware like `ThrottleRequests`. This fixes an issue where `PUT`/`PATCH`/`DELETE` requests that were rate-limited could receive a `302` redirect instead of the correct `303`, causing the browser to retry the original request method on the redirect target. No action is required.
 
 ### Nested Prop Types
 
-Prop types like `Inertia::optional()`, `Inertia::defer()`, and `Inertia::merge()` now work inside closures and nested arrays. Inertia resolves them at any depth and uses dot-notation paths in partial reload metadata.
+In Laravel PHP, prop types like `Inertia::optional()`, `Inertia::defer()`, and `Inertia::merge()` now work inside closures and nested arrays. Inertia resolves them at any depth and uses dot-notation paths in partial reload metadata.
 
 ```php theme={null}
 return Inertia::render('Dashboard', [

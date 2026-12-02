@@ -14,7 +14,7 @@ For example, to disallow crawling of any part of your website:
 2. Open its **Settings** page.
 3. In the **Deployments** section of the **Settings** page, add the following to the **Build commands** section:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 echo -e "User-agent: *\nDisallow: /" > public/robots.txt
 ```
 

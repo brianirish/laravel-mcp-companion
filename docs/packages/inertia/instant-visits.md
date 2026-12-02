@@ -46,7 +46,7 @@ router.visit("/dashboard", {
 
 ## Shared Props
 
-The Laravel adapter includes a `sharedProps` metadata key in the page response, listing the top-level prop keys registered via `Inertia::share()`.
+The Laravel adapter includes a `sharedProps` metadata key in the page response, listing the top-level prop keys registered via `Inertia::share()``HandleInertiaRequests::share()`.
 
 ```json theme={null}
 {
@@ -172,7 +172,7 @@ An explicit `component` prop always takes priority over `instant`.
 
 ### Wayfinder Configuration
 
-To include component information in your Wayfinder route definitions, enable the `generate.inertia.component` option in your `config/wayfinder.php` configuration file.
+In Laravel PHP, to include component information in your Wayfinder route definitions, enable the `generate.inertia.component` option in your `config/wayfinder.php` configuration file.
 
 ```php config/wayfinder.php theme={null}
 return [
@@ -198,10 +198,20 @@ router.visit(show.withComponent("Dashboard/Admin"));
 
 ## Disabling Shared Prop Keys
 
-You may disable the `sharedProps` metadata key in your `config/inertia.php` configuration file. The server will still resolve and include shared prop values in the response, but the metadata listing which keys are shared will be omitted. Without this list, the client cannot identify which props to carry over during instant visits.
+You may disable the `sharedProps` metadata key in your Inertia configuration. The server will still resolve and include shared prop values in the response, but the metadata listing which keys are shared will be omitted. Without this list, the client cannot identify which props to carry over during instant visits.
 
-```php config/inertia.php theme={null}
+```php Laravel PHP icon="php" config/inertia.php theme={null}
 return [
     'expose_shared_prop_keys' => false,
 ];
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        config.expose_shared_prop_keys(false)
+    }
+}
 ```

@@ -2,7 +2,7 @@ Source: https://laravel.com/cloud/docs/metrics/databases.md
 
 # Database metrics
 
-Understand the CPU, memory, storage, and compute metrics for your database clusters.
+Understand the CPU, memory, storage, connection, and compute metrics for your database clusters.
 
 ## Introduction
 
@@ -21,10 +21,11 @@ Metrics cover the whole database cluster, including every database and schema on
 | - | - |
 | **Resources** | CPU and memory usage, each as a percentage of what the cluster size allows. Hover over the chart to see the memory in use. |
 | **Storage** | The disk space the cluster uses. The headline **Current** value is the most recent measurement, and the chart's vertical axis extends to the cluster's provisioned storage. |
+| **Connections** | The peak number of open connections to the cluster during each interval. The headline **Peak** value is the highest number of connections during the selected range. The **Limit** line and headline value show the [connection limit](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#connection-limits) for the cluster's size. |
 
 Storage includes your data, indexes, and MySQL's [binary logs](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#binary-logs-and-storage-usage), so it can grow even when your tables do not. When a cluster runs low on storage, Laravel Cloud can [upsize it automatically](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#automatic-upsizing).
 
-Sustained high CPU usage usually means the cluster is too small for your workload or that some queries are slow. High memory usage alone does not show that MySQL needs more memory, since it uses memory to cache data. Check query performance and signs of memory pressure before increasing the cluster size, because changing the compute size [restarts the cluster](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#editing-and-resizing-database-clusters) with under a minute of downtime. [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration) can show you your slowest queries. See [Database sizing and performance](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#database-sizing-and-performance) to choose a cluster size.
+Sustained high CPU usage usually means the cluster is too small for your workload or that some queries are slow. High memory usage alone does not show that MySQL needs more memory, since it uses memory to cache data. Check query performance and signs of memory pressure before increasing the cluster size, because changing the compute size [restarts the cluster](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#editing-and-resizing-database-clusters) with under a minute of downtime. For Laravel PHP applications, [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration) can show you your slowest queries. See [Database sizing and performance](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#database-sizing-and-performance) to choose a cluster size.
 
 ## Serverless Postgres
 
@@ -47,12 +48,16 @@ If queries are slow while the cluster runs at its maximum, look for slow or unin
 | - | - |
 | **Resources** | CPU and memory usage, each as a percentage of what the instance size allows. |
 | **Storage** | The disk space the cluster uses, with the chart's vertical axis extending to its provisioned storage. |
-| **Connections** | The number of open connections to the database. The headline **Peak** value is the highest number of connections during the selected range. |
+| **Connections** | The number of open connections to the database. The headline **Peak** value is the highest number of connections during the selected range. The **Limit** line and headline value show the default [connection limit](https://laravel.com/cloud/docs/private-cloud/rds#choosing-the-right-compute-size) for the instance size. Read replicas use the primary instance's size. |
 | **Operations** | The data written to the primary instance. The headline **Written** value is the total for the selected range. Shown on the database cluster's page for the primary instance only. |
 
 When an RDS cluster has read replicas, use the instance selector on the database cluster's page to switch between the **Primary** instance and each replica.
 
 If **Connections** approaches your database's connection limit, new connections may fail. Reduce the number of replicas or workers that connect at once, or use a larger instance size.
+
+> [!NOTE]
+>
+> Laravel Cloud estimates the **Limit** from the instance size using the default AWS parameter group, rather than reading the database's live setting. Smaller instances, such as t4g sizes, can allow slightly fewer connections than the limit shows.
 
 ## Canvas hovercard
 

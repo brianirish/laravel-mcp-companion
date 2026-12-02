@@ -6,6 +6,152 @@ Get started with Laravel Cloud and deploy your first application in minutes.
 
 Select your framework to get started:
 
+> [tab] Laravel Rust
+>
+> ## Prerequisites
+>
+> * Rust 1.99 or later, Node.js, and Git
+> * The Laravel CLI, installed with `curl -fsSL https://laravel.com/install.sh | sh`
+> * A GitHub, GitLab, or Bitbucket account
+>
+> **1. Create your application**
+>
+> Create a new Laravel Rust application with the Laravel CLI and commit it. Then, push it to a new repository on your Git provider:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> laravel new example-app --rust
+> cd example-app
+> git init
+> git add .
+> git commit -m "Initial commit"
+> ```
+>
+> **2. Go to your main Laravel Cloud dashboard page and select + New application.**
+>
+> 
+>
+> **3. Connect your Git provider**
+>
+> Select Continue with GitHub, GitLab, or Bitbucket. A new tab or window opens. Sign in to your Git provider and select the user or organization and the repositories you want to give Laravel Cloud access to.
+>
+> 
+>
+> After you complete the Git provider authentication flow, your Git provider redirects you back to Laravel Cloud.
+>
+> **4. Create a new application**
+>
+> Select the repository you want to use, name your Laravel Cloud application, and select a Region where your application will deploy. Then, click **Create application**.
+>
+> 
+>
+> Laravel Cloud creates your application along with a default environment. It then takes you to your application's default environment overview page.
+>
+> 
+>
+> Laravel Cloud detects your application as a Laravel Rust application from the `laravel-rust` dependency in your `Cargo.toml` file, and generates an `APP_KEY` for the environment.
+>
+> **5. Review the build and deploy commands**
+>
+> Cloud pre-fills your **build command** to compile your frontend assets and your application:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> npm ci --audit false
+> npm run build
+>
+> cargo build --release
+> ```
+>
+> Your **start command** runs your application's binary, which is named after your application, such as `/var/www/bin/example-app`. Laravel Rust listens on the port Cloud provides, so there is nothing to configure.
+>
+> **6. Attach a database**
+>
+> New Laravel Rust applications use Postgres. Add a [Serverless Postgres](https://laravel.com/cloud/docs/resources/databases/postgres) database from the infrastructure canvas. Cloud sets the `DATABASE_URL` environment variable and enables the deploy command that runs your migrations:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> /var/www/bin/example-app migrate --force
+> ```
+>
+> To use MySQL instead, enable the `database-mysql` Cargo feature first, as described in the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust#cargo-features).
+>
+> **7. Deploy**
+>
+> Click the **Deploy** button. Laravel Cloud builds your application and routes traffic to the new instance.
+>
+> Congratulations! Your Laravel Rust application is live on Laravel Cloud! Continue with the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust) to make it production-ready, or read about [environments](https://laravel.com/cloud/docs/environments), [queues](https://laravel.com/cloud/docs/queues), and [more](https://laravel.com/cloud/docs/organizations).
+
+> [tab] Laravel Go
+>
+> ## Prerequisites
+>
+> * Go 1.27 or later, Node.js, and Git
+> * The Laravel CLI, installed with `curl -fsSL https://laravel.com/install.sh | sh`
+> * A GitHub, GitLab, or Bitbucket account
+>
+> **1. Create your application**
+>
+> Create a new Laravel Go application with the Laravel CLI and commit it. Then, push it to a new repository on your Git provider:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> laravel new example-app --go
+> cd example-app
+> git init
+> git add .
+> git commit -m "Initial commit"
+> ```
+>
+> **2. Go to your main Laravel Cloud dashboard page and select + New application.**
+>
+> 
+>
+> **3. Connect your Git provider**
+>
+> Select Continue with GitHub, GitLab, or Bitbucket. A new tab or window opens. Sign in to your Git provider and select the user or organization and the repositories you want to give Laravel Cloud access to.
+>
+> 
+>
+> After you complete the Git provider authentication flow, your Git provider redirects you back to Laravel Cloud.
+>
+> **4. Create a new application**
+>
+> Select the repository you want to use, name your Laravel Cloud application, and select a Region where your application will deploy. Then, click **Create application**.
+>
+> 
+>
+> Laravel Cloud creates your application along with a default environment. It then takes you to your application's default environment overview page.
+>
+> 
+>
+> Laravel Cloud detects your application as a Laravel Go application because its `go.mod` file requires `go.laravel.com`, and generates an `APP_KEY` for the environment.
+>
+> **5. Review the build and deploy commands**
+>
+> Cloud pre-fills your **build command** to compile your frontend assets and your application:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> npm ci --audit false
+> npm run build
+>
+> CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .
+> ```
+>
+> Your **start command**, `./app`, runs the compiled binary. Laravel Go listens on the port Cloud provides, so there is nothing to configure.
+>
+> **6. Attach a database**
+>
+> New Laravel Go applications use Postgres. Add a [Serverless Postgres](https://laravel.com/cloud/docs/resources/databases/postgres) database from the infrastructure canvas. Cloud sets the `DATABASE_URL` environment variable and enables the deploy command that runs your migrations:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> ./app migrate --force
+> ```
+>
+> To use MySQL instead, register the MySQL driver first, as described in the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go#databases-and-caches).
+>
+> **7. Deploy**
+>
+> Click the **Deploy** button. Laravel Cloud builds your application and routes traffic to the new instance.
+>
+> Congratulations! Your Laravel Go application is live on Laravel Cloud! Continue with the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go) to make it production-ready, or read about [environments](https://laravel.com/cloud/docs/environments), [queues](https://laravel.com/cloud/docs/queues), and [more](https://laravel.com/cloud/docs/organizations).
+
 > [tab] Laravel
 >
 > ## Prerequisites
@@ -44,13 +190,13 @@ Select your framework to get started:
 >
 > Set your **build command** to install dependencies and compile assets:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer install --no-dev && npm run build
 > ```
 >
 > Set your **deploy command** to run database migrations on each deployment:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php artisan migrate --force
 > ```
 >
@@ -58,7 +204,7 @@ Select your framework to get started:
 >
 > At minimum, set your `APP_KEY`. You can generate one locally and paste the value into the Laravel Cloud dashboard:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php artisan key:generate --show
 > ```
 >
@@ -110,13 +256,13 @@ Select your framework to get started:
 >
 > Set your **build command** to install dependencies and compile assets:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer install --no-dev && php bin/console asset-map:compile
 > ```
 >
 > Set your **deploy command** to run database migrations on each deployment:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > php bin/console doctrine:migrations:migrate --no-interaction
 > ```
 >
@@ -178,7 +324,7 @@ Select your framework to get started:
 >
 > Set your **build command** to install dependencies and compile your application:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci --audit false
 > npm run build
 > ```
@@ -234,7 +380,7 @@ Select your framework to get started:
 >
 > Set your **build command** to install dependencies and compile your application:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci --audit false
 > npm run build
 >
@@ -300,14 +446,14 @@ Select your framework to get started:
 >
 > NestJS applications are written in TypeScript, so your **build command** should install your dependencies and compile your application to the `dist` directory:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci --audit false
 > npm run build
 > ```
 >
 > Laravel Cloud pre-fills a **start command** that runs your compiled output directly. For an application created with the Nest CLI, whose `start:prod` script is `node dist/main`, that command is:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > node dist/main.js
 > ```
 >
@@ -321,7 +467,7 @@ Select your framework to get started:
 >
 > Your application must listen on the port Laravel Cloud provides through the `PORT` environment variable (`3000` by default). The `main.ts` file that the Nest CLI generates already does this. Leave the host out of the `listen` call so your application accepts the IPv6 connections Cloud uses to reach it:
 >
-> ```ts theme={null}
+> ```ts theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > await app.listen(process.env.PORT ?? 3000);
 > ```
 >
@@ -371,7 +517,7 @@ Select your framework to get started:
 >
 > Laravel Cloud pre-fills your **build command** to install your application's dependencies:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm ci --audit false
 > ```
 >
@@ -387,7 +533,7 @@ Select your framework to get started:
 >
 > Your application must listen on the port Laravel Cloud provides through the `PORT` environment variable (`3000` by default):
 >
-> ```js theme={null}
+> ```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > app.listen(process.env.PORT || 3000);
 > ```
 >
@@ -433,7 +579,7 @@ Select your framework to get started:
 >
 > Cloud pre-fills your **build command** for the detected entrypoint. An application with its `main` package at the repository root and no detected cgo requirements uses:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .
 > ```
 >
@@ -489,7 +635,7 @@ Select your framework to get started:
 >
 > During the build, Cloud automatically installs your dependencies from your lockfile or dependency manifest. It pre-fills additional steps when needed, such as installing a missing application server or collecting Django static files. You may edit these commands or add your own steps:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > python manage.py collectstatic --noinput
 > ```
 >
@@ -542,13 +688,13 @@ Select your framework to get started:
 >
 > Laravel Cloud installs gems automatically from your lockfile. For Rails applications with detected assets, it pre-fills asset compilation and any detected JavaScript dependency installation:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
 > ```
 >
 > The default Rails start command uses your binstub when available:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > bundle exec bin/rails server -b '::' -p $PORT
 > ```
 >
@@ -564,7 +710,7 @@ Select your framework to get started:
 >
 > For Rails applications using a database, set your deploy command to:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > bin/rails db:prepare
 > ```
 >
@@ -611,7 +757,7 @@ Select your framework to get started:
 >
 > Cloud pre-fills your **build command** with:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > cargo build --release
 > ```
 >

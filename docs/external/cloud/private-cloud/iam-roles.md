@@ -24,7 +24,7 @@ Attaching a role changes how your application authenticates with AWS:
 * **Credentials rotate automatically.** AWS issues short-lived credentials to each instance and refreshes them before they expire.
 * **You keep control of permissions.** The role lives in your AWS account, so you grant and revoke access without involving Laravel.
 * **Scoped to a single environment.** Your trust policy names the exact environment allowed to assume the role, so staging cannot reach production resources.
-* **Works with your existing code.** The AWS SDK resolves the role through its default credential chain, so packages such as `league/flysystem-aws-s3-v3` need no changes.
+* **Works with your existing code.** The AWS SDK resolves the role through its default credential chain, so code built on the AWS SDK for PHP, JavaScript, Python (boto3), Go, Ruby, or Rust needs no changes.
 
 Common uses include reading and writing your own Amazon S3 buckets, querying DynamoDB tables, invoking Amazon Bedrock models, publishing to Amazon SNS topics, and reaching any other AWS service your application depends on.
 
@@ -58,7 +58,7 @@ The role takes effect on your next deployment.
 
 For reference, a trust policy for a Private Cloud environment looks like the following. Always copy the version Cloud generates rather than adapting this example, because the principal and external ID are specific to your cluster and environment:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -111,7 +111,7 @@ Set the preview role on the target environment your automation points at, such a
 
 On the preview role, remove the `sts:ExternalId` condition from the `sts:AssumeRole` statement:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -160,6 +160,6 @@ AWS does not validate your trust policy when you configure the role, so a miscon
 | The role appears to have no effect | Static AWS keys are still shadowing it. Remove `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`, then deploy |
 | Preview environments fail while the target environment works | The trust policy pins a single external ID. Remove that condition, as described in [Preview environments](#preview-environments) |
 | Queues scale up but jobs are never processed | Your role is missing the managed queue permissions. Attach the managed queues policy to it |
-| Deployment fails with a missing `aws/aws-sdk-php` package error | Your environment uses managed queues but the AWS SDK is not installed. Run `composer require aws/aws-sdk-php` and deploy |
+| A Laravel PHP deployment fails with a missing `aws/aws-sdk-php` package error | Your environment uses managed queues but the AWS SDK is not installed. Run `composer require aws/aws-sdk-php` and deploy |
 
 For anything not covered here, [contact us](https://laravel.com/enterprise) with your environment name and the error your application is reporting.

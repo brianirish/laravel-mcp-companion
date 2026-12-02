@@ -16,9 +16,9 @@ Another approach to testing your page components is to use a client-side unit te
 
 In addition to testing your JavaScript page components, you will likely want to also test the Inertia responses that are returned by your server-side framework. A popular approach to doing this is using endpoint tests, where you make requests to your application and examine the responses. Laravel [provides tooling](https://laravel.com/docs/http-tests) for executing these types of tests.
 
-However, to make this process even easier, Inertia's Laravel adapter provides additional HTTP testing tools. Let's take a look at an example.
+However, to make this process even easier, Inertia's Laravel adapters provide additional HTTP testing tools. Let's take a look at an example.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Testing\AssertableInertia as Assert;
 
 class PodcastsControllerTest extends TestCase
@@ -52,11 +52,45 @@ class PodcastsControllerTest extends TestCase
 }
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::testing::prelude::*;
+
+#[laravel::test]
+async fn can_view_podcast(app: Application) {
+    app.get("/podcasts/41")
+        .await
+        .assert_inertia()
+        .component("Podcasts/Show")
+        .scope("podcast", |page| {
+            page.equals("id", podcast.id)
+                .equals("subject", "The Laravel Podcast")
+                .equals(
+                    "description",
+                    "The Laravel Podcast brings you Laravel development news and discussion.",
+                )
+                .has_count("seasons", 4)
+                .has_count("seasons.4.episodes", 21)
+                .scope("host", |page| {
+                    page.equals("id", 1).equals("name", "Matt Stauffer")
+                })
+                .has_count("subscribers", 7)
+                .first("subscribers", |page| {
+                    page.equals("id", 2)
+                        .equals("name", "Claudio Dekker")
+                        .equals("platform", "Apple Podcasts")
+                        .missing("email")
+                        .missing("password")
+                        .etc()
+                })
+        });
+}
+```
+
 As you can see in the example above, you may use these assertion methods to assert against the content of the data provided to the Inertia response. In addition, you may assert that array data has a given length as well as scope your assertions.
 
-You may use the `inertiaProps` method to retrieve the props returned in the response. You can pass a key to retrieve a specific property, and nested properties are supported using "dot" notation.
+You may also retrieve the props returned in the response directly. Nested properties are supported using "dot" notation.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response = $this->get('/podcasts/41');
 
 // Returns all props...
@@ -69,9 +103,43 @@ $response->inertiaProps('podcast');
 $response->inertiaProps('podcast.id');
 ```
 
-Let's dig into the `assertInertia` method and the available assertions in detail. First, to assert that the Inertia response has a property, you may use the `has` method. You can think of this method as being similar to PHP's `isset` function.
+```rust Laravel Rust icon="rust" theme={null}
+let page = app.get("/podcasts/41").await.assert_inertia();
 
-```php theme={null}
+// Returns all props...
+let props = &page.page().props;
+
+// Returns a specific prop...
+let podcast = page.prop("podcast");
+
+// Returns a nested prop using "dot" notation...
+let podcast_id = page.prop("podcast.id");
+```
+
+Let's dig into `assertInertia``assert_inertia` and the available assertions in detail. First, to assert that the Inertia response has a property, you may use the `has` method.
+
+```php Laravel PHP icon="php" theme={null}
+$response->assertInertia(fn (Assert $page) => $page
+    // Checking a root-level property...
+    ->has('podcasts')
+
+    // Checking nested properties using "dot" notation...
+    ->has('podcast.subscribers')
+);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+response
+    .assert_inertia()
+    // Checking a root-level property...
+    .has("podcasts")
+    // Checking nested properties using "dot" notation...
+    .has("podcast.subscribers");
+```
+
+To assert that an Inertia property has a specified number of items, provide the expected size as the second argument to `has`use `has_count`.
+
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     // Checking if a root-level property has 7 items...
     ->has('podcasts', 7)
@@ -81,21 +149,18 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
-To assert that an Inertia property has a specified number of items, you may provide the expected size as the second argument to the `has` method.
-
-```php theme={null}
-$response->assertInertia(fn (Assert $page) => $page
+```rust Laravel Rust icon="rust" theme={null}
+response
+    .assert_inertia()
     // Checking if a root-level property has 7 items...
-    ->has('podcasts', 7)
-
+    .has_count("podcasts", 7)
     // Checking nested properties using "dot" notation...
-    ->has('podcast.subscribers', 7)
-);
+    .has_count("podcast.subscribers", 7);
 ```
 
-The `has` method may also be used to scope properties in order to lessen repetition when asserting against nested properties.
+You may also scope properties (`has` with a closureusing `scope`) in order to lessen repetition when asserting against nested properties.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     // Creating a single-level property scope...
     ->has('message', fn (Assert $page) => $page
@@ -115,9 +180,23 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+response.assert_inertia().scope("message", |page| {
+    // We can now continue chaining methods...
+    page.has("subject")
+        .has_count("comments", 5)
+        // And can even create a deeper scope using "dot" notation...
+        .scope("comments.0", |page| {
+            page.has("body")
+                .has_count("files", 1)
+                .scope("files.0", |page| page.has("url"))
+        })
+});
+```
+
 When scoping into Inertia properties that are arrays or collections, you may also assert that a specified number of items are present in addition to scoping into the first item.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     // Assert that there are 5 comments and automatically scope into the first comment...
     ->has('comments', 5, fn (Assert $page) => $page
@@ -127,9 +206,21 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
-To assert that an Inertia property has an expected value, you may use the `where` assertion.
+```rust Laravel Rust icon="rust" theme={null}
+response
+    .assert_inertia()
+    // Assert that there are 5 comments and scope into the first comment...
+    .has_count("comments", 5)
+    .first("comments", |page| {
+        page.has("body")
+            // ...
+            .etc()
+    });
+```
 
-```php theme={null}
+To assert that an Inertia property has an expected value, use `where``equals`.
+
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('message', fn (Assert $page) => $page
         // Assert that the subject prop matches the given message...
@@ -141,9 +232,18 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
-Inertia's testing methods will automatically fail when you haven't interacted with at least one of the props in a scope. While this is generally useful, you might run into situations where you're working with unreliable data (such as from an external feed), or with data that you really don't want interact with in order to keep your test simple. For these situations, the `etc` method exists.
+```rust Laravel Rust icon="rust" theme={null}
+response.assert_inertia().scope("message", |page| {
+    // Assert that the subject prop matches the given message...
+    page.equals("subject", "This is an example message")
+        // Or, assert against deeply nested values...
+        .equals("comments.0.files.0.name", "example-attachment.pdf")
+});
+```
 
-```php theme={null}
+Inertia's testing methods will automatically fail when you haven't interacted with all of the props in a scope. While this is generally useful, you might run into situations where you're working with unreliable data (such as from an external feed), or with data that you really don't want to interact with in order to keep your test simple. For these situations, the `etc` method exists.
+
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('message', fn (Assert $page) => $page
         ->has('subject')
@@ -153,9 +253,15 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+response.assert_inertia().scope("message", |page| {
+    page.has("subject").has("comments").etc()
+});
+```
+
 The `missing` method is the exact opposite of the `has` method, ensuring that the property does not exist. This method makes a great companion to the `etc` method.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('message', fn (Assert $page) => $page
         ->has('subject')
@@ -165,11 +271,17 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+response.assert_inertia().scope("message", |page| {
+    page.has("subject").missing("published_at").etc()
+});
+```
+
 ### Testing Partial Reloads
 
-You may use the `reloadOnly` and `reloadExcept` methods to test how your application responds to [partial reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md). These methods perform a follow-up request and allow you to make assertions against the response.
+You may use `reloadOnly` and `reloadExcept``reload_only` and `reload_except` to test how your application responds to [partial reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md). These methods perform a follow-up request and allow you to make assertions against the response.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('orders')
     ->missing('statuses')
@@ -180,13 +292,24 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+let page = response.assert_inertia();
+
+page.has("orders").missing("statuses");
+
+page.reload_only(&["statuses"])
+    .await
+    .missing("orders")
+    .has_count("statuses", 5);
+```
+
 Instead of passing a single prop as a string, you may also pass an array of props to `reloadOnly` or `reloadExcept`.
 
 ### Testing Deferred Props
 
-You may use the `loadDeferredProps` method to test how your application responds to [deferred props](https://inertiajs.com/docs/v3/data-props/deferred-props.md). This method performs a follow-up request to load the deferred props and allows you to make assertions against the response.
+You may use `loadDeferredProps``load_deferred_props` to test how your application responds to [deferred props](https://inertiajs.com/docs/v3/data-props/deferred-props.md). These methods perform a follow-up request to load the deferred props and allow you to make assertions against the response.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('users')
     ->has('roles')
@@ -198,9 +321,22 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
-You may also load specific deferred prop groups by passing the group name as the first argument to the `loadDeferredProps` method.
+```rust Laravel Rust icon="rust" theme={null}
+let page = response.assert_inertia();
 
-```php theme={null}
+page.has("users")
+    .has("roles")
+    .missing("permissions"); // Deferred prop not in initial response
+
+page.load_deferred_props()
+    .await
+    .has("permissions")
+    .equals("permissions.0.name", "edit users");
+```
+
+You may also load specific deferred prop groups by passing the group name to `loadDeferredProps`calling `load_deferred_groups`.
+
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->has('users')
     ->missing('teams')
@@ -213,9 +349,21 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
-Instead of passing a single group as a string, you may also pass an array of groups to `loadDeferredProps`.
+```rust Laravel Rust icon="rust" theme={null}
+let page = response.assert_inertia();
 
-```php theme={null}
+page.has("users").missing("teams").missing("projects");
+
+page.load_deferred_groups(&["attributes"])
+    .await
+    .has_count("teams", 5)
+    .has("projects")
+    .missing("permissions"); // Different group
+```
+
+You may also load multiple deferred prop groups at once.
+
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     ->loadDeferredProps(['default', 'attributes'], fn (Assert $reload) => $reload
         ->has('permissions')
@@ -225,11 +373,21 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+response
+    .assert_inertia()
+    .load_deferred_groups(&["default", "attributes"])
+    .await
+    .has("permissions")
+    .has("teams")
+    .has("projects");
+```
+
 ### Testing Flash Data
 
-You may use the `hasFlash` and `missingFlash` methods to test [flash data](https://inertiajs.com/docs/v3/data-props/flash-data.md) in your Inertia responses.
+You may assert against [flash data](https://inertiajs.com/docs/v3/data-props/flash-data.md) in your Inertia responses using `hasFlash` and `missingFlash``has_flash`, `flash`, and `missing_flash`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
     // Assert flash data exists...
     ->hasFlash('message')
@@ -245,11 +403,24 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+response
+    .assert_inertia()
+    // Assert flash data exists...
+    .has_flash("message")
+    // Assert flash data has a specific value...
+    .flash("message", "Item saved!")
+    // Nested values are supported using "dot" notation...
+    .flash("notification.type", "success")
+    // Assert flash data does not exist...
+    .missing_flash("error");
+```
+
 #### Redirect Responses
 
-The `hasFlash` and `missingFlash` methods above only work on rendered Inertia page responses. For redirect responses, you may use the `assertInertiaFlash` and `assertInertiaFlashMissing` methods directly on the test response to assert against the session's flash data.
+The page assertions above only work on rendered Inertia page responses. For redirect responses, you may use `assertInertiaFlash` and `assertInertiaFlashMissing` directly on the test response to assert against the session's flash datafollow the redirect with `follow_redirects()` and assert on the resulting Inertia page.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 $response = $this->post('/users');
 
 $response->assertRedirect('/dashboard')
@@ -259,17 +430,42 @@ $response->assertRedirect('/dashboard')
     ->assertInertiaFlashMissing('error');
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+app.post("/users")
+    .follow_redirects()
+    .await
+    .assert_inertia()
+    .has_flash("message")
+    .flash("message", "User created!")
+    .flash("notification.type", "success")
+    .missing_flash("error");
+```
+
 ## Disabling SSR During Tests
 
-Your application may have [SSR enabled](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) for development and production, but you might not need it during testing. You may set `INERTIA_SSR_ENABLED` to `false` in your `phpunit.xml` to prevent the Laravel adapter from dispatching SSR requests.
+Your application may have [SSR enabled](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) for development and production, but you might not need it during testing. Set `INERTIA_SSR_ENABLED` to `false` in your `phpunit.xml`.New applications already set `("INERTIA_SSR", "false")` in `src/testing.rs`.
 
-```xml theme={null}
+```xml Laravel PHP icon="php" phpunit.xml theme={null}
 <env name="INERTIA_SSR_ENABLED" value="false" />
 ```
 
-Alternatively, you may use the `Inertia::disableSsr()` method in your test base class.
+```rust Laravel Rust icon="rust" src/testing.rs theme={null}
+use laravel::foundation::ApplicationBuilder;
 
-```php theme={null}
+pub fn configure() -> ApplicationBuilder {
+    crate::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_envs([
+            ("INERTIA_SSR", "false"),
+            // ...
+        ])
+        .refresh_database()
+}
+```
+
+You may alternatively use the `Inertia::disableSsr()` method in your test base class.
+
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 abstract class TestCase extends BaseTestCase
@@ -285,7 +481,7 @@ abstract class TestCase extends BaseTestCase
 
 A boolean or closure may be passed to disable SSR conditionally. This is typically called from a service provider.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 // Evaluated immediately...
 Inertia::disableSsr(app()->runningUnitTests());
 

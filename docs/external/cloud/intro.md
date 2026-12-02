@@ -2,15 +2,17 @@ Source: https://laravel.com/cloud/docs/intro.md
 
 # Welcome to Laravel Cloud
 
-The official infrastructure and deployment platform for Laravel, with support for Symfony, Next.js, Nuxt, Go, Python, Rails, Rust, and more.
+Deploy and scale Laravel PHP, Symfony, Next.js, Nuxt, Django, Rails, Go, Rust, and more on fully managed infrastructure.
 
 Laravel Cloud is a fully managed infrastructure platform for deploying and scaling ambitious web applications, with built-in solutions for web and worker compute, relational databases, caches, managed queues, file and object storage, and more.
 
-Laravel Cloud is built for the Laravel framework and a curated selection of additional popular frameworks. We take extra care to support each framework's particular conventions, from how it is built and started to how its environment is configured. When you create an application, Laravel Cloud detects its framework and configures the matching runtime for you:
+Laravel Cloud is built for a curated set of popular frameworks across PHP, JavaScript, Go, Python, Ruby, and Rust. We take extra care to support each framework's particular conventions, from how it is built and started to how its environment is configured. When you create an application, Laravel Cloud detects its framework and configures the matching runtime for you:
 
 | Framework | Runtime |
 | - | - |
-| laravelLaravel | PHP |
+| laravelLaravel Rust | Rust |
+| laravelLaravel Go | Go |
+| laravelLaravel PHP | PHP |
 | symfonySymfony | PHP |
 | phpPHP (Other PHP backend applications) | PHP |
 | nextjsNext.js | Node.js, Bun, or Deno |
@@ -43,13 +45,13 @@ Laravel Cloud is the only fully managed platform-as-a-service (PaaS) obsessively
 
 * **Fully managed databases and caches.** You can provision and manage [Laravel MySQL](https://laravel.com/cloud/docs/resources/databases/laravel-mysql) and [Laravel Serverless Postgres](https://laravel.com/cloud/docs/resources/databases/postgres) databases directly from the Laravel Cloud dashboard. You can also provision [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey) caches in seconds.
 
-* **Managed queues.** Laravel and Symfony applications can use [fully managed queues](https://laravel.com/cloud/docs/queues#managed-queues) with dedicated workers. The workers scale automatically with the jobs waiting to be processed, down to zero when idle, and a built-in dashboard lets you retry failed jobs.
+* **Managed queues.** Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails applications can use [fully managed queues](https://laravel.com/cloud/docs/queues#managed-queues) with dedicated workers. The workers scale automatically with the jobs waiting to be processed, down to zero when idle, and a built-in dashboard lets you retry failed jobs.
 
 * **Workers.** All supported frameworks and runtimes can use [dedicated worker clusters](https://laravel.com/cloud/docs/workers#worker-clusters) to run custom worker tasks, including queue workers and other long-running background processes.
 
 * **Zero downtime deployments and scaling.** Laravel Cloud automatically rolls out [changes to your application](https://laravel.com/cloud/docs/deployments) without downtime. You can also [scale your application's infrastructure](https://laravel.com/cloud/docs/compute#autoscaling) at any time without interrupting your users.
 
-* **Scale to zero.** Laravel Cloud can [put your environment to sleep](https://laravel.com/cloud/docs/compute#scale-to-zero) when it is idle so you are not charged for compute, then wake it in under 500 milliseconds when a request arrives. Managed queues run on dedicated workers and continue to process jobs while your environment sleeps. For Laravel applications, scheduled tasks also continue to run while the environment sleeps.
+* **Scale to zero.** Laravel Cloud can [put your environment to sleep](https://laravel.com/cloud/docs/compute#scale-to-zero) when it is idle so you are not charged for compute, then wake it in under 500 milliseconds when a request arrives. Managed queues run on dedicated workers and continue to process jobs while your environment sleeps, and Cloud wakes a sleeping environment to run its [scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks), except for Symfony's Scheduler.
 
 * **Preview environments.** Automatically provision a [fully isolated environment for every pull request](https://laravel.com/cloud/docs/preview-environments), then tear it down when the pull request is merged or closed, so your team can review changes in a production-like environment before they ship.
 
@@ -65,4 +67,4 @@ We can't wait to see what you ship on Laravel Cloud. When you're ready to dive i
 
 ## Prerequisites
 
-Laravel applications require Laravel 9.x or greater, and Symfony applications require Symfony 7.4 LTS or 8.x. Your application must also use a supported runtime version. See [Runtimes](https://laravel.com/cloud/docs/runtimes) for the supported PHP, Node.js, Bun, Deno, Go, Python, and Ruby versions.
+Laravel PHP applications require Laravel 9.x or greater, and Symfony applications require Symfony 7.4 LTS or 8.x. Your application must also use a supported runtime version. See [Runtimes](https://laravel.com/cloud/docs/runtimes) for the supported PHP, Node.js, Bun, Deno, Go, Python, Ruby, and Rust versions.

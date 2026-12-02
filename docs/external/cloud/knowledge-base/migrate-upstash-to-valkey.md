@@ -75,7 +75,7 @@ Before swapping the cache, copy the current values of `REDIS_HOST`, `REDIS_PORT`
 
 Add a Redis connection for the old store in `config/database.php`:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 // config/database.php, inside the 'redis' array...
 
 'upstash' => [
@@ -89,7 +89,7 @@ Add a Redis connection for the old store in `config/database.php`:
 
 Then add a queue connection that uses it in `config/queue.php`:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 // config/queue.php, inside the 'connections' array...
 
 'upstash' => [
@@ -136,7 +136,7 @@ Laravel saves the session at the end of every request. After cutover, the first 
 
 Reusing the `upstash` Redis connection from the [drain](#drain-your-queues) setup, define a cache store for it in `config/cache.php`:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 // config/cache.php, inside the 'stores' array...
 
 'upstash-sessions' => [
@@ -147,7 +147,7 @@ Reusing the `upstash` Redis connection from the [drain](#drain-your-queues) setu
 
 Create the handler:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <?php
 
 namespace App\Sessions;
@@ -198,7 +198,7 @@ class DrainingSessionHandler implements SessionHandlerInterface
 
 Register it as a session driver in the `boot` method of `app/Providers/AppServiceProvider.php`:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use App\Sessions\DrainingSessionHandler;
 use Illuminate\Session\CacheBasedSessionHandler;
 use Illuminate\Support\Facades\Cache;
@@ -232,7 +232,7 @@ Create the Valkey cache but do not attach it. Navigate to **Organization > Resou
 
 Set the maintenance mode variables so all instances share the "down" state and it survives the cache swap:
 
-```ini theme={null}
+```ini theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 APP_MAINTENANCE_DRIVER=cache
 APP_MAINTENANCE_STORE=database
 ```
@@ -241,7 +241,7 @@ The store must be `database`, not `redis`. If you keep maintenance state in the 
 
 Add both Redis connections to `config/database.php`:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 // config/database.php, inside the 'redis' array...
 
 'upstash' => [
@@ -292,7 +292,7 @@ Run `php artisan up`, re-enable the scheduler and workers, and resume any paused
 
 This command copies every key from one Redis connection to another with each type's native read and write commands, and it keeps each key's TTL. The command targets phpredis, Laravel's default Redis client. If your application sets `REDIS_CLIENT=predis`, a few calls, such as the `zAdd` argument order, need adapting.
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 <?php
 
 namespace App\Console\Commands;
@@ -397,7 +397,7 @@ class MigrateCache extends Command
 
 An AI coding agent can help with this migration when it has this guide, your application's repository, and an authenticated [Laravel Cloud CLI](https://laravel.com/cloud/docs/api/cli). Ask the agent to assess the application first, then approve each user-facing or irreversible step yourself.
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 Read https://laravel.com/cloud/docs/knowledge-base/migrate-upstash-to-valkey and assess this
 application's migration from Redis by Upstash to Laravel Valkey. Make no changes yet.
 

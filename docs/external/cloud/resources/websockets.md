@@ -30,18 +30,26 @@ After you attach the WebSocket application to the environment, redeploy your app
 
 ### Connecting your application
 
-> [tab] Laravel
+> [tab] Laravel Rust
+>
+> Laravel Cloud automatically sets `BROADCAST_CONNECTION=reverb` and the `REVERB_*` variables your application needs to broadcast events. No manual configuration is required. See the [Laravel Rust deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-rust#other-resources) to learn more.
+
+> [tab] Laravel Go
+>
+> Laravel Cloud automatically sets `BROADCAST_CONNECTION=reverb` and the `REVERB_*` variables your application needs to broadcast events. No manual configuration is required. See the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go#other-resources) to learn more.
+
+> [tab] Laravel PHP
 >
 > Make sure your application has Laravel Reverb and Laravel Echo installed:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer require laravel/reverb
 > npm install --save-dev laravel-echo pusher-js
 > ```
 >
 > Laravel Cloud automatically injects the Reverb environment variables needed by your application, including the frontend variables required by the [Laravel Echo](https://laravel.com/docs/12.x/broadcasting#client-side-installation) JavaScript client. No manual configuration is required.
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > REVERB_APP_ID=10001
 > REVERB_APP_KEY=********
 > REVERB_APP_SECRET=********
@@ -62,14 +70,14 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Laravel Cloud's WebSocket clusters use the Pusher protocol, which is compatible with any Pusher-protocol client library. Make sure your application has the required packages installed:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer require pusher/pusher-php-server
 > npm install pusher-js
 > ```
 >
 > Laravel Cloud automatically injects the Reverb environment variables when you attach a WebSocket application to your environment:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > REVERB_APP_ID=10001
 > REVERB_APP_KEY=********
 > REVERB_APP_SECRET=********
@@ -81,7 +89,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Register the Pusher client as a service in `config/services.yaml`, wiring the injected environment variables to the SDK:
 >
-> ```yaml theme={null}
+> ```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > # config/services.yaml
 > services:
 >     Pusher\Pusher:
@@ -107,13 +115,13 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Make sure your application has Pusher's [Node.js HTTP SDK](https://github.com/pusher/pusher-http-node) installed:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > npm install pusher
 > ```
 >
 > Laravel Cloud automatically injects the following variables when you attach a WebSocket application to your environment:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > PUSHER_APP_ID=10001
 > PUSHER_APP_KEY=********
 > PUSHER_APP_SECRET=********
@@ -124,7 +132,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Then, create a Pusher client using the injected variables:
 >
-> ```javascript theme={null}
+> ```javascript theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > const Pusher = require('pusher');
 >
 > const pusher = new Pusher({
@@ -143,13 +151,13 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Make sure your application has Pusher's [Python HTTP SDK](https://github.com/pusher/pusher-http-python) installed:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > pip install pusher
 > ```
 >
 > Laravel Cloud automatically injects the following variables when you attach a WebSocket application to your environment:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > PUSHER_APP_ID=10001
 > PUSHER_APP_KEY=********
 > PUSHER_APP_SECRET=********
@@ -160,7 +168,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Then, create a Pusher client using the injected variables:
 >
-> ```python theme={null}
+> ```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > import os
 >
 > import pusher
@@ -181,13 +189,13 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Make sure your application has Pusher's [Go HTTP SDK](https://github.com/pusher/pusher-http-go) installed:
 >
-> ```sh theme={null}
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > go get github.com/pusher/pusher-http-go/v5
 > ```
 >
 > Laravel Cloud automatically injects the following variables when you attach a WebSocket application to your environment:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > PUSHER_APP_ID=10001
 > PUSHER_APP_KEY=********
 > PUSHER_APP_SECRET=********
@@ -198,7 +206,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Then, create a Pusher client using the injected variables. The Go SDK expects the port to be included in its `Host` field:
 >
-> ```go theme={null}
+> ```go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > client := pusher.Client{
 > 	AppID:  os.Getenv("PUSHER_APP_ID"),
 > 	Key:    os.Getenv("PUSHER_APP_KEY"),
@@ -216,13 +224,13 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Other Ruby applications can use Pusher's [Ruby HTTP SDK](https://github.com/pusher/pusher-http-ruby). Make sure your application's `Gemfile` includes it, then run `bundle install`:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > gem "pusher"
 > ```
 >
 > Laravel Cloud automatically injects the following variables when you attach a WebSocket application to your environment:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > PUSHER_APP_ID=10001
 > PUSHER_APP_KEY=********
 > PUSHER_APP_SECRET=********
@@ -233,7 +241,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Then, create a Pusher client using the injected variables:
 >
-> ```ruby theme={null}
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > require "pusher"
 >
 > client = Pusher::Client.new(
@@ -252,7 +260,7 @@ After you attach the WebSocket application to the environment, redeploy your app
 >
 > Laravel Cloud automatically injects the following variables into Java applications, as well as PHP applications that don't use Laravel or Symfony:
 >
-> ```dotenv theme={null}
+> ```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > PUSHER_APP_ID=10001
 > PUSHER_APP_KEY=********
 > PUSHER_APP_SECRET=********

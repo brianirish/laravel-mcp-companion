@@ -6,7 +6,7 @@ Source: https://herd.laravel.com/docs/macos/getting-started/updates.md
 
 Herd regularly checks for new updates in the background and notifies you when a new version is available. You can disable the updater in the settings if you prefer to do that manually but we recommend to always keep Herd up to date.
 
-To manually check for updates, click the "Check for Updates" button in the Herd menu in the macOS menu bar. This checks for Herd, PHP and Node.js updates at the same time.
+To manually check for updates, click the "Check for Updates" button in the Herd menu in the macOS menu bar. This checks for Herd, PHP and Node.js updates at the same time. You can update [Rust](https://herd.laravel.com/docs/macos/technology/rust.md#updating-rust) in its settings.
 
 The coding tools of [Herd Studio](https://herd.laravel.com/docs/macos/herd-studio/overview.md) update independently from Herd in the background. Learn more in [Herd Studio updates](https://herd.laravel.com/docs/macos/herd-studio/overview.md#updates).
 
@@ -17,7 +17,7 @@ When a new PHP version is available, Herd notifies you about the update in the m
 
 Minor PHP patch versions in Herd can lag a few days behind their official release because they get tested extensively after they've been compiled specifically for Herd.
 
-You can choose the PHP versions which you want to install or update in the "PHP" tab of the preferences.
+You can choose the PHP versions which you want to install or update in the settings under "Runtimes" → "PHP".
 
 The supported PHP versions are:
 
@@ -37,7 +37,7 @@ If you want to learn more about PHP versions and their management in Herd, go to
 You can create new Laravel applications via the `laravel` command line utility or the [Applications window](https://herd.laravel.com/docs/macos/sites/managing-sites.md).
 
 While Herd always ships with the latest version of the Laravel CLI, you may want to update in between Herd updates if there's a nightly change.
-You can install this update via the PHP Settings tab.
+You can install this update on the "Runtimes" page of the settings.
 
 
 ## Composer and Expose

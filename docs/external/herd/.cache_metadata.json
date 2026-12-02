@@ -7,6 +7,7 @@
     "macos/getting-started/updates",
     "macos/guides/coding-agents",
     "macos/guides/laravel",
+    "macos/guides/laravel-rust",
     "macos/guides/wordpress",
     "macos/sites/managing-sites",
     "macos/sites/workspaces",
@@ -18,6 +19,7 @@
     "macos/technology/php-settings",
     "macos/technology/php-extensions",
     "macos/technology/node-versions",
+    "macos/technology/rust",
     "macos/herd-studio/overview",
     "macos/herd-studio/ai-providers",
     "macos/herd-studio/build-with-ai",
@@ -116,9 +118,9 @@
     "windows/troubleshooting/support",
     "windows/changelog/index"
   ],
-  "total_sections": 114,
+  "total_sections": 116,
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://herd.laravel.com/docs/llms.txt",
-  "cached_at": 1796140985.1398778
+  "cached_at": 1796247190.6298325
 }

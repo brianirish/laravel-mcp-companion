@@ -14,11 +14,11 @@ Finally, since Inertia apps never generate `422` responses, Inertia needs anothe
 
 ## Sharing Errors
 
-In order for your server-side validation errors to be available client-side, your server-side framework must share them via the `errors` prop. Inertia's first-party adapters, such as the Laravel adapter, do this automatically. For other frameworks, you may need to do this manually. Please refer to your specific server-side adapter documentation for more information.
+In order for your server-side validation errors to be available client-side, your server-side framework must share them via the `errors` prop. Inertia's first-party Laravel adapter does this automatically whenever validation fails, such as via `$request->validate()` whenever validation fails via `Valid<T>`, `request.validate::<T>()`, `invalid!`, or `inertia.with_errors(...)`. For other frameworks, you may need to do this manually. Please refer to your specific server-side adapter documentation for more information.
 
 ## Displaying Errors
 
-Since validation errors are made available client-side as page component props, you can conditionally display them based on their existence. Remember, when using our first-party server adapters (such as the Laravel adapter), the `errors` prop will automatically be available to your page.
+Since validation errors are made available client-side as page component props, you can conditionally display them based on their existence. Remember, when using our first-party Laravel adapter, the `errors` prop will automatically be available to your page.
 
 ```vue Vue icon="vuejs" theme={null}
 <script setup>
@@ -138,14 +138,26 @@ When using the Vue adapters, you may also access the errors via the `$page.props
 
 ### Multiple Errors Per Field
 
-By default, Inertia's Laravel adapter returns only the first validation error for each field. You may opt-in to receiving all errors by setting the `$withAllErrors` property to `true` in your middleware.
+By default, Inertia's Laravel adapters return only the first validation error for each field. You may opt-in to receiving all errors in your `HandleInertiaRequests` middleware.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     protected $withAllErrors = true;
 
     // ...
+}
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+
+pub struct HandleInertiaRequests;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        config.all_errors(true)
+    }
 }
 ```
 
@@ -222,3 +234,5 @@ router.post("/users", data, {
 ```
 
 Specifying an error bag will cause the validation errors to come back from the server within `page.props.errors.createCompany` and `page.props.errors.createUser`.
+
+You may also scope errors to a named bag on the server using `#[validate(form = "createCompany")]` on your input struct or `inertia.with_errors_in("createCompany", errors)`.

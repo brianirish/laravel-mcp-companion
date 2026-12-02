@@ -2,7 +2,7 @@ Source: https://laravel.com/cloud/docs/deployments.md
 
 # Deployments
 
-Learn how deployments work in Laravel Cloud, including builds, push to deploy, deploy hooks, and zero-downtime releases.
+Learn how deployments work in Laravel Cloud, including builds, push to deploy, deploy hooks, deployment webhooks, and zero-downtime releases.
 
 ## Introduction
 
@@ -10,7 +10,7 @@ You deploy in Laravel Cloud whenever you have new code to release, new resources
 
 When a new deployment starts, Laravel Cloud takes your code and environment settings and builds an image for your application's runtime and version. Then it runs your build and deploy commands.
 
-Once your build succeeds, Laravel Cloud brings the new deployment online with zero downtime. It gracefully terminates the existing deployment and lets any running processes complete.
+Once your build succeeds, Laravel Cloud brings the new deployment online with zero downtime. It gracefully terminates the existing deployment and lets any running processes complete. After the new deployment goes live, Cloud runs your [post-deploy commands](https://laravel.com/cloud/docs/environments#post-deploy-commands) and notifies your [deployment webhooks](#deployment-webhooks).
 
 
 ## Deploy options
@@ -25,7 +25,7 @@ To trigger a deployment through an HTTP endpoint, enable the **Deploy hook** opt
 
 You can also deploy a specific commit by passing a `commit_hash` query parameter to the deploy hook URL. The commit must belong to the branch configured for the environment.
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 curl -X POST "https://your-deploy-hook-url?commit_hash=abc123def456"
 ```
 
@@ -42,7 +42,7 @@ Deploy hooks let you trigger Laravel Cloud deployments from your CI pipeline. He
 
 2. Create a `.github/workflows/deploy.yml` file in your repository:
 
-```yaml theme={null}
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 name: Deploy to Laravel Cloud
 
 on:
@@ -66,10 +66,21 @@ You don't need to install dependencies or run build commands in CI. Laravel Clou
 * Run your configured build commands
 * Run your configured deploy commands
 * Deploy your application with zero downtime
+* Run your configured post-deploy commands
 
 ### Manual
 
 You can trigger a deployment from the Laravel Cloud dashboard anytime by clicking the **Deploy** button on the environment overview page or the **Deployments** page. When you update environment settings, Cloud stages your changes until you deploy them. Review the pending changes and deploy them together from the staged changes banner, or click **Deploy** at any time.
+
+## Deployment webhooks
+
+Deployment webhooks let Laravel Cloud tell your own systems, such as a status page or a CI pipeline, when a deployment goes live, succeeds, or fails. Cloud sends a signed `POST` request to each of your endpoints as these events happen, so you don't need to poll the Cloud API for deployment status.
+
+To add a webhook, open your environment's **Settings > Deployments** page and click **New webhook** under **Deploy webhooks** in the **Post deployment** section. Enter an HTTPS endpoint URL, choose the events to send, and copy the signing secret that Cloud shows after you create the webhook. Each environment may have up to five webhooks. Open the webhook and click **Test endpoint** to send a `ping` event and check that your endpoint is reachable.
+
+Each webhook keeps its 50 most recent deliveries. Open the webhook and select the **Deliveries** tab to see each request and your endpoint's response, or to resend a delivery.
+
+To learn which events Cloud sends, what each request contains, how to verify signatures, and how Cloud retries failed deliveries, see the [webhooks guide](https://laravel.com/cloud/docs/api/webhooks).
 
 ## Troubleshooting
 
@@ -95,7 +106,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > If you receive an error during a deployment that *"The \[laravel/framework] package was found in the \[composer.lock] file, but the version is not supported. Upgrade Laravel to the latest minor version"* update by running the following command:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer update laravel/framework
 > ```
 
@@ -103,7 +114,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Laravel Cloud requires Symfony 7.4 LTS or 8.x. Make sure your `composer.json` specifies a compatible version and that your `composer.lock` is up to date:
 >
-> ```shell theme={null}
+> ```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > composer update symfony/framework-bundle
 > ```
 
@@ -111,7 +122,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Next.js applications can run on any [supported Node.js, Bun, or Deno version](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno). If you're using Node.js, make sure your `package.json` specifies a compatible engine:
 >
-> ```json theme={null}
+> ```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > {
 >   "engines": {
 >     "node": ">=22"
@@ -125,7 +136,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Nuxt applications can run on any [supported Node.js, Bun, or Deno version](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno). If you're using Node.js, make sure your `package.json` specifies a compatible engine:
 >
-> ```json theme={null}
+> ```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > {
 >   "engines": {
 >     "node": ">=22"
@@ -137,9 +148,9 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 
 > [tab] JavaScript
 >
-> JavaScript applications, including Express and Hono, can run on any [supported Node.js, Bun, or Deno version](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno). If you're using Node.js, make sure your `package.json` specifies a compatible engine:
+> JavaScript applications, including Express, Hono, NestJS, and TanStack Start, can run on any [supported Node.js, Bun, or Deno version](https://laravel.com/cloud/docs/runtimes#node-js-bun-and-deno). If you're using Node.js, make sure your `package.json` specifies a compatible engine:
 >
-> ```json theme={null}
+> ```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > {
 >   "engines": {
 >     "node": ">=22"
@@ -153,7 +164,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Laravel Cloud reads the `go` directive in your `go.mod` file and uses the lowest supported version that satisfies it. If no supported version satisfies the directive, the deployment fails before building. Update the `go` directive to a version listed in [Runtimes](https://laravel.com/cloud/docs/runtimes#go):
 >
-> ```text theme={null}
+> ```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > go 1.25
 > ```
 
@@ -161,12 +172,20 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Laravel Cloud reads your Python version from a `.python-version` file or, when that file does not declare a version, the `requires-python` constraint in `pyproject.toml`. If the pinned version is unsupported, or no supported version satisfies the constraint, the deployment fails before building. Update your declaration to a version listed in [Runtimes](https://laravel.com/cloud/docs/runtimes#python):
 >
-> ```toml theme={null}
+> ```toml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > [project]
 > requires-python = ">=3.12"
 > ```
 >
 > A version declared in your repository takes precedence over the version selected in your environment settings.
+
+> [tab] Ruby
+>
+> Laravel Cloud reads your Ruby version from your repository at each deployment's commit, and an unsupported declaration stops the deployment before building. Make sure your declaration selects a supported release line. See [Ruby](https://laravel.com/cloud/docs/runtimes#ruby) for the supported versions and the order in which Laravel Cloud reads declarations.
+
+> [tab] Rust
+>
+> Your repository controls the Rust version through its `rust-toolchain.toml` file. Make sure the file pins a toolchain that rustup can install. See [Rust](https://laravel.com/cloud/docs/runtimes#rust) to learn more.
 
 ### Deployment succeeds but serves no traffic
 
@@ -200,6 +219,10 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 >
 > Make sure your start command reads the `PORT` environment variable rather than hardcoding a port number.
 
+> [tab] Ruby
+>
+> Laravel Cloud's proxy, which runs alongside your application in each instance, routes traffic to your application on the port set by the `PORT` environment variable (`3000` by default). Your server must also accept IPv6 connections. If you've changed the start command, make sure it still binds to `::` and reads `PORT`. See the [Ruby deploy guide](https://laravel.com/cloud/docs/deploy-guides/ruby) to learn more.
+
 > [tab] Rust
 >
 > Laravel Cloud's proxy, which runs alongside your application in each instance, routes traffic to your application on the port set by the `PORT` environment variable (`3000` by default). If your application binds to a hardcoded port, or to `0.0.0.0` or `127.0.0.1` instead of `::`, the proxy can't reach it.
@@ -212,7 +235,7 @@ Go applications require an explicit build command because Laravel Cloud has no d
 
 Laravel Cloud pre-fills a default for each command when it first detects your application, so you usually see this error only if you've cleared the field. If a required command is blank, the deployment fails immediately with *"The environment has no build command configured"* or *"The environment has no start command configured."* For a Go application, restore a build command such as:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .
 ```
 
@@ -220,7 +243,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app .
 
 Laravel Cloud discovers your Django project's WSGI module from your repository and pre-fills the start command with it. When the module can't be discovered, the start command falls back to a `<project>` placeholder:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 gunicorn <project>.wsgi --bind [::]:$PORT
 ```
 

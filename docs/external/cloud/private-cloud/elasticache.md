@@ -63,7 +63,7 @@ To control your scheduled maintenance window, click **Edit settings > Maintenanc
 
 ### From your application
 
-When you attach a cache to an environment, Laravel Cloud automatically injects connection environment variables, including `REDIS_HOST` and `REDIS_PASSWORD`. Laravel applications can also use `CACHE_STORE` with the `Cache` facade. You may view these variables under **Environment > Settings > General > Injected variables**.
+When you attach a cache to an environment, Laravel Cloud automatically injects connection environment variables. Laravel PHP applications receive `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, and related variables, and can use `CACHE_STORE` with the `Cache` facade. Every other application receives a single `REDIS_URL` connection string, using the `rediss://` scheme, that works with any Redis client. You may view these variables under **Environment > Settings > General > Injected variables**.
 
 ### From your local machine
 

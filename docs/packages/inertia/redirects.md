@@ -4,9 +4,9 @@ Source: https://inertiajs.com/docs/v3/the-basics/redirects.md
 
 When making a non-GET Inertia request manually or via a `<Link>` element, you should ensure that you always respond with a proper Inertia redirect response.
 
-For example, if your controller is creating a new user, your "store" endpoint should return a redirect back to a standard `GET` endpoint, such as your user "index" page. Inertia will automatically follow this redirect and update the page accordingly.
+For example, if your controller or handler is creating a new user, your "store" endpoint should return a redirect back to a standard `GET` endpoint, such as your user "index" page. Inertia will automatically follow this redirect and update the page accordingly.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class UsersController extends Controller
 {
     public function index()
@@ -27,6 +27,35 @@ class UsersController extends Controller
 
         return to_route('users.index');
     }
+}
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use laravel::model::create;
+use laravel::prelude::*;
+
+use crate::models::User;
+
+#[laravel::input(fills = User)]
+#[validate(anyone)]
+pub struct NewUser {
+    #[validate(required, max_length(50))]
+    pub name: String,
+    #[validate(required, max_length(50), email)]
+    pub email: String,
+}
+
+pub async fn index() -> laravel::Result<Page> {
+    let users = User::all().await?;
+
+    Ok(inertia::render("Users/Index", props! { users }))
+}
+
+pub async fn store(Valid(input): Valid<NewUser>) -> laravel::Result<Redirect> {
+    create!(User { ..input }).await?;
+
+    Ok(redirect!(index))
 }
 ```
 
@@ -58,27 +87,46 @@ import { Link } from '@inertiajs/svelte'
 <Link href="/article/old-slug#section">View section</Link>
 ```
 
-You may preserve the fragment by chaining the `preserveFragment` method on the redirect response. The client will carry over the `#section` fragment to the redirect target, resulting in `/article/new-slug#section`.
+You may preserve the fragment on the redirect response. The client will carry over the `#section` fragment to the redirect target, resulting in `/article/new-slug#section`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return redirect('/article/new-slug')->preserveFragment();
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+use laravel::prelude::*;
+
+pub async fn show() -> laravel::Result<Redirect> {
+    inertia::preserve_fragment()?;
+
+    Ok(Redirect::to("/article/new-slug"))
+}
 ```
 
 ## External Redirects
 
-Sometimes it's necessary to redirect to an external website, or even another non-Inertia endpoint in your app while handling an Inertia request. This can be accomplished using a server-side initiated `window.location` visit via the `Inertia::location()` method.
+Sometimes it's necessary to redirect to an external website, or even another non-Inertia endpoint in your app while handling an Inertia request. This can be accomplished using a server-side initiated `window.location` visit via `Inertia::location()``inertia::location()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::location($url);
 ```
 
-The `Inertia::location()` method will generate a `409 Conflict` response and include the destination URL in the `X-Inertia-Location` header. When this response is received client-side, Inertia will automatically perform a `window.location = url` visit.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, HttpResponse};
+
+pub async fn redirect_external() -> laravel::Result<HttpResponse> {
+    inertia::location("https://example.com")
+}
+```
+
+This generates a `409 Conflict` response and includes the destination URL in the `X-Inertia-Location` header. When this response is received client-side, Inertia will automatically perform a `window.location = url` visit.
 
 ## Previous URL
 
 Laravel Adapter v3.4.0+
 
-Sometimes you may wish to know which page the user navigated from. Laravel's session middleware doesn't store the previous URL and route for Inertia visits, since they are sent as AJAX requests, so `session()->previousUrl()`, `session()->previousUri()`, and `session()->previousRoute()` return the last full page load. The `back()` helper is unaffected, as it resolves the previous location from the request's `Referer` header. You may enable the `store_previous_url` option in your `config/inertia.php` configuration file to store the previous location for Inertia visits as well.
+Sometimes you may wish to know which page the user navigated from. In Laravel PHP, Laravel's session middleware doesn't store the previous URL and route for Inertia visits, since they are sent as AJAX requests, so `session()->previousUrl()`, `session()->previousUri()`, and `session()->previousRoute()` return the last full page load. The `back()` helper is unaffected, as it resolves the previous location from the request's `Referer` header. You may enable the `store_previous_url` option in your `config/inertia.php` configuration file to store the previous location for Inertia visits as well.
 
 ```php config/inertia.php theme={null}
 return [

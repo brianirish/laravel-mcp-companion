@@ -7,6 +7,8 @@ Source: https://herd.laravel.com/docs/macos/getting-started/applications.md
 Herd uses the concept of *parked* paths and *linked* directories for serving applications. You can access every application in a parked path via `<directory-name>.test`. By default, Herd parks the `~/Herd` directory for you. Any PHP application in this directory is available via its `.test` domain automatically. If you have other locations for your projects, you can add them as parked paths in the general settings or link individual projects as a linked directory.
 
 
+Herd also serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications in your parked paths and builds them on their first visit.
+
 Aside from Laravel, Herd [supports many frameworks](https://herd.laravel.com/docs/macos/extending-herd/supported-frameworks.md) and applications out-of-the-box. If your framework is not in the list, you can create a [custom driver](https://herd.laravel.com/docs/macos/extending-herd/custom-drivers.md) to run it with Herd.
 
 ## Creating your first application
@@ -22,6 +24,8 @@ herd edit
 ```
 
 These commands go into your Herd directory, create a brand new Laravel application and open it in your browser. The `herd edit` command even opens your favorite IDE.
+
+To create a Laravel for Rust application instead, [install Rust](https://herd.laravel.com/docs/macos/technology/rust.md) and add the `--rust` flag: `laravel new my-new-application --rust`.
 
 ## Linking an existing application
 
@@ -42,7 +46,10 @@ If you prefer creating and linking applications via a graphical user interface, 
 You can describe your application in a prompt and let a coding agent [build it for you](https://herd.laravel.com/docs/macos/herd-studio/build-with-ai.md). If you leave the prompt empty, Herd creates a fresh Laravel application with the selected starter kit.
 
 
-Click "Advanced" to configure all options of the Laravel installer, like the starter kit, authentication, testing framework and the database. Herd Pro users can install MySQL, MariaDB or PostgreSQL right from this form if the database isn't installed yet.
+Once [Rust](https://herd.laravel.com/docs/macos/technology/rust.md) is installed, you can choose between PHP and Rust for the new application.
+
+
+Click "Options" to configure the Laravel installer, like the install location, the testing framework, Laravel Boost, the Git repository and the database. Herd Pro users can install MySQL, MariaDB or PostgreSQL right from this form if the database isn't installed yet.
 
 
 Click "Link Existing App" to add an existing project from any directory on your machine to Herd.

@@ -10,7 +10,7 @@ To enable automatic asset refreshing, you need to tell Inertia the current versi
 
 Typically, your application's asset version can be specified within the `version` method of the Inertia `HandleInertiaRequests` middleware.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function version(Request $request)
@@ -20,13 +20,35 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
-Alternatively, the asset version can be provided manually using the `Inertia::version()` method.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
 
-```php theme={null}
+impl inertia::Middleware for HandleInertiaRequests {
+    fn version(&self) -> Option<String> {
+        Some(env!("CARGO_PKG_VERSION").to_owned())
+    }
+}
+```
+
+Alternatively, the asset version can be provided manually using `Inertia::version()``config.version()` or `config.version_with()`.
+
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 Inertia::version($version);
 Inertia::version(fn () => $version); // Lazily...
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        config.version("1.0.0")
+        // Or lazily:
+        // config.version_with(|| compute_version())
+    }
+}
 ```
 
 ## Cache Busting
@@ -47,7 +69,7 @@ If you want to take control of asset refreshing, you can return a fixed value fr
 
 For example, if you want to notify users when a new version of your front end is available, you can still expose the actual asset version to the front end by including it as [shared data](https://inertiajs.com/docs/v3/data-props/shared-data.md).
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 class HandleInertiaRequests extends Middleware
 {
     public function version(Request $request)
@@ -60,6 +82,23 @@ class HandleInertiaRequests extends Middleware
         return array_merge(parent::share($request), [
             'version' => parent::version($request),
         ]);
+    }
+}
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::http::Request;
+use laravel::inertia::{self, Props, props};
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn version(&self) -> Option<String> {
+        Some(String::new())
+    }
+
+    async fn share(&self, _request: &Request) -> laravel::Result<Props> {
+        Ok(props! {
+            version => env!("CARGO_PKG_VERSION"),
+        })
     }
 }
 ```

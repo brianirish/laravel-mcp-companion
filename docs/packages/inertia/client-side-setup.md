@@ -6,9 +6,9 @@ Once you have your [server-side framework configured](https://inertiajs.com/docs
 
 > [card] [Laravel Starter Kits](https://laravel.com/docs/starter-kits)
 >
-> Laravel's starter kits provide out-of-the-box scaffolding for new Inertia applications.
+> Laravel's starter kitsNew Laravel Rust applications (`laravel new --rust`) provide out-of-the-box scaffolding for new Inertia applications.
 >
-> These starter kits are the absolute fastest way to start building a new Inertia project using Laravel and Vue or React. However, if you would like to manually install Inertia into your application, please consult the documentation below.
+> These are the fastest way to start building a new Inertia project using Laravel. New Laravel Rust applications come pre-configured with React, TypeScript, Tailwind, and Vite Plus. However, if you would like to manually install Inertia into your application, please consult the documentation below.
 
 ## Prerequisites
 

@@ -56,9 +56,9 @@ Laravel Cloud distributes compute clusters across multiple availability zones (A
 > If your organization has dedicated compute available from [Private Cloud](https://laravel.com/cloud/docs/private-cloud), make sure to use the dedicated IP addresses provided during your onboarding instead of the ranges listed on this page.&#xA;&#xA;\<table role="table" aria-label="Laravel Cloud IP Addresses by Region">\<thead>\<tr>\<th scope="col">Region\</th>
 &#x20;                       \<th scope="col">IPv4 Addresses\</th>
 &#x20;                       \<th scope="col">IPv6 CIDR\</th>\</tr>\</thead>
-&#x20;               \<tbody />\</table>&#xA;&#xA;### Programmatic accessThe IP addresses are also available through the API:```bash theme=\{null}
+&#x20;               \<tbody />\</table>&#xA;&#xA;### Programmatic accessThe IP addresses are also available through the API:```bash theme=\{"theme":\{"light":"min-light","dark":"material-theme-palenight"}}
 curl https://laravel.com/api/ip
-```This endpoint returns a JSON object with IP addresses organized by region:```json theme=\{null}
+```This endpoint returns a JSON object with IP addresses organized by region:```json theme=\{"theme":\{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "us-east-2": {
     "ipv4": ["3.140.62.214", "3.139.253.68", ...],

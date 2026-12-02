@@ -51,4 +51,4 @@ Hover over a P95 value to see the 95th percentile and average for two timings:
 | **Origin** | The time the edge network takes to reach and receive a response from your application, including connection time, so it is more than the time spent running your code. |
 | **TTFB** | Time to first byte: the time from when the edge network starts processing a request until it starts sending the response. This does not measure how long the browser takes to download or display the page. |
 
-For a deeper look at individual requests, including the queries, jobs, and exceptions they trigger, connect [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration).
+For Laravel PHP applications, you may take a deeper look at individual requests, including the queries, jobs, and exceptions they trigger, by connecting [Laravel Nightwatch](https://laravel.com/cloud/docs/environments#nightwatch-integration).

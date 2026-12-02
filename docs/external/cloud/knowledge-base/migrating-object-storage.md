@@ -24,7 +24,7 @@ Leave your old provider's credentials in place. You'll need them for the fallbac
 
 In `config/filesystems.php`, add a disk entry for your old provider using whatever credentials it requires:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 'disks' => [
 
     // ...
@@ -47,7 +47,7 @@ Laravel Cloud injects credentials only for the bucket attached to your environme
 
 Combine your new Laravel Cloud bucket (`primary`) and your old provider (`fallback`) into a single read-through disk:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 'disks' => [
 
     // ...
@@ -81,7 +81,7 @@ From this point on, every file read through `Storage::disk('assets')` or the def
 
 Waiting for real traffic to touch every file can leave rarely accessed files on your old provider indefinitely. To migrate everything up front instead, loop over the fallback disk's contents and read each file through the read-through disk:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 use Illuminate\Support\Facades\Storage;
 
 $legacy = Storage::disk('legacy');

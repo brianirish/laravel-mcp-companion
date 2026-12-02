@@ -24,6 +24,12 @@ The [edge network rules](https://laravel.com/cloud/docs/network#cloud-edge-netwo
 
 A custom domain lets visitors reach your application at your own address (for example, `example.com`) instead of the default `laravel.cloud` domain. Laravel Cloud automatically provisions and renews SSL certificates for each custom domain so visitors reach your site over HTTPS.
 
+There are three ways to bring a custom domain to Laravel Cloud:
+
+* **Buy a domain in Laravel Cloud.** [Registered domains](https://laravel.com/cloud/docs/domain-registration) are hosted on Laravel Cloud's DNS, so attaching one to an environment requires no DNS changes unless you have pointed the domain at other nameservers.
+* **Delegate nameservers to Laravel Cloud.** Keep your domain at its current registrar and [point its nameservers at Laravel Cloud](https://laravel.com/cloud/docs/dns-management#delegate-nameservers-to-laravel-cloud), which then manages the domain's records for you.
+* **Keep DNS at your current provider.** Add the records Laravel Cloud shows at your existing DNS provider, as described in the rest of this page.
+
 ### Add a custom domain
 
 In the dashboard, open your environment's **Network settings** and click **Add domain**. Laravel Cloud asks you to choose:
@@ -33,7 +39,7 @@ In the dashboard, open your environment's **Network settings** and click **Add d
 * **Downtime preference**: Whether brief downtime is acceptable during setup, or whether you need an uninterrupted transition with no gaps in service.
 * **Cloudflare DNS settings**: Whether Cloudflare manages your DNS and whether the hostname is already proxied (routed through Cloudflare's network).
 
-These choices determine which DNS records Laravel Cloud asks you to add and in what order.
+These choices determine which DNS records Laravel Cloud asks you to add and in what order. If Laravel Cloud already hosts the domain's DNS, select **Connect domain** instead and [attach the domain](https://laravel.com/cloud/docs/dns-management#attach-a-domain-to-an-environment). You only choose the wildcard and `www` options, and Cloud writes the records for you.
 
 **1. Add the domain in Laravel Cloud**
 
@@ -173,7 +179,7 @@ For guided troubleshooting and provider-specific DNS instructions, see the [Doma
 
 To confirm that your records are publicly visible, run the following commands in your terminal. Replace `example.com` with your actual domain. The examples show both `dig` and `nslookup`, so use whichever is available on your system:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 # Which DNS provider is responsible for your domain?
 dig NS example.com +short
 nslookup -type=NS example.com

@@ -8,7 +8,7 @@ Learn about common application logs when using Laravel Cloud.
 
 Like most websites on the internet, your site will often see bots scanning it for vulnerabilities. When a bot requests a page that does not exist, or a page that Laravel Cloud blocks for security purposes, you may see related `[error]` logs. You can safely ignore these logs.
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 Example logs:
 
 2025-03-26 17:26:05 UTC
@@ -29,7 +29,7 @@ Some packages may attempt to access your `.git` directory while your application
 
 If a package depends on your deployment's Git hash being available, you can inject it as an environment variable by adding the following to your build commands:
 
-```bash theme={null}
+```bash theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 # Install production dependencies...
 composer install --no-dev
 

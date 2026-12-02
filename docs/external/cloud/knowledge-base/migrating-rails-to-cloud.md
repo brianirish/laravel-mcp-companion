@@ -29,7 +29,7 @@ Replace Heroku resources and process settings with their Cloud equivalents:
 | Worker dynos | Custom background processes or worker clusters |
 | Heroku Postgres | Attached managed Postgres or your existing external database |
 | Redis add-on | Attached Redis-compatible cache or an external connection |
-| Scheduler add-on | [Cloud Scheduler](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) with scheduled Rails commands |
+| Scheduler add-on | [Scheduled tasks](https://laravel.com/cloud/docs/scheduled-tasks#other-stacks) running Rails commands |
 
 Cloud reads Procfile suggestions but doesn't start every entry automatically. Review each command, especially worker and release commands, before deploying. Remove buildpack-specific scripts and replace any packages they installed with dependencies available in Cloud's runtime.
 
@@ -84,13 +84,13 @@ For Rails' Solid components, configure the conventional `cache`, `queue`, and `c
 
 You can continue using [Delayed Job](https://github.com/collectiveidea/delayed_job) on Cloud. Keep `delayed_job_active_record`, the `daemons` gem, and the existing jobs table in your production setup, and configure Active Job in `config/environments/production.rb`:
 
-```ruby theme={null}
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 config.active_job.queue_adapter = :delayed_job
 ```
 
 If your application has the generated `bin/delayed_job` executable, add a custom background process that runs in the foreground:
 
-```sh theme={null}
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 bundle exec bin/delayed_job run
 ```
 

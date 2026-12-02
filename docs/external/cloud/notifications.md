@@ -41,6 +41,7 @@ You may configure the following categories independently for each environment wi
 * **Network**: creation, deletion, and changes to domains
 * **Domain alerts**: SSL certificates that fail to renew and domains that no longer point to Laravel Cloud, as described in [domain health](https://laravel.com/cloud/docs/domains#domain-health)
 * **Cluster alerts**: alerts when clusters have high CPU or RAM usage, or are crashing
+* **Issues**: new and reopened [issues](https://laravel.com/cloud/docs/issues), plus status changes in Slack
 * **Deployments**: successful and failed deployments, or only failed deployments
 * **Commands**: successful and failed commands, or only failed commands
 
@@ -60,7 +61,7 @@ You manage application preferences independently for each application. After sel
 
 > [!NOTE]
 >
-> By default, you'll receive email notifications for members, API tokens, resource alerts, monthly spend alerts, failed deployments, failed commands, and failed payments. You may adjust these preferences at any time.
+> By default, you'll receive email notifications for members, API tokens, resource alerts, monthly spend alerts, failed deployments, failed commands, and failed payments. You'll also receive issue emails for new environments. You may adjust these preferences at any time.
 
 ## Slack notifications
 
@@ -88,4 +89,4 @@ From your organization's **Notifications** settings, you may select which [organ
 
 ### Application notifications
 
-Each application has its own Slack notification preferences, configured independently from your organization's notifications. Open your application's **Notifications** tab to select which [application categories](#application) and [environment categories](#environment) are sent to Slack.
+Each application has its own Slack notification preferences, configured independently from your organization's notifications. From your organization's **Notifications** settings, select an application in the **Application notifications** section to choose which [application categories](#application) and [environment categories](#environment) are sent to Slack.

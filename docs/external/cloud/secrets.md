@@ -18,7 +18,7 @@ To create a secret, navigate to your organization's dashboard and click **Settin
 
 Each secret has a key, value, and optional notes. Secret keys must start with a letter or underscore and may contain only letters, numbers, and underscores. For example:
 
-```dotenv theme={null}
+```dotenv theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 GITHUB_TOKEN=ghp_example
 CLOUDFLARE_API_TOKEN=example-token
 AWS_ACCESS_KEY_ID=example-key

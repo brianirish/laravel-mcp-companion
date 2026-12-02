@@ -47,7 +47,7 @@ Focused access for billing and usage visibility. Finance users can edit billing 
 
 ### Viewer
 
-Read-only access across the organization. Viewers can see applications, environments, instances, databases, caches, object storage, WebSocket clusters, edge networks, private connections, logs, metrics, and usage. Viewers cannot create, edit, or delete anything, and cannot view environment variables or resource credentials.
+Read-only access across the organization. Viewers can see applications, environments, instances, databases, caches, object storage, WebSocket clusters, edge networks, private connections, logs, metrics, issues, and usage. Viewers cannot create, edit, or delete anything, and cannot view environment variables or resource credentials.
 
 ### Restricted
 
@@ -62,8 +62,8 @@ Each role is made up of individual permissions that control specific actions, su
 | Group | Controls |
 | - | - |
 | **Organization** | Organization settings, members, invitations, roles, billing, integrations, API tokens, notifications, and usage |
-| **Applications** | Viewing, creating, editing, and deleting applications, application notifications, and merging similar exceptions |
-| **Environments** | Creating and managing environments, instances, domains, environment variables, linked secrets, deploy hooks, commands, console, logs, metrics, exceptions, automations, and deployments |
+| **Applications** | Viewing, creating, editing, and deleting applications, application notifications, and merging similar issues |
+| **Environments** | Creating and managing environments, instances, domains, environment variables, linked secrets, deploy hooks, commands, console, logs, metrics, issues, automations, and deployments |
 | **Databases** | Creating, editing, archiving, and deleting database clusters, databases, database users, snapshots, credentials, and restores, and viewing database contents |
 | **Caches** | Creating, editing, and deleting caches and cache credentials |
 | **Queues** | Viewing queues, and viewing, retrying, and deleting failed jobs |
@@ -73,6 +73,7 @@ Each role is made up of individual permissions that control specific actions, su
 | **Secrets** | Creating, editing, and deleting secrets |
 | **Log drains** | Viewing, creating, editing, and deleting log drains |
 | **Email** | Viewing, creating, verifying, and deleting sending domains |
+| **Model gateway** | Viewing, creating, editing, and revoking gateway keys |
 
 The permissions for each predefined role are fixed.
 

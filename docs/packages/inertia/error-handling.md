@@ -14,10 +14,9 @@ For applications using a [Content Security Policy](https://developer.mozilla.org
 
 ## Production
 
-In production you will want to return a proper Inertia error response instead of relying on the modal-driven error reporting that is present during development. To accomplish this, you may use the `Inertia::handleExceptionsUsing()` method in your application's service provider.
+In production you will want to return a proper Inertia error response instead of relying on the modal-driven error reporting that is present during development. Use `Inertia::handleExceptionsUsing()` in your application's service provider.Override `error_page()` on your `HandleInertiaRequests` middleware.
 
-```php theme={null}
-// app/Providers/AppServiceProvider.php
+```php Laravel PHP icon="php" app/Providers/AppServiceProvider.php theme={null}
 use Inertia\Inertia;
 use Inertia\ExceptionResponse;
 
@@ -33,7 +32,17 @@ public function boot(): void
 }
 ```
 
-Since exceptions like 404s occur outside of the Inertia middleware (the request never reaches your routes), the error response won't have access to shared data or the root view by default. Calling `withSharedData()` explicitly resolves the Inertia middleware and includes your shared props in the error page.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+
+impl inertia::Middleware for HandleInertiaRequests {
+    fn error_page(&self) -> Option<&str> {
+        Some("ErrorPage")
+    }
+}
+```
+
+Since exceptions like `404`s occur outside of the Inertia middleware (the request never reaches your routes), the error response won't have access to shared data or the root view by default. Calling `withSharedData()` explicitly resolves the Inertia middleware and includes your shared props in the error page.
 
 The `ExceptionResponse` instance provides the `exception`, `request`, and `response` as public readonly properties, along with the following methods:
 
@@ -44,6 +53,8 @@ The `ExceptionResponse` instance provides the `exception`, `request`, and `respo
 * `statusCode()` - Get the HTTP status code of the original response
 
 The Inertia middleware is auto-resolved from the matched route or the kernel's middleware groups, so `withSharedData()` typically works without specifying a middleware class. Returning `null` from the callback falls through to Laravel's default exception rendering.
+
+The error component receives an `error` prop holding `status` and `message`, along with your shared props (treat shared props as optional, since any shared prop that fails to resolve is omitted from the error page). Because unmatched URLs don't run route middleware, add `route.fallback(async || laravel::abort(404))` at the end of `src/routes/web.rs` so `404` pages render through your Inertia error component as well. Requests that expect JSON still receive JSON, and server errors in debug mode (`APP_DEBUG=true`) still show the debug page.
 
 ### Error Page Example
 
@@ -134,9 +145,11 @@ export default function ErrorPage({ status }) {
 
 ### Manual Exception Handling
 
-Under the hood, `handleExceptionsUsing()` registers a `$exceptions->respond()` callback in your application's `bootstrap/app.php` file. You may register this callback manually if you prefer.
+Under the hood, `handleExceptionsUsing()` registers a `$exceptions->respond()` callback in your application's `bootstrap/app.php` file, which you may register manually if you prefer.
 
-```php theme={null}
+You may render a specific error type with a dedicated Inertia page by registering an error renderer with `with_errors` in `src/app.rs` and rendering through `request.inertia()`.
+
+```php Laravel PHP icon="php" bootstrap/app.php theme={null}
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Inertia\Inertia;
@@ -152,4 +165,20 @@ use Inertia\Inertia;
         return $response;
     });
 })
+```
+
+```rust Laravel Rust icon="rust" src/app.rs theme={null}
+use laravel::inertia::props;
+use laravel::prelude::*;
+
+Application::configure()
+    .with_errors(|errors, _| {
+        errors.render(|error: &CardDeclined, request, status| {
+            let page = request
+                .inertia()?
+                .render("Billing/CardDeclined", props! { code => &error.code });
+
+            Some((status, page).into_response())
+        });
+    })
 ```

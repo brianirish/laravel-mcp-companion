@@ -4,11 +4,11 @@ Source: https://inertiajs.com/docs/v3/the-basics/responses.md
 
 ## Creating Responses
 
-Creating an Inertia response is simple. To get started, invoke the `Inertia::render()` method within your controller or route, providing both the name of the [JavaScript page component](https://inertiajs.com/docs/v3/the-basics/pages.md) that you wish to render, as well as any properties (data) for the page.
+Creating an Inertia response is simple. To get started, invoke `Inertia::render()``inertia::render()` within your controller or route handler, providing both the name of the [JavaScript page component](https://inertiajs.com/docs/v3/the-basics/pages.md) that you wish to render, as well as any properties (data) for the page.
 
 In the example below, we will pass a single property (`event`) which contains four attributes (`id`, `title`, `start_date` and `description`) to the `Event/Show` page component.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
 class EventsController extends Controller
@@ -37,6 +37,27 @@ class EventsController extends Controller
 }
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use serde_json::json;
+
+use crate::models::Event;
+
+pub async fn show(event: Event) -> Page {
+    inertia::render(
+        "Event/Show",
+        props! {
+            event => json!({
+                "id": event.id,
+                "title": event.title,
+                "start_date": event.start_date,
+                "description": event.description,
+            }),
+        },
+    )
+}
+```
+
 The component name may also be a Backed Enum, which is useful for organizing page components with type-safe references.
 
 ```php theme={null}
@@ -58,14 +79,14 @@ return Inertia::render(Page::EventShow, [
 
 > [!NOTE]
 >
-> Be aware that all data returned from the controllers will be visible
-> client-side, so be sure to omit sensitive information.
+> Be aware that all data returned from your controllers or handlers will be
+> visible client-side, so be sure to omit sensitive information.
 
 ## Properties
 
-To pass data from the server to your page components, you can use properties. You can pass various types of values as props, including primitive types, arrays, objects, and several Laravel-specific types that are automatically resolved:
+To pass data from the server to your page components, you can use properties. You can pass various types of values as props, including primitive types, collections, objects, and framework-specific types that are automatically resolved:
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 use App\Models\User;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -93,13 +114,45 @@ Inertia::render('Dashboard', [
 ]);
 ```
 
-Arrayable objects like Eloquent models and collections are automatically converted using their `toArray()` method. Responsable objects like API resources and JSON responses are resolved through their `toResponse()` method.
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+use laravel::prelude::*;
+use serde_json::json;
+
+use crate::models::User;
+
+pub async fn index(request: Request) -> laravel::Result<Page> {
+    let user: Option<User> = request.user().await?;
+    let users = User::all().await?;
+
+    Ok(inertia::render("Dashboard", props! {
+        // Primitive values
+        title => "Dashboard",
+        count => 42,
+        active => true,
+
+        // Nested JSON objects
+        settings => json!({ "theme": "dark", "notifications": true }),
+
+        // Models and lists (any `Serialize` type)
+        user,
+        users,
+
+        // Lazy closures
+        all_users => inertia::lazy(async || User::all().await),
+    }))
+}
+```
+
+Arrayable objects like Eloquent models and collections are automatically converted using their `toArray()` method, and Responsable objects like API resources and JSON responses are resolved through their `toResponse()` method.
+
+Any `Serialize` value can be passed to `props!`, and private model fields marked `#[serde(skip)]` are automatically omitted.
 
 Integers outside JavaScript's safe range lose precision in the browser. You may preserve them as native `BigInt` values using [big integer support](https://inertiajs.com/docs/v3/advanced/big-integers.md).
 
 ## `ProvidesInertiaProperty` Interface
 
-When passing props to your components, you may want to create custom classes that can transform themselves into the appropriate data format. While Laravel's `Arrayable` interface simply converts objects to arrays, Inertia offers the more powerful `ProvidesInertiaProperty` interface for context-aware transformations.
+In Laravel PHP, when passing props to your components, you may want to create custom classes that can transform themselves into the appropriate data format. While Laravel's `Arrayable` interface simply converts objects to arrays, Inertia offers the more powerful `ProvidesInertiaProperty` interface for context-aware transformations.
 
 This interface requires a `toInertiaProperty` method that receives a `PropertyContext` object containing the property key (`$context->key`), all props for the page (`$context->props`), and the request instance (`$context->request`).
 
@@ -167,7 +220,7 @@ return Inertia::render('Dashboard', [
 
 ## `ProvidesInertiaProperties` Interface
 
-In some situations you may want to group related props together for reusability across different pages. You can accomplish this by implementing the `ProvidesInertiaProperties` interface.
+You may want to group related props together for reusability across different pages. You can accomplish this by implementing the `ProvidesInertiaProperties` interface.
 
 This interface requires a `toInertiaProperties` method that returns an array of key-value pairs. The method receives a `RenderContext` object containing the component name (`$context->component`) and request instance (`$context->request`).
 
@@ -227,25 +280,50 @@ public function index(UserPermissions $permissions)
 }
 ```
 
+You can group typed props into any `#[derive(Serialize)]` struct (or implement `IntoProps`) and pass it directly to `inertia::render()`:
+
+```rust theme={null}
+#[derive(Serialize)]
+struct ShowProps {
+    user: User,
+    can_edit: bool,
+}
+
+inertia::render("Users/Show", ShowProps { user, can_edit: true })
+```
+
 ## Root Template Data
 
-There are situations where you may want to access your prop data in your application's root Blade template. For example, you may want to add a meta description tag, Twitter card meta tags, or Facebook Open Graph meta tags. You can access this data via the `$page` variable.
+There are situations where you may want to access your prop data in your application's root template. For example, you may want to add a meta description tag, Twitter card meta tags, or Facebook Open Graph meta tags. You can access this data via the `$page` variable in Blade`page` variable in MiniJinja.
 
-```blade theme={null}
+```blade Laravel PHP icon="php" theme={null}
 <meta name="twitter:title" content="{{ $page['props']['event']->title }}">
 ```
 
-Sometimes you may even want to provide data to the root template that will not be sent to your JavaScript page component. This can be accomplished by invoking the `withViewData` method.
+```html Laravel Rust icon="rust" theme={null}
+<meta name="twitter:title" content="{{ page.props.event.title }}">
+```
 
-```php theme={null}
+Sometimes you may even want to provide data to the root template that will not be sent to your JavaScript page component. This can be accomplished by invoking `withViewData``with_view_data`.
+
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Event', ['event' => $event])
     ->withViewData(['meta' => $event->meta]);
 ```
 
-After invoking the `withViewData` method, you can access the defined data as you would typically access a Blade template variable.
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Event", props! { event })
+    .with_view_data("meta", &event.meta)
+```
 
-```blade theme={null}
+After invoking `withViewData``with_view_data`, you can access the defined data as you would typically access a template variable.
+
+```blade Laravel PHP icon="php" theme={null}
 <meta name="description" content="{{ $meta }}">
+```
+
+```html Laravel Rust icon="rust" theme={null}
+<meta name="description" content="{{ meta }}">
 ```
 
 ## Maximum Response Size

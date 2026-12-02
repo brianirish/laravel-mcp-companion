@@ -4,7 +4,7 @@ Source: https://inertiajs.com/docs/v3/core-concepts/the-protocol.md
 
 This page specifies the Inertia protocol, which defines the requests and responses exchanged between the Inertia client and your server. The [how it works](https://inertiajs.com/docs/v3/core-concepts/how-it-works.md) page gives a high-level overview.
 
-The protocol is framework-agnostic, so any backend that speaks HTTP may implement it. The official Laravel adapter is the reference implementation, and the requests and responses on this page show its output. Placeholders such as `...` and comments shorten the longer examples. The [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide explains how to structure an implementation around this specification.
+The protocol is framework-agnostic, so any backend that speaks HTTP may implement it. The official Laravel adapters (for Laravel PHP and Laravel Rust) are the reference implementations, and the requests and responses on this page show their output. Placeholders such as `...` and comments shorten the longer examples. The [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide explains how to structure an implementation around this specification.
 
 ## Request Lifecycle Diagram
 
@@ -56,7 +56,7 @@ Content-Type: text/html; charset=utf-8
 
 > [!WARNING]
 >
-> The serialized page object must not contain a literal `</script>` sequence, since it closes the script element early and breaks the page. Escaping forward slashes (`/` becomes `\/`) or the `<` character (`<` becomes `\u003C`) prevents this. The Laravel adapter escapes both, so the example above contains `"\/events\/80"`. The server must not use HTML-entity encoding here either, because the browser does not decode entities inside a script element and JSON parsing fails.
+> The serialized page object must not contain a literal `</script>` sequence, since it closes the script element early and breaks the page. Escaping forward slashes (`/` becomes `\/`) or the `<` character (`<` becomes `\u003C`) prevents this. The Laravel PHP adapter escapes both, so the example above contains `"\/events\/80"`. The server must not use HTML-entity encoding here either, because the browser does not decode entities inside a script element and JSON parsing fails.
 
 ## Inertia Responses
 
@@ -395,7 +395,7 @@ Some metadata fields depend on the mode:
 
 ### Always Props
 
-The server resolves always props on every response in both modes. Always props ignore the partial reload filters, so the server sends an always prop even when the request lists it in `except`. Always props carry no metadata. The Laravel adapter's middleware shares `errors` as an always prop, so its page objects include an `errors` object unless a page prop overrides it.
+The server resolves always props on every response in both modes. Always props ignore the partial reload filters, so the server sends an always prop even when the request lists it in `except`. Always props carry no metadata. Laravel's Inertia middleware shares `errors` as an always prop, so its page objects include an `errors` object unless a page prop overrides it.
 
 ### Composing Categories
 
@@ -411,7 +411,7 @@ A partial reload request carries the `X-Inertia-Partial-Component` header. It ma
 * `X-Inertia-Partial-Except` lists the prop keys to leave out. Sent alone, it returns every prop except the listed ones.
 * With both headers, the server first narrows the response to the `X-Inertia-Partial-Data` list, then removes the `X-Inertia-Partial-Except` list. A prop named in both headers is left out.
 
-Entries in both headers may be dot-notated paths, such as `auth.user`, which select or exclude a nested prop. The Laravel adapter applies nested paths only inside plain arrays, and returns a prop that a closure resolves in full.
+Entries in both headers may be dot-notated paths, such as `auth.user`, which select or exclude a nested prop. The Laravel PHP adapter applies nested paths only inside plain arrays, and returns a prop that a closure resolves in full.
 
 `X-Inertia-Partial-Component` holds the name of the page component being reloaded. Partial reloads apply only to the same page component. The server resolves a request that ends on a different component as a full visit. A login page after the session expired is a common example.
 
@@ -706,11 +706,11 @@ For a redirect whose target contains a URL fragment, the server returns a `409 C
 
 ## Validation Errors
 
-The server sends validation errors in the `errors` prop. The Laravel adapter's middleware registers `errors` as an always prop. Every page object rendered through the middleware therefore contains `errors`, unless a page prop overrides it. The value is `{}` when there are no errors. The client treats a missing `errors` prop as an empty object.
+The server sends validation errors in the `errors` prop. Laravel's Inertia middleware registers `errors` as an always prop. Every page object rendered through the middleware therefore contains `errors`, unless a page prop overrides it. The value is `{}` when there are no errors. The client treats a missing `errors` prop as an empty object.
 
-Each key maps to either a single message or an array of messages, and the client renders the shape it receives. The Laravel adapter sends the first message per field by default and may be [configured](https://inertiajs.com/docs/v3/the-basics/validation.md#multiple-errors-per-field) to send all messages.
+Each key maps to either a single message or an array of messages, and the client renders the shape it receives. The Laravel adapters send the first message per field by default and may be [configured](https://inertiajs.com/docs/v3/the-basics/validation.md#multiple-errors-per-field) to send all messages.
 
-A request may name an error bag in the `X-Inertia-Error-Bag` header, so multiple forms on one page keep their errors apart. The Laravel adapter handles error bags by these rules:
+A request may name an error bag in the `X-Inertia-Error-Bag` header, so multiple forms on one page keep their errors apart. The Laravel adapters handle error bags by these rules:
 
 * A request with the `X-Inertia-Error-Bag` header receives the default bag's errors under the requested name.
 * A request without the header receives the default bag unwrapped.
@@ -755,11 +755,11 @@ Server: Inertia.js SSR
 {"head":["<title>Birthday party</title>"],"body":"<script data-page=\"app\" type=\"application/json\">{\"component\":\"Event\",...}</script><div data-server-rendered=\"true\" id=\"app\"><h1>Birthday party</h1></div>"}
 ```
 
-The response fills the two slots of the root template. The Laravel adapter provides these slots as the `<x-inertia::head>` and `<x-inertia::app>` Blade components. The `head` array holds the elements for the document's `<head>`, such as the title and meta tags. The `body` string replaces the page object script and the root `<div>` of a document rendered without SSR, because the SSR markup already contains both. Its root element carries `data-server-rendered="true"`, so the client hydrates the existing DOM instead of mounting a new app. The SSR server escapes the embedded page object, so the adapter prints the `body` markup unchanged.
+The response fills the two slots of the root template (the `<x-inertia::head>` and `<x-inertia::app>` Blade componentsthe `{{ inertia_head }}` and `{{ inertia }}` template variables). The `head` array holds the elements for the document's `<head>`, such as the title and meta tags. The `body` string replaces the page object script and the root `<div>` of a document rendered without SSR, because the SSR markup already contains both. Its root element carries `data-server-rendered="true"`, so the client hydrates the existing DOM instead of mounting a new app. The SSR server escapes the embedded page object, so the adapter prints the `body` markup unchanged.
 
-During development, the [Vite plugin](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#development-mode) accepts the same render request at a `/__inertia_ssr` endpoint on the Vite dev server, so no separate Node process runs. The plugin registers the endpoint only when it finds an SSR entry point. The Laravel adapter sends its render requests there while Vite runs in hot mode.
+During development, the [Vite plugin](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#development-mode) accepts the same render request at a `/__inertia_ssr` endpoint on the Vite dev server, so no separate Node process runs. The plugin registers the endpoint only when it finds an SSR entry point. The Laravel adapters send their render requests there while Vite runs in hot mode.
 
-The SSR server has two more endpoints. A `GET` request to `/health` returns `{"status":"OK","timestamp":...}`. An adapter may call it to check that the process runs before it sends a render. A request to `/shutdown` stops the process. The Laravel adapter's `inertia:stop-ssr` command uses this endpoint.
+The SSR server has two more endpoints. A `GET` request to `/health` returns `{"status":"OK","timestamp":...}`. An adapter may call it to check that the process runs before it sends a render. A request to `/shutdown` stops the process. The Laravel PHP adapter's `inertia:stop-ssr` command uses this endpoint.
 
 Error formatting is enabled by default. With it enabled, a failed render returns a `500` response with a JSON body that classifies the error.
 
@@ -783,4 +783,4 @@ The response always contains `error`, `hint`, and `timestamp`. It contains `comp
 * `component-resolution`: the SSR server could not resolve the page component.
 * `render`: a component threw any other error.
 
-A failed render is not fatal to the request. The adapter reports the error through the application's error handling and returns the document without SSR markup. A broken SSR build therefore does not take the site down. The Laravel adapter throws an exception instead when its `inertia.ssr.throw_on_error` option is enabled, which is useful in end-to-end tests. The Laravel adapter dispatches an [`SsrRenderFailed` event](https://inertiajs.com/docs/v3/advanced/server-side-rendering#error-handling). It also reports a `connection` type when it cannot reach the SSR server.
+A failed render is not fatal to the request. The adapter reports the error through the application's error handling and returns the document without SSR markup. A broken SSR build therefore does not take the site down. The Laravel PHP adapter throws an exception instead when its `inertia.ssr.throw_on_error` option is enabled, which is useful in end-to-end tests, and dispatches an [`SsrRenderFailed` event](https://inertiajs.com/docs/v3/advanced/server-side-rendering#error-handling). It also reports a `connection` type when it cannot reach the SSR server.

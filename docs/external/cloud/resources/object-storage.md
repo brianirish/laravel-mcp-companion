@@ -10,13 +10,13 @@ S3-compatible object storage buckets
 
 Laravel Cloud lets you create S3-compatible object storage buckets and attach them to your application's environments directly from the Laravel Cloud dashboard. Laravel Cloud offers Object Storage in partnership with Cloudflare R2.
 
-You may use Laravel Cloud Object Storage as an S3-compatible file storage backend for your application. Laravel applications can interact with the bucket through Laravel's [`Storage` facade](https://laravel.com/docs/filesystem), and Symfony applications may use any S3-compatible storage integration.
+You may use Laravel Cloud Object Storage as an S3-compatible file storage backend for your application. Any S3-compatible SDK can use your buckets, and Laravel Rust, Laravel Go, and Laravel PHP applications can also use them as filesystem disks, such as through Laravel's [`Storage` facade](https://laravel.com/docs/filesystem).
 
-## Laravel prerequisites
+## Laravel PHP prerequisites
 
-Before using Laravel Object Storage, make sure your application includes the `league/flysystem-aws-s3-v3` package in its `composer.json` dependencies:
+Before using Laravel Object Storage in a Laravel PHP application, make sure your application includes the `league/flysystem-aws-s3-v3` package in its `composer.json` dependencies:
 
-```shell theme={null}
+```shell theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 composer require league/flysystem-aws-s3-v3 "^3.0" --with-all-dependencies
 ```
 
@@ -35,13 +35,13 @@ Visit the [pricing](https://laravel.com/cloud/docs/pricing#laravel-object-storag
 
 When you create a bucket, Laravel Cloud also prompts you for a "disk name". You use this name to access the bucket's disk through Laravel's `Storage` facade:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 return Storage::disk('r2')->get('photo.jpg');
 ```
 
 You can also make the disk the "default" disk for the Laravel application. When a bucket is the default disk, you do not need to provide its name when you access it through Laravel's `Storage` facade:
 
-```php theme={null}
+```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 return Storage::get('photo.jpg');
 ```
 
@@ -60,12 +60,12 @@ When you create a bucket, Laravel Cloud prompts you to select the bucket's file 
 
 You may change a bucket's visibility later from the bucket's **Edit settings** page. Making a public bucket private removes its public URL. Making a private bucket public again restores one.
 
-* **Private buckets:** all files in the bucket are private and are not publicly accessible on the Internet. However, you may generate temporary public URLs to files in these buckets using the `Storage::temporaryUrl` method [offered by Laravel](https://laravel.com/docs/filesystem#temporary-urls). Private buckets typically hold private assets, like personal documents that your application's users upload.
+* **Private buckets:** all files in the bucket are private and are not publicly accessible on the Internet. However, you may generate temporary public URLs to files in these buckets with your S3 SDK's presigned URLs, or with the `Storage::temporaryUrl` method [offered by Laravel](https://laravel.com/docs/filesystem#temporary-urls). Private buckets typically hold private assets, like personal documents that your application's users upload.
 * **Public buckets:** all files in the bucket are public and accessible on the Internet through a URL that Laravel Cloud provides. Public buckets typically hold publicly viewable assets like user avatars.
 
 > [!NOTE]
 >
-> Cloudflare R2 manages visibility at the bucket level and does not support per-object ACL headers. Do not set `visibility: 'public'` in your Flysystem storage configuration. R2 rejects the request with a `NotImplemented` error. Bucket-level visibility governs object access.
+> Cloudflare R2 manages visibility at the bucket level and does not support per-object ACL headers. Do not send per-object ACLs such as `public-read`, or set `visibility: 'public'` in your Flysystem storage configuration. R2 rejects the request with a `NotImplemented` error. Bucket-level visibility governs object access.
 
 ### Restricted file types
 
@@ -102,7 +102,7 @@ If you would like to allow requests from every origin, you may enter `*` as an a
 
 #### Local development
 
-To connect to your object storage buckets from your local Laravel application, add your local development domain, such as `http://example.test`, to the bucket's allowed origins. You can then test file uploads and storage operations during development.
+To connect to your object storage buckets from your local application, add your local development domain, such as `http://example.test`, to the bucket's allowed origins. You can then test file uploads and storage operations during development.
 
 #### Technical details
 
@@ -118,9 +118,9 @@ You may customize the allowed methods (any of GET, POST, PUT, DELETE, and HEAD),
 
 ### From your application
 
-When you attach a bucket to a Laravel environment, Laravel Cloud configures its filesystem disk automatically. If the bucket is your environment's default disk, Cloud also sets `FILESYSTEM_DISK`.
+When you attach a bucket to a Laravel Rust, Laravel Go, or Laravel PHP environment, Laravel Cloud configures its filesystem disk automatically. If the bucket is your environment's default disk, Cloud also sets `FILESYSTEM_DISK`.
 
-For non-Laravel environments, Cloud injects S3-compatible connection variables when you attach a bucket as the environment's default disk. These include `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. You may view these variables in your environment's **General Settings**.
+For every other environment, Cloud injects S3-compatible connection variables when you attach a bucket as the environment's default disk. These include `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. You may view these variables in your environment's **General Settings**.
 
 For public buckets, Laravel receives the public base URL automatically through its Cloud-managed filesystem disk configuration. For other stacks, Cloud injects the default bucket's public base URL as `AWS_URL`. Cloud omits `AWS_URL` when the default bucket has no public URL. If you use a custom bucket domain, you may override `AWS_URL` through your environment's custom variables.
 

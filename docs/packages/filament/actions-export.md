@@ -250,6 +250,10 @@ As well as ` $state `, the ` formatStateUsing() ` function can inject various ut
 
 If there are [multiple values](https://filamentphp.com/docs/5.x/actions/export.md#exporting-multiple-values-in-a-cell) in the column, the function will be called for each value.
 
+The formatter runs before character limits, word limits, prefixes, and suffixes are applied. Backed enums use their backing values rather than their display labels. Export values are plain text, not rendered HTML.
+
+Unlike text columns and entries, export formatters also run for blank values, so you may return a fallback value. If the formatted value is still blank, limits, prefixes, and suffixes are skipped. Zero values are not considered blank.
+
 #### Limiting text length
 
 You may ` limit() ` the length of the cell's value:
@@ -269,6 +273,7 @@ As well as allowing a static value, the ` limit() ` method also accepts a functi
 | Exporter | ` ?Filament\Actions\Exports\Exporter ` | ` $exporter ` | The instance of the exporter class that is currently being used for exporting data. |
 | Options | ` array<string, mixed> ` | ` $options ` | The options that were defined when the export started. |
 | Eloquent record | ` ?Illuminate\Database\Eloquent\Model ` | ` $record ` | The Eloquent record that is currently being exported. |
+| State | ` mixed ` | ` $state ` | The original value before formatting. For multiple values, this is the current item. |
 
 
 #### Limiting word count
@@ -290,6 +295,7 @@ As well as allowing a static value, the ` words() ` method also accepts a functi
 | Exporter | ` ?Filament\Actions\Exports\Exporter ` | ` $exporter ` | The instance of the exporter class that is currently being used for exporting data. |
 | Options | ` array<string, mixed> ` | ` $options ` | The options that were defined when the export started. |
 | Eloquent record | ` ?Illuminate\Database\Eloquent\Model ` | ` $record ` | The Eloquent record that is currently being exported. |
+| State | ` mixed ` | ` $state ` | The original value before formatting. For multiple values, this is the current item. |
 
 
 #### Adding a prefix or suffix
@@ -312,6 +318,7 @@ As well as allowing static values, the ` prefix() ` and ` suffix() ` methods als
 | Exporter | ` ?Filament\Actions\Exports\Exporter ` | ` $exporter ` | The instance of the exporter class that is currently being used for exporting data. |
 | Options | ` array<string, mixed> ` | ` $options ` | The options that were defined when the export started. |
 | Eloquent record | ` ?Illuminate\Database\Eloquent\Model ` | ` $record ` | The Eloquent record that is currently being exported. |
+| State | ` mixed ` | ` $state ` | The original value before formatting. For multiple values, this is the current item. |
 
 
 ### Exporting multiple values in a cell

@@ -25,4 +25,8 @@ You can also stop the dev server manually in Herd Studio. Herd doesn't restart a
 
 > [!NOTE]
 >
+> [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications work differently: Herd always builds and starts them when you open them, with or without Herd Studio.
+
+> [!NOTE]
+>
 > The automatic dev server requires Herd Studio. If you disable Herd Studio in the settings, Herd no longer starts dev servers and you need to run `npm run dev` or `composer run dev` yourself.

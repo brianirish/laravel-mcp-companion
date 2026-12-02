@@ -9,7 +9,7 @@ However, you may install and use different PHP versions for your sites and confi
 
 ## Using different PHP versions via the GUI
 
-You can manage your PHP versions in the "PHP" tab of the preferences window. This window allows you to install and update PHP versions with a single click.
+You can manage your PHP versions in the settings under "Runtimes" → "PHP". This window allows you to install and update PHP versions with a single click.
 
 
 In order to change the global PHP version that Herd uses by default, select it in the dropdown menu in the menu bar.

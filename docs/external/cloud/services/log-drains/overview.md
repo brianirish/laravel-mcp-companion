@@ -42,13 +42,13 @@ Stream logs to an S3 bucket you own. Laravel Cloud authenticates with AWS by ass
 
 Laravel Cloud writes each log file to a time-partitioned path within your bucket, so logs are organized by environment, delivery time, and stream. By default, Laravel Cloud writes files from the root of the bucket under the environment's identifier:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {env-identifier}/{year}/{month}/{day}/{hh}/{mm}/{stream}/{timestamp}-{uuid}.log
 ```
 
 If you set a path prefix, it replaces the environment identifier. For example, a drain with the path prefix `invoice-app` would write:
 
-```text theme={null}
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 invoice-app/2026/08/17/05/23/app/1786944216-962d0179-cc98-49cd-8704-20b54f4abc32.log
 ```
 
@@ -60,7 +60,7 @@ Create an IAM role in your AWS account with the **Custom trust policy** entity t
 
 The trust policy allows Laravel Cloud to assume the role. It must include Laravel Cloud's writer role as the principal and your organization's external ID as a condition.
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -86,7 +86,7 @@ Use **View AWS IAM setup** in the log drain configuration page for the exact ext
 
 The permissions policy grants the access a drain needs to write objects to your bucket:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -112,7 +112,7 @@ If you reuse a single role across multiple applications and environments, paste 
 
 If those drains share a bucket, replace the `PutObject` resource so it covers every prefix they write to. You may grant write access to the entire bucket:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Sid": "AllowLogDrainObjectWrite",
   "Effect": "Allow",
@@ -123,7 +123,7 @@ If those drains share a bucket, replace the `PutObject` resource so it covers ev
 
 Or list only the prefixes you want the role to write to:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Sid": "AllowLogDrainObjectWrite",
   "Effect": "Allow",
@@ -139,7 +139,7 @@ If a drain does not set a path prefix, use the environment identifier from that 
 
 If those drains write to different buckets, include each bucket in both the `ListBucket` and `PutObject` resources:
 
-```json theme={null}
+```json theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 {
   "Version": "2012-10-17",
   "Statement": [

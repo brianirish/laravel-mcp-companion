@@ -250,11 +250,11 @@ import AppHead from './AppHead'
 
 ## Server-Side Head Elements
 
-You may wish to include default head elements like `<title>` or `<meta>` tags in your root Blade template. This creates two challenges: preventing duplicates when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
+You may wish to include default head elements like `<title>` or `<meta>` tags in your root template. This creates two challenges: preventing duplicates when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
 
 ### SSR Fallback
 
-The `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
+In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
 
 ```blade resources/views/app.blade.php theme={null}
 <head>
@@ -266,16 +266,41 @@ The `<x-inertia::head>` Blade component accepts fallback content via its slot. T
 </head>
 ```
 
+### Server-Managed Head (Laravel Rust)
+
+In Laravel Rust, you can manage document head metadata directly on the server using `laravel::head`. Your root template renders the head with `{{ inertia_head }}`, and `createInertiaApp` receives `serverHead: true` so Inertia updates the document head from the server-provided `head` prop on every navigation.
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::head::{self, Head};
+use laravel::inertia::{self, Page, props};
+
+use crate::models::Product;
+
+pub async fn show(product: Product) -> Page {
+    head::merge(Head::new().title(&product.name).description(&product.summary));
+
+    inertia::render("Products/Show", props! { product })
+}
+```
+
 ### The `data-inertia` Attribute
 
-The client-side `<Head>` component tracks the elements it manages by marking them with a `data-inertia` attribute. By default, it leaves any other tags in your Blade template untouched. Since there may only be one `<title>` tag, the `<Head>` component will always replace it. Other elements like `<meta>` and `<link>` may have multiple instances, so the component needs a way to identify which ones it should manage.
+The client-side `<Head>` component tracks the elements it manages by marking them with a `data-inertia` attribute. By default, it leaves any other tags in your root template untouched. Since there may only be one `<title>` tag, the `<Head>` component will always replace it. Other elements like `<meta>` and `<link>` may have multiple instances, so the component needs a way to identify which ones it should manage.
 
-You may add the `data-inertia` attribute to elements in your Blade template to have the `<Head>` component adopt them. On the first client-side navigation, it will match these elements by key and replace or remove them as needed.
+You may add the `data-inertia` attribute to elements in your root template to have the `<Head>` component adopt them. On the first client-side navigation, it will match these elements by key and replace or remove them as needed.
 
-```blade resources/views/app.blade.php theme={null}
+```blade Laravel PHP icon="php" resources/views/app.blade.php theme={null}
 <head>
     @vite('resources/js/app.js')
     <title>{{ config('app.name') }}</title>
+    <meta data-inertia="description" name="description" content="My application description">
+</head>
+```
+
+```html Laravel Rust icon="rust" resources/views/app.html theme={null}
+<head>
+    {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+    <title>My App</title>
     <meta data-inertia="description" name="description" content="My application description">
 </head>
 ```

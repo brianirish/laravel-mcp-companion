@@ -20,6 +20,14 @@ Laravel Cloud includes observability tools for your applications and the resourc
 >
 > Search application logs, HTTP access logs, and scheduled command output.
 
+> [card] [Issues Beta](https://laravel.com/cloud/docs/issues)
+>
+> Surface problems in your Laravel PHP application and investigate their cause and impact.
+
 > [card] [Notifications](https://laravel.com/cloud/docs/notifications)
 >
 > Choose which Cloud events trigger email or Slack notifications.
+
+## Beta features
+
+Features marked **Beta** are free to use during the beta. If we introduce usage-based pricing after a feature leaves beta, we'll explain how usage is measured and what it will cost before any charges apply.

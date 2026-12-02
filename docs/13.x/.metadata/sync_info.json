@@ -1,8 +1,8 @@
 {
   "version": "13.x",
-  "commit_sha": "0279c0dfd82f02217852c6086503eec911c04c41",
-  "commit_date": "2026-12-01T15:39:00Z",
-  "commit_message": "Docs update (#11506)\n\n* Add AI getting started, Converse, and Agent Kit documentation\n\nAmp-Thread-ID: https://ampcode.com/threads/T-01a22ab3-99a8-717e-9eca-f326318e0e00\n\n* Link Agent Kit from AI getting started only\n\nAmp-Thread-ID: https://ampcode.com/threads/T-01a22ab3-99a8-717e-9eca-f326318e0e00\n\n* Add Agent Kit to the AI sidebar\n\nAmp-Thread-ID: https://ampcode.com/threads/T-01a22ab3-99a8-717e-9eca-f326318e0e00\n\n---------\n\nCo-authored-by: Pushpak Chhajed <pushpak@laravel.com>",
-  "commit_url": "https://github.com/laravel/docs/commit/0279c0dfd82f02217852c6086503eec911c04c41",
-  "sync_time": "2026-12-01T16:02:19Z"
+  "commit_sha": "dbb3ba7baa7fb6f646e0d183682182ffa92858af",
+  "commit_date": "2026-12-01T19:30:49Z",
+  "commit_message": "wip",
+  "commit_url": "https://github.com/laravel/docs/commit/dbb3ba7baa7fb6f646e0d183682182ffa92858af",
+  "sync_time": "2026-12-02T21:32:13Z"
 }

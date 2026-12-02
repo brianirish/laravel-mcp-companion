@@ -6,9 +6,9 @@ Flash data lets you send one-time data to your front end that won't reappear whe
 
 ## Flashing Data
 
-You may flash data using the `Inertia::flash()` method, passing a key and value or an array of key-value pairs.
+You may flash data using `Inertia::flash()``inertia::flash()`.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 public function store(Request $request)
 {
     $user = User::create($request->validated());
@@ -25,15 +25,42 @@ public function store(Request $request)
 }
 ```
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia;
+use laravel::model::create;
+use laravel::prelude::*;
+
+use crate::models::User;
+
+pub async fn store(Valid(input): Valid<NewUser>) -> laravel::Result<Redirect> {
+    let user = create!(User { ..input }).await?;
+
+    inertia::flash("message", "User created successfully!")?;
+    inertia::flash("newUserId", user.id)?;
+
+    Ok(Redirect::back())
+}
+```
+
 Chaining with `back()` is also supported.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::flash('newUserId', $user->id)->back();
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{HttpResponse, Inertia};
+
+pub async fn store(inertia: Inertia, Valid(input): Valid<NewUser>) -> laravel::Result<HttpResponse> {
+    let user = create!(User { ..input }).await?;
+
+    Ok(inertia.flash("newUserId", user.id).back())
+}
 ```
 
 You may also chain `flash()` onto `render()`, or vice versa.
 
-```php theme={null}
+```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Projects/Index', [
     'projects' => $projects,
 ])->flash('highlight', $project->id);
@@ -42,6 +69,17 @@ return Inertia::render('Projects/Index', [
 
 return Inertia::flash('highlight', $project->id)
     ->render('Projects/Index', ['projects' => $projects]);
+```
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Projects/Index", props! { projects })
+    .flash("highlight", project.id)
+
+// Or, using the `Inertia` extractor...
+
+inertia
+    .flash("highlight", project.id)
+    .render("Projects/Index", props! { projects })
 ```
 
 Flash data is scoped to the current request. The middleware automatically persists it to the session when redirecting. After the flash data is sent to the client, it is cleared and will not appear in subsequent requests.
