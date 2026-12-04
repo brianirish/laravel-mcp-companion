@@ -6,7 +6,7 @@ Source: https://inertiajs.com/docs/v3/core-concepts/how-it-works.md
 
 With Inertia you build applications just like you've always done with your server-side web framework of choice. You use your framework's existing functionality for routing, controllers or handlers, middleware, authentication, authorization, data fetching, and more.
 
-However, Inertia replaces your application's view layer. Instead of using server-side rendering via PHP, Rust, or Ruby templates, the views returned by your application are JavaScript page components. This allows you to build your entire front end using React, Vue, or Svelte, while still enjoying the productivity of Laravel or your preferred server-side framework.
+However, Inertia replaces your application's view layer. Instead of using server-side rendering via Rust, Go, PHP, or Ruby templates, the views returned by your application are JavaScript page components. This allows you to build your entire front end using React, Vue, or Svelte, while still enjoying the productivity of Laravel or your preferred server-side framework.
 
 ## Intercepting Requests
 

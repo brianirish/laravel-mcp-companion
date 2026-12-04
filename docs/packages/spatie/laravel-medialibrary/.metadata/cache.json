@@ -1,11 +1,11 @@
 {
   "package": "laravel-medialibrary",
   "name": "Laravel Media Library",
-  "sections_count": 47,
-  "total_sections": 47,
+  "sections_count": 48,
+  "total_sections": 48,
   "success_rate": 1.0,
   "base_url": "https://spatie.be/docs/laravel-medialibrary/v11",
   "source_type": "site_navigation",
   "version": "v11",
-  "cached_at": 1796247271.9906204
+  "cached_at": 1796346348.6821392
 }

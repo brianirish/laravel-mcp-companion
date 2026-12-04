@@ -1554,7 +1554,7 @@ const { progress } = useForm({ ... })
 
 ### Form Errors
 
-If there are form validation errors, they are available via the `errors` property. When building Laravel-powered Inertia applications, form errors are automatically populated when validation fails, such as when throwing a `ValidationException` via `$request->validate()`, such as when validating with `Valid<T>`, `request.validate::<T>()`, or `invalid!`.
+If there are form validation errors, they are available via the `errors` property. When building Laravel-powered Inertia applications, form errors are automatically populated when validation fails, such as when validating with `Valid<T>`, `request.validate::<T>()`, or `invalid!`, such as when validating with `r.Validate[T]()` or returning `web.Invalid(...)`, such as when throwing a `ValidationException` via `$request->validate()`.
 
 ```vue Vue icon="vuejs" theme={null}
 <div v-if="form.errors.email">{{ form.errors.email }}</div>
@@ -2178,29 +2178,6 @@ With Precognition enabled, you may call `submit()` without arguments to dispatch
 
 When using Inertia, you don't typically inspect form responses client-side like you would with traditional XHR/fetch requests. Instead, your server-side route, controller, or handler issues a [redirect](https://inertiajs.com/docs/v3/the-basics/redirects.md) response after processing the form, often redirecting to a success page.
 
-```php Laravel PHP icon="php" theme={null}
-class UsersController extends Controller
-{
-    public function index()
-    {
-        return Inertia::render('Users/Index', [
-            'users' => User::all(),
-        ]);
-    }
-
-    public function store(Request $request)
-    {
-        User::create($request->validate([
-            'first_name' => ['required', 'max:50'],
-            'last_name' => ['required', 'max:50'],
-            'email' => ['required', 'max:50', 'email'],
-        ]));
-
-        return to_route('users.index');
-    }
-}
-```
-
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia::{self, Page, props};
 use laravel::model::create;
@@ -2229,6 +2206,84 @@ pub async fn store(Valid(input): Valid<StoreUser>) -> laravel::Result<Redirect> 
     create!(User { ..input }).await?;
 
     Ok(redirect!(index))
+}
+```
+
+```go Laravel Go icon="golang" theme={null}
+package users
+
+import (
+	"go.laravel.com/inertia"
+	"go.laravel.com/model"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	"app/models"
+)
+
+type StoreUser struct {
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Email     string `json:"email"`
+}
+
+func (f *StoreUser) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.FirstName, rule.Required, rule.Max(50)),
+		rule.Field(&f.LastName, rule.Required, rule.Max(50)),
+		rule.Field(&f.Email, rule.Required, rule.Max(50), rule.Email),
+	)
+}
+
+func Index(r *web.Request) *web.Response {
+	users, err := model.Query[models.User]().Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return inertia.Render("Users/Index", inertia.Props{"users": users})
+}
+
+func Store(r *web.Request) *web.Response {
+	form, err := r.Validate[StoreUser]()
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	user := models.User{
+		FirstName: form.FirstName,
+		LastName:  form.LastName,
+		Email:     form.Email,
+	}
+	if err := model.Create(r, &user); err != nil {
+		return web.Fail(err)
+	}
+
+	return web.RedirectRoute("users.index")
+}
+```
+
+```php Laravel PHP icon="php" theme={null}
+class UsersController extends Controller
+{
+    public function index()
+    {
+        return Inertia::render('Users/Index', [
+            'users' => User::all(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        User::create($request->validate([
+            'first_name' => ['required', 'max:50'],
+            'last_name' => ['required', 'max:50'],
+            'email' => ['required', 'max:50', 'email'],
+        ]));
+
+        return to_route('users.index');
+    }
 }
 ```
 

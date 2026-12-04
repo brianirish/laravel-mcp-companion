@@ -85,7 +85,7 @@ To run a backup with a specific configuration file:
 ```php
 php artisan backup:run --config=backup_database
 ```
-Be very careful with `--only-db` and `--only-files`. When monitoring backups, the package \*\*does not\*\* make
+Be very careful with `--only-db` and `--only-files`. When monitoring backups, the package **does not** make
 a distinction between full backups and a backup which only contains files or databases. It may be the case that you will not be able to recover from a partial backup.
 
 ##Configuration

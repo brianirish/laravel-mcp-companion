@@ -49,6 +49,21 @@ You can use the settings below and add them to your local `.env` file to receive
 >
 > The inbox is named after `SES_CONFIGURATION_SET`. The port is the port of Herd's internal API server, which is `2304` by default. To copy the values for your machine, click the copy button in the toolbar of the Mails window and select "Copy for Rust".
 
+> [tab] Laravel for Go
+>
+> Laravel for Go has no SMTP mailer and sends emails with its SES mailer instead. Herd's mail server accepts these emails as well. Use these values:
+>
+> ```bash .env theme={null}
+> MAIL_MAILER=ses
+> AWS_ENDPOINT_URL_SESV2=http://127.0.0.1:2304
+> AWS_DEFAULT_REGION=us-east-1
+> AWS_ACCESS_KEY_ID=herd
+> AWS_SECRET_ACCESS_KEY=secretkey
+> SES_CONFIGURATION_SET="${APP_NAME}"
+> ```
+>
+> The inbox is named after `SES_CONFIGURATION_SET`. The port is the port of Herd's internal API server, which is `2304` by default. To copy the values for your machine, click the copy button in the toolbar of the Mails window and select "Copy for Go".
+
 > [tab] WordPress
 >
 > ```php functions.php theme={null}

@@ -25,7 +25,7 @@ You can also stop the dev server manually in Herd Studio. Herd doesn't restart a
 
 > [!NOTE]
 >
-> [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications work differently: Herd always builds and starts them when you open them, with or without Herd Studio.
+> [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) and [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications work differently: Herd always builds and starts them when you open them, with or without Herd Studio.
 
 > [!NOTE]
 >

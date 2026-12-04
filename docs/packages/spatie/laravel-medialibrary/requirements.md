@@ -22,20 +22,22 @@ Requirements
 
 1. Older versions
 
-Laravel Media Library requires **PHP 8.2+** and **Laravel 12+**.
+Laravel Media Library requires **PHP 8.2+** and **Laravel 12+**, along with the `exif`, `fileinfo`, and `json` PHP extensions (most PHP setups already include these).
 
-The exif extension is required (on most systems it will be installed by default).
-To create derived images **GD** needs to be installed on your server.
-If you want to create PDF or SVG thumbnails **Imagick** and **Ghostscript** are also required.
-For the creation of thumbnails of video files `ffmpeg` should be installed on your system.
+To create image conversions, you need at least one supported image driver installed on your server: **GD** (default), **Imagick**, or **vips** (configured via `image_driver` in `config/media-library.php`).
 
-If you're running into problems with Ghostscript and/or PDF to image generation have a look at issues regarding Ghostscript.
+Extra dependencies for non-image formats:
+
+* **PDF thumbnails**: Imagick, Ghostscript, and `spatie/pdf-to-image`
+* **SVG thumbnails**: Imagick
+* **Video thumbnails**: `ffmpeg` and `php-ffmpeg/php-ffmpeg`
+
+If you run into trouble with Ghostscript when converting PDFs, check issues regarding Ghostscript.
 
 ##Older versions
 ----------------
 
-If you do not meet the requirements, you can opt to use an older version of the package.
-We only actively maintain the latest version of the media library.
+If your project doesn't meet these requirements, you can use an older version of the package. We only actively maintain the latest major version of Media Library.
 
 Questions and issues
 

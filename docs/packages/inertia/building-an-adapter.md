@@ -115,7 +115,7 @@ Encode the `errors` prop and each error bag as JSON objects, even when they are 
 
 ### Render Error Pages Through Inertia
 
-Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like Laravel PHP's [`Inertia::handleExceptionsUsing()`](https://inertiajs.com/docs/v3/advanced/error-handling) method or Laravel Rust's `HandleInertiaRequests::error_page()` method.
+Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like Laravel Rust's `HandleInertiaRequests::error_page()` method, Laravel Go's `inertia.Middleware.ErrorPage` field, or Laravel PHP's [`Inertia::handleExceptionsUsing()`](https://inertiajs.com/docs/v3/advanced/error-handling) method.
 
 ### Run Post-Response Work for Client Redirects
 

@@ -22,7 +22,7 @@ Find yourself stuck using the package? Found a bug? Do you have general question
 
 For issues regarding Media Library Pro, please use the issue tracker at the medialibrary-pro-repo.
 
-If you've found a bug regarding security please mail freek@spatie.be instead of using the issue tracker.
+If you've found a security vulnerability, please email security@spatie.be instead of using the issue tracker.
 
 Base installation
 

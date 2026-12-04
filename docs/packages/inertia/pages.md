@@ -67,6 +67,37 @@ example, let's assume this page is stored at&#x20;
 `resources/js/Pages/User/Show.svelte`within a
 Laravel application.
 
+```rust Laravel Rust icon="rust" theme={null}
+use laravel::inertia::{self, Page, props};
+
+use crate::models::User;
+
+pub async fn show(user: User) -> Page {
+    inertia::render("User/Show", props! { user })
+}
+```
+
+```go Laravel Go icon="golang" theme={null}
+package users
+
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/model"
+    "go.laravel.com/web"
+
+    "app/models"
+)
+
+func Show(r *web.Request) *web.Response {
+    user, err := model.FromRoute[models.User](r, "user")
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    return inertia.Render("User/Show", inertia.Props{"user": user})
+}
+```
+
 ```php Laravel PHP icon="php" theme={null}
 use Inertia\Inertia;
 
@@ -78,16 +109,6 @@ class UserController extends Controller
             'user' => $user
         ]);
     }
-}
-```
-
-```rust Laravel Rust icon="rust" theme={null}
-use laravel::inertia::{self, Page, props};
-
-use crate::models::User;
-
-pub async fn show(user: User) -> Page {
-    inertia::render("User/Show", props! { user })
 }
 ```
 

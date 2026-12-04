@@ -13,7 +13,7 @@ Rust is optional. If you only work on PHP applications, you don't need to instal
 Open the settings, go to "Runtimes" and select "Rust". Click "Install" and Herd downloads `rustup`, the official Rust installer, and installs the latest stable version of Rust. The installation takes a few minutes and needs about 540 MB of disk space. You can keep using Herd in the meantime.
 
 
-Herd also offers to install Rust during the onboarding and in the What's New window of Herd 2.3, so you may already have it.
+Herd also offers to install Rust during the onboarding and in the What's New window of Herd 2.4, so you may already have it.
 
 Herd installs Rust into `~/.cargo` and `~/.rustup`, where `rustup` always installs it, and makes `cargo` available in your terminal. Your editor, your coding agents and Herd all use the same toolchain, so none of them has to rebuild what another one already built.
 

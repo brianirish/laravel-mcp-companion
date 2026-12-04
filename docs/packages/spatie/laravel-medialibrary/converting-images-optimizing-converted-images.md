@@ -23,70 +23,80 @@ Optimizing converted images
 ### On this page
 
 1. Are you a visual learner?
-2. Which tools will do what?
+2. Which tools do what?
 
-The media library will shave off some kilobytes of the converted images by running them through a chain of various image optimization tools.
+Media Library automatically shrinks converted images by running them through a chain of image optimization binaries.
 
-The optimization will only be applied on converted images, the package will not modify your original files. If you want to avoid optimization of a conversion just tack `nonOptimized` to the conversion.
+Optimization only applies to converted images; your original files are left untouched. To skip optimization for a specific conversion, chain `nonOptimized()`:
 
 ```php
-public function registerMediaConversions(Media $media = null): void
+public function registerMediaConversions(?Media $media = null): void
 {
-   $this->addMediaConversion('thumb')
-      ->width(368)
-      ->height(232)
-      ->sharpen(10)
-      ->nonOptimized();
+    $this->addMediaConversion('thumb')
+        ->width(368)
+        ->height(232)
+        ->sharpen(10)
+        ->nonOptimized();
 }
 ```
-The package will use these optimizers if they are present on your system:
+The package uses these optimizers when they are available on your server:
 
 * JpegOptim
 * Optipng
 * Pngquant 2
 * SVGO
 * Gifsicle
+* cwebp
 * Avifenc
 
-Head over to the installation page to learn how to install these.
+See the installation page for how to install them.
 
 ##Are you a visual learner?
 ---------------------------
 
-Here's a video that shows how to optimize images
+Here's a video that shows how to optimize images.
 
 Want to see more videos like this? Check out our free video course on how to use Laravel Media Library.
 
-##Which tools will do what?
----------------------------
+##Which tools do what?
+----------------------
 
-The package will automatically decide which tools to use on a particular image.
+Media Library picks the right optimizer for each image format automatically. You can customize any of these arguments under `image_optimizers` in `config/media-library.php`.
 
 ### ##JPGs
 
-JPGs will be made smaller by running them through JpegOptim. These options are used:
+JPGs run through JpegOptim with:
 
-* `--strip-all`: this strips out all text information such as comments and EXIF data
-* `--all-progressive`: this will make sure the resulting image is a progressive one, meaning it can be downloaded using multiple passes of progressively higher details.
+* `-m85`: sets the maximum quality to 85%
+* `--force`: ensures progressive encoding runs even if the output is slightly larger
+* `--strip-all`: strips metadata such as comments and EXIF data
+* `--all-progressive`: produces a progressive JPEG
 
 ### ##PNGs
 
-PNGs will be made smaller by running them through two tools. The first one is Pngquant 2, a lossy PNG compressor. We set no extra options, their defaults are used. After that we run the image through a second one: Optipng. These options are used:
+PNGs run through two tools in sequence. First, Pngquant 2 (a lossy compressor) runs with `--force`. Then Optipng runs with:
 
-* `-i0`: this will result in a non-interlaced, progressive scanned image
-* `-o2`: this set the optimization level to two (multiple IDAT compression trials)
+* `-i0`: produces a non-interlaced image
+* `-o2`: sets optimization level 2
+* `-quiet`: suppresses output
 
 ### ##SVGs
 
-SVGs will be minified by SVGO. SVGO's default configuration will be used, with the omission of the `cleanupIDs` plugin because that one is known to cause troubles when displaying multiple optimized SVGs on one page.
+SVGs are minified with SVGO using its defaults, except `--disable=cleanupIDs` because stripping IDs can break pages that render multiple SVGs.
 
-Please be aware that SVGO can break your svg. You'll find more info on that in this excellent blogpost by Sara Soueidan.
+Note that SVGO can occasionally break complex SVGs. Sara Soueidan has a great write-up on SVGO if you run into issues.
 
 ### ##GIFs
 
-GIFs will be optimized by Gifsicle. These options will be used:
+GIFs are optimized with Gifsicle using `-b` (modify in place) and `-O3` (maximum compression).
 
-* `-O3`: this sets the optimization level to Gifsicle's maximum, which produces the slowest but best results.
+### ##WebP
+
+WebP images are optimized with cwebp using `-m 6 -pass 10 -mt -q 90`.
+
+### ##AVIF
+
+AVIF images are optimized with Avifenc using constant quality (`-a cq-level=23 -a end-usage=q`), SSIM tuning (`-a tune=ssim`), and all available CPU cores (`-j all`).
 
 Retrieving converted images
 

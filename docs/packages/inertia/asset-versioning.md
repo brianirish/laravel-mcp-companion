@@ -8,17 +8,7 @@ One common challenge when building single-page apps is refreshing site assets wh
 
 To enable automatic asset refreshing, you need to tell Inertia the current version of your assets. This can be any arbitrary string (letters, numbers, or a file hash), as long as it changes when your assets have been updated.
 
-Typically, your application's asset version can be specified within the `version` method of the Inertia `HandleInertiaRequests` middleware.
-
-```php Laravel PHP icon="php" theme={null}
-class HandleInertiaRequests extends Middleware
-{
-    public function version(Request $request)
-    {
-        return parent::version($request);
-    }
-}
-```
+Typically, your application's asset version can be specified within the `version` method of the Inertia `HandleInertiaRequests` middlewareusing the `Version` field of `inertia.Middleware`within the `version` method of the Inertia `HandleInertiaRequests` middleware.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
@@ -30,14 +20,25 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-Alternatively, the asset version can be provided manually using `Inertia::version()``config.version()` or `config.version_with()`.
+```go Laravel Go icon="golang" theme={null}
+m.Web.Append(inertia.Middleware{
+    Version: func(r *web.Request) string {
+        return os.Getenv("RELEASE")
+    },
+})
+```
 
 ```php Laravel PHP icon="php" theme={null}
-use Inertia\Inertia;
-
-Inertia::version($version);
-Inertia::version(fn () => $version); // Lazily...
+class HandleInertiaRequests extends Middleware
+{
+    public function version(Request $request)
+    {
+        return parent::version($request);
+    }
+}
 ```
+
+Alternatively, the asset version can be provided manually using `config.version()` or `config.version_with()``inertia.Middleware.Version``Inertia::version()`.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
@@ -49,6 +50,23 @@ impl inertia::Middleware for HandleInertiaRequests {
         // config.version_with(|| compute_version())
     }
 }
+```
+
+```go Laravel Go icon="golang" theme={null}
+m.Web.Append(inertia.Middleware{
+    Version: func(r *web.Request) string {
+        return "1.0.0"
+        // Or lazily:
+        // return computeVersion(r)
+    },
+})
+```
+
+```php Laravel PHP icon="php" theme={null}
+use Inertia\Inertia;
+
+Inertia::version($version);
+Inertia::version(fn () => $version); // Lazily...
 ```
 
 ## Cache Busting
@@ -65,26 +83,9 @@ A version change detected on a background request, such as polling or a `router.
 
 ## Manual Refreshing
 
-If you want to take control of asset refreshing, you can return a fixed value from the `version` method in the `HandleInertiaRequests` middleware. This disables Inertia's automatic asset versioning.
+If you want to take control of asset refreshing, you can return a fixed value from the `version` method in the `HandleInertiaRequests` middlewarethe `Version` field of `inertia.Middleware`the `version` method in the `HandleInertiaRequests` middleware. This disables Inertia's automatic asset versioning.
 
 For example, if you want to notify users when a new version of your front end is available, you can still expose the actual asset version to the front end by including it as [shared data](https://inertiajs.com/docs/v3/data-props/shared-data.md).
-
-```php Laravel PHP icon="php" theme={null}
-class HandleInertiaRequests extends Middleware
-{
-    public function version(Request $request)
-    {
-        return null;
-    }
-
-    public function share(Request $request)
-    {
-        return array_merge(parent::share($request), [
-            'version' => parent::version($request),
-        ]);
-    }
-}
-```
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::http::Request;
@@ -99,6 +100,38 @@ impl inertia::Middleware for HandleInertiaRequests {
         Ok(props! {
             version => env!("CARGO_PKG_VERSION"),
         })
+    }
+}
+```
+
+```go Laravel Go icon="golang" theme={null}
+m.Web.Append(inertia.Middleware{
+    Version: func(r *web.Request) string {
+        return ""
+    },
+    Share: func(r *web.Request) (inertia.Props, error) {
+        hash, _ := vite.From(r).ManifestHash()
+
+        return inertia.Props{
+            "version": hash,
+        }, nil
+    },
+})
+```
+
+```php Laravel PHP icon="php" theme={null}
+class HandleInertiaRequests extends Middleware
+{
+    public function version(Request $request)
+    {
+        return null;
+    }
+
+    public function share(Request $request)
+    {
+        return array_merge(parent::share($request), [
+            'version' => parent::version($request),
+        ]);
     }
 }
 ```

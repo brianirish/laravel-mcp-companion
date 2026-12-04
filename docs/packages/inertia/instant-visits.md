@@ -46,7 +46,7 @@ router.visit("/dashboard", {
 
 ## Shared Props
 
-The Laravel adapter includes a `sharedProps` metadata key in the page response, listing the top-level prop keys registered via `Inertia::share()``HandleInertiaRequests::share()`.
+The Laravel adapter includes a `sharedProps` metadata key in the page response, listing the top-level prop keys registered via `HandleInertiaRequests::share()``inertia.Middleware.Share``Inertia::share()`.
 
 ```json theme={null}
 {
@@ -200,12 +200,6 @@ router.visit(show.withComponent("Dashboard/Admin"));
 
 You may disable the `sharedProps` metadata key in your Inertia configuration. The server will still resolve and include shared prop values in the response, but the metadata listing which keys are shared will be omitted. Without this list, the client cannot identify which props to carry over during instant visits.
 
-```php Laravel PHP icon="php" config/inertia.php theme={null}
-return [
-    'expose_shared_prop_keys' => false,
-];
-```
-
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
 
@@ -214,4 +208,10 @@ impl inertia::Middleware for HandleInertiaRequests {
         config.expose_shared_prop_keys(false)
     }
 }
+```
+
+```php Laravel PHP icon="php" config/inertia.php theme={null}
+return [
+    'expose_shared_prop_keys' => false,
+];
 ```

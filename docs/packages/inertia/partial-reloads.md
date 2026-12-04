@@ -114,14 +114,7 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 ## Lazy Data Evaluation
 
-For partial reloads to be most effective, be sure to also use lazy data evaluation when returning props from your server-side routes or controllers. This can be accomplished by wrapping optional page data in a closure`inertia::lazy()`.
-
-```php Laravel PHP icon="php" theme={null}
-return Inertia::render('Users/Index', [
-    'users' => fn () => User::all(),
-    'companies' => fn () => Company::all(),
-]);
-```
+For partial reloads to be most effective, be sure to also use lazy data evaluation when returning props from your server-side routes or controllers. This can be accomplished by wrapping optional page data in `inertia::lazy()``inertia.Lazy()` (or a `func(context.Context) (T, error)` function)a closure.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia::{self, Page, props};
@@ -136,15 +129,35 @@ pub async fn index() -> Page {
 }
 ```
 
-When Inertia performs a request, it will determine which data is required and only then will it evaluate the callback. This can significantly increase the performance of pages that contain a lot of optional data.
+```go Laravel Go icon="golang" theme={null}
+package users
 
-Additionally, Inertia provides `Inertia::optional()``inertia::optional()` to specify that a prop should never be included unless explicitly requested using the `only` option:
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/model"
+    "go.laravel.com/web"
+
+    "app/models"
+)
+
+func Index(r *web.Request) *web.Response {
+    return inertia.Render("Users/Index", inertia.Props{
+        "users":     inertia.Lazy(model.Query[models.User]().Get),
+        "companies": inertia.Lazy(model.Query[models.Company]().Get),
+    })
+}
+```
 
 ```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Users/Index', [
-    'users' => Inertia::optional(fn () => User::all()),
+    'users' => fn () => User::all(),
+    'companies' => fn () => Company::all(),
 ]);
 ```
+
+When Inertia performs a request, it will determine which data is required and only then will it evaluate the callback. This can significantly increase the performance of pages that contain a lot of optional data.
+
+Additionally, Inertia provides `inertia::optional()``inertia.Optional()``Inertia::optional()` to specify that a prop should never be included unless explicitly requested using the `only` option:
 
 ```rust Laravel Rust icon="rust" theme={null}
 inertia::render("Users/Index", props! {
@@ -152,13 +165,19 @@ inertia::render("Users/Index", props! {
 })
 ```
 
-On the inverse, you can use `Inertia::always()``inertia::always()` to specify that a prop should always be included, even if it has not been explicitly required in a partial reload.
+```go Laravel Go icon="golang" theme={null}
+return inertia.Render("Users/Index", inertia.Props{
+    "users": inertia.Optional(model.Query[models.User]().Get),
+})
+```
 
 ```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Users/Index', [
-    'users' => Inertia::always(User::all()),
+    'users' => Inertia::optional(fn () => User::all()),
 ]);
 ```
+
+On the inverse, you can use `inertia::always()``inertia.Always()``Inertia::always()` to specify that a prop should always be included, even if it has not been explicitly required in a partial reload.
 
 ```rust Laravel Rust icon="rust" theme={null}
 inertia::render("Users/Index", props! {
@@ -166,14 +185,24 @@ inertia::render("Users/Index", props! {
 })
 ```
 
-Here's a summary of each approach:
+```go Laravel Go icon="golang" theme={null}
+users, err := model.Query[models.User]().Get(r.Context())
+if err != nil {
+    return web.Fail(err)
+}
 
-| Syntax | Standard Visits | Partial Reloads | Evaluated |
-| :- | :- | :- | :- |
-| `User::all()` | Always | Optionally | Always |
-| `fn () => User::all()` | Always | Optionally | Only when needed |
-| `Inertia::optional(fn () => User::all())` | Never | Optionally | Only when needed |
-| `Inertia::always(fn () => User::all())` | Always | Always | Always |
+return inertia.Render("Users/Index", inertia.Props{
+    "users": inertia.Always(users),
+})
+```
+
+```php Laravel PHP icon="php" theme={null}
+return Inertia::render('Users/Index', [
+    'users' => Inertia::always(User::all()),
+]);
+```
+
+Here's a summary of each approach:
 
 | Syntax | Standard Visits | Partial Reloads | Evaluated |
 | :- | :- | :- | :- |
@@ -182,9 +211,23 @@ Here's a summary of each approach:
 | `inertia::optional(async \|\| User::all().await)` | Never | Optionally | Only when needed |
 | `inertia::always(inertia::lazy(async \|\| User::all().await))` | Always | Always | Always |
 
+| Syntax | Standard Visits | Partial Reloads | Evaluated |
+| :- | :- | :- | :- |
+| `users` | Always | Optionally | Always |
+| `inertia.Lazy(model.Query[models.User]().Get)` | Always | Optionally | Only when needed |
+| `inertia.Optional(model.Query[models.User]().Get)` | Never | Optionally | Only when needed |
+| `inertia.Always(model.Query[models.User]().Get)` | Always | Always | Always |
+
+| Syntax | Standard Visits | Partial Reloads | Evaluated |
+| :- | :- | :- | :- |
+| `User::all()` | Always | Optionally | Always |
+| `fn () => User::all()` | Always | Optionally | Only when needed |
+| `Inertia::optional(fn () => User::all())` | Never | Optionally | Only when needed |
+| `Inertia::always(fn () => User::all())` | Always | Always | Always |
+
 ## Preserving Errors
 
-Since the Laravel adapter shares errors as an always prop (`Inertia::always()``inertia::always()`), they are included in every response, even partial reloads where no validation runs. This means an empty error bag from the server will overwrite any existing client-side validation errors. You may use the `preserveErrors` option to keep existing errors when the server doesn't return new ones.
+Since the Laravel adapter shares errors as an always prop (`inertia::always()``inertia.Always()``Inertia::always()`), they are included in every response, even partial reloads where no validation runs. This means an empty error bag from the server will overwrite any existing client-side validation errors. You may use the `preserveErrors` option to keep existing errors when the server doesn't return new ones.
 
 ```js Vue icon="vuejs" theme={null}
 import { router } from '@inertiajs/vue3'
@@ -215,18 +258,24 @@ router.reload({
 
 ## Combining with Once Props
 
-You may chain the `once()` modifier onto an optional prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
-
-```php Laravel PHP icon="php" theme={null}
-return Inertia::render('Users/Index', [
-    'users' => Inertia::optional(fn () => User::all())->once(),
-]);
-```
+You may chain the `once()``Once()``once()` modifier onto an optional prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
 
 ```rust Laravel Rust icon="rust" theme={null}
 inertia::render("Users/Index", props! {
     users => inertia::optional(async || User::all().await).once(),
 })
+```
+
+```go Laravel Go icon="golang" theme={null}
+return inertia.Render("Users/Index", inertia.Props{
+    "users": inertia.Optional(model.Query[models.User]().Get).Once(),
+})
+```
+
+```php Laravel PHP icon="php" theme={null}
+return Inertia::render('Users/Index', [
+    'users' => Inertia::optional(fn () => User::all())->once(),
+]);
 ```
 
 For more information on once props, see the [once props](https://inertiajs.com/docs/v3/data-props/once-props.md) documentation.

@@ -266,9 +266,9 @@ In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content
 </head>
 ```
 
-### Server-Managed Head (Laravel Rust)
+### Server-Managed Head
 
-In Laravel Rust, you can manage document head metadata directly on the server using `laravel::head`. Your root template renders the head with `{{ inertia_head }}`, and `createInertiaApp` receives `serverHead: true` so Inertia updates the document head from the server-provided `head` prop on every navigation.
+In Laravel Rust and Laravel Go, you can manage document head metadata directly on the server. Your root template renders the head with `{{ inertia_head }}``{{.Head}}``{{ inertia_head }}` (Rust) or `{{.Head}}` (Go), and `createInertiaApp` receives `serverHead: true` so Inertia updates the document head from the server-provided `head` prop on every navigation.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::head::{self, Head};
@@ -283,24 +283,59 @@ pub async fn show(product: Product) -> Page {
 }
 ```
 
+```go Laravel Go icon="golang" theme={null}
+package products
+
+import (
+    "go.laravel.com/head"
+    "go.laravel.com/inertia"
+    "go.laravel.com/model"
+    "go.laravel.com/web"
+
+    "app/models"
+)
+
+func Show(r *web.Request) *web.Response {
+    product, err := model.FromRoute[models.Product](r, "product")
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    head.Merge(r, head.Head{
+        Title:       product.Name,
+        Description: product.Summary,
+    })
+
+    return inertia.Render("Products/Show", inertia.Props{"product": product})
+}
+```
+
 ### The `data-inertia` Attribute
 
 The client-side `<Head>` component tracks the elements it manages by marking them with a `data-inertia` attribute. By default, it leaves any other tags in your root template untouched. Since there may only be one `<title>` tag, the `<Head>` component will always replace it. Other elements like `<meta>` and `<link>` may have multiple instances, so the component needs a way to identify which ones it should manage.
 
 You may add the `data-inertia` attribute to elements in your root template to have the `<Head>` component adopt them. On the first client-side navigation, it will match these elements by key and replace or remove them as needed.
 
-```blade Laravel PHP icon="php" resources/views/app.blade.php theme={null}
-<head>
-    @vite('resources/js/app.js')
-    <title>{{ config('app.name') }}</title>
-    <meta data-inertia="description" name="description" content="My application description">
-</head>
-```
-
 ```html Laravel Rust icon="rust" resources/views/app.html theme={null}
 <head>
     {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
     <title>My App</title>
+    <meta data-inertia="description" name="description" content="My application description">
+</head>
+```
+
+```html Laravel Go icon="golang" resources/views/app.html theme={null}
+<head>
+    {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+    <title>My App</title>
+    <meta data-inertia="description" name="description" content="My application description">
+</head>
+```
+
+```blade Laravel PHP icon="php" resources/views/app.blade.php theme={null}
+<head>
+    @vite('resources/js/app.js')
+    <title>{{ config('app.name') }}</title>
     <meta data-inertia="description" name="description" content="My application description">
 </head>
 ```

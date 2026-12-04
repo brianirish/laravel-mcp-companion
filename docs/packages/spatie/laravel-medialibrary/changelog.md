@@ -18,7 +18,7 @@ Changelog
 Changelog
 =========
 
-All notable changes to laravel-medialibrary are documented on GitHub
+All notable changes to laravel-medialibrary are documented on GitHub.
 
 Upgrading
 

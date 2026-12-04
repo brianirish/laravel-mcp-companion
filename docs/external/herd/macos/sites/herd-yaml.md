@@ -123,7 +123,7 @@ See [Configuring workspaces in herd.yml](https://herd.laravel.com/docs/macos/sit
 
 ## Configuring app servers
 
-Herd serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications with a process of their own instead of PHP. It detects these applications automatically, but you can use the `app_server` section of the `herd.yml` file to tell Herd where your application lives and how to start it. This works like a [custom driver](https://herd.laravel.com/docs/macos/extending-herd/custom-drivers.md) for a PHP site.
+Herd serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) and [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications with a process of their own instead of PHP. It detects these applications automatically, but you can use the `app_server` section of the `herd.yml` file to tell Herd where your application lives and how to start it. This works like a [custom driver](https://herd.laravel.com/docs/macos/extending-herd/custom-drivers.md) for a PHP site.
 
 ```yaml theme={null}
 app_server:
@@ -136,12 +136,12 @@ app_server:
 Every key is optional:
 
 * `path`: the folder of your application, relative to the site's folder. Herd runs the command in this folder. Defaults to the site's folder.
-* `command`: the command that starts your application. Herd runs it with `/bin/sh` and finds the programs that are available in your terminal. Defaults to `laravel dev` or `cargo run` for Laravel for Rust applications.
+* `command`: the command that starts your application. Herd runs it with `/bin/sh` and finds the programs that are available in your terminal. Defaults to `laravel dev`, or to `cargo run` for Laravel for Rust and `go run .` for Laravel for Go applications without a `dev` script.
 * `env`: environment variables for your application.
 
 Your application has to listen on the port that Herd picks on `127.0.0.1`. Herd passes it in the `PORT` environment variable, and replaces `{{port}}` in the command and in `env` with it.
 
-The `app_server` section takes precedence over the contents of the folder. With an `app_server` section, Herd serves the site with an app server even if it contains a PHP front controller like `public/index.php`, and it also serves Rust applications that don't use the `laravel-rust` crate. For a folder that Herd doesn't know how to start, set the `command`. If you only want Herd to treat a site as an app server and keep the defaults, add the key without any values:
+The `app_server` section takes precedence over the contents of the folder. With an `app_server` section, Herd serves the site with an app server even if it contains a PHP front controller like `public/index.php`, and it also serves Rust applications that don't use the `laravel-rust` crate and Go applications that don't use the `go.laravel.com` module. For a folder that Herd doesn't know how to start, set the `command`. If you only want Herd to treat a site as an app server and keep the defaults, add the key without any values:
 
 ```yaml theme={null}
 app_server: true

@@ -6,7 +6,7 @@ Source: https://herd.laravel.com/docs/macos/getting-started/updates.md
 
 Herd regularly checks for new updates in the background and notifies you when a new version is available. You can disable the updater in the settings if you prefer to do that manually but we recommend to always keep Herd up to date.
 
-To manually check for updates, click the "Check for Updates" button in the Herd menu in the macOS menu bar. This checks for Herd, PHP and Node.js updates at the same time. You can update [Rust](https://herd.laravel.com/docs/macos/technology/rust.md#updating-rust) in its settings.
+To manually check for updates, click the "Check for Updates" button in the Herd menu in the macOS menu bar. This checks for Herd, PHP and Node.js updates at the same time. You can update [Rust](https://herd.laravel.com/docs/macos/technology/rust.md#updating-rust) and [Go](https://herd.laravel.com/docs/macos/technology/go.md#updating-go) in their settings.
 
 The coding tools of [Herd Studio](https://herd.laravel.com/docs/macos/herd-studio/overview.md) update independently from Herd in the background. Learn more in [Herd Studio updates](https://herd.laravel.com/docs/macos/herd-studio/overview.md#updates).
 
