@@ -6,24 +6,7 @@ Flash data lets you send one-time data to your front end that won't reappear whe
 
 ## Flashing Data
 
-You may flash data using `Inertia::flash()``inertia::flash()`.
-
-```php Laravel PHP icon="php" theme={null}
-public function store(Request $request)
-{
-    $user = User::create($request->validated());
-
-    Inertia::flash('message', 'User created successfully!');
-
-    // Or flash multiple values at once...
-    Inertia::flash([
-        'message' => 'User created!',
-        'newUserId' => $user->id,
-    ]);
-
-    return back();
-}
-```
+You may flash data using `inertia::flash()``inertia.Flash()``Inertia::flash()`.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
@@ -42,11 +25,53 @@ pub async fn store(Valid(input): Valid<NewUser>) -> laravel::Result<Redirect> {
 }
 ```
 
-Chaining with `back()` is also supported.
+```go Laravel Go icon="golang" theme={null}
+package users
+
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/model"
+    "go.laravel.com/web"
+
+    "app/models"
+)
+
+func Store(r *web.Request) *web.Response {
+    form, err := r.Validate[StoreUser]()
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    user := models.User{Name: form.Name, Email: form.Email}
+    if err := model.Create(r, &user); err != nil {
+        return web.Fail(err)
+    }
+
+    inertia.Flash(r, "message", "User created successfully!")
+    inertia.Flash(r, "newUserId", user.ID)
+
+    return web.Back()
+}
+```
 
 ```php Laravel PHP icon="php" theme={null}
-return Inertia::flash('newUserId', $user->id)->back();
+public function store(Request $request)
+{
+    $user = User::create($request->validated());
+
+    Inertia::flash('message', 'User created successfully!');
+
+    // Or flash multiple values at once...
+    Inertia::flash([
+        'message' => 'User created!',
+        'newUserId' => $user->id,
+    ]);
+
+    return back();
+}
 ```
+
+Chaining with `back()` is also supported.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia::{HttpResponse, Inertia};
@@ -58,18 +83,13 @@ pub async fn store(inertia: Inertia, Valid(input): Valid<NewUser>) -> laravel::R
 }
 ```
 
-You may also chain `flash()` onto `render()`, or vice versa.
+Chaining with `back()` is also supported.
 
 ```php Laravel PHP icon="php" theme={null}
-return Inertia::render('Projects/Index', [
-    'projects' => $projects,
-])->flash('highlight', $project->id);
-
-// Or...
-
-return Inertia::flash('highlight', $project->id)
-    ->render('Projects/Index', ['projects' => $projects]);
+return Inertia::flash('newUserId', $user->id)->back();
 ```
+
+You may also chain `flash()` onto `render()`, or vice versa.To flash data onto a page you are rendering directly, call `inertia.Flash()` before `inertia.Render()`.You may also chain `flash()` onto `render()`, or vice versa.
 
 ```rust Laravel Rust icon="rust" theme={null}
 inertia::render("Projects/Index", props! { projects })
@@ -80,6 +100,23 @@ inertia::render("Projects/Index", props! { projects })
 inertia
     .flash("highlight", project.id)
     .render("Projects/Index", props! { projects })
+```
+
+```go Laravel Go icon="golang" theme={null}
+inertia.Flash(r, "highlight", project.ID)
+
+return inertia.Render("Projects/Index", inertia.Props{"projects": projects})
+```
+
+```php Laravel PHP icon="php" theme={null}
+return Inertia::render('Projects/Index', [
+    'projects' => $projects,
+])->flash('highlight', $project->id);
+
+// Or...
+
+return Inertia::flash('highlight', $project->id)
+    ->render('Projects/Index', ['projects' => $projects]);
 ```
 
 Flash data is scoped to the current request. The middleware automatically persists it to the session when redirecting. After the flash data is sent to the client, it is cleared and will not appear in subsequent requests.

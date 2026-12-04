@@ -24,7 +24,7 @@ When you switch to MySQL, MariaDB or PostgreSQL, Herd asks which database the ap
 
 > [!NOTE]
 >
-> Per-site services are available for Laravel and [Laravel for Rust](#laravel-for-rust) applications. For other applications, use the [services settings](https://herd.laravel.com/docs/macos/herd-pro-services/services.md) and configure the connection yourself.
+> Per-site services are available for Laravel, [Laravel for Rust](#laravel-for-rust) and [Laravel for Go](#laravel-for-go) applications. For other applications, use the [services settings](https://herd.laravel.com/docs/macos/herd-pro-services/services.md) and configure the connection yourself.
 
 ## What Herd changes in your `.env` file
 
@@ -56,6 +56,21 @@ A database connection is a single URL, for example `DATABASE_URL=mysql://root@12
 
 Laravel for Rust only compiles the drivers that you enable as Cargo features of the `laravel-rust` crate, for example `database-postgres` or `redis`. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-rust.md#services) in the Laravel for Rust guide for the feature of every service.
 
+## Laravel for Go
+
+[Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications use the same built-in options and keys as Laravel for Rust applications. Herd detects these applications by the `go.laravel.com` module in their `go.mod`:
+
+| Category | Built-in options | Herd services | Keys |
+| - | - | - | - |
+| Database | SQLite | MySQL, MariaDB, PostgreSQL | `DATABASE_URL` |
+| Queue | Sync, Database | Redis, Valkey | `QUEUE_CONNECTION`, `REDIS_URL` |
+| Cache | Memory, Database, None | Redis, Valkey | `CACHE_STORE`, `REDIS_URL` |
+| Broadcasting | Log, None | Laravel Reverb | `BROADCAST_CONNECTION` and `REVERB_*` |
+
+Herd only changes `DATABASE_URL` for the database and leaves `DB_CONNECTION` alone, because it names one of the application's own connections in Laravel for Go. The URL's scheme picks the driver, for example `DATABASE_URL=postgres://root@127.0.0.1:5432/shop`. When you switch to SQLite, Herd sets `DATABASE_URL` to `sqlite:storage/database.sqlite` and creates the folder if it doesn't exist. Laravel for Go has no driver for MongoDB, so Herd doesn't offer it.
+
+Laravel for Go only connects to the databases whose driver the application lists in its `bootstrap/app.go`, for example `postgres.Driver` from `go.laravel.com/db/postgres`. Herd doesn't change your code. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-go.md#services) in the Laravel for Go guide for the driver of every database.
+
 ## Via the CLI
 
 You can view and change the services of a site with the `herd site:services` command. Without arguments, it lists all categories with their current value and all options.
@@ -74,4 +89,4 @@ herd site:services database sqlite
 herd site:services cache unmanaged
 ```
 
-You can pass a built-in option like `sqlite`, `sync`, `database`, `array`, `file`, `log` or `null`, or the name, type or ID of an installed service. Laravel for Rust applications use `memory` and `discard` instead of `array`, `file` and `null`.
+You can pass a built-in option like `sqlite`, `sync`, `database`, `array`, `file`, `log` or `null`, or the name, type or ID of an installed service. Laravel for Rust and Laravel for Go applications use `memory` and `discard` instead of `array`, `file` and `null`.

@@ -35,28 +35,28 @@ Introduction
 1. Are you a visual learner?
 2. We have badges!
 
-This package can associate all sorts of files with Eloquent models. It provides a simple, fluent API to work with. The Pro version of the package offers Blade, Vue and React components to handle uploads to the media library and to administer the content of a medialibrary collection.
+This package associates files of any kind with Eloquent models through a fluent API. The Pro version of the package also offers Blade, Vue, and React components for handling uploads and managing media collections.
 
-Here are some quick code examples:
+Here are a few quick examples:
 
 ```php
 $yourModel = YourModel::find(1);
 $yourModel->addMedia($pathToFile)->toMediaCollection('images');
 ```
-It can also directly handle your uploads:
+It can also handle uploads straight from a request:
 
 ```php
 $yourModel->addMediaFromRequest('image')->toMediaCollection('images');
 ```
-Want to store some large files on another filesystem? No problem:
+Want to store large files on another filesystem? No problem:
 
 ```php
 $yourModel->addMedia($smallFile)->toMediaCollection('downloads', 'local');
 $yourModel->addMedia($bigFile)->toMediaCollection('downloads', 's3');
 ```
-The storage of the files is handled by Laravel's Filesystem, so you can plug in any compatible filesystem.
+File storage is handled by Laravel's Filesystem, so you can plug in any disk you've configured.
 
-The package can also generate derived images such as thumbnails for images, videos and PDFs. Once you've set up your model, they're easily accessible:
+The package can also generate derived images such as thumbnails for images, videos, and PDFs. Once you've prepared your model, you can fetch them like this:
 
 ```php
 $yourModel->getMedia('images')->first()->getUrl('thumb');
@@ -64,7 +64,7 @@ $yourModel->getMedia('images')->first()->getUrl('thumb');
 ##Are you a visual learner?
 ---------------------------
 
-We've recorded a video course on how to use this package. It's the best way to get started using media library
+We've recorded a video course on how to use this package. It's the quickest way to get started with Media Library.
 
 
 ##We have badges!

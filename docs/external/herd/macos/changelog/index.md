@@ -2,6 +2,62 @@ Source: https://herd.laravel.com/docs/macos/changelog/index.md
 
 # Changelog
 
+**2.4.0**
+
+2026-12-02
+
+## Laravel for Rust and Laravel for Go
+
+Herd now goes beyond PHP. Besides managing your PHP runtimes, you can install and update [Rust](https://herd.laravel.com/docs/macos/technology/rust.md) and [Go](https://herd.laravel.com/docs/macos/technology/go.md) right from Herd, and create and serve new [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) and [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications, just like your PHP apps.
+
+## Serving Rust and Go apps
+
+Visit an existing Laravel for Rust or Laravel for Go application at `projectname.test`, and Herd compiles it and watches it for changes on demand. No commands to learn, no servers to keep running in a terminal.
+
+If you use the Herd Studio badge, you see the output of the dev process right in your browser. Otherwise you find it in Herd's [Applications](https://herd.laravel.com/docs/macos/getting-started/applications.md) window.
+
+Laravel for Go applications work with Herd's services, mail and HTTPS, and new applications get a working database out of the box.
+
+## New Laravel CLI
+
+Herd 2.4 ships the new Laravel CLI, which updates itself. You no longer need to update the Laravel Installer through Herd.
+
+## Fixes and Improvements
+
+* Fixed a crash in the Applications window caused by the Dev server row
+* Updated the Herd Studio widget to 1.3.0 and the Laravel CLI to 0.4.0
+
+**2.3.0**
+
+2026-12-01
+
+## New features
+
+### Laravel for Rust
+
+Herd now serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications like your PHP sites. Open a Laravel for Rust app at its `.test` domain, and Herd builds and starts it with `laravel dev`. Create new Laravel for Rust apps from the Applications window, or clone an existing repository and Herd sets it up for you.
+
+### Runtimes settings
+
+The new Runtimes section in Settings brings PHP, [Rust](https://herd.laravel.com/docs/macos/technology/rust.md), JavaScript and the Laravel Installer together. Install and update Rust right from Herd. Herd also offers Rust during onboarding.
+
+### More for Laravel for Rust apps
+
+* Herd connects Laravel for Rust apps to its services, including Meilisearch and Typesense, through the app's own `.env` keys
+* Herd's mail service catches the emails your Laravel for Rust app sends
+* Secured Laravel for Rust apps serve Vite over HTTPS
+* Laravel for Rust sites appear in the Applications window, in Herd Studio and in `herd processes`
+* A site can now set in its [`herd.yml`](https://herd.laravel.com/docs/macos/sites/herd-yaml) how its app is served
+
+## Fixes and Improvements
+
+* New apps are created with the native Laravel CLI, which Herd updates from GitHub
+* Fixed the update checks for the Laravel Installer
+* The new-app wizard always uses Herd's PHP, and Git is now optional
+* The Apple Developer Tools row only shows while the tools are missing
+* Nginx keeps starting when its bundle has no app server support
+* Updated OpenCode to 2.4.3 and Composer
+
 **2.2.1**
 
 2026-11-19

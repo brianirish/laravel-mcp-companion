@@ -72,23 +72,7 @@ When a CSRF token mismatch occurs, your server-side framework will likely return
 
 Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](https://inertiajs.com/docs/shared-data.md#flash-messages) with Inertia for this to work.
 
-When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `bootstrap/app.php``src/app.rs`.
-
-```php Laravel PHP icon="php" bootstrap/app.php theme={null}
-use Symfony\Component\HttpFoundation\Response;
-
-->withExceptions(function (Exceptions $exceptions) {
-    $exceptions->respond(function (Response $response) {
-        if ($response->getStatusCode() === 419) {
-            return back()->with([
-                'message' => 'The page expired, please try again.',
-            ]);
-        }
-
-        return $response;
-    });
-});
-```
+When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `src/app.rs``Respond` function in `bootstrap/app.go``respond` callback in `bootstrap/app.php`.
 
 ```rust Laravel Rust icon="rust" src/app.rs theme={null}
 use laravel::prelude::*;
@@ -106,6 +90,52 @@ Application::configure()
             response
         });
     })
+```
+
+```go Laravel Go icon="golang" bootstrap/app.go theme={null}
+package bootstrap
+
+import (
+	"net/http"
+
+	laravel "go.laravel.com"
+	"go.laravel.com/web"
+)
+
+func Options() laravel.Options {
+	return laravel.Options{
+		Errors: web.Errors{
+			Respond: finishError,
+		},
+		// ...
+	}
+}
+
+func finishError(r *web.Request, res *web.Response, err error) *web.Response {
+	if res.Status == 419 && r.Header.Get("X-Inertia") != "" {
+		return web.Back().
+			WithStatus(http.StatusSeeOther).
+			With("message", "The page expired, please try again.")
+	}
+
+	return res
+}
+```
+
+```php Laravel PHP icon="php" bootstrap/app.php theme={null}
+use Symfony\Component\HttpFoundation\Response;
+
+->withExceptions(function (Exceptions $exceptions) {
+    $exceptions->respond(function (Response $response) {
+        if ($response->getStatusCode() === 419) {
+            return back()->with([
+                'message' => 'The page expired, please try again.',
+            ]);
+        }
+
+        return $response;
+    });
+});
 ```
 
 The result is a much better experience: instead of seeing the error modal, users see a message that the page has expired and are asked to try again.

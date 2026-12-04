@@ -4,7 +4,7 @@ Source: https://inertiajs.com/docs/v3/core-concepts/the-protocol.md
 
 This page specifies the Inertia protocol, which defines the requests and responses exchanged between the Inertia client and your server. The [how it works](https://inertiajs.com/docs/v3/core-concepts/how-it-works.md) page gives a high-level overview.
 
-The protocol is framework-agnostic, so any backend that speaks HTTP may implement it. The official Laravel adapters (for Laravel PHP and Laravel Rust) are the reference implementations, and the requests and responses on this page show their output. Placeholders such as `...` and comments shorten the longer examples. The [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide explains how to structure an implementation around this specification.
+The protocol is framework-agnostic, so any backend that speaks HTTP may implement it. The official Laravel adapters (for Laravel Rust, Laravel Go, and Laravel PHP) are the reference implementations, and the requests and responses on this page show their output. Placeholders such as `...` and comments shorten the longer examples. The [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide explains how to structure an implementation around this specification.
 
 ## Request Lifecycle Diagram
 
@@ -755,7 +755,7 @@ Server: Inertia.js SSR
 {"head":["<title>Birthday party</title>"],"body":"<script data-page=\"app\" type=\"application/json\">{\"component\":\"Event\",...}</script><div data-server-rendered=\"true\" id=\"app\"><h1>Birthday party</h1></div>"}
 ```
 
-The response fills the two slots of the root template (the `<x-inertia::head>` and `<x-inertia::app>` Blade componentsthe `{{ inertia_head }}` and `{{ inertia }}` template variables). The `head` array holds the elements for the document's `<head>`, such as the title and meta tags. The `body` string replaces the page object script and the root `<div>` of a document rendered without SSR, because the SSR markup already contains both. Its root element carries `data-server-rendered="true"`, so the client hydrates the existing DOM instead of mounting a new app. The SSR server escapes the embedded page object, so the adapter prints the `body` markup unchanged.
+The response fills the two slots of the root template (the `{{ inertia_head }}` and `{{ inertia }}` template variablesthe `{{.Head}}` and `{{.Body}}` template fieldsthe `<x-inertia::head>` and `<x-inertia::app>` Blade components). The `head` array holds the elements for the document's `<head>`, such as the title and meta tags. The `body` string replaces the page object script and the root `<div>` of a document rendered without SSR, because the SSR markup already contains both. Its root element carries `data-server-rendered="true"`, so the client hydrates the existing DOM instead of mounting a new app. The SSR server escapes the embedded page object, so the adapter prints the `body` markup unchanged.
 
 During development, the [Vite plugin](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#development-mode) accepts the same render request at a `/__inertia_ssr` endpoint on the Vite dev server, so no separate Node process runs. The plugin registers the endpoint only when it finds an SSR entry point. The Laravel adapters send their render requests there while Vite runs in hot mode.
 

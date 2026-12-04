@@ -10,7 +10,7 @@ Inertia has no client-side routing, nor does it require an API. Simply build con
 
 ## Not a Framework
 
-Inertia isn't a framework, nor is it a replacement for your existing server-side or client-side frameworks. Rather, it's designed to work with them. Think of Inertia as glue that connects the two. Inertia does this via adapters. We currently have three official client-side adapters (React, Vue, and Svelte) and official server-side adapters for Laravel (PHP and Rust), Rails, Phoenix, and Django, along with many [community adapters](https://inertiajs.com/docs/v3/installation/community-adapters.md) for other server-side frameworks.
+Inertia isn't a framework, nor is it a replacement for your existing server-side or client-side frameworks. Rather, it's designed to work with them. Think of Inertia as glue that connects the two. Inertia does this via adapters. We currently have three official client-side adapters (React, Vue, and Svelte) and official server-side adapters for Laravel (Rust, Go, and PHP), Rails, Phoenix, and Django, along with many [community adapters](https://inertiajs.com/docs/v3/installation/community-adapters.md) for other server-side frameworks.
 
 ## Support Policy
 

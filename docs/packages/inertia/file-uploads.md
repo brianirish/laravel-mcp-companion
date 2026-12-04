@@ -134,6 +134,10 @@ However, frameworks such as [Laravel](https://laravel.com/docs/routing#form-meth
 >
 > This limitation does not apply to Laravel Rust, which natively parses `multipart/form-data` requests for `PUT`, `PATCH`, and `DELETE` routes without requiring `_method` spoofing.
 
+> [!NOTE]
+>
+> This limitation does not apply to Laravel Go, which natively parses `multipart/form-data` requests for `PUT`, `PATCH`, and `DELETE` routes without requiring `_method` spoofing.
+
 ```js Vue icon="vuejs" theme={null}
 import { router } from "@inertiajs/vue3";
 

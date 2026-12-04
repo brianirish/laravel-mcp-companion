@@ -24,7 +24,7 @@ Your application doesn't need a particular log format. Laravel Cloud reads anyth
 
 ## Log retention
 
-Laravel Cloud prioritizes your most recent logs. It eventually deletes older logs once they exceed your plan's retention period or storage quota allowance, whichever comes first.
+Your plan determines how far back you can view logs in the dashboard. See the [plans feature table](https://laravel.com/cloud/docs/pricing#plans) for the window included with your plan.
 
 Log retention periods vary by plan. See the [Plans feature table](https://laravel.com/cloud/docs/pricing#plans) for details about log and metrics retention.
 

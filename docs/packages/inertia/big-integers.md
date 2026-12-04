@@ -8,11 +8,7 @@ Sometimes you may wish to pass integers that exceed JavaScript's safe integer ra
 
 ## Enabling Big Integers
 
-Big integer support is disabled by default and is enabled entirely on the server, so there is nothing to configure on the client. You may enable it for every response in your `config/inertia.php` file (or through the `INERTIA_PRESERVE_BIG_INTEGERS` environment variable)via `HandleInertiaRequests::configure`.
-
-```php Laravel PHP icon="php" config/inertia.php theme={null}
-'preserve_big_integers' => true,
-```
+Big integer support is disabled by default and is enabled entirely on the server, so there is nothing to configure on the client. You may enable it for every response via `HandleInertiaRequests::configure`by setting `PreserveBigIntegers: true` on `inertia.Middleware`in your `config/inertia.php` file (or through the `INERTIA_PRESERVE_BIG_INTEGERS` environment variable).
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
@@ -24,7 +20,30 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-Alternatively, you may enable it for a single response using `preserveBigIntegers()``preserve_big_integers(true)`. This is useful when only a few pages of your application deal with large integers.
+```go Laravel Go icon="golang" theme={null}
+m.Web.Append(inertia.Middleware{
+    PreserveBigIntegers: true,
+})
+```
+
+```php Laravel PHP icon="php" config/inertia.php theme={null}
+'preserve_big_integers' => true,
+```
+
+Alternatively, you may enable it for a single response using `preserve_big_integers(true)``inertia.PreserveBigIntegers(r)``preserveBigIntegers()`. This is useful when only a few pages of your application deal with large integers.
+
+```rust Laravel Rust icon="rust" theme={null}
+inertia::render("Orders/Show", props! { order })
+    .preserve_big_integers(true)
+```
+
+```go Laravel Go icon="golang" theme={null}
+inertia.PreserveBigIntegers(r)
+
+return inertia.Render("Orders/Show", inertia.Props{
+    "order": order,
+})
+```
 
 ```php Laravel PHP icon="php" theme={null}
 return Inertia::render('Orders/Show', [
@@ -32,9 +51,11 @@ return Inertia::render('Orders/Show', [
 ])->preserveBigIntegers();
 ```
 
+Passing `false` opts a single response out, which is useful once the feature is enabled globally.
+
 ```rust Laravel Rust icon="rust" theme={null}
-inertia::render("Orders/Show", props! { order })
-    .preserve_big_integers(true)
+inertia::render("Reports/Index", props! { reports })
+    .preserve_big_integers(false)
 ```
 
 Passing `false` opts a single response out, which is useful once the feature is enabled globally.
@@ -43,27 +64,30 @@ Passing `false` opts a single response out, which is useful once the feature is 
 return Inertia::render('Reports/Index', $props)->preserveBigIntegers(false);
 ```
 
-```rust Laravel Rust icon="rust" theme={null}
-inertia::render("Reports/Index", props! { reports })
-    .preserve_big_integers(false)
-```
-
 ## How Values Are Transported
 
 Integers outside the safe range are wrapped in a marker object before the response is encoded. The client turns that marker back into a `BigInt`, so your component receives the exact value.
-
-```php Laravel PHP icon="php" theme={null}
-return Inertia::render('Users/Show', [
-    'id' => 900719925474099988,
-]);
-
-// The response carries {"$bigint": "900719925474099988"}
-```
 
 ```rust Laravel Rust icon="rust" theme={null}
 inertia::render("Users/Show", props! {
     id => 900719925474099988_i64,
 })
+
+// The response carries {"$bigint": "900719925474099988"}
+```
+
+```go Laravel Go icon="golang" theme={null}
+return inertia.Render("Users/Show", inertia.Props{
+    "id": int64(900719925474099988),
+})
+
+// The response carries {"$bigint": "900719925474099988"}
+```
+
+```php Laravel PHP icon="php" theme={null}
+return Inertia::render('Users/Show', [
+    'id' => 900719925474099988,
+]);
 
 // The response carries {"$bigint": "900719925474099988"}
 ```
@@ -101,9 +125,11 @@ Markers are only revived on pages that enable big integer support, so applicatio
 
 ## Objects and Classes
 
-Arrays, plain objects, Eloquent models, collections, API resources, and values implementing `JsonSerializable` are all inspected for large integers, as are the public properties of your own classes. Built-in PHP classes such as `DateTime`, along with classes extending them, are passed through untouched, since they serialize through their own handlers.
-
 Any prop value that implements `serde::Serialize`—including models, structs, maps, and vectors—is inspected for 64-bit integers outside JavaScript's safe range.
+
+Any prop value that encodes to JSON—including models, structs, maps, and slices—is inspected for integers outside JavaScript's safe range.
+
+Arrays, plain objects, Eloquent models, collections, API resources, and values implementing `JsonSerializable` are all inspected for large integers, as are the public properties of your own classes. Built-in PHP classes such as `DateTime`, along with classes extending them, are passed through untouched, since they serialize through their own handlers.
 
 ## Submitting Big Integers
 
@@ -111,15 +137,6 @@ A `BigInt` submitted through the router, a form, or [Precognition](https://inert
 
 ```js theme={null}
 router.post("/orders", { id: props.order.id });
-```
-
-```php Laravel PHP icon="php" theme={null}
-public function store(Request $request)
-{
-    $request->validate(['id' => ['required', 'integer']]);
-
-    $request->integer('id'); // 900719925474099988
-}
 ```
 
 ```rust Laravel Rust icon="rust" theme={null}
@@ -139,11 +156,55 @@ pub async fn store(Valid(input): Valid<StoreOrder>) -> laravel::Result<Redirect>
 }
 ```
 
+```go Laravel Go icon="golang" theme={null}
+type StoreOrder struct {
+    ID int64 `json:"id"`
+}
+
+func (f *StoreOrder) Rules() validation.Rules {
+    return validation.For(f,
+        rule.Field(&f.ID, rule.Required),
+    )
+}
+
+func Store(r *web.Request) *web.Response {
+    form, err := r.Validate[StoreOrder]()
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    id := form.ID // 900719925474099988
+
+    return web.Back()
+}
+```
+
+```php Laravel PHP icon="php" theme={null}
+public function store(Request $request)
+{
+    $request->validate(['id' => ['required', 'integer']]);
+
+    $request->integer('id'); // 900719925474099988
+}
+```
+
 The [`useHttp`](https://inertiajs.com/docs/v3/the-basics/http-requests) hook does not handle `BigInt` values, since it is commonly used to call third-party APIs. Convert those values to a string before sending them.
 
 ## Testing
 
-Inertia's [testing helpers](https://inertiajs.com/docs/v3/advanced/testing.md#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response.
+Inertia's [testing helpers](https://inertiajs.com/docs/v3/advanced/testing.md#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response.In tests, big integers are encoded as `{"$bigint": "..."}` marker objects in the page payload, so you may assert against the marker with `AssertProp`.Inertia's [testing helpers](https://inertiajs.com/docs/v3/advanced/testing.md#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response.
+
+```rust Laravel Rust icon="rust" theme={null}
+let page = app.get("/orders/1").await.assert_inertia();
+
+page.equals("order.id", 900719925474099988_i64);
+```
+
+```go Laravel Go icon="golang" theme={null}
+client.Get("/orders/1").
+    AssertInertia("Orders/Show").
+    AssertProp("order.id", map[string]any{"$bigint": "900719925474099988"})
+```
 
 ```php Laravel PHP icon="php" theme={null}
 $response->assertInertia(fn (Assert $page) => $page
@@ -151,10 +212,4 @@ $response->assertInertia(fn (Assert $page) => $page
 );
 
 $response->inertiaProps('order.id'); // 900719925474099988
-```
-
-```rust Laravel Rust icon="rust" theme={null}
-let page = app.get("/orders/1").await.assert_inertia();
-
-page.equals("order.id", 900719925474099988_i64);
 ```

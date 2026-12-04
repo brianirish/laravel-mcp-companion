@@ -6,30 +6,6 @@ When making a non-GET Inertia request manually or via a `<Link>` element, you sh
 
 For example, if your controller or handler is creating a new user, your "store" endpoint should return a redirect back to a standard `GET` endpoint, such as your user "index" page. Inertia will automatically follow this redirect and update the page accordingly.
 
-```php Laravel PHP icon="php" theme={null}
-class UsersController extends Controller
-{
-    public function index()
-    {
-        return Inertia::render('Users/Index', [
-            'users' => User::all(),
-        ]);
-    }
-
-    public function store(Request $request)
-    {
-        User::create(
-            $request->validate([
-                'name' => ['required', 'max:50'],
-                'email' => ['required', 'max:50', 'email'],
-            ])
-        );
-
-        return to_route('users.index');
-    }
-}
-```
-
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia::{self, Page, props};
 use laravel::model::create;
@@ -56,6 +32,79 @@ pub async fn store(Valid(input): Valid<NewUser>) -> laravel::Result<Redirect> {
     create!(User { ..input }).await?;
 
     Ok(redirect!(index))
+}
+```
+
+```go Laravel Go icon="golang" theme={null}
+package users
+
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/model"
+    "go.laravel.com/validation"
+    "go.laravel.com/validation/rule"
+    "go.laravel.com/web"
+
+    "app/models"
+)
+
+type StoreUser struct {
+    Name  string `json:"name"`
+    Email string `json:"email"`
+}
+
+func (f *StoreUser) Rules() validation.Rules {
+    return validation.For(f,
+        rule.Field(&f.Name, rule.Required, rule.Max(50)),
+        rule.Field(&f.Email, rule.Required, rule.Max(50), rule.Email),
+    )
+}
+
+func Index(r *web.Request) *web.Response {
+    users, err := model.Query[models.User]().Get(r)
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    return inertia.Render("Users/Index", inertia.Props{"users": users})
+}
+
+func Store(r *web.Request) *web.Response {
+    form, err := r.Validate[StoreUser]()
+    if err != nil {
+        return web.Fail(err)
+    }
+
+    user := models.User{Name: form.Name, Email: form.Email}
+    if err := model.Create(r, &user); err != nil {
+        return web.Fail(err)
+    }
+
+    return web.RedirectRoute("users.index")
+}
+```
+
+```php Laravel PHP icon="php" theme={null}
+class UsersController extends Controller
+{
+    public function index()
+    {
+        return Inertia::render('Users/Index', [
+            'users' => User::all(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        User::create(
+            $request->validate([
+                'name' => ['required', 'max:50'],
+                'email' => ['required', 'max:50', 'email'],
+            ])
+        );
+
+        return to_route('users.index');
+    }
 }
 ```
 
@@ -89,10 +138,6 @@ import { Link } from '@inertiajs/svelte'
 
 You may preserve the fragment on the redirect response. The client will carry over the `#section` fragment to the redirect target, resulting in `/article/new-slug#section`.
 
-```php Laravel PHP icon="php" theme={null}
-return redirect('/article/new-slug')->preserveFragment();
-```
-
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia;
 use laravel::prelude::*;
@@ -104,13 +149,28 @@ pub async fn show() -> laravel::Result<Redirect> {
 }
 ```
 
-## External Redirects
+```go Laravel Go icon="golang" theme={null}
+package articles
 
-Sometimes it's necessary to redirect to an external website, or even another non-Inertia endpoint in your app while handling an Inertia request. This can be accomplished using a server-side initiated `window.location` visit via `Inertia::location()``inertia::location()`.
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/web"
+)
+
+func Show(r *web.Request) *web.Response {
+    inertia.PreserveFragment(r)
+
+    return web.Redirect("/article/new-slug")
+}
+```
 
 ```php Laravel PHP icon="php" theme={null}
-return Inertia::location($url);
+return redirect('/article/new-slug')->preserveFragment();
 ```
+
+## External Redirects
+
+Sometimes it's necessary to redirect to an external website, or even another non-Inertia endpoint in your app while handling an Inertia request. This can be accomplished using a server-side initiated `window.location` visit via `inertia::location()``inertia.Location()``Inertia::location()`.
 
 ```rust Laravel Rust icon="rust" theme={null}
 use laravel::inertia::{self, HttpResponse};
@@ -118,6 +178,23 @@ use laravel::inertia::{self, HttpResponse};
 pub async fn redirect_external() -> laravel::Result<HttpResponse> {
     inertia::location("https://example.com")
 }
+```
+
+```go Laravel Go icon="golang" theme={null}
+package billing
+
+import (
+    "go.laravel.com/inertia"
+    "go.laravel.com/web"
+)
+
+func RedirectExternal(r *web.Request) *web.Response {
+    return inertia.Location("https://example.com")
+}
+```
+
+```php Laravel PHP icon="php" theme={null}
+return Inertia::location($url);
 ```
 
 This generates a `409 Conflict` response and includes the destination URL in the `X-Inertia-Location` header. When this response is received client-side, Inertia will automatically perform a `window.location = url` visit.

@@ -52,7 +52,15 @@ resolve: name => {
 
 ## Preloading the Initial Page
 
-On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to Vite in your root template (`@vite``{{ vite(...) }}`), which preloads the page component and its dependencies alongside your main bundle.
+On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to Vite in your root template (`{{ vite(...) }}``{{vite ...}}``@vite`), which preloads the page component and its dependencies alongside your main bundle.
+
+```html Laravel Rust icon="rust" resources/views/app.html theme={null}
+{{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+```
+
+```html Laravel Go icon="golang" resources/views/app.html theme={null}
+{{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+```
 
 ```blade Vue icon="vuejs" theme={null}
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
@@ -66,11 +74,7 @@ On the first visit to your application, the browser must download and execute yo
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.svelte"])
 ```
 
-```html Laravel Rust icon="rust" resources/views/app.html theme={null}
-{{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
-```
-
-The `$page``page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).
+The `page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).The `.Component` field is available on the `inertia.Root` value passed to your root template.The `$page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).
 
 ### Link Headers
 
