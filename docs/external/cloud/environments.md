@@ -353,6 +353,8 @@ SimpleXML, soap, sockets, sodium, SPL, sqlite3, sqlsrv, standard, tokenizer, xml
 xmlreader, xmlwriter, xsl, Zend OPcache, zip, zlib.
 ```
 
+On PHP 8.6, the `excimer`, `grpc`, `imap`, `sqlsrv`, and `pdo_sqlsrv` extensions are temporarily unavailable. See [Runtimes](https://laravel.com/cloud/docs/runtimes#php) for details.
+
 You can also list the loaded extensions by running `php -m` with Laravel Cloud's "Command" feature in your environment dashboard.
 
 ### PHP memory limit

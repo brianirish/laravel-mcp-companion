@@ -6,13 +6,13 @@ Create, manage, and deploy applications on Laravel Cloud from starter kits or ex
 
 ## Introduction
 
-An application is the top-level unit for deploying and managing your code on Laravel Cloud. You can create applications from official [Laravel starter kits](https://laravel.com/starter-kits) or from existing GitHub, Bitbucket, or GitLab repositories. An application can contain many environments and resources.
+An application is the top-level unit for deploying and managing your code on Laravel Cloud. You can create applications from official starter kits or from existing GitHub, Bitbucket, or GitLab repositories. An application can contain many environments and resources.
 
 ## Creating applications
 
 Laravel Cloud offers two ways to create applications:
 
-1. From a starter kit, which bootstraps a new application from an official Laravel starter kit
+1. From a starter kit, which bootstraps a new application from an official template
 2. From an existing repository, which imports and deploys your existing Git repository
 
 Both methods require you to select the region where Laravel Cloud deploys your application. An application can be deployed to only one region at a time. Laravel Cloud automatically creates a default [environment](https://laravel.com/cloud/docs/environments) for your application, whichever creation method you choose.
@@ -23,17 +23,40 @@ Both methods require you to select the region where Laravel Cloud deploys your a
 
 ### Creating from starter kits
 
-You can create applications from official [Laravel starter kits](https://laravel.com/starter-kits). Starter kits let you deploy a production-ready Laravel application in minutes without an existing repository.
+Starter kits let you deploy a production-ready application in minutes without an existing repository. Laravel Cloud offers starter kits for Laravel and other frameworks, such as Rails, Django, Next.js, and Go.
 
 #### Available starter kits
 
-Laravel Cloud provides the following official starter kit templates:
+Laravel Cloud provides the following official starter kits, grouped as they appear on the application creation page.
 
-* **Laravel**: a new, empty Laravel application
-* **[React Starter Kit](https://laravel.com/docs/12.x/starter-kits#react)**: React, TypeScript, Inertia, and shadcn/ui
-* **[Vue Starter Kit](https://laravel.com/docs/12.x/starter-kits#vue-customization)**: Vue, TypeScript, Inertia, and shadcn-vue
-* **[Svelte Starter Kit](https://laravel.com/docs/12.x/starter-kits#svelte-customization)**: Svelte, TypeScript, Inertia, and shadcn-svelte
-* **[Livewire Starter Kit](https://laravel.com/docs/12.x/starter-kits#livewire-customization)**: Livewire, Laravel Volt, and Flux UI
+**Full-stack applications**
+
+* **Laravel PHP**: choose one of the following:
+  * **Laravel**: a new, empty Laravel application
+  * **[React Starter Kit](https://laravel.com/docs/12.x/starter-kits#react)**: React, TypeScript, Inertia, and shadcn/ui
+  * **[Vue Starter Kit](https://laravel.com/docs/12.x/starter-kits#vue-customization)**: Vue, TypeScript, Inertia, and shadcn-vue
+  * **[Svelte Starter Kit](https://laravel.com/docs/12.x/starter-kits#svelte-customization)**: Svelte, TypeScript, Inertia, and shadcn-svelte
+  * **[Livewire Starter Kit](https://laravel.com/docs/12.x/starter-kits#livewire-customization)**: Livewire, Laravel Volt, and Flux UI
+* **[Laravel Rust](https://laravel.com/cloud/docs/deploy-guides/laravel-rust)**: Cargo, Inertia, and React
+* **[Laravel Go](https://laravel.com/cloud/docs/deploy-guides/laravel-go)**: Go 1.27, Inertia, and React
+* **[Ruby on Rails](https://laravel.com/cloud/docs/deploy-guides/ruby)**: Ruby 4.0 and Tailwind
+* **[Django](https://laravel.com/cloud/docs/deploy-guides/python)**: Python 3.14 and uv
+
+**Frontend-first applications**
+
+* **[Next.js](https://laravel.com/cloud/docs/deploy-guides/nextjs)**: App Router and TypeScript
+* **[Nuxt](https://laravel.com/cloud/docs/deploy-guides/nuxt)**: Nuxt 4 and TypeScript
+* **Astro**: a statically generated site
+
+**APIs and services**
+
+* **[Express](https://laravel.com/cloud/docs/deploy-guides/nodejs)**: Express 5 and TypeScript
+* **[FastAPI](https://laravel.com/cloud/docs/deploy-guides/python)**: Python 3.14 and uv
+* **[Go](https://laravel.com/cloud/docs/deploy-guides/go)**: Go 1.27 and the standard library
+
+**Agents**
+
+* **Agent kit**: a Laravel application for building AI agents with the Laravel AI SDK and MCP
 
 #### Creating from a starter kit
 
@@ -50,7 +73,7 @@ Laravel Cloud creates a new repository in your connected GitHub account from the
 
 > [!NOTE]
 >
-> Starter kit applications work exactly like any other Laravel application on Laravel Cloud. Once deployed, you can customize, extend, and deploy changes the same way you do for applications created from existing repositories.
+> Starter kit applications work exactly like any other application on Laravel Cloud. Once deployed, you can customize, extend, and deploy changes the same way you do for applications created from existing repositories.
 
 ### Creating from existing repository
 
