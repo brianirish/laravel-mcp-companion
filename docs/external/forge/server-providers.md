@@ -68,6 +68,9 @@ There are a few requirements you should review to ensure Laravel Forge works cor
 | SSH | TCP | 22 | Custom | 159.203.150.216/32 | SSH from Laravel Forge |
 | SSH | TCP | 22 | Custom | 45.55.124.124/32 | SSH from Laravel Forge |
 | SSH | TCP | 22 | Custom | 165.227.248.218/32 | SSH from Laravel Forge |
+| SSH | TCP | 22 | Custom | 52.54.75.189/32 | SSH from Laravel Forge |
+| SSH | TCP | 22 | Custom | 52.86.8.22/32 | SSH from Laravel Forge |
+| SSH | TCP | 22 | Custom | 98.84.238.200/32 | SSH from Laravel Forge |
 | HTTPS | TCP | 443 | Custom | 0.0.0.0/0 | |
 | HTTPS | TCP | 443 | Custom | ::/0 | |
 

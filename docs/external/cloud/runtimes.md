@@ -14,13 +14,13 @@ See the [base image reference](https://laravel.com/cloud/docs/base-images) for t
 
 Laravel, Symfony, and other PHP applications use the PHP runtime.
 
-**Supported versions:** PHP 8.2, 8.3, 8.4, and 8.5. PHP 8.5 is the default for new environments.
+**Supported versions:** PHP 8.2, 8.3, 8.4, 8.5, and 8.6. PHP 8.6 is the default for new environments.
 
 To select your PHP version, open your environment's **General Settings** page and choose the version under the **Runtime** section. Redeploy your environment to apply the change.
 
 > [!NOTE]
 >
-> PHP 8.5 is generally available, but the `pdo_sqlsrv` extension is temporarily unavailable until the upstream project adds 8.5 support. Use PHP 8.2, 8.3, or 8.4 if you need that extension today.
+> PHP 8.6 is generally available, but the `excimer`, `grpc`, `imap`, `sqlsrv`, and `pdo_sqlsrv` extensions are temporarily unavailable until their upstream projects add 8.6 support. Use PHP 8.5 if you need one of these extensions today.
 
 ## Node.js, Bun, and Deno
 

@@ -478,14 +478,14 @@ The `runtime` configuration option allows you to specify the runtime a given env
 
 ### Native Runtimes
 
-The currently supported native runtimes are `php-8.5:al2023`, `php-8.5:al2023-arm`, `php-8.4:al2023`, `php-8.4:al2023-arm`, `php-8.3:al2023`, and `php-8.3:al2023-arm`. Runtimes without the `-arm` suffix run on x86 architecture whereas those suffixed with `-arm` run on Arm architecture. Arm provides performance benefits and cost savings compared to its x86 equivalent:
+The currently supported native runtimes are `php-8.6:al2023`, `php-8.6:al2023-arm`, `php-8.5:al2023`, `php-8.5:al2023-arm`, `php-8.4:al2023`, `php-8.4:al2023-arm`, `php-8.3:al2023`, and `php-8.3:al2023-arm`. Runtimes without the `-arm` suffix run on x86 architecture whereas those suffixed with `-arm` run on Arm architecture. Arm provides performance benefits and cost savings compared to its x86 equivalent:
 
 ```yaml vapor.yml theme={null}
 id: 2
 name: vapor-laravel-app
 environments:
     production:
-        runtime: 'php-8.5:al2023'
+        runtime: 'php-8.6:al2023-arm'
         build:
             - 'composer install --no-dev'
 ```
@@ -510,7 +510,7 @@ After deploying, the new directive will take effect in your Vapor environment.
 Docker based runtimes allow you to package and deploy applications up to 10GB in size and allow you to install additional PHP extensions or libraries by updating the environment's corresponding `.Dockerfile`. For every new Docker based environment, Vapor creates a `.Dockerfile` file within your application that uses one of Vapor's base images as a starting point for building your image. All of Vapor's Docker images are based on Alpine Linux:
 
 ```docker theme={null}
-FROM laravelphp/vapor:php85
+FROM laravelphp/vapor:php86
 
 COPY . /var/task
 ```
@@ -518,7 +518,7 @@ COPY . /var/task
 Vapor's Docker runtimes also support Arm architecture, which provides increased performance and cost savings. If you want to take advantage of Arm architecture, you should update your base image as follows:
 
 ```docker theme={null}
-FROM laravelphp/vapor:php85-arm
+FROM laravelphp/vapor:php86-arm
 
 COPY . /var/task
 ```
@@ -570,22 +570,19 @@ environments:
 
 Vapor will build, tag, and publish your environment's image during your deployments; therefore, you should ensure that you have installed [Docker](https://docs.docker.com/get-docker/) on your local machine. Vapor's base Docker images are:
 
+* `laravelphp/vapor:php86`
+* `laravelphp/vapor:php86-arm`
 * `laravelphp/vapor:php85`
 * `laravelphp/vapor:php85-arm`
 * `laravelphp/vapor:php84`
 * `laravelphp/vapor:php84-arm`
 * `laravelphp/vapor:php83`
 * `laravelphp/vapor:php83-arm`
-* `laravelphp/vapor:php82`
-* `laravelphp/vapor:php82-arm`
-* `laravelphp/vapor:php81`
-* `laravelphp/vapor:php80`
-* `laravelphp/vapor:php74`
 
 Of course, you are free to modify your environment's `Dockerfile` to install additional dependencies or PHP extensions. Here are a few examples:
 
 ```docker theme={null}
-FROM laravelphp/vapor:php85
+FROM laravelphp/vapor:php86
 
 # Add the `ffmpeg` library...
 RUN apk --update add ffmpeg
@@ -612,7 +609,7 @@ upload_max_filesize = 4M
 Next, in your Dockerfile, include a new `COPY` command that copies the local `php.ini` file into the Docker image:
 
 ```docker theme={null}
-FROM laravelphp/vapor:php85
+FROM laravelphp/vapor:php86
 
 COPY ./php.ini /usr/local/etc/php/conf.d/overrides.ini
 
