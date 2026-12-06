@@ -24,7 +24,7 @@ When you switch to MySQL, MariaDB or PostgreSQL, Herd asks which database the ap
 
 > [!NOTE]
 >
-> Per-site services are available for Laravel, [Laravel for Rust](#laravel-for-rust) and [Laravel for Go](#laravel-for-go) applications. For other applications, use the [services settings](https://herd.laravel.com/docs/macos/herd-pro-services/services.md) and configure the connection yourself.
+> Per-site services are available for Laravel PHP, [Laravel Rust](#laravel-rust) and [Laravel Go](#laravel-go) applications. For other applications, use the [services settings](https://herd.laravel.com/docs/macos/herd-pro-services/services.md) and configure the connection yourself.
 
 ## What Herd changes in your `.env` file
 
@@ -41,9 +41,9 @@ Herd keeps your `DB_DATABASE` value when you switch database servers, unless you
 
 Before Herd changes a category for the first time, it saves the original values to a `.env.herd-services.bak` file next to your `.env` file. Select "Not managed by Herd" in the dropdown to restore these values.
 
-## Laravel for Rust
+## Laravel Rust
 
-[Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications read their services from different `.env` keys than PHP applications. Herd detects these applications by the `laravel-rust` crate in their `Cargo.toml` and writes the keys that they read, in the Applications window, in Herd Studio and via the CLI:
+[Laravel Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications read their services from different `.env` keys than PHP applications. Herd detects these applications by the `laravel-rust` crate in their `Cargo.toml` and writes the keys that they read, in the Applications window, in Herd Studio and via the CLI:
 
 | Category | Built-in options | Herd services | Keys |
 | - | - | - | - |
@@ -52,13 +52,13 @@ Before Herd changes a category for the first time, it saves the original values 
 | Cache | Memory, Database, None | Redis, Valkey | `CACHE_STORE`, `REDIS_URL` |
 | Broadcasting | Log, None | Laravel Reverb | `BROADCAST_CONNECTION` and `REVERB_*` |
 
-A database connection is a single URL, for example `DATABASE_URL=mysql://root@127.0.0.1:3306/shop`. Herd keeps the database name in the URL when you switch database servers. When you switch to SQLite, Herd sets `DATABASE_URL` to `sqlite://storage/app/database.sqlite?mode=rwc` and creates the folder if it doesn't exist. Laravel for Rust has no driver for MongoDB, so Herd doesn't offer it.
+A database connection is a single URL, for example `DATABASE_URL=mysql://root@127.0.0.1:3306/shop`. Herd keeps the database name in the URL when you switch database servers. When you switch to SQLite, Herd sets `DATABASE_URL` to `sqlite://storage/app/database.sqlite?mode=rwc` and creates the folder if it doesn't exist. Laravel Rust has no driver for MongoDB, so Herd doesn't offer it.
 
-Laravel for Rust only compiles the drivers that you enable as Cargo features of the `laravel-rust` crate, for example `database-postgres` or `redis`. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-rust.md#services) in the Laravel for Rust guide for the feature of every service.
+Laravel Rust only compiles the drivers that you enable as Cargo features of the `laravel-rust` crate, for example `database-postgres` or `redis`. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-rust.md#services) in the Laravel Rust guide for the feature of every service.
 
-## Laravel for Go
+## Laravel Go
 
-[Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications use the same built-in options and keys as Laravel for Rust applications. Herd detects these applications by the `go.laravel.com` module in their `go.mod`:
+[Laravel Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications use the same built-in options and keys as Laravel Rust applications. Herd detects these applications by the `go.laravel.com` module in their `go.mod`:
 
 | Category | Built-in options | Herd services | Keys |
 | - | - | - | - |
@@ -67,9 +67,9 @@ Laravel for Rust only compiles the drivers that you enable as Cargo features of 
 | Cache | Memory, Database, None | Redis, Valkey | `CACHE_STORE`, `REDIS_URL` |
 | Broadcasting | Log, None | Laravel Reverb | `BROADCAST_CONNECTION` and `REVERB_*` |
 
-Herd only changes `DATABASE_URL` for the database and leaves `DB_CONNECTION` alone, because it names one of the application's own connections in Laravel for Go. The URL's scheme picks the driver, for example `DATABASE_URL=postgres://root@127.0.0.1:5432/shop`. When you switch to SQLite, Herd sets `DATABASE_URL` to `sqlite:storage/database.sqlite` and creates the folder if it doesn't exist. Laravel for Go has no driver for MongoDB, so Herd doesn't offer it.
+Herd only changes `DATABASE_URL` for the database and leaves `DB_CONNECTION` alone, because it names one of the application's own connections in Laravel Go. The URL's scheme picks the driver, for example `DATABASE_URL=postgres://root@127.0.0.1:5432/shop`. When you switch to SQLite, Herd sets `DATABASE_URL` to `sqlite:storage/database.sqlite` and creates the folder if it doesn't exist. Laravel Go has no driver for MongoDB, so Herd doesn't offer it.
 
-Laravel for Go only connects to the databases whose driver the application lists in its `bootstrap/app.go`, for example `postgres.Driver` from `go.laravel.com/db/postgres`. Herd doesn't change your code. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-go.md#services) in the Laravel for Go guide for the driver of every database.
+Laravel Go only connects to the databases whose driver the application lists in its `bootstrap/app.go`, for example `postgres.Driver` from `go.laravel.com/db/postgres`. Herd doesn't change your code. See [Services](https://herd.laravel.com/docs/macos/guides/laravel-go.md#services) in the Laravel Go guide for the driver of every database.
 
 ## Via the CLI
 
@@ -89,4 +89,4 @@ herd site:services database sqlite
 herd site:services cache unmanaged
 ```
 
-You can pass a built-in option like `sqlite`, `sync`, `database`, `array`, `file`, `log` or `null`, or the name, type or ID of an installed service. Laravel for Rust and Laravel for Go applications use `memory` and `discard` instead of `array`, `file` and `null`.
+You can pass a built-in option like `sqlite`, `sync`, `database`, `array`, `file`, `log` or `null`, or the name, type or ID of an installed service. Laravel Rust and Laravel Go applications use `memory` and `discard` instead of `array`, `file` and `null`.

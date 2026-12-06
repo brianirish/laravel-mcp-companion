@@ -137,7 +137,7 @@ herd studio my-app
 
 ### herd processes
 
-List the dev processes of the current site: the `php artisan dev` stack, Vite, Pail and the queue worker that Herd runs for it, or the application of a [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) or [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) site with its command, folder, state and build progress. Use `--site` to pick another site, or `--all` to list the processes of all sites.
+List the dev processes of the current site: the `php artisan dev` stack, Vite, Pail and the queue worker that Herd runs for it, or the application of a [Laravel Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) or [Laravel Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) site with its command, folder, state and build progress. Use `--site` to pick another site, or `--all` to list the processes of all sites.
 
 ```bash theme={null}
 herd processes
@@ -146,7 +146,7 @@ herd processes --all
 
 ### herd processes:start
 
-Start one of the site's dev processes in the background: `app`, `dev`, `vite`, `pail` or `queue`. Use `app` for a Laravel for Rust or Laravel for Go application.
+Start one of the site's dev processes in the background: `app`, `dev`, `vite`, `pail` or `queue`. Use `app` for a Laravel Rust or Laravel Go application.
 
 ```bash theme={null}
 herd processes:start app
@@ -154,7 +154,7 @@ herd processes:start app
 
 ### herd processes:stop
 
-Stop one of the site's dev processes. A Laravel for Rust or Laravel for Go application starts again with the next request, so stopping it is also how you rebuild it after a change.
+Stop one of the site's dev processes. A Laravel Rust or Laravel Go application starts again with the next request, so stopping it is also how you rebuild it after a change.
 
 ```bash theme={null}
 herd processes:stop app
@@ -162,7 +162,7 @@ herd processes:stop app
 
 ### herd processes:output
 
-Show the recent output of one of the site's dev processes, for example the build output of a Laravel for Rust or Laravel for Go application. Use `--lines` to show more lines.
+Show the recent output of one of the site's dev processes, for example the build output of a Laravel Rust or Laravel Go application. Use `--lines` to show more lines.
 
 ```bash theme={null}
 herd processes:output app

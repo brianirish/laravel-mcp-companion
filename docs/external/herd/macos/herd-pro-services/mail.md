@@ -21,7 +21,7 @@ The mail server uses the SMTP protocol to accept mails but instead of sending th
 
 You can use the settings below and add them to your local `.env` file to receive mails in the Herd Pro mail app.
 
-> [tab] Laravel
+> [tab] Laravel PHP
 >
 > ```bash .env theme={null}
 > MAIL_MAILER=smtp
@@ -34,9 +34,9 @@ You can use the settings below and add them to your local `.env` file to receive
 > MAIL_FROM_NAME="${APP_NAME}"
 > ```
 
-> [tab] Laravel for Rust
+> [tab] Laravel Rust
 >
-> Laravel for Rust has no SMTP mailer and sends emails with its SES mailer instead. Herd's mail server accepts these emails as well. Enable the `ses` feature of the `laravel-rust` crate and use these values:
+> Laravel Rust has no SMTP mailer and sends emails with its SES mailer instead. Herd's mail server accepts these emails as well. Enable the `ses` feature of the `laravel-rust` crate and use these values:
 >
 > ```bash .env theme={null}
 > MAIL_MAILER=ses
@@ -49,9 +49,9 @@ You can use the settings below and add them to your local `.env` file to receive
 >
 > The inbox is named after `SES_CONFIGURATION_SET`. The port is the port of Herd's internal API server, which is `2304` by default. To copy the values for your machine, click the copy button in the toolbar of the Mails window and select "Copy for Rust".
 
-> [tab] Laravel for Go
+> [tab] Laravel Go
 >
-> Laravel for Go has no SMTP mailer and sends emails with its SES mailer instead. Herd's mail server accepts these emails as well. Use these values:
+> Laravel Go has no SMTP mailer and sends emails with its SES mailer instead. Herd's mail server accepts these emails as well. Use these values:
 >
 > ```bash .env theme={null}
 > MAIL_MAILER=ses

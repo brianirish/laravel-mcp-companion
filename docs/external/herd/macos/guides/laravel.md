@@ -10,7 +10,7 @@ This guide covers all steps that you need to follow to get up and running with a
 
 > [!NOTE]
 >
-> Working with Laravel for Rust or Laravel for Go? Follow the [Laravel for Rust guide](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) or the [Laravel for Go guide](https://herd.laravel.com/docs/macos/guides/laravel-go.md) instead.
+> Working with Laravel Rust or Laravel Go? Follow the [Laravel Rust guide](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) or the [Laravel Go guide](https://herd.laravel.com/docs/macos/guides/laravel-go.md) instead.
 
 ## Code Directory
 

@@ -9,8 +9,8 @@ You may think that Herd is for Laravel development only, but thanks to the found
 ## Supported Frameworks
 
 * [Laravel](https://laravel.com)
-* [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md)
-* [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md)
+* [Laravel Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md)
+* [Laravel Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md)
 * [CakePHP 3](https://cakephp.org/)
 * [Slim](https://www.slimframework.com/)
 * [Symfony](https://symfony.com/)
