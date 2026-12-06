@@ -4,9 +4,9 @@ Source: https://herd.laravel.com/docs/macos/technology/go.md
 
 # Managing Go
 
-Herd serves [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications next to your PHP sites. Herd builds and runs these applications with your Go installation, so Go has to be installed on your Mac. You can install it and keep it up to date right from Herd.
+Herd serves [Laravel Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications next to your PHP sites. Herd builds and runs these applications with your Go installation, so Go has to be installed on your Mac. You can install it and keep it up to date right from Herd.
 
-Go is optional. If you don't work on Laravel for Go applications, you don't need to install it.
+Go is optional. If you don't work on Laravel Go applications, you don't need to install it.
 
 ## Installing Go
 

@@ -4,7 +4,7 @@ Source: https://herd.laravel.com/docs/macos/technology/rust.md
 
 # Managing Rust
 
-Herd serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications next to your PHP sites. Herd builds and runs these applications with your Rust toolchain, so Rust has to be installed on your Mac. You can install it and keep it up to date right from Herd.
+Herd serves [Laravel Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) applications next to your PHP sites. Herd builds and runs these applications with your Rust toolchain, so Rust has to be installed on your Mac. You can install it and keep it up to date right from Herd.
 
 Rust is optional. If you only work on PHP applications, you don't need to install it.
 
@@ -37,7 +37,7 @@ Herd can update a toolchain that `rustup` manages. If you installed Rust with an
 
 ## Updating Rust
 
-When you open the Rust settings, Herd checks for a new stable release of Rust and shows an "Update" button if there is one. Updating Rust rebuilds every Laravel for Rust application from scratch on its next start, so the first visit after an update takes a bit longer.
+When you open the Rust settings, Herd checks for a new stable release of Rust and shows an "Update" button if there is one. Updating Rust rebuilds every Laravel Rust application from scratch on its next start, so the first visit after an update takes a bit longer.
 
 You can also update Rust from your terminal:
 

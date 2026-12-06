@@ -2,6 +2,37 @@ Source: https://herd.laravel.com/docs/windows/changelog/index.md
 
 # Changelog
 
+**2.4.0**
+
+2026-12-05
+
+## Laravel Rust and Laravel Go
+
+Herd now goes beyond PHP. Besides managing your PHP runtimes, you can install and update [Rust](https://herd.laravel.com/docs/windows/technology/rust.md) and Go right from Herd, and create and serve Laravel Rust and Laravel Go applications, just like your PHP apps. Herd for Windows skips 2.3 and joins Herd for macOS at 2.4.
+
+## Serving Rust and Go apps
+
+Visit a Laravel Rust or Laravel Go application in your Herd folder at `projectname.test`, and Herd builds and starts it on demand. No commands to learn, no servers to keep running in a terminal. Herd stops an application after five minutes without requests and starts it again with the next one.
+
+You find the output of the app in the new Dev server row of the [Applications](https://herd.laravel.com/docs/windows/getting-started/applications.md) window, where you can also start, stop and restart it. With the Herd Studio badge, you see it right in your browser, and `herd processes` lists the app as well.
+
+Laravel Rust and Laravel Go apps work with Herd's [services](https://herd.laravel.com/docs/windows/herd-pro-services/per-site-services.md), which write each framework's own `.env` keys, and Herd's [mail service](https://herd.laravel.com/docs/windows/herd-pro-services/mail.md) catches the emails they send. A secured app serves Vite over HTTPS. Create new apps from the Applications window or clone an existing repository. New apps use Herd's PostgreSQL with Herd Pro, and SQLite otherwise.
+
+## Runtimes settings
+
+The new Runtimes section in Settings brings PHP, Rust, Go, JavaScript and the Laravel Installer together. Herd installs Rust with `rustup`, the official installer, and Go with the official installer from go.dev. Herd also offers both during onboarding and in the What's New window.
+
+Rust on Windows needs Microsoft's C++ build tools, which you install from Microsoft. Herd tells you what's missing, and the [Rust page](https://herd.laravel.com/docs/windows/technology/rust.md#installing-the-build-tools) explains how to install them. Herd also tells you when Rust uses the GNU toolchain, which can't build these apps, and switches it to MSVC with one click.
+
+## New Laravel CLI
+
+Herd 2.4 ships the new native Laravel CLI for x64 and ARM64 and creates new apps with it.
+
+## Fixes and Improvements
+
+* Fixed the Mails window running Herd out of memory on mailboxes with a few hundred mails
+* Updated the Herd Studio widget to 1.3.0, the Laravel CLI to 0.5.0, OpenCode to 2.4.3 and Composer
+
 **2.2.0**
 
 2026-11-19

@@ -13,7 +13,7 @@ Source: https://herd.laravel.com/docs/macos/getting-started/installation.md
 # Why Herd?
 
 Herd is a blazing fast, native development environment for Laravel, PHP, Rust and Go on macOS.
-It provides everything that you need to get started with Laravel development. It ships with PHP, [nginx](https://nginx.org/en/), [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) and [Node.js](https://nodejs.org/), and it also builds and serves [Laravel for Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) and [Laravel for Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications.
+It provides everything that you need to get started with Laravel development. It ships with PHP, [nginx](https://nginx.org/en/), [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) and [Node.js](https://nodejs.org/), and it also builds and serves [Laravel Rust](https://herd.laravel.com/docs/macos/guides/laravel-rust.md) and [Laravel Go](https://herd.laravel.com/docs/macos/guides/laravel-go.md) applications.
 
 You can integrate Herd with [Laravel Cloud](https://cloud.laravel.com) and [Laravel Forge](https://forge.laravel.com) and use a single tool from setting up your application locally to deploying it to production.
 
@@ -37,7 +37,7 @@ After downloading the DMG file, double-click the file to open it, and drag the H
 
 The onboarding process downloads the latest PHP and Node.js versions and installs a Herd background service on your machine. This background service needs admin permissions and is responsible for handling nginx and dnsmasq.
 
-Afterwards, Herd offers to install [Rust](https://herd.laravel.com/docs/macos/technology/rust.md) and [Go](https://herd.laravel.com/docs/macos/technology/go.md) for Laravel for Rust and Laravel for Go applications. Both are optional, and you can skip this step and install them later in the settings.
+Afterwards, Herd offers to install [Rust](https://herd.laravel.com/docs/macos/technology/rust.md) and [Go](https://herd.laravel.com/docs/macos/technology/go.md) for Laravel Rust and Laravel Go applications. Both are optional, and you can skip this step and install them later in the settings.
 
 At the end of the onboarding, you can [connect an AI provider](https://herd.laravel.com/docs/macos/herd-studio/ai-providers.md) to use Herd Studio. You can skip this step and connect providers later in the settings.
 
