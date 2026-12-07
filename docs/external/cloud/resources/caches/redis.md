@@ -10,7 +10,7 @@ Redis by Upstash is deprecated and isn’t available for new applications. New a
 >
 > **Redis by Upstash is deprecated.** You can no longer create new Redis by Upstash caches. Laravel Cloud supports existing caches until **August 31, 2027**. After that date, Laravel Cloud deletes any remaining caches.
 >
-> Existing caches move to [higher monthly prices](https://laravel.com/cloud/docs/pricing#redis-by-upstash) on **November 30, 2026** to align with Upstash's list pricing.
+> Existing caches moved to [higher monthly prices](https://laravel.com/cloud/docs/pricing#redis-by-upstash) on **November 30, 2026** to align with Upstash's list pricing.
 >
 > Beginning **October 1, 2026**, Upstash also resumes enforcing monthly data transfer allowances. See [Bandwidth limits and auto-upgrades](#bandwidth-limits-and-auto-upgrades).
 >

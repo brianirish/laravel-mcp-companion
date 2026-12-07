@@ -73,6 +73,11 @@ To view information about your organization's current compute, bandwidth, or oth
 your organization's dashboard and click **Usage** in the navigation bar. From the usage dashboard, you can review your
 current spend, your plan allowances, usage by application and environment, and resource usage across your organization.
 
+To view your organization's invoices, an Admin can navigate to the organization's dashboard and click **Settings > Invoices**.
+The **Invoice preview** section shows your upcoming invoice for the current billing period, including your plan subscription,
+usage charges, discounts, taxes, and any credits applied so far. The **Invoice history** section lists your organization's
+previous invoices, and you may download each invoice and its payment receipt.
+
 ## General settings
 
 ### Renaming organizations

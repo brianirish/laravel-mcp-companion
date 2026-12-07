@@ -1,8 +1,8 @@
 {
   "version": "12.x",
-  "commit_sha": "5b8c610735c8af96a3bda4e37a820b27dc40aee9",
-  "commit_date": "2026-07-27T13:21:37Z",
-  "commit_message": "Added the $flags parameter to the method signature for Illuminate\\Http\\Client\\Response::json() (#11305)",
-  "commit_url": "https://github.com/laravel/docs/commit/5b8c610735c8af96a3bda4e37a820b27dc40aee9",
-  "sync_time": "2026-07-28T00:02:07Z"
+  "commit_sha": "4c30f112964ee5d1a5dd604ad2f59c2f6b2d3dda",
+  "commit_date": "2026-12-07T14:08:45Z",
+  "commit_message": "clarify when a task outlives its withoutOverlapping lock (#11514)",
+  "commit_url": "https://github.com/laravel/docs/commit/4c30f112964ee5d1a5dd604ad2f59c2f6b2d3dda",
+  "sync_time": "2026-12-07T15:17:50Z"
 }

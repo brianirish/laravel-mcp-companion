@@ -153,7 +153,31 @@ Your agent can delete applications, environments, and resources, such as databas
 
 ### Agent skills
 
-The MCP server also provides a set of [agent skills](https://agentskills.io), which are Cloud-specific guides for common tasks such as preparing an application for its runtime, connecting a custom domain, debugging a running application, and reducing costs. Your agent retrieves these skills through the `get-skill` tool, and the server's instructions direct your agent to consult them before starting related tasks.
+The MCP server also provides a set of [agent skills](https://agentskills.io), which are Cloud-specific guides for common tasks. Your agent retrieves these skills through the `get-skill` tool, and the server's instructions direct your agent to consult them before starting related tasks.
+
+The following skills cover deploying and running applications:
+
+| Skill | Covers |
+| - | - |
+| `deploy-application` | Setting up and deploying applications, finding out why a deployment failed, and rolling back a release |
+| `debug-running-application` | Diagnosing live errors, slow requests, stuck jobs, and scheduled tasks that didn't run |
+| `add-environment` | Adding another environment or [preview environments](https://laravel.com/cloud/docs/preview-environments) to an application, with the right amount of isolation between them |
+| `add-custom-domain` | Connecting custom domains with a safe DNS cutover and certificates that renew |
+| `environment-variables` | Which variables take precedence, exports from build scripts, and sealed [secrets](https://laravel.com/cloud/docs/secrets) across environments |
+| `manage-database` | Restoring database backups, switching to the restored data, and setting up external or pooled connections |
+| `scale-and-reduce-costs` | Choosing compute capacity and hibernation settings, and finding resource spend you can avoid |
+
+The following skills prepare an application for Cloud, one for each stack:
+
+| Skill | Covers |
+| - | - |
+| `prepare-laravel-application` | Works out from the repository what a Laravel application needs from Cloud |
+| `prepare-symfony-application` | Symfony applications, including Messenger queues and scheduled tasks |
+| `prepare-javascript-application` | Node.js, Bun, and Deno applications, including Next.js and Nuxt |
+| `prepare-python-application` | Django, FastAPI, Flask, and other Python applications |
+| `prepare-ruby-application` | Rails and other Ruby applications, including credentials and Solid databases |
+| `prepare-go-application` | Go binaries, listeners, and background processes |
+| `prepare-rust-application` | Rust toolchains, binaries, and listeners |
 
 ## Security
 

@@ -56,7 +56,6 @@ After you attach the WebSocket application to the environment, redeploy your app
 > REVERB_HOST=ws-********-reverb.laravel.cloud
 > REVERB_PORT=443
 > REVERB_SCHEME=https
-> REVERB_VERIFY_SSL=true
 >
 > VITE_APP_NAME="${APP_NAME}"
 >
@@ -84,7 +83,6 @@ After you attach the WebSocket application to the environment, redeploy your app
 > REVERB_HOST=ws-********-reverb.laravel.cloud
 > REVERB_PORT=443
 > REVERB_SCHEME=https
-> REVERB_VERIFY_SSL=true
 > ```
 >
 > Register the Pusher client as a service in `config/services.yaml`, wiring the injected environment variables to the SDK:
@@ -102,7 +100,6 @@ After you attach the WebSocket application to the environment, redeploy your app
 >                 port: '%env(int:REVERB_PORT)%'
 >                 scheme: '%env(REVERB_SCHEME)%'
 >                 useTLS: true
->                 verify: '%env(bool:REVERB_VERIFY_SSL)%'
 > ```
 >
 > You can then inject `Pusher\Pusher` into any service or controller through autowiring.

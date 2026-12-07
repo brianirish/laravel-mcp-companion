@@ -12,7 +12,7 @@ Laravel Cloud includes first-class monorepo support. When you create a new appli
 
 If Cloud does not detect a monorepo structure, you proceed through the standard application creation flow without any additional steps.
 
-If Cloud detects a monorepo, it lists the top-level directories in your repository so you can select the one that contains your application. Cloud uses that directory as the root for all build and runtime operations such as commands and background processes.
+If Cloud detects a monorepo, it lists the applications it found so you can select the one you want to create. Cloud looks for supported applications in directories that contain a manifest file, such as `composer.json`, `package.json`, or `go.mod`, up to four levels deep, and skips dependency directories such as `vendor` and `node_modules`. If your application is in a directory Cloud did not detect, such as a folder of plain HTML files, you can choose a custom directory from your repository's directory tree instead. Cloud uses that directory as the root for all build and runtime operations such as commands and background processes.
 
 All directories in your repository are available during the build, so your application can reference shared packages or sibling directories. Cloud deploys only the selected application directory. Because of that, Cloud scopes all commands and processes to that directory at runtime.
 

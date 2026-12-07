@@ -37,6 +37,7 @@ After saving a record, re-open it in your provider's dashboard and confirm the a
 
 Some domains need a domain control validation (DCV) delegation record. This record is a CNAME named `_acme-challenge` that points to Cloudflare. Laravel Cloud uses it to issue and renew your SSL certificates. Laravel Cloud shows this record when:
 
+* You chose **Ensure uninterrupted domain transfer** for the domain, because the certificate must be issued before traffic reaches Laravel Cloud
 * The domain is a wildcard domain (such as `*.example.com`), or belongs to a domain with a wildcard enabled, including its `www` domain
 * You chose **Cloudflare DNS and Proxy** for the domain, because your Cloudflare proxy would otherwise answer certificate validation requests before they reach Laravel Cloud
 

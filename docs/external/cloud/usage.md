@@ -6,7 +6,7 @@ Learn how usage, limits, and allowances work on Laravel Cloud.
 
 ## Introduction
 
-Laravel Cloud's Usage page gives you an organization-level view of your current spend, resource usage, and how costs are distributed across your applications for the selected billing period.
+Laravel Cloud's Usage page gives you an organization-level view of your current spend, resource usage, and how costs are distributed across your applications for the selected billing period. To preview your upcoming invoice or download past invoices, go to **Settings > Invoices**. For details, see [Usage and invoices](https://laravel.com/cloud/docs/organizations#usage-and-invoices).
 
 > [!NOTE]
 >

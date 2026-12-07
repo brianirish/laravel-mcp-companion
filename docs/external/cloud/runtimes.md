@@ -37,7 +37,7 @@ Next.js, Nuxt, TanStack Start, Express, Hono, and NestJS applications can run on
 | Runtime | Versions |
 | - | - |
 | nodejsNode.js | 22, 24, and 26 (26 is the default for new environments) |
-| bunBun | 1.3 and 1.4 (1.4 is the default for new environments) |
+| bunBun | 1.4 |
 | denoDeno | 2.9 |
 
 To select your Node.js, Bun, or Deno version, open your environment's **General Settings** page and choose the version under the **Runtime** section. Redeploy your environment to apply the change.
@@ -46,12 +46,12 @@ To select your Node.js, Bun, or Deno version, open your environment's **General 
 
 Laravel Go and other Go applications use the Go runtime. Laravel Cloud detects a Go application from a `go.mod` file at the root of your repository, and detects Laravel Go when `go.mod` requires `go.laravel.com`. Cloud builds and runs a Go application as a single compiled binary. See the [Laravel Go deploy guide](https://laravel.com/cloud/docs/deploy-guides/laravel-go) for Laravel Go applications.
 
-**Supported versions:** Go 1.25, 1.26, and 1.27. Go 1.27 is the default for new environments.
+**Supported versions:** Go 1.26 and 1.27. Go 1.27 is the default for new environments.
 
 Cloud reads the `go` directive in `go.mod` at each deployment commit and uses the lowest supported version that satisfies this minimum:
 
 ```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-go 1.25
+go 1.26
 ```
 
 > [!NOTE]
@@ -62,7 +62,7 @@ go 1.25
 
 Django, FastAPI, Flask, and other Python applications use the Python runtime. Laravel Cloud detects a Python application from a `pyproject.toml`, `requirements.txt`, `Pipfile`, or `setup.py` file, and further detects Django, FastAPI, or Flask when one of those packages appears in your dependencies. Cloud also supports applications that don't use a recognized framework as generic Python applications.
 
-**Supported versions:** Python 3.10, 3.11, 3.12, 3.13, and 3.14. Python 3.14 is the default for new environments.
+**Supported versions:** Python 3.11, 3.12, 3.13, 3.14, and 3.15. Python 3.14 is the default for new environments.
 
 Cloud reads your Python version at each deployment commit. A `.python-version` file pins the major and minor version. When that file does not declare a version, Cloud uses the lowest supported version satisfying the `requires-python` constraint in `pyproject.toml`:
 
