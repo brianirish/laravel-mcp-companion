@@ -39,7 +39,7 @@ async def read(server, uri):
     f"laravel-external://forge/{LONG}",
     f"laravel-package://livewire/{LONG}",
     f"laravel-package://{'p' * (MAX_ARGUMENT_LENGTH + 1)}/intro.md",
-])
+], ids=["laravel path", "service path", "package path", "package name"])
 async def test_an_overlong_uri_is_refused_before_any_path_is_resolved(server, uri):
     with patch("laravel_mcp_companion.server.resolve_contained_path", side_effect=AssertionError("resolved")):
         text = await read(server, uri)

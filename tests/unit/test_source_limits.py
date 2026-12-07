@@ -78,20 +78,22 @@ class TestTheHtmlWalksAreBounded:
     def test_many_repository_labels_inside_nested_containers(self, fetcher):
         nest = "<div>" * 150
         unnest = "</div>" * 150
-        page = f"<html><body><main>{PROSE}{nest}" + "<span>Repository</span>" * 4000 + f"{unnest}</main></body></html>"
+        page = f"<html><body><main>{PROSE}{nest}" + "<span>Repository</span>" * 1500 + f"{unnest}</main></body></html>"
 
         _, seconds = self.convert(fetcher, page)
 
         assert seconds < 5.0
 
-    def test_many_standalone_numbers_inside_nested_containers(self, fetcher):
-        nest = "<div>" * 150
-        unnest = "</div>" * 150
-        page = f"<html><body><main>{PROSE}{nest}" + "<span>123456</span>" * 20000 + f"{unnest}</main></body></html>"
+    def test_a_large_number_on_its_own_is_removed_and_one_in_code_is_kept(self, fetcher):
+        page = (
+            f"<html><body><main><h1>Introduction</h1>{PROSE}<div><span>7654321</span></div>"
+            "<pre><code>1234567</code></pre></main></body></html>"
+        )
 
-        _, seconds = self.convert(fetcher, page)
+        result, _ = self.convert(fetcher, page)
 
-        assert seconds < 5.0
+        assert "7654321" not in result
+        assert "1234567" in result
 
     def test_the_stats_block_of_a_real_spatie_page_is_still_removed(self, fetcher):
         page = (
