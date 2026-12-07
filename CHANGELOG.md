@@ -54,6 +54,15 @@ called out under Changed.
 - **The workflows name every action by commit**, and the MCP Registry publisher
   by release and checksum. Dependabot proposes updates to the pins and to the
   base image.
+- **Dependencies with advisories published in November and December are
+  updated**: fastmcp 3.4.13 (the lowest version now accepted), authlib 1.9.11,
+  pydantic 2.14.4, soupsieve 4.1.4, websockets 17.4 and PyYAML 6.0.4. Most of
+  these advisories were published on each project's own repository and were not
+  yet in the GitHub Advisory Database, so pip-audit and Dependabot did not
+  report them. None was reachable as the server is configured: authlib is used
+  only by a FastMCP OAuth proxy the server does not run, the fastmcp fixes are
+  in gateway and client code, and soupsieve's slow selectors are not ones the
+  updater uses.
 
 ### Changed
 - **`update_laravel_docs` is off on an HTTP server with no authentication.** It
