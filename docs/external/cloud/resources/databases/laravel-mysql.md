@@ -57,7 +57,7 @@ Changing the compute size restarts your database cluster. Expect under a minute 
 
 Laravel MySQL databases can automatically increase their storage **once they reach 90% of their allocated space**. The database stays online while Laravel Cloud applies the increase, and the additional storage is available immediately.
 
-Each increase grows storage by 50% of the current allocation, rounded to the nearest 5GB, so larger databases receive proportionally more headroom. You can also set a maximum size for each database, and automatic upsizing will not grow a database past that limit. Laravel Cloud upsizes each database at most once every 6 hours.
+Each increase grows storage by 50% of the current allocation or by 10GB, whichever is larger, rounded up to the next 5GB, so larger databases receive proportionally more headroom. You can also set a maximum size for each database, and automatic upsizing will not grow a database past that limit. Laravel Cloud upsizes each database at most once every 6 hours.
 
 Laravel Cloud sends a [notification](https://laravel.com/cloud/docs/notifications) when a database reaches 75% of its allocated storage, and another at 90%, when the upsize takes place. Each notification states the size the database will grow to and what the change adds to your monthly cost.
 

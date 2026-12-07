@@ -49,6 +49,8 @@ Laravel Cloud supports both m8g and m7g instances (depending on your desired reg
 | 8xlarge (128GiB RAM) | \~10,080 | 5,000 |
 | 12xlarge (192GiB RAM) | \~15,120 | 5,000 |
 | 16xlarge (256GiB RAM) | \~20,160 | 5,000 |
+| 24xlarge (384GiB RAM) | \~30,240 | 5,000 |
+| 48xlarge (768GiB RAM) | \~60,480 | 5,000 |
 
 These limits come from the default AWS parameter groups for MySQL 8.4 and Postgres 18. The Postgres default caps the limit at 5,000 connections, so 4xlarge and larger instances share the same limit.
 

@@ -2,7 +2,7 @@ Source: https://laravel.com/cloud/docs/deployments.md
 
 # Deployments
 
-Learn how deployments work in Laravel Cloud, including builds, push to deploy, deploy hooks, deployment webhooks, and zero-downtime releases.
+Learn how deployments work in Laravel Cloud, including builds, push to deploy, deploy hooks, redeploys, rollbacks, cancellation, deployment webhooks, and zero-downtime releases.
 
 ## Introduction
 
@@ -71,6 +71,28 @@ You don't need to install dependencies or run build commands in CI. Laravel Clou
 ### Manual
 
 You can trigger a deployment from the Laravel Cloud dashboard anytime by clicking the **Deploy** button on the environment overview page or the **Deployments** page. When you update environment settings, Cloud stages your changes until you deploy them. Review the pending changes and deploy them together from the staged changes banner, or click **Deploy** at any time.
+
+## Managing deployments
+
+You may redeploy, roll back, and cancel deployments from the Laravel Cloud dashboard. Redeploying and rolling back require the **Create deployments** permission, while canceling requires the **Cancel deployments** permission. To learn more, see [roles and permissions](https://laravel.com/cloud/docs/rbac). The Cloud API does not support rolling back or canceling deployments.
+
+### Redeploying
+
+To deploy a commit again, open the deployment's page and click **Redeploy**. Laravel Cloud builds the deployment's commit from scratch and deploys it as a new deployment. If your environment has staged changes, Cloud asks you to review them first.
+
+### Rolling back
+
+Rolling back restores your environment to the exact state of an earlier deployment, including its environment variables and [secret values](https://laravel.com/cloud/docs/secrets). Laravel Cloud reuses the image it already built for that deployment, so a rollback skips the build and goes live faster than a redeploy. Your deploy commands run again.
+
+Laravel Cloud only keeps one rollback target per environment: the successful deployment that was live before your current one. Once a newer deployment succeeds, earlier deployments can no longer be rolled back to. To return to an older release, redeploy its commit instead.
+
+To roll back, open the page of the previous deployment, click the arrow beside **Redeploy**, and select **Roll back**. Review the deployment in the **Roll back deployment** dialog, then click **Roll back**. Rolling back also cancels any deployments that are queued for the environment. You can't roll back while another deployment is in progress or while the environment is stopped.
+
+### Canceling a deployment
+
+While a deployment is queued or building, the deploy button on the environment overview, the **Deployments** page, and the deployment's page becomes a **Cancel** button. Click **Cancel** to stop the deployment. Laravel Cloud marks it as canceled and keeps your current deployment live.
+
+Once a deployment's build finishes and its deploy phase starts, it can no longer be canceled, and the button shows **Deploying** until the deployment finishes.
 
 ## Deployment webhooks
 
@@ -165,7 +187,7 @@ If a [health check](https://laravel.com/cloud/docs/health-checks) fails during y
 > Laravel Cloud reads the `go` directive in your `go.mod` file and uses the lowest supported version that satisfies it. If no supported version satisfies the directive, the deployment fails before building. Update the `go` directive to a version listed in [Runtimes](https://laravel.com/cloud/docs/runtimes#go):
 >
 > ```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-> go 1.25
+> go 1.26
 > ```
 
 > [tab] Python

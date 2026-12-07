@@ -10,7 +10,7 @@ Learn how to migrate your application's cache, sessions, queues, and Redis data 
 >
 > Beginning **October 1, 2026**, Upstash will resume enforcing the monthly data transfer allowance included with each cache size. Depending on your auto-upgrade settings, Upstash may upgrade your cache to the next size up or disable your connections for the rest of the month. See [Bandwidth limits and auto-upgrades](https://laravel.com/cloud/docs/resources/caches/redis#bandwidth-limits-and-auto-upgrades) for details, and check your cache's metrics to see how close it is to its allowance.
 >
-> Redis by Upstash pricing also increases on **November 30, 2026** to align with Upstash's list pricing. Eligible customers who migrate to [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey) and delete their Upstash cache before that date will receive a Cloud credit based on two months of the cache's monthly price. See the [pricing page](https://laravel.com/cloud/docs/pricing#redis-by-upstash) for the current and upcoming prices.
+> Redis by Upstash pricing also increased on **November 30, 2026** to align with Upstash's list pricing. See the [pricing page](https://laravel.com/cloud/docs/pricing#redis-by-upstash) for the current prices.
 >
 > Existing Redis by Upstash caches remain available under the higher pricing and bandwidth limits until **August 31, 2027**. After that date, any remaining caches will be deleted.
 

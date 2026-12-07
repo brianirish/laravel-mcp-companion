@@ -77,15 +77,13 @@ Scale to zero is enabled by default on Flex caches. If you need a cache to stay 
 
 ## Automatic upsizing
 
-Laravel Valkey has hard limits on usage, such as commands per second and message size. When your cache reaches these limits, its performance may degrade or it may stop accepting new requests.
-
-Laravel Cloud offers automatic upsizing for Laravel Valkey, so your cache keeps running smoothly as your usage grows. You can enable or disable this feature at any time.
+Laravel Cloud offers automatic upsizing for Laravel Valkey, so your cache keeps running smoothly as the data it stores grows. You can enable or disable this feature at any time.
 
 
 ### How automatic upsizing works
 
 1. **Provisioning and configuration.** When you create or update a cache with automatic upsizing enabled, Laravel Cloud provisions the cache and configures its upsizing settings.
-2. **Monitoring.** Laravel Cloud continuously monitors your cache's usage. If your cache approaches its usage limits, Laravel Cloud prepares to upsize it.
+2. **Monitoring.** Laravel Cloud continuously monitors your cache's storage usage. When your cache uses more than 90% of its storage for 15 minutes, Laravel Cloud prepares to upsize it.
 3. **Notifications.** When your cache reaches a threshold or an upsize starts, Laravel Cloud sends you an alert [notification](https://laravel.com/cloud/docs/notifications).
 4. **Upsizing without downtime.** Laravel Cloud moves your cache to the next available size in the background, with no downtime for your application.
 

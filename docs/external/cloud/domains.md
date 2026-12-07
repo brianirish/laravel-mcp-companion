@@ -47,7 +47,7 @@ Enter the domain and choose your options.
 
 **2. (Optional) Pre-verify ownership and SSL**
 
-If you selected the uninterrupted path, add the ownership and SSL validation records first. These records let Laravel Cloud confirm you own the domain and issue an SSL certificate before you switch any traffic over. This option is available only if the hostname is not already proxied through Cloudflare's network.
+If you selected the uninterrupted path, add the ownership and SSL validation records first. These records let Laravel Cloud confirm you own the domain and issue an SSL certificate before you switch any traffic over. If the hostname is already proxied through Cloudflare's network, Laravel Cloud shows only the SSL validation records and confirms ownership after you point the domain to Laravel Cloud.
 
 **3. Point the domain to Laravel Cloud**
 
@@ -62,7 +62,7 @@ Use the Refresh action in the dashboard until the domain status shows as connect
 Laravel Cloud supports two verification approaches. The right choice depends on whether you can tolerate a brief gap in service while DNS changes take effect:
 
 * **Real-time verification (flexible)**: Point the domain to Laravel Cloud first, and Laravel Cloud then verifies ownership and issues an SSL certificate. This is the simplest path, but there may be a short window where the domain is not yet serving over HTTPS.
-* **Pre-verification (uninterrupted)**: Prove ownership and issue the SSL certificate before switching traffic. This path avoids any downtime or insecure window, but requires additional DNS records up front. This path is available only if the hostname is not already proxied through Cloudflare's network.
+* **Pre-verification (uninterrupted)**: Prove ownership and issue the SSL certificate before switching traffic. This path avoids any downtime or insecure window, but requires additional DNS records up front. This path is also available if the hostname is already proxied through Cloudflare's network. In that case, Laravel Cloud issues the SSL certificate before you switch traffic and confirms ownership afterward.
 
 ## DNS records you will see in Cloud
 
@@ -85,13 +85,21 @@ After Laravel Cloud confirms ownership, you no longer need this record, though l
 
 ### SSL validation records
 
-To issue an SSL certificate for your domain (so your site can use HTTPS), Laravel Cloud may require one or more validation records:
+To issue an SSL certificate for your domain (so your site can use HTTPS), Laravel Cloud may require a domain control validation (DCV) delegation record:
 
-`TXT _acme-challenge.<your-domain> -> <value>`
+`CNAME _acme-challenge.<your-domain> -> <value>`
 
-`CNAME _acme-challenge.<your-domain> -> <value>` (common for wildcard domains or DCV delegation)
+Laravel Cloud shows this record when:
 
-If you are using wildcard support, keep the DCV delegation CNAME record in place permanently. This record lets Laravel Cloud automatically renew your wildcard SSL certificate. Removing it prevents future renewals.
+* You chose **Ensure uninterrupted domain transfer** (pre-verification)
+* You chose **Enable wildcard domains**
+* You chose **Domain uses Cloudflare DNS and Proxy**
+
+If the domain includes `www`, Laravel Cloud also shows a record for `_acme-challenge.www.<your-domain>`.
+
+Keep the DCV delegation record in place permanently. This record lets Laravel Cloud automatically renew your SSL certificate. Removing it prevents future renewals. If Cloudflare manages your DNS, set the record to **DNS only** (gray cloud, not proxied).
+
+Other domains do not need a validation record. Laravel Cloud validates their certificate after the domain points to Laravel Cloud.
 
 ## Understanding verification status
 
@@ -130,7 +138,7 @@ Cloud renews your SSL certificates automatically. If a renewal fails, Cloud mark
 
 * A CAA record that does not authorize Google Trust Services and Let's Encrypt
 * A DNS provider that does not answer CAA lookups from every region
-* A missing or proxied `_acme-challenge` delegation record on a [wildcard domain](#wildcard-domains)
+* A missing or proxied `_acme-challenge` [DCV delegation record](#ssl-validation-records)
 * A temporary rate limit from the certificate authority
 
 Once you fix the cause, click **Retry renewal** on the domain. To retry every failed renewal in the environment, click **Retry all** in the canvas alert. Renewal can take a few minutes. If Cloud cannot identify the cause, the alert asks you to [contact support](https://laravel.com/cloud/docs/support).
@@ -194,10 +202,8 @@ nslookup -type=CNAME example.com
 dig TXT _cf-custom-hostname.example.com +short
 nslookup -type=TXT _cf-custom-hostname.example.com
 
-# Are the SSL validation records visible? (may be TXT or CNAME depending on your setup)
-dig TXT _acme-challenge.example.com +short
+# Is the DCV delegation record visible?
 dig CNAME _acme-challenge.example.com +short
-nslookup -type=TXT _acme-challenge.example.com
 nslookup -type=CNAME _acme-challenge.example.com
 ```
 

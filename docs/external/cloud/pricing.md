@@ -676,7 +676,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>10K per sec</td>
 <td>100 MB</td>
 <td>10 MB</td>
-<td>\$5\*</td>
+<td>\$10</td>
 </tr>
 
 <tr>
@@ -686,7 +686,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>10K per sec</td>
 <td>100 MB</td>
 <td>10 MB</td>
-<td>\$20\*</td>
+<td>\$20</td>
 </tr>
 
 <tr>
@@ -696,7 +696,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>10K per sec</td>
 <td>200 MB</td>
 <td>10 MB</td>
-<td>\$40\*</td>
+<td>\$50</td>
 </tr>
 
 <tr>
@@ -706,7 +706,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>10K per sec</td>
 <td>300 MB</td>
 <td>20 MB</td>
-<td>\$77\*</td>
+<td>\$100</td>
 </tr>
 
 <tr>
@@ -716,7 +716,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>16K per sec</td>
 <td>400 MB</td>
 <td>30 MB</td>
-<td>\$180\*</td>
+<td>\$200</td>
 </tr>
 
 <tr>
@@ -726,7 +726,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>16K per sec</td>
 <td>500 MB</td>
 <td>50 MB</td>
-<td>\$280\*</td>
+<td>\$400</td>
 </tr>
 
 <tr>
@@ -736,7 +736,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>16K per sec</td>
 <td>1 GB</td>
 <td>75 MB</td>
-<td>\$680\*</td>
+<td>\$800</td>
 </tr>
 
 <tr>
@@ -746,32 +746,8 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 <td>20K per sec</td>
 <td>5 GB</td>
 <td>100 MB</td>
-<td>\$1500\*</td>
+<td>\$1,500</td>
 </tr>
-</tbody>
-</table>
-
-\* Current monthly prices apply through November 29, 2026.
-
-#### Pricing effective November 30, 2026
-
-<table>
-<thead>
-<tr>
-<th>Data storage</th>
-<th>Monthly price</th>
-</tr>
-</thead>
-
-<tbody>
-<tr><td>250MB</td><td>\$10</td></tr>
-<tr><td>1GB</td><td>\$20</td></tr>
-<tr><td>2.5GB</td><td>\$50</td></tr>
-<tr><td>5GB</td><td>\$100</td></tr>
-<tr><td>12GB</td><td>\$200</td></tr>
-<tr><td>50GB</td><td>\$400</td></tr>
-<tr><td>100GB</td><td>\$800</td></tr>
-<tr><td>500GB</td><td>\$1,500</td></tr>
 </tbody>
 </table>
 
@@ -783,7 +759,7 @@ A managed, Redis-compatible cache powered by [Upstash](https://upstash.com).
 
 > [!WARNING]
 >
-> **Redis by Upstash is deprecated.** You can no longer create new caches. The new prices take effect on **November 30, 2026**. Laravel Cloud will sunset Redis by Upstash on **August 31, 2027**.
+> **Redis by Upstash is deprecated.** You can no longer create new caches. The current prices took effect on **November 30, 2026**. Laravel Cloud will sunset Redis by Upstash on **August 31, 2027**.
 >
 > Beginning **October 1, 2026**, Upstash also enforces the monthly data transfer allowance listed for each cache size. Caches with auto-upgrade enabled move to the next size when they use up their allowance. Caches with auto-upgrade disabled stop accepting connections until the next calendar month begins or you resize the cache. See [Bandwidth limits and auto-upgrades](https://laravel.com/cloud/docs/resources/caches/redis#bandwidth-limits-and-auto-upgrades) for details.
 >
