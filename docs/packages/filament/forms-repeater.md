@@ -179,7 +179,7 @@ As well as allowing a static value, the ` addable() ` method also accepts a func
 
 
 > [!WARNING]
-> ` addable() ` controls the built-in add action, not server-side authorization or validation of relationship state. Defaults and items produced by an enabled clone action share the same relationship persistence path. Use [` maxItems() `](https://filamentphp.com/docs/5.x/forms/repeater.md#number-of-items-validation) to validate the submitted item count. To reject relationship creation, [return ` null ` from ` mutateRelationshipDataBeforeCreateUsing() `](https://filamentphp.com/docs/5.x/forms/repeater.md#mutating-related-item-data-before-creating) or enforce authorization checks or policies in your application.
+> ` addable() ` controls the built-in add action, not server-side authorization or validation of the submitted state. When the repeater does not use a [relationship](https://filamentphp.com/docs/5.x/forms/repeater.md#integrating-with-an-eloquent-relationship), the submitted items are saved as they are, so an item added to the submitted state is saved. When it uses a relationship, defaults and items produced by an enabled clone action share the same relationship persistence path. Use [` maxItems() `](https://filamentphp.com/docs/5.x/forms/repeater.md#number-of-items-validation) to validate the submitted item count. To reject relationship creation, [return ` null ` from ` mutateRelationshipDataBeforeCreateUsing() `](https://filamentphp.com/docs/5.x/forms/repeater.md#mutating-related-item-data-before-creating) or enforce authorization checks or policies in your application.
 
 ## Deleting items
 
@@ -216,6 +216,8 @@ As well as allowing a static value, the ` deletable() ` method also accepts a fu
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
 
+> ` deletable() ` controls the built-in delete action. When the repeater uses a [relationship](https://filamentphp.com/docs/5.x/forms/repeater.md#integrating-with-an-eloquent-relationship), existing related records that are missing from the submitted state are kept instead of deleted. Otherwise, the submitted items are saved as they are, so an item missing from the submitted state is removed. To prevent changes to the saved items, validate the state or check it before saving.
+
 ## Reordering items
 
 Items can be reordered by dragging. To provide visible controls for keyboard users, enable [reordering with buttons](https://filamentphp.com/docs/5.x/forms/repeater.md#reordering-items-with-buttons).
@@ -250,6 +252,8 @@ As well as allowing a static value, the ` reorderable() ` method also accepts a 
 | Record | ` Illuminate\Database\Eloquent\Model\|array<string, mixed>\|null ` | ` $record ` | The Eloquent record or custom data array for the current schema. |
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
+
+> ` reorderable() ` controls the built-in reorder actions. When the repeater uses a relationship with an [` orderColumn() `](https://filamentphp.com/docs/5.x/forms/repeater.md#reordering-items-in-a-relationship), existing records keep their saved order. Otherwise, the submitted items are saved in the submitted order.
 
 ### Reordering items with buttons
 
@@ -451,7 +455,9 @@ Repeater::make('qualifications')
 ```
 
 > [!WARNING]
-> Related record primary keys must contain only Unicode letters, combining marks, numbers, or the characters ` _ `, ` - `, ` @ `, ` + `, ` , `, ` = `, and ` ~ `. Integer IDs, UUIDs, and ULIDs are supported. Keys containing other characters, such as spaces, quotes, ampersands, or backslashes, are rejected rather than modified, to preserve record identity.
+> Related record primary keys must contain only Unicode letters, combining marks, numbers, or the characters ` _ `, ` - `, ` @ `, ` + `, ` = `, and ` ~ `. Integer IDs, UUIDs, and ULIDs are supported. Keys containing other characters, such as spaces, commas, quotes, ampersands, or backslashes, are rejected rather than modified, to preserve record identity.
+
+A disabled repeater can't [delete](https://filamentphp.com/docs/5.x/forms/repeater.md#deleting-items) or [reorder](https://filamentphp.com/docs/5.x/forms/repeater.md#reordering-items) items. If it still saves its relationship, using [` saved() ` or ` saveRelationshipsWhenDisabled() `](https://filamentphp.com/docs/5.x/forms/overview.md#understanding-what-is-saved), it only creates and updates records for the items in its state. It never deletes related records or changes their order.
 
 ### Reordering items in a relationship
 
@@ -810,6 +816,37 @@ You can inject various utilities into the function passed to ` modifyRecordsUsin
 | Records | ` Illuminate\Database\Eloquent\Collection ` | ` $records ` | The collection of related records. |
 | State | ` mixed ` | ` $state ` | The current value of the field. Validation is not run. |
 
+
+### Saving items to copies of their records
+
+Each item in a relationship repeater is keyed by its record, such as ` record-1 `. When the form is validated, Filament remembers which fields in each item may save relationships, such as rich editor attachments. Fields that were hidden or disabled at that point can't save later.
+
+If you then save the form again to copies of those records, for example after copying a record and its related records, rename each submitted item key to its copy's key. Pass the same renaming to ` moveRelationshipSavingToKeys() `, so the fields that were allowed to save still save to the copies:
+
+```php
+use Filament\Forms\Components\Repeater;
+
+// After the form was validated, each question was copied to `$newVersion`: question 1 to 4, and question 2 to 5.
+$keys = [
+    'record-1' => 'record-4',
+    'record-2' => 'record-5',
+];
+
+$this->data['questions'] = collect($this->data['questions'])
+    ->mapWithKeys(fn (array $item, string $key): array => [($keys[$key] ?? $key) => $item])
+    ->all();
+
+$this->form->model($newVersion);
+
+/** @var Repeater $repeater */
+$repeater = $this->form->getComponent('questions');
+$repeater->clearCachedExistingRecords();
+$repeater->moveRelationshipSavingToKeys($keys);
+
+$this->form->saveRelationships();
+```
+
+Build the keys from the records you copied, not from data the user submitted. An item whose key is renamed without ` moveRelationshipSavingToKeys() ` does not save its fields' relationships. Items containing another relationship repeater can't be moved.
 
 ## Grid layout
 

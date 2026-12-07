@@ -29,6 +29,9 @@ public function getTabs(): array
 
 
 
+> [!NOTE]
+> Group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply.
+
 ### Customizing the filter tab labels
 
 The keys of the array will be used as identifiers for the tabs, so they can be persisted in the URL's query string. The label of each tab is also generated from the key, but you can override that by passing a label into the ` make() ` method of the tab:
@@ -211,6 +214,9 @@ public static function table(Table $table): Table
         ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes());
 }
 ```
+
+> [!NOTE]
+> Group any ` orWhere() ` conditions inside a ` where() ` callback so the query's other conditions still apply.
 
 ## Custom page content
 

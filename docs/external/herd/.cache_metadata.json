@@ -125,5 +125,5 @@
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://herd.laravel.com/docs/llms.txt",
-  "cached_at": 1796542149.1589746
+  "cached_at": 1796630671.574213
 }

@@ -329,6 +329,9 @@ public function table(Table $table): Table
 }
 ```
 
+> [!WARNING]
+> When a group uses a relationship and ` groupQueryUsing() `, or uses a relationship that returns many records, its [summaries](https://filamentphp.com/docs/5.x/tables/summaries.md) join the related table without applying all of the relationship's constraints or the related model's global scopes, such as [tenancy](https://filamentphp.com/docs/5.x/users/tenancy.md) scopes. Only the soft-delete scope is applied. Rows whose related record is hidden by a global scope, or excluded by a relationship constraint, may be included in a group's summary.
+
 ## Customizing the groups dropdown trigger action
 
 To customize the groups dropdown trigger button, you may use the ` groupRecordsTriggerAction() ` method, passing a closure that returns an action. All methods that are available to [customize action trigger buttons](https://filamentphp.com/docs/5.x/actions/overview.md) can be used:

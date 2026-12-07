@@ -159,6 +159,9 @@ As well as ` $record ` and ` $data `, the ` using() ` function can inject variou
 | Table | ` Filament\Tables\Table ` | ` $table ` | \[Actions in tables only\] The table object that this action belongs to. |
 
 
+> [!WARNING]
+> The form's relationships are saved before the ` using() ` function is called. This includes deleting files that were removed from [Spatie Media Library](https://filamentphp.com/plugins/filament-spatie-media-library) fields, and [rich editor file attachments stored in the media library](https://filamentphp.com/plugins/filament-spatie-media-library#using-media-library-for-rich-editor-file-attachments) that the content no longer uses. If the ` using() ` function halts or throws an exception, these changes are only undone when [database transactions](https://filamentphp.com/docs/5.x/panel-configuration.md#enabling-database-transactions) are enabled and the transaction is rolled back, and deleted files are never restored. ` $action->halt() ` commits the transaction, and ` $action->halt(true) ` rolls it back. To halt before any relationships are saved, [halt](https://filamentphp.com/docs/5.x/actions/edit.md#halting-the-saving-process) from ` before() `, ` mutateDataUsing() `, or an earlier hook.
+
 ## Redirecting after saving
 
 You may set up a custom redirect when the form is submitted using the ` successRedirectUrl() ` method:
