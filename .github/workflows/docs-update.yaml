@@ -5,16 +5,21 @@
 # docs-YYYY-MM-DD. The tag starts the Release image workflow, which publishes
 # the image as `latest`.
 #
-# It pushes, opens the pull request and tags as a user, with the
-# PAT_FOR_WORKFLOWS secret. Anything done with the workflow's own token starts
-# no other workflow, so the pull request would get no CI and the tag no image.
+# It pushes, opens the pull request and tags as a GitHub App, the one whose id
+# is in the DOCS_SYNC_APP_ID variable and whose key is in the
+# DOCS_SYNC_APP_PRIVATE_KEY secret. Anything done with the workflow's own token
+# starts no other workflow, so the pull request would get no CI and the tag no
+# image. The app is installed on this repository only, may write contents and
+# pull requests and nothing else, and is not an administrator, so the rulesets
+# on main apply to it. Each token made from its key lasts an hour. It replaced
+# a personal access token, which could do whatever its owner can.
 #
-# Three jobs, so that secret is never on a machine that runs the updater:
+# Three jobs, so that key is never on a machine that runs the updater:
 #
-#   token    checks the secret still works, before twenty minutes of fetching
+#   token    checks the key still works, before twenty minutes of fetching
 #   sync     installs the dependencies and runs the updater over what it
 #            downloads, with a token that can only read. Its result is a patch.
-#   publish  holds the secret. It runs git, gh and scripts/apply_docs_patch.sh,
+#   publish  holds the key. It runs git, gh and scripts/apply_docs_patch.sh,
 #            which refuses a patch that changes anything outside docs/. It
 #            installs nothing and runs no code the sync job could have touched.
 #
@@ -55,30 +60,22 @@ env:
 
 jobs:
   token:
-    name: Check the token used for pushing
+    name: Check the app used for pushing
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Check the token used for pushing
-        env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
-        run: |
-          # Fail here, in a job that says why, and not twenty minutes later
-          # at the push.
-          if [ -z "${GH_TOKEN}" ]; then
-            echo "::error::The PAT_FOR_WORKFLOWS secret is not set"
-            exit 1
-          fi
-          if ! LOGIN="$(gh api user --jq .login)"; then
-            echo "::error::PAT_FOR_WORKFLOWS was rejected by GitHub. It has probably expired; create a new one and update the secret"
-            exit 1
-          fi
-          echo "Pushing as ${LOGIN}"
-          if [ "$(gh api "repos/${GITHUB_REPOSITORY}" --jq .permissions.push)" != "true" ]; then
-            echo "::error::${LOGIN} cannot push to ${GITHUB_REPOSITORY}"
-            exit 1
-          fi
+      - name: Check the app used for pushing
+        # Fails here, in a job that says why, and not twenty minutes later at
+        # the push: when the key is wrong or revoked, when the app is no
+        # longer installed on this repository, or when it has lost either
+        # permission asked for below.
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOCS_SYNC_APP_ID }}
+          private-key: ${{ secrets.DOCS_SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
 
   sync:
     name: Sync the documentation
@@ -114,7 +111,7 @@ jobs:
           # GitHub's API allows 60 requests an hour without a token, counted
           # against the runner's address, which other jobs share. This is the
           # workflow's own read-only token. The step runs code over what it
-          # downloads, which is why PAT_FOR_WORKFLOWS is not in this job at all.
+          # downloads, which is why the app's key is not in this job at all.
           DOCS_GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
@@ -259,6 +256,18 @@ jobs:
           # would have been accepted. Refuses anything outside docs/.
           bash scripts/apply_docs_patch.sh sync-output/docs.patch
 
+      - name: Get a token for the app
+        id: app
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        # After the patch has been checked, and asking for no more than the
+        # steps below use. The token is revoked when the job ends.
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOCS_SYNC_APP_ID }}
+          private-key: ${{ secrets.DOCS_SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Report a degraded sync
         if: needs.sync.outputs.degraded == 'true' && env.DRY_RUN != 'true'
         env:
@@ -277,7 +286,7 @@ jobs:
       - name: Close any earlier sync pull request
         if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           for PR in $(gh pr list --state open --head "${BRANCH}" --json number -q '.[].number'); do
             echo "Closing existing PR #${PR}"
@@ -289,7 +298,7 @@ jobs:
       - name: Commit and push the changes
         if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
@@ -303,7 +312,7 @@ jobs:
         id: pr
         if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           PR_URL="$(gh pr create \
             --title "Update Laravel and external services documentation" \
@@ -333,7 +342,7 @@ jobs:
         id: merge
         if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           # Up to 20 minutes.
@@ -358,7 +367,7 @@ jobs:
       - name: Create the docs tag
         if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
-          GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           MERGE_COMMIT: ${{ steps.merge.outputs.commit }}
         run: |
           set -euo pipefail

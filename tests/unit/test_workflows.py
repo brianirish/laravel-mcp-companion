@@ -140,12 +140,34 @@ class TestDocsUpdate:
         required or not. One that never finished held the sync for six weeks."""
         assert not re.search(r"gh pr checks[^\n]*--watch", run_scripts(load("docs-update.yaml")))
 
-    def test_pushes_as_a_user_so_that_other_workflows_run(self):
+    def test_pushes_as_an_app_so_that_other_workflows_run(self):
         """A push or pull request made with the workflow's own token starts no
-        other workflow: no CI on the pull request, no image for the tag."""
-        workflow = text("docs-update.yaml")
-        assert "secrets.PAT_FOR_WORKFLOWS" in workflow
-        assert "persist-credentials: false" in workflow
+        other workflow: no CI on the pull request, no image for the tag. So
+        every step that pushes, opens or tags uses the token of a GitHub App."""
+        publish = load("docs-update.yaml")["jobs"]["publish"]
+        writes = [
+            step for step in publish["steps"]
+            if re.search(r"git push|gh pr (create|merge|close)", step.get("run", ""))
+        ]
+        assert len(writes) >= 4
+        for step in writes:
+            assert step["env"]["GH_TOKEN"] == "${{ steps.app.outputs.token }}", step["name"]
+        assert "persist-credentials: false" in text("docs-update.yaml")
+
+    def test_the_app_token_can_write_contents_and_pull_requests_and_nothing_else(self):
+        """It replaced a personal access token with every scope its owner had,
+        which as an administrator could push to main past the rulesets."""
+        workflow = load("docs-update.yaml")
+        mints = [
+            step for job in workflow["jobs"].values() for step in job["steps"]
+            if "actions/create-github-app-token@" in step.get("uses", "")
+        ]
+        assert len(mints) == 2
+        for step in mints:
+            asked = {key: value for key, value in step["with"].items() if key.startswith("permission-")}
+            assert asked == {"permission-contents": "write", "permission-pull-requests": "write"}
+            assert "repositories" not in step["with"] and "owner" not in step["with"]
+        assert "PAT_FOR_WORKFLOWS" not in text("docs-update.yaml")
 
     def test_asks_github_with_the_token_that_can_only_read(self):
         """Without a token the API allows 60 requests an hour from the
@@ -174,7 +196,7 @@ class TestDocsUpdate:
         publish = load("docs-update.yaml")["jobs"]["publish"]
         scripts = "\n".join(step.get("run", "") for step in publish["steps"])
 
-        assert "secrets.PAT_FOR_WORKFLOWS" in yaml.safe_dump(publish)
+        assert "secrets.DOCS_SYNC_APP_PRIVATE_KEY" in yaml.safe_dump(publish)
         # Whole words: `set -euo pipefail` is not pip.
         assert re.findall(r"(?<![\w-])(uv|pipx?|python3?|npm|npx|node)(?![\w-])|\.venv", scripts) == []
         assert "git add" not in scripts

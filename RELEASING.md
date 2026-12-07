@@ -16,17 +16,23 @@ Builds run in GitHub Actions. The workflows are in `.github/workflows/`:
 Each can also be started from the Actions tab, or with `gh workflow run`.
 GitHub may start a scheduled workflow late: the sync is scheduled for 00:17
 UTC, and its first run began six hours after that.
-The nightly sync pushes with the `PAT_FOR_WORKFLOWS` repository secret, a
-personal access token. When that token expires the sync fails in its first
-job and says so.
+The nightly sync pushes as a GitHub App: its id is in the repository variable
+`DOCS_SYNC_APP_ID` and its private key in the secret
+`DOCS_SYNC_APP_PRIVATE_KEY`. The app is installed on this repository only,
+with write access to contents and pull requests and nothing else. It is not
+an administrator, so the rulesets on `main` apply to it. When the key is
+revoked, or the app is uninstalled or loses a permission, the sync fails in
+its first job and says so. To replace the key, generate a new one on the app's
+settings page, store it with `gh secret set DOCS_SYNC_APP_PRIVATE_KEY < key.pem`,
+and delete the old key there.
 
 The repository refuses a workflow that names an action by tag and not by
 commit (Settings, Actions, General), and the workflows' own token cannot
 approve a pull request.
 
-The sync is three jobs so that the secret is never on a machine that runs the
+The sync is three jobs so that the key is never on a machine that runs the
 updater. `sync` installs the dependencies and fetches, with a token that can
-only read, and hands a patch to `publish`. `publish` holds the secret and runs
+only read, and hands a patch to `publish`. `publish` holds the key and runs
 only git, gh and `scripts/apply_docs_patch.sh`, which refuses a patch that
 changes anything but regular files under `docs/`.
 

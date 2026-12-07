@@ -60,7 +60,7 @@ jobs:
           Things to check, most likely first:
 
           - The runs of the \`Docs update\` workflow under the Actions tab. If there are none for recent nights, the workflow may be disabled; GitHub disables scheduled workflows after 60 days without repository activity.
-          - Whether the last run failed, and at which step. A rejected \`PAT_FOR_WORKFLOWS\` secret fails at \"Check the token used for pushing\".
+          - Whether the last run failed, and at which step. A wrong or revoked \`DOCS_SYNC_APP_PRIVATE_KEY\`, or an app no longer installed here, fails at \"Check the app used for pushing\".
           - Whether the night's pull request is still open, waiting on a required check.
           - Whether the upstream documentation simply has not changed. The sync tags only when it publishes something."
             if [ -n "${EXISTING}" ]; then

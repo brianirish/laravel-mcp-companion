@@ -68,7 +68,9 @@ called out under Changed.
   beside a token that can push to `main` and create a release tag. The fetch
   now runs in a job with no secret and a read-only token, and hands a patch to
   a second job, which runs no project code and refuses a patch that changes
-  anything but regular files under `docs/`.
+  anything but regular files under `docs/`. That second job now pushes as a
+  GitHub App that can write this repository's contents and pull requests and
+  nothing else, in place of a personal access token.
 - **Resource URIs are held to the 1,000-character limit tool arguments are.**
   Resolving a path takes time quadratic in its length, and the three resource
   schemes did not go through the tool wrapper: over HTTP one long `laravel://`
