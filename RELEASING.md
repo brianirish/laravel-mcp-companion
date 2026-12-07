@@ -20,6 +20,10 @@ The nightly sync pushes with the `PAT_FOR_WORKFLOWS` repository secret, a
 personal access token. When that token expires the sync fails in its first
 job and says so.
 
+The repository refuses a workflow that names an action by tag and not by
+commit (Settings, Actions, General), and the workflows' own token cannot
+approve a pull request.
+
 The sync is three jobs so that the secret is never on a machine that runs the
 updater. `sync` installs the dependencies and fetches, with a token that can
 only read, and hands a patch to `publish`. `publish` holds the secret and runs
@@ -42,8 +46,10 @@ three things:
   through a trusted publisher on pypi.org that names this repository, that
   workflow file and the `pypi` environment, so no token is stored. PyPI never
   accepts the same file twice, so a published version cannot be replaced. If
-  the run fails, start the workflow by hand with the tag
-  (`gh workflow run publish-pypi.yml -f tag=vX.Y.Z`). A run started by hand
+  the run fails, start the workflow by hand from the tag
+  (`gh workflow run publish-pypi.yml --ref vX.Y.Z -f tag=vX.Y.Z`). The `pypi`
+  environment accepts a run only from a `v*` tag, and waits for a maintainer
+  to approve it, so a run started from `main` is refused. A run started by hand
   uploads whichever of the wheel and the source distribution PyPI does not
   have, so it also finishes an upload that stopped after the first file.
   "Re-run failed jobs" on the tag's own run does not: it fails on the file
