@@ -201,6 +201,38 @@ class TestResourceHandlers:
             assert "not found" in content[0].text.lower()
 
 
+class TestCodeModeOverHttp:
+    """Code Mode's execute tool runs code the client sends. Without
+    authentication, over HTTP, that is anyone who can reach the port, and the
+    server used to start anyway with a warning."""
+
+    def test_stdio_allows_it(self):
+        assert companion.code_mode_allowed("code", make_args(transport="stdio"), auth=None)
+
+    def test_http_without_authentication_does_not(self):
+        assert not companion.code_mode_allowed("code", make_args(transport="http"), auth=None)
+
+    def test_http_with_authentication_does(self):
+        assert companion.code_mode_allowed("code", make_args(transport="http"), auth=object())
+
+    @pytest.mark.parametrize("mode", ["search", "none"])
+    def test_the_other_modes_are_not_affected(self, mode):
+        assert companion.code_mode_allowed(mode, make_args(transport="http"), auth=None)
+
+    def test_the_server_refuses_to_start_and_says_why(self, monkeypatch, caplog, tmp_path):
+        monkeypatch.delenv("AUTH_STATIC_TOKENS", raising=False)
+        monkeypatch.setattr("sys.argv", [
+            "laravel-mcp-companion", "--transport", "http", "--transform-mode", "code", "--docs-path", str(tmp_path),
+        ])
+        monkeypatch.setattr(companion, "create_mcp_server", lambda *a, **k: pytest.fail("the server was built"))
+
+        with caplog.at_level("ERROR"), pytest.raises(SystemExit) as stopped:
+            companion.main()
+
+        assert stopped.value.code == 1
+        assert "Code Mode over HTTP needs authentication" in caplog.text
+
+
 class TestUpdatesOverHttp:
     """Without authentication, anyone who can reach an HTTP server can call
     its tools, so the one tool that fetches and writes is off there unless

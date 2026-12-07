@@ -87,7 +87,22 @@ called out under Changed.
   the interpreter lock while it matches: 60,000 spaces in a fetched page stalled
   every request for five seconds.
 
+- **What one documentation site can cost an update is bounded.** A source may
+  list at most 1,000 pages and write at most 100 MB in a sync, and an HTML page
+  over 2 MB, or nested more than 200 elements deep, is not parsed. The walks
+  over a parsed page no longer take time quadratic in its size: a page of a few
+  hundred kilobytes held one of them for almost five minutes, which in the
+  nightly job is long enough to fail every source's sync.
+- **With `--auth-jwks-uri`, a token must say when it expires.** FastMCP checks
+  `exp` only when a token has one, so a signed token with no expiry was good
+  for ever, and it does not read `nbf`. A token with no `exp`, or with an `nbf`
+  more than 30 seconds away, is now refused.
+
 ### Changed
+- **`--transform-mode code` over HTTP needs authentication.** Its `execute`
+  tool runs code for any client that can reach the port. The server used to
+  start with a warning; it now stops with an error unless `--auth-jwks-uri` or
+  `AUTH_STATIC_TOKENS` is set. Over stdio nothing changes.
 - **`update_laravel_docs` is off on an HTTP server with no authentication.** It
   stays listed and answers with `update_failed`. Start the server with
   `--allow-updates` (or `ALLOW_UPDATES=true`), or configure authentication, to

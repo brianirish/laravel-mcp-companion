@@ -60,8 +60,9 @@ interface in place of the full set. `--transform-mode` chooses:
 - **`none`**. Lists all twelve tools directly. Use this if your client does not handle
   `search_tools` and `call_tool` well, or if you call tools from a program.
 - **`code`** (experimental). Lists FastMCP's Code Mode tools (`tags`, `search`, `get_schema`,
-  `execute`), which let the client find tools and combine them with sandboxed Python. Do not expose
-  this over HTTP: `execute` runs code.
+  `execute`), which let the client find tools and combine them with sandboxed Python. `execute`
+  runs code, so over HTTP the server starts in this mode only with
+  [authentication](#authentication) configured, and it should not be exposed publicly even then.
 
 ```bash
 docker run --rm -i ghcr.io/brianirish/laravel-mcp-companion:latest --transform-mode none
@@ -213,9 +214,10 @@ AUTH_STATIC_TOKENS="my-token:my-client" laravel-mcp-companion --transport http
 The server validates tokens and never issues them. `--auth-issuer` and `--auth-audience` are
 required with `--auth-jwks-uri`, so that a token from another issuer, or one issued for another
 service, is refused. A request without a valid token gets `401` with a `WWW-Authenticate` header
-(RFC 9728). A wrong configuration fails at startup, and if the JWKS endpoint cannot be reached,
-requests are refused. Authentication applies to HTTP only; over stdio, whoever can start the
-process can use it.
+(RFC 9728). A token must say when it expires: one with no `exp` claim is refused, and so is one
+whose `nbf` time is more than 30 seconds away. A wrong configuration fails at startup, and if the
+JWKS endpoint cannot be reached, requests are refused. Authentication applies to HTTP only; over
+stdio, whoever can start the process can use it.
 
 An authenticating reverse proxy in front of the server does the same job, if you already run one.
 

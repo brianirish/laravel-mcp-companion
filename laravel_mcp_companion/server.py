@@ -469,8 +469,12 @@ def build_rate_limiter(args) -> Optional["RateLimitingMiddleware"]:
     )
 
 
-def harden_verifier(verifier: "TokenVerifier") -> "TokenVerifier":
+def harden_verifier(verifier: "TokenVerifier", require_expiry: bool = False) -> "TokenVerifier":
     """Make verify_token fail closed instead of raising.
+
+    With `require_expiry`, a token the verifier accepted is still refused
+    when it has no expiry or is not valid yet. That is for JWTs; a static
+    token is a fixed string with neither.
 
     FastMCP's auth middleware eagerly verifies any request that carries an
     Authorization header — on every route, custom ones included — and an
@@ -483,13 +487,42 @@ def harden_verifier(verifier: "TokenVerifier") -> "TokenVerifier":
 
     async def resilient(token: str):
         try:
-            return await inner(token)
+            access = await inner(token)
         except Exception as e:
             logger.error(f"Token verification failed closed: {e}")
             return None
+        if access is not None and require_expiry and not _within_its_lifetime(access):
+            return None
+        return access
 
     verifier.verify_token = resilient  # type: ignore[method-assign]
     return verifier
+
+
+# How far ahead of this server's clock an issuer's may run before a token's
+# "not before" time counts as in the future.
+NOT_BEFORE_LEEWAY_SECONDS = 30
+
+
+def _within_its_lifetime(access: Any) -> bool:
+    """Whether a verified JWT says when it expires and is already valid.
+
+    FastMCP checks `exp` only when the token has one, so a signed token with
+    no expiry was good for ever, and FastMCP 3 does not read `nbf` at all.
+    """
+    if getattr(access, "expires_at", None) is None:
+        logger.warning("Token refused: it has no expiry (exp) claim")
+        return False
+    not_before = (getattr(access, "claims", None) or {}).get("nbf")
+    if not_before is None:
+        return True
+    try:
+        valid_yet = float(not_before) <= time.time() + NOT_BEFORE_LEEWAY_SECONDS
+    except (TypeError, ValueError):
+        valid_yet = False
+    if not valid_yet:
+        logger.warning("Token refused: its not-before (nbf) time has not come, or cannot be read")
+    return valid_yet
 
 
 def build_auth_provider(args) -> Optional["TokenVerifier"]:
@@ -540,7 +573,7 @@ def build_auth_provider(args) -> Optional["TokenVerifier"]:
             issuer=args.auth_issuer,
             audience=args.auth_audience,
             required_scopes=args.auth_required_scope or None,
-        ))
+        ), require_expiry=True)
 
     tokens: Dict[str, Dict[str, Any]] = {}
     for entry in static_tokens.split(","):
@@ -612,6 +645,18 @@ def updates_allowed(args: argparse.Namespace, auth: Optional["TokenVerifier"]) -
     server's documentation, so there it needs the operator to ask for it.
     """
     return args.transport != "http" or auth is not None or bool(getattr(args, "allow_updates", False))
+
+
+def code_mode_allowed(mode: str, args: argparse.Namespace, auth: Optional["TokenVerifier"]) -> bool:
+    """Whether the server may start in Code Mode.
+
+    Code Mode lists `execute`, which runs code the client sends, in a sandbox.
+    Over stdio the client is the person who started the server. Over HTTP
+    with no authentication it is anyone who can reach the port, each call may
+    hold a sandbox for thirty seconds, and nothing limits how many run at
+    once. There is no flag to allow it: configure authentication.
+    """
+    return mode != "code" or args.transport != "http" or auth is not None
 
 
 def create_mcp_server(server_name: str, docs_path: Path, runtime_version: str, transform_mode: Optional[str] = "search", auth: Optional["TokenVerifier"] = None, rate_limiter: Optional["RateLimitingMiddleware"] = None, allow_updates: bool = True) -> FastMCP:
@@ -1036,14 +1081,19 @@ def main():
     else:
         mode = "search"
 
-    if mode == "code" and args.transport == "http":
-        logger.warning(
-            "Code Mode over HTTP exposes an execution endpoint. "
-            "Do not expose this publicly unless you have reviewed sandbox and network risk."
-        )
-
     # Create and configure the MCP server
     auth = build_auth_provider(args)
+    if not code_mode_allowed(mode, args, auth):
+        logger.error(
+            "Code Mode over HTTP needs authentication: its execute tool runs code for any client that "
+            "can reach the port. Configure --auth-jwks-uri or AUTH_STATIC_TOKENS, or use stdio."
+        )
+        sys.exit(1)
+    if mode == "code" and args.transport == "http":
+        logger.warning(
+            "Code Mode over HTTP exposes an execution endpoint to every client with a token. "
+            "Do not expose this publicly unless you have reviewed sandbox and network risk."
+        )
     allow_updates = updates_allowed(args, auth)
     if not allow_updates:
         logger.warning(
