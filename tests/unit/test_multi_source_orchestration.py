@@ -129,5 +129,7 @@ class TestStatusLearningSection:
         assert blog["cache_valid"] is True
         assert blog["success_rate"] == 1.0
         assert blog["last_fetched"] != "never"
-        # uncached sources report never
-        assert status["learning"]["laravel-bootcamp"]["last_fetched"] == "never"
+
+    def test_learning_status_reports_an_uncached_source_as_never_fetched(self, updater):
+        status = updater.get_all_documentation_status()
+        assert status["learning"]["laracasts-index"]["last_fetched"] == "never"

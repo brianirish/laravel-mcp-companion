@@ -2620,19 +2620,10 @@ class LearningResourceFetcher:
         self.learning_dir = target_dir / "learning_resources"
         self.learning_dir.mkdir(parents=True, exist_ok=True)
 
-        # Learning resource sources
+        # Learning resource sources. Laravel Learn (formerly Laravel Bootcamp)
+        # was dropped in December 2026: laravel.com/learn now redirects to
+        # Laravel's YouTube channel and no longer publishes the courses.
         self.learning_sources = {
-            # The key predates the move: bootcamp.laravel.com was folded into
-            # laravel.com/learn and no longer resolves. It is kept so callers
-            # filtering on "laravel-bootcamp" keep working.
-            "laravel-bootcamp": {
-                "name": "Laravel Learn",
-                "type": DocumentationSourceType.DIRECT_URL,
-                "base_url": "https://laravel.com/learn",
-                "description": "Official Laravel courses for beginners (formerly Laravel Bootcamp)",
-                "difficulty": "beginner",
-                # No course or lesson list: both are discovered from the site.
-            },
             "laracasts-index": {
                 "name": "Laracasts Index",
                 "type": DocumentationSourceType.DIRECT_URL,
@@ -2698,7 +2689,7 @@ class LearningResourceFetcher:
         Fetch learning resources from a specific source.
 
         Args:
-            source: Source name (laravel-bootcamp, laravel-blog, etc.)
+            source: Source name, a key of learning_sources (e.g. laracasts-index)
             force: Force refresh even if cache is valid
 
         Returns:
@@ -2716,9 +2707,7 @@ class LearningResourceFetcher:
         logger.info(f"Fetching learning resources from {source_config['name']}")
 
         try:
-            if source == "laravel-bootcamp":
-                return self._fetch_bootcamp_docs(source_config)
-            elif source == "laracasts-index":
+            if source == "laracasts-index":
                 return self._fetch_laracasts_metadata(source_config)
             else:
                 logger.error(f"No fetch method implemented for source: {source}")
@@ -2726,156 +2715,6 @@ class LearningResourceFetcher:
         except Exception as e:
             logger.error(f"Error fetching learning resources from {source}: {str(e)}")
             return False
-
-    def _fetch_bootcamp_docs(self, config: Dict) -> bool:
-        """Fetch the courses published at laravel.com/learn.
-
-        Courses are discovered from the landing page and lessons from each
-        course page, so a new course or lesson needs no change here. Lessons
-        are saved flat, as "<course>-<lesson>.md", because the learning tools
-        list a source's directory without recursing.
-        """
-        base_url = config["base_url"].rstrip("/")
-        prefix = urllib.parse.urlparse(base_url).path  # "/learn"
-        source_dir = self.get_source_cache_path("laravel-bootcamp")
-        slug = r"[A-Za-z0-9][A-Za-z0-9-]*"
-
-        try:
-            landing = self._retry_request(base_url).decode('utf-8')
-        except Exception as e:
-            logger.error(f"Error fetching Laravel Learn course list: {str(e)}")
-            return False
-
-        courses = list(dict.fromkeys(re.findall(rf'href="{re.escape(prefix)}/({slug})"', landing)))
-        if not courses:
-            logger.warning("Laravel Learn landing page listed no courses")
-            return False
-
-        # A course whose page fails to load, or lists no lessons, contributes
-        # nothing to `lessons`. Left uncounted, the lessons that were found
-        # would pass for the whole site: a complete sync, a success rate of
-        # 1.0, and that course's saved lessons pruned as if it had been removed.
-        lessons: List[tuple[str, str]] = []
-        courses_discovered = 0
-        for course in courses:
-            try:
-                course_page = self._retry_request(f"{base_url}/{course}").decode('utf-8')
-            except Exception as e:
-                logger.warning(f"Error fetching Laravel Learn course {course}: {str(e)}")
-                continue
-            found = list(dict.fromkeys(
-                re.findall(rf'href="{re.escape(prefix)}/{re.escape(course)}/({slug})"', course_page)
-            ))
-            if not found:
-                logger.warning(f"Laravel Learn course {course} listed no lessons")
-                continue
-            courses_discovered += 1
-            lessons.extend((course, lesson) for lesson in found)
-
-        discovery_complete = courses_discovered == len(courses)
-
-        if not lessons:
-            logger.warning("Laravel Learn courses listed no lessons")
-            return False
-
-        fetched = 0
-        expected = set()
-        for course, lesson in lessons:
-            filename = f"{course}-{lesson}.md"
-            expected.add(filename)
-            lesson_url = f"{base_url}/{course}/{lesson}"
-            content = None
-            try:
-                content = self._learn_lesson_from_payload(self._retry_request(lesson_url).decode('utf-8'), lesson_url)
-            except Exception as e:
-                logger.warning(f"Error fetching Laravel Learn lesson {course}/{lesson}: {str(e)}")
-                continue
-            if content is None:
-                # No usable payload: fall back to the rendered page, which has
-                # the prose but neither the code samples nor a clean heading.
-                title = f"Laravel Learn - {course.replace('-', ' ').title()} - {lesson.replace('-', ' ').title()}"
-                content = self._fetch_and_process_html(lesson_url, "laravel-bootcamp", lesson, title=title)
-            if content:
-                with open(source_dir / filename, 'w', encoding='utf-8') as f:
-                    f.write(content)
-                fetched += 1
-                logger.debug(f"Fetched Laravel Learn lesson: {course}/{lesson}")
-
-        if discovery_complete and fetched == len(lessons):
-            # Complete sync: drop whatever the site no longer lists, including
-            # the pages saved under the old Bootcamp layout.
-            for stale in source_dir.glob("*.md"):
-                if stale.name not in expected:
-                    logger.info(f"Pruning Laravel Learn page no longer on the site: {stale.name}")
-                    stale.unlink()
-
-        if fetched > 0:
-            metadata = {
-                "source": "laravel-bootcamp",
-                "name": config['name'],
-                "courses": courses,
-                "courses_discovered": courses_discovered,
-                "fetched_sections": fetched,
-                "total_sections": len(lessons),
-                # Lessons fetched, scaled by the share of courses whose lesson
-                # list could be read at all.
-                "success_rate": (fetched / len(lessons)) * (courses_discovered / len(courses)),
-                "difficulty": config.get("difficulty", "beginner"),
-            }
-            self.save_cache_metadata("laravel-bootcamp", metadata)
-            logger.info(f"Successfully fetched {fetched}/{len(lessons)} Laravel Learn lessons")
-            return True
-
-        return False
-
-    def _learn_lesson_from_payload(self, page_html: str, lesson_url: str) -> Optional[str]:
-        """Build a lesson's markdown from the Inertia payload embedded in its page.
-
-        laravel.com is an Inertia app: the server-rendered <main> has the
-        lesson's prose but not its code samples, and opens with the course
-        sidebar. The complete lesson HTML is in the page's JSON payload, under
-        props.lesson.content. Returns None when the payload is missing or has
-        no lesson content, so the caller can fall back to the rendered page.
-        """
-        try:
-            from bs4 import BeautifulSoup
-            from markdownify import markdownify as md
-        except ImportError:
-            return None
-
-        script = BeautifulSoup(page_html, 'html.parser').find(
-            'script', attrs={'data-page': True, 'type': 'application/json'}
-        )
-        if script is None or not script.string:
-            return None
-
-        try:
-            props = json.loads(script.string).get("props", {})
-            lesson = props.get("lesson") or {}
-            course = props.get("course") or {}
-            lesson_html = lesson.get("content")
-        except (ValueError, AttributeError):
-            return None
-
-        if not isinstance(lesson_html, str) or not lesson_html.strip():
-            return None
-
-        def language_of(element: Any) -> str:
-            code = element.find('code')
-            classes = (code.get('class') or []) if code else []
-            return next((c[len('language-'):] for c in classes if c.startswith('language-')), '')
-
-        body = md(lesson_html, heading_style='ATX', bullets='-', code_language_callback=language_of)
-        body = remove_image_references(re.sub(r'\n{3,}', '\n\n', body)).strip()
-        if len(body) < 100:
-            return None
-
-        names = [str(n) for n in (course.get("name"), lesson.get("name")) if n]
-        parts = [f"# Laravel Learn - {': '.join(names)}" if names else "# Laravel Learn", f"Source: {lesson_url}", "---"]
-        if lesson.get("description"):
-            parts.append(str(lesson["description"]).strip())
-        parts.append(body)
-        return "\n\n".join(parts) + "\n"
 
     def _fetch_laracasts_metadata(self, config: Dict) -> bool:
         """Fetch Laracasts topic metadata (respects paywall)."""
@@ -3013,64 +2852,6 @@ class LearningResourceFetcher:
                 topic["series_count"] = entry["series_count"]
             topics.append(topic)
         return topics
-
-    def _fetch_and_process_html(self, url: str, source: str, section: str, title: Optional[str] = None) -> Optional[str]:
-        """Fetch and process HTML content to markdown.
-
-        `title` overrides the heading otherwise built from the source key and
-        section name.
-        """
-        try:
-            content_bytes = self._retry_request(url)
-            content = content_bytes.decode('utf-8')
-
-            try:
-                from bs4 import BeautifulSoup
-                from markdownify import markdownify as md
-
-                soup = BeautifulSoup(content, 'html.parser')
-
-                # Remove navigation, header, footer
-                for tag in soup.find_all(['nav', 'header', 'footer', 'aside', 'script', 'style']):
-                    tag.decompose()
-
-                # Find main content
-                main_content = (
-                    soup.find('main') or
-                    soup.find('article') or
-                    soup.find('div', class_=re.compile(r'content|prose|documentation', re.I)) or
-                    soup.find('body')
-                )
-
-                if main_content:
-                    markdown_content = md(str(main_content), strip=['a'], code_language='php')
-
-                    # Clean up
-                    markdown_content = re.sub(r'\n{3,}', '\n\n', markdown_content)
-
-                    markdown_content = replace_protected_emails(markdown_content)
-
-                    # Remove social media links
-                    markdown_content = remove_social_media_lines(markdown_content)
-
-                    # Remove image references
-                    markdown_content = remove_image_references(markdown_content)
-
-                    markdown_content = markdown_content.strip()
-
-                    if len(markdown_content) > 100:
-                        heading = title or f"{source.replace('-', ' ').title()} - {section.replace('-', ' ').title()}"
-                        header = f"# {heading}\n\n"
-                        header += f"Source: {url}\n\n---\n\n"
-                        return header + markdown_content
-
-            except ImportError:
-                logger.warning("BeautifulSoup/markdownify not installed")
-
-        except Exception as e:
-            logger.error(f"Error fetching {url}: {str(e)}")
-
-        return None
 
     def _retry_request(self, url: str, headers: Optional[Dict] = None) -> bytes:
         """Make a request with retry logic."""

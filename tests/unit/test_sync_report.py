@@ -84,12 +84,12 @@ class TestSyncReport:
         """A fetch that fails outright writes no metadata, so the old file and
         its perfect success rate stay behind. Age is the only tell."""
         root, paths = healthy
-        _write(paths["laravel-bootcamp"], success_rate=1.0, fetched_sections=8, total_sections=8,
+        _write(paths["nova"], success_rate=1.0, fetched_sections=8, total_sections=8,
                cached_at=NOW - 22 * DAY)
 
         _, problems = build_sync_report(root, now=NOW)
 
-        assert problems == ["laravel-bootcamp: last synced 22 days ago"]
+        assert problems == ["nova: last synced 22 days ago"]
 
     def test_a_package_with_only_the_legacy_timestamp_is_aged_from_it(self, healthy):
         root, paths = healthy

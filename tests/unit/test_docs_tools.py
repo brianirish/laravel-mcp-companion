@@ -51,7 +51,7 @@ def docs(temp_dir):
         "sections_count": 1, "total_sections": 1, "success_rate": 1.0, "version": "4.x", "cached_at": time.time(),
     }))
 
-    learn = root / "learning_resources" / "laravel-bootcamp"
+    learn = root / "learning_resources" / "laracasts-index"
     learn.mkdir(parents=True)
     (learn / "intro.md").write_text("# Intro\n\n## Start\n\nLearn.\n")
     return root
@@ -67,7 +67,7 @@ class TestListEverything:
 
         assert {(c["source"], c["name"], c["file_count"]) for c in listing["collections"]} == {
             ("core", "11.x", 3), ("core", "12.x", 3), ("services", "forge", 2), ("services", "nova", 1),
-            ("packages", "livewire", 1), ("learning", "laravel-bootcamp", 1),
+            ("packages", "livewire", 1), ("learning", "laracasts-index", 1),
         }
         assert listing["count"] == 6
 
@@ -178,7 +178,7 @@ class TestInfoForEveryOtherSource:
         names = {s["name"] for s in docs_info(docs, runtime_version="12.x")["sources"]}
 
         assert {"forge", "vapor", "envoyer", "nova", "cloud", "nightwatch", "herd", "livewire", "filament",
-                "inertia", "spatie/laravel-permission", "laravel-bootcamp", "laracasts-index"} <= names
+                "inertia", "spatie/laravel-permission", "laracasts-index"} <= names
 
 
 class TestCompare:
@@ -221,7 +221,7 @@ def server(docs):
     updater = SimpleNamespace(
         external_fetcher=fetcher("fetch_laravel_service_docs", "list_available_services", ["forge", "nova", "broken"]),
         package_fetcher=fetcher("fetch_package_docs", "list_available_packages", ["livewire"]),
-        learning_fetcher=fetcher("fetch_learning_source", "list_available_sources", ["laravel-bootcamp"]),
+        learning_fetcher=fetcher("fetch_learning_source", "list_available_sources", ["laracasts-index"]),
     )
     return SimpleNamespace(docs_path=docs, runtime_version="12.x", updater=updater)
 
@@ -304,7 +304,7 @@ class TestUpdateOtherSources:
 
         assert {(r["source"], r["name"]) for r in result["results"]} == {
             ("core", "12.x"), ("services", "forge"), ("services", "nova"), ("services", "broken"),
-            ("packages", "livewire"), ("learning", "laravel-bootcamp"),
+            ("packages", "livewire"), ("learning", "laracasts-index"),
         }
 
     def test_with_all_a_framework_failure_is_reported_and_the_rest_still_runs(self, server):

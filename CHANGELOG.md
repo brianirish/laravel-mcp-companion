@@ -78,6 +78,15 @@ called out under Changed.
   "slack bot" and "telegram bot". The nightly sync brought them in on 1
   December, and CI on main had failed the curation audit since.
 
+### Removed
+- **The `laravel-bootcamp` learning source (Laravel Learn).** laravel.com/learn
+  now redirects to Laravel's YouTube channel, which the updater refuses to
+  follow. The source last synced on 1 December, and the nightly sync has
+  reported it as degraded since. Its 23 saved pages are gone from
+  `docs/learning_resources/`, so search no longer returns them, and reading a
+  `laravel-bootcamp/...` file gets `not_found`. The Laracasts topic index is
+  now the only learning source. No tool's arguments or result shape change.
+
 ## [1.0.0-rc1] - 2026-11-18
 
 The first release candidate for 1.0.0. It changes no tool, argument or result

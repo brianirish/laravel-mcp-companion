@@ -15,16 +15,6 @@ import pytest
 from laravel_mcp_companion.docs_updater import LearningResourceFetcher
 from tests.conftest import load_fixture, urlopen_returning
 
-GOOD_PAGE = """
-<html><body><main>
-<h1>Install Laravel</h1>
-<p>To get started, create a new application. This paragraph is long enough to
-clear the hundred-character floor the fetcher enforces for useful content, and
-then some.</p>
-<script>tracking()</script>
-</main></body></html>
-"""
-
 
 @pytest.fixture
 def fetcher(temp_dir):
@@ -126,39 +116,6 @@ class TestLaracastsIndex:
 class TestExtractors:
     def test_laracasts_extractor_returns_empty_on_moved_structure(self, fetcher):
         assert fetcher._extract_laracasts_topics(load_fixture("moved_structure.html")) == []
-
-
-class TestBootcampFetch:
-    def test_total_failure_returns_false(self, fetcher, monkeypatch):
-        # Course discovery, partial syncs and pruning: test_learning_sources.py.
-        config = dict(fetcher.learning_sources["laravel-bootcamp"])
-        monkeypatch.setattr(
-            "laravel_mcp_companion.docs_updater.urllib.request.urlopen",
-            urlopen_returning(load_fixture("moved_structure.html").encode()),
-        )
-        assert fetcher._fetch_bootcamp_docs(config) is False
-
-
-class TestFetchAndProcessHtml:
-    def test_good_page_becomes_markdown(self, fetcher, monkeypatch):
-        monkeypatch.setattr(
-            "laravel_mcp_companion.docs_updater.urllib.request.urlopen",
-            urlopen_returning(GOOD_PAGE.encode()),
-        )
-        result = fetcher._fetch_and_process_html("https://x.test/p", "laravel-bootcamp", "introduction")
-        assert result is not None
-        # This converter doesn't pass heading_style, so markdownify emits
-        # setext headings ("Install Laravel\n====="), unlike _html_to_text.
-        assert "Install Laravel" in result
-        assert result.startswith("# Laravel Bootcamp - Introduction")
-        assert "tracking()" not in result  # scripts decomposed
-
-    def test_thin_page_returns_none(self, fetcher, monkeypatch):
-        monkeypatch.setattr(
-            "laravel_mcp_companion.docs_updater.urllib.request.urlopen",
-            urlopen_returning(load_fixture("moved_structure.html").encode()),
-        )
-        assert fetcher._fetch_and_process_html("https://x.test/p", "s", "sec") is None
 
 
 class TestRetryRequest:
