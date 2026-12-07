@@ -220,10 +220,61 @@ MAX_RESPONSE_BYTES = 20 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
 MAX_ARCHIVE_ENTRIES = 20_000
+# A page fetched as HTML is parsed into a tree and walked, which costs far
+# more per byte than scanning markdown. The largest such page fetched today
+# is about 350 KB and nests about twenty levels deep. Past these, a page is
+# not parsed: several of the walks climb from a node to its ancestors, and a
+# few hundred kilobytes of nested <div>s kept one of them busy for a minute.
+MAX_HTML_BYTES = 2 * 1024 * 1024
+MAX_HTML_DEPTH = 200
+# The most pages one source may list, and the most it may write, in one sync.
+# Each response is already limited; without these, an index listing thousands
+# of pages at the limit could fill the disk. The largest source today is 168
+# pages and 4 MB.
+MAX_SOURCE_PAGES = 1000
+MAX_SOURCE_BYTES = 100 * 1024 * 1024
 
 
 class ResponseTooLarge(Exception):
     """An upstream response, or an archive, was larger than this server accepts."""
+
+
+def parse_html(content: str) -> Any:
+    """Parse a fetched page, refusing one too large or too deeply nested to
+    walk in reasonable time. Raises ResponseTooLarge."""
+    from bs4 import BeautifulSoup
+
+    if len(content) > MAX_HTML_BYTES:
+        raise ResponseTooLarge(f"the page is larger than {MAX_HTML_BYTES} bytes of HTML")
+    soup = BeautifulSoup(content, 'html.parser')
+    # Depth by an explicit stack: asking each node for its parents is the
+    # quadratic walk this guards against.
+    stack = [(soup, 0)]
+    while stack:
+        node, depth = stack.pop()
+        if depth > MAX_HTML_DEPTH:
+            raise ResponseTooLarge(f"the page nests deeper than {MAX_HTML_DEPTH} elements")
+        stack.extend((child, depth + 1) for child in getattr(node, "contents", ()) if hasattr(child, "contents"))
+    return soup
+
+
+class SourceBudget:
+    """How much one source has written in this sync, against MAX_SOURCE_BYTES."""
+
+    def __init__(self, name: str, limit: Optional[int] = None) -> None:
+        self.name = name
+        self.limit = MAX_SOURCE_BYTES if limit is None else limit
+        self.spent = 0
+
+    def allows(self, content: str) -> bool:
+        """Count a page about to be written. False once the source is over
+        its limit: the caller stops there, and the pages left unfetched make
+        the sync a partial one, which prunes nothing and is reported."""
+        self.spent += len(content.encode("utf-8", errors="replace"))
+        if self.spent > self.limit:
+            logger.error(f"{self.name} has written more than {self.limit} bytes in one sync; stopping there")
+            return False
+        return True
 
 
 class RefusedRedirect(urllib.error.HTTPError):
@@ -427,6 +478,10 @@ def fetch_llms_index_docs(
     for url in page_urls:
         pages.setdefault(section_of(url), url)
 
+    if len(pages) > MAX_SOURCE_PAGES:
+        logger.error(f"{name} index lists {len(pages)} pages, more than the {MAX_SOURCE_PAGES} a source may have")
+        return None
+
     exported: Dict[str, str] = {}
     if full_url:
         origin = "/".join(page_prefix.split("/")[:3])
@@ -442,6 +497,7 @@ def fetch_llms_index_docs(
             logger.info(f"{name} export covers {covered} of {len(pages)} indexed pages")
 
     fetched_sections: List[str] = []
+    budget = SourceBudget(name)
     for section, url in pages.items():
         page_file = target_dir / f"{section}.md"
         if not is_within_directory(target_dir, page_file):
@@ -458,6 +514,8 @@ def fetch_llms_index_docs(
             if len(content) < 100:
                 logger.warning(f"{name} page {section} too thin, skipping")
                 continue
+            if not budget.allows(content):
+                break
 
             page_file.parent.mkdir(parents=True, exist_ok=True)
             with open(page_file, 'w', encoding='utf-8') as f:
@@ -1718,11 +1776,16 @@ class CommunityPackageFetcher:
             return None
 
         by_version: Dict[str, List[str]] = {}
+        seen: set[tuple[str, str]] = set()
         for version, page in re.findall(link_pattern, html_text):
             pages = by_version.setdefault(version, [])
-            if page not in pages and is_safe_section_name(page):
+            if (version, page) not in seen and is_safe_section_name(page):
+                seen.add((version, page))
                 pages.append(page)
         if not by_version:
+            return None
+        if max(len(pages) for pages in by_version.values()) > MAX_SOURCE_PAGES:
+            logger.warning(f"The {name} docs navigation lists more than {MAX_SOURCE_PAGES} pages; not using it")
             return None
 
         def major(version: str) -> int:
@@ -1773,9 +1836,12 @@ class CommunityPackageFetcher:
                     logger.warning(f"Using the pinned version and page list for Spatie {package_info['name']}")
 
                 saved_files = []
+                budget = SourceBudget(f"Spatie {package_info['name']}")
                 for section in sections:
                     section_url = f"{base_url}/{section}"
                     content = self._fetch_and_process_content(section_url, "spatie", section)
+                    if content and not budget.allows(content):
+                        break
 
                     if content:
                         # Save the processed content
@@ -1856,10 +1922,13 @@ class CommunityPackageFetcher:
             logger.warning("Using the pinned page list for Livewire")
 
         saved_files = []
+        budget = SourceBudget("Livewire")
         for section in sections:
             try:
                 section_url = f"{pages_url}/{section}"
                 content = self._fetch_and_process_content(section_url, "livewire", section)
+                if content and not budget.allows(content):
+                    break
 
                 if content:
                     file_path = package_dir / f"{section.replace('/', '-')}.md"
@@ -2059,8 +2128,7 @@ class CommunityPackageFetcher:
         try:
             # Use markdownify for HTML to Markdown conversion
             from markdownify import markdownify as md
-            from bs4 import BeautifulSoup
-            
+
             request = urllib.request.Request(
                 url,
                 headers={
@@ -2073,9 +2141,10 @@ class CommunityPackageFetcher:
                 content_bytes = read_limited(response)
                 content = content_bytes.decode('utf-8')
             
-            # Parse with BeautifulSoup
-            soup = BeautifulSoup(content, 'html.parser')
-            
+            # Parse with BeautifulSoup, unless the page is too large or too
+            # deeply nested to walk.
+            soup = parse_html(content)
+
             # Remove navigation, header, footer elements
             for tag in soup.find_all(['nav', 'header', 'footer', 'aside']):
                 tag.decompose()
@@ -2088,10 +2157,15 @@ class CommunityPackageFetcher:
                 stats_removed = False
                 
                 # Look for the pattern: Repository -> Open Issues -> large numbers
-                for element in soup.find_all(string=re.compile(r'^Repository$', re.I)):
+                # The first few matches and a few containers up: each step
+                # reads the container's whole text, so an unbounded climb from
+                # every match is quadratic in the size of the page.
+                for element in soup.find_all(string=re.compile(r'^Repository$', re.I), limit=5):
                     # Find the container that holds this stats section
                     container = element.parent
-                    while container and container.name not in ['body', 'html', 'main', 'article']:
+                    climbed = 0
+                    while container and container.name not in ['body', 'html', 'main', 'article'] and climbed < 8:
+                        climbed += 1
                         # Check if this container has "Open Issues" and large numbers
                         text_content = container.get_text()
                         if 'Open Issues' in text_content and re.search(r'\d{3,}', text_content):
@@ -2109,7 +2183,7 @@ class CommunityPackageFetcher:
                         break
                 
                 # Also remove any standalone large numbers that might be stats
-                for text_node in soup.find_all(string=re.compile(r'^\s*[\d,]+\s*$')):
+                for text_node in soup.find_all(string=re.compile(r'^\s*[\d,]+\s*$'), limit=200):
                     if text_node.parent:
                         num_str = str(text_node).strip().replace(',', '')
                         try:
@@ -2794,13 +2868,16 @@ class LearningResourceFetcher:
         if topics:
             return topics
         try:
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(html_content, 'html.parser')
+            soup = parse_html(html_content)
 
-            # Legacy shape: topic cards/links in the DOM
-            topic_elements = soup.find_all('a', href=re.compile(r'/topics/'))
+            # Legacy shape: topic cards/links in the DOM. Laracasts lists
+            # about sixty topics.
+            topic_elements = soup.find_all('a', href=re.compile(r'/topics/'), limit=MAX_SOURCE_PAGES)
 
             seen_topics: set = set()
+            # One search per parent: with every link under one parent, a
+            # search per link read the whole list once for each of them.
+            descriptions: Dict[int, Any] = {}
             for elem in topic_elements:
                 topic_data: Dict[str, Any] = {}
 
@@ -2817,7 +2894,11 @@ class LearningResourceFetcher:
                         # Look for description in parent or sibling
                         parent = elem.parent
                         if parent:
-                            desc_elem = parent.find('p') or parent.find(class_=re.compile(r'description', re.I))
+                            if id(parent) not in descriptions:
+                                descriptions[id(parent)] = (
+                                    parent.find('p') or parent.find(class_=re.compile(r'description', re.I))
+                                )
+                            desc_elem = descriptions[id(parent)]
                             if desc_elem:
                                 topic_data['description'] = desc_elem.get_text(strip=True)[:200]
 

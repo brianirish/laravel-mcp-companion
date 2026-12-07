@@ -46,7 +46,9 @@ reports the server's version. [OPERATIONS.md](OPERATIONS.md#running-over-http) h
 
 **The sites documentation is fetched from are trusted for content only.** An update follows a
 redirect only over https and only to one of those sites or to GitHub, refuses a page over 20 MB
-and an archive over 100 MB, and writes nothing outside the documentation directory.
+and an archive over 100 MB, and writes nothing outside the documentation directory. One source may
+list at most 1,000 pages and write at most 100 MB in a sync, and an HTML page over 2 MB, or nested
+more than 200 elements deep, is not parsed.
 
 ## What to Expect
 
