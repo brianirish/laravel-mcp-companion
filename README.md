@@ -113,7 +113,7 @@ With Docker:
 Then ask your assistant *"how current are your Laravel docs?"*. It should answer with a date and a
 list of sources.
 
-## Features (v1.0.0-rc1)
+## Features (v1.0.0)
 
 Twelve tools. [API.md](API.md) documents every argument and result field.
 

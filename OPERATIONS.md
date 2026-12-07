@@ -98,7 +98,7 @@ Which documentation an image holds depends on its tag:
 | Tag | Code | Documentation |
 |-----|------|---------------|
 | `:latest` | the newest stable release | refreshed nightly |
-| `:v1.0.0-rc1` and other version tags | that release | as it was on the release date |
+| `:v1.0.0` and other version tags | that release | as it was on the release date |
 | `:docs-YYYY-MM-DD` | the newest stable release as of that date | that night's sync |
 
 ### Fetching without a new image

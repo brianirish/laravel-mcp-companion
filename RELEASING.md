@@ -184,11 +184,13 @@ The final release after a candidate is an ordinary release: `1.0.0` in
 
 ## Conditions for tagging 1.0.0
 
-1.0.0 is tagged when all of these hold. None of them is a date.
+1.0.0 was tagged on 2026-12-07. These were its conditions, kept as the record
+of what was checked. One was not met as written, and is marked.
 
-- [ ] 0.15 has been released and used, and nothing in
+- [x] 0.15 has been released and used, and nothing in
       `tests/protocol/contract.json` needs to change. A change after this
-      point is a 2.0.
+      point is a 2.0. 0.15.0 was released on 13 November and 0.15.1 on 17
+      November; the contract file did not change between 0.15.0 and 1.0.0.
 - [x] The nightly sync has run green for seven consecutive nights: every
       source `ok` in the sync report, and nothing under "Needs attention".
       The report is in the body of each night's documentation pull request,
@@ -196,6 +198,13 @@ The final release after a candidate is an ordinary release: `1.0.0` in
       it. Seen for the scheduled runs of 14 to 20 November 2026. This was 14
       nights until 2026-11-20, when both alarms had been seen to work: a sync
       that breaks after the release is now reported within a day.
+      **Not met on the day of the release.** The sync stayed green until 29
+      November, then failed every night from 30 November to 6 December: first
+      GitHub's request limit, then pages Laravel added that the curated tables
+      did not cover, and a learning source whose site had gone. All three were
+      repaired, and the sync of 7 December was green. 1.0.0 was tagged after
+      that one night, by the maintainer's decision, so that the security fixes
+      made since the candidate reached `:latest` and `pip install`.
 - [x] `pytest`, `pytest -m e2e --no-cov` and `pytest -m bench --no-cov` pass
       on `main`. The plain `pytest` run includes the tests marked `corpus`,
       which compare the curated tables with the documentation in `docs/`.
@@ -229,6 +238,6 @@ The final release after a candidate is an ordinary release: `1.0.0` in
       tested, most of them in `tests/unit/test_readme_claims.py`. Check
       again if the README changes.
 
-A release candidate, `v1.0.0-rc1`, is the way to let people try the frozen
-surface while the conditions above are met. It gets its own image tag and does not
+A release candidate, `v1.0.0-rc1`, let people try the frozen surface while
+the conditions above were being met. It got its own image tag and did not
 move `:latest`.

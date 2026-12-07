@@ -1,6 +1,6 @@
 # Laravel MCP Companion - Roadmap
 
-What has been built, and what is left before 1.0.0.
+What has been built up to 1.0.0, and what is still open.
 
 ## Mission
 
@@ -18,7 +18,7 @@ features and not as the point of the project.
 
 ---
 
-## Current Version: v1.0.0-rc1
+## Current Version: v1.0.0
 
 ### What it does today
 - **Framework documentation** for Laravel 6.x through 13.x, with version comparison
@@ -236,28 +236,31 @@ retrieval overhaul in v0.11.0 already delivered the highest-value part.
 
 ---
 
-## v1.0.0 - First Stable Release
-**Timing: when the conditions below hold, not on a date**
+## ✅ v1.0.0 - First Stable Release (COMPLETED)
+**Released: 7 December 2026**
 
-1.0.0 freezes the surface that 0.15 introduced. No features are planned between the two.
-`v1.0.0-rc1` is the release candidate: the same tools as 0.15, with what has merged since 0.15.1.
+1.0.0 freezes the surface that 0.15 introduced: the same twelve tools, with no argument or result
+field changed. `v1.0.0-rc1` was its release candidate. Between the candidate and the release came
+two security reviews, whose fixes are listed in the changelog.
 
 ### Conditions
 The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In short:
 
-- [ ] 0.15 has been in use and nothing in the recorded contract needs to change
-- [x] The nightly sync has run green for seven consecutive nights, every source healthy (14 to 20 November)
+- [x] 0.15 has been released and nothing in the recorded contract needed to change
+- [x] The nightly sync has run green for seven consecutive nights, every source healthy (14 to 20
+      November, and on to 29 November). It then failed from 30 November to 6 December and was
+      repaired; 1.0.0 was tagged after one green night, by the maintainer's decision
 - [x] `docker run` works on amd64 and arm64, over stdio and over HTTP (checked with 1.0.0-rc1)
 - [x] `pip install` and `uvx` work from PyPI, offline once installed (checked with 1.0.0rc1)
 - [x] The failure email and the stale-sync alarm have each been seen to fire (2026-11-20)
 - [x] The support window in [VERSIONING.md](VERSIONING.md) is confirmed
 
-### Not yet done
+### Done for 1.0.0, and still open after it
 - [x] Publish to PyPI. 0.15.1 is the first version there. The MCP Registry entry lists the PyPI package from 1.0.0-rc1
 - [x] A release candidate, `v1.0.0-rc1`
 - [x] Install links for Cursor and VS Code
 - [x] Version checks and the release steps carry a release candidate
-- [x] A security review of the code, the dependencies, the image and the workflows (2026-11-23); what it found is fixed and listed in the changelog
+- [x] Two security reviews of the code, the dependencies, the image and the workflows (2026-11-23 and 2026-12-07); what they found is fixed and listed in the changelog
 - [ ] A patch release on an older line once a newer tag exists; the version check rejects it today. Needed for the first security fix to 1.x after a 2.0
 - [ ] Pest's own documentation as a source (its site publishes an index; the fetcher reads a different index format)
 - [x] A persistent, user-writable location for documentation updates on a `pip` install
