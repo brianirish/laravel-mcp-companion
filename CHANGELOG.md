@@ -72,6 +72,11 @@ called out under Changed.
   unchecked and the run failed. The token is sent to `api.github.com` only, and
   a `GITHUB_TOKEN` already in the environment is not used. The nightly sync
   now sets it.
+- **Laravel 13.x's new AI pages are curated.** `ai-getting-started`,
+  `agent-kit` and `converse` now have a difficulty, sit in the `ai` category,
+  and are reached by needs such as "add ai", "agent starter kit", "chat bot",
+  "slack bot" and "telegram bot". The nightly sync brought them in on 1
+  December, and CI on main had failed the curation audit since.
 
 ## [1.0.0-rc1] - 2026-11-18
 
