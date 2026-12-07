@@ -91,6 +91,23 @@ class TestNoTokenIsSent:
 
         assert sent(mock_urlopen).get_header("Authorization") is None
 
+    @pytest.mark.parametrize("malformed", [f"{TOKEN}\nsecond-line", f"{TOKEN}\rx", f"{TOKEN} {TOKEN}"])
+    @patch("laravel_mcp_companion.docs_updater.urllib.request.urlopen")
+    def test_when_it_holds_a_character_no_token_has(self, mock_urlopen, updater, monkeypatch, caplog, malformed):
+        """Read from a file with two lines, the token held a line break.
+        http.client refused the header with an error quoting the whole token,
+        and that error reached the log and update_laravel_docs's result."""
+        monkeypatch.setenv("DOCS_GITHUB_TOKEN", malformed)
+        monkeypatch.setattr(docs_updater, "_warned_about_malformed_token", False)
+        mock_urlopen.return_value = response(json.dumps(BRANCH).encode())
+
+        with caplog.at_level("WARNING", logger="laravel-docs-updater"):
+            updater.get_latest_commit()
+
+        assert sent(mock_urlopen).get_header("Authorization") is None
+        assert "DOCS_GITHUB_TOKEN" in caplog.text
+        assert TOKEN not in caplog.text
+
     @patch("laravel_mcp_companion.docs_updater.urllib.request.urlopen")
     def test_from_a_token_meant_for_another_tool(self, mock_urlopen, updater, without_token, monkeypatch):
         monkeypatch.setenv("GITHUB_TOKEN", "someone-elses")

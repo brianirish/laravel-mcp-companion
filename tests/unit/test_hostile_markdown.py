@@ -62,3 +62,30 @@ class TestTheCleanersStillClean:
 
     def test_an_image_is_still_removed_and_its_line_with_it(self):
         assert docs_updater.remove_image_references("Before\n![logo](https://example.com/a.png)\nAfter") == "Before\nAfter"
+
+
+class TestThePageOutline:
+    """read_laravel_doc_content with mode="outline" matched every line against
+    a heading pattern that went quadratic on a line of `#` and whitespace with
+    nothing after it. Sixty thousand spaces in a fetched page stalled every
+    request, /healthz included, for five seconds."""
+
+    @pytest.mark.parametrize("line", ["#" + " " * 100000, "###" + "\t " * 50000, "# " + " " * 100000 + "\r"])
+    def test_a_heading_line_of_only_whitespace_finishes_and_is_not_a_heading(self, line):
+        from laravel_mcp_companion.tools.docs import outline
+
+        started = time.perf_counter()
+
+        headings = outline(f"# Title\n\n{line}\n\n## Next\n")
+
+        assert time.perf_counter() - started < 1.0
+        assert [h["text"] for h in headings] == ["Title", "Next"]
+
+    def test_headings_read_as_they_did(self):
+        from laravel_mcp_companion.tools.docs import outline
+
+        page = '# Routing\n\n<a name="basic"></a>\n## Basic Routing  \r\n\n#NoSpace\n####### Seven\n###\tTabbed\n'
+
+        assert [(h["level"], h["text"], h["section"]) for h in outline(page)] == [
+            (1, "Routing", ""), (2, "Basic Routing", "basic"), (3, "Tabbed", ""),
+        ]

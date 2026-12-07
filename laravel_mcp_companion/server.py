@@ -28,6 +28,7 @@ import time
 
 from . import __version__, docs_location, resource_path
 from .tools import ToolContext, register_all
+from .tools.registry import MAX_ARGUMENT_LENGTH
 from .metrics import MetricsMiddleware, registry as metrics_registry, render_prometheus
 from fastmcp.server.transforms.search import BM25SearchTransform
 from mcp.types import Icon
@@ -727,8 +728,21 @@ def create_mcp_server(server_name: str, docs_path: Path, runtime_version: str, t
     multi_updater = MultiSourceDocsUpdater(docs_path, runtime_version)
     
     # Define resource handler functions
+    def overlong_uri_part(**parts: str) -> Optional[str]:
+        """The refusal for a resource URI part over the tools' length limit, or
+        None. The tool wrapper bounds tool arguments; resources do not go
+        through it. Resolving a path costs time quadratic in its length, so
+        over HTTP one long URI held a worker thread for seconds, and a few dozen
+        held them all."""
+        for name, value in parts.items():
+            if len(value) > MAX_ARGUMENT_LENGTH:
+                return f"Refused: the {name} is {len(value)} characters long; the limit is {MAX_ARGUMENT_LENGTH}"
+        return None
+
     def read_laravel_doc(path: str) -> str:
         """Read a specific Laravel documentation file."""
+        if refusal := overlong_uri_part(path=path):
+            return refusal
         logger.debug(f"read_laravel_doc function called with path: {path}")
 
         # Extract version and relative path, using runtime version as default
@@ -763,6 +777,8 @@ def create_mcp_server(server_name: str, docs_path: Path, runtime_version: str, t
     
     def read_external_laravel_doc(service: str, path: str) -> str:
         """Read a specific external Laravel service documentation file."""
+        if refusal := overlong_uri_part(service=service, path=path):
+            return refusal
         logger.debug(f"Reading external Laravel doc: {service}/{path}")
         
         try:
@@ -815,6 +831,8 @@ def create_mcp_server(server_name: str, docs_path: Path, runtime_version: str, t
     
     def read_package_doc(package: str, path: str) -> str:
         """Read a fetched community-package documentation file."""
+        if refusal := overlong_uri_part(package=package, path=path):
+            return refusal
         packages_dir = Path(docs_path) / "packages"
         # The package key becomes the containment root: ".." here would make
         # packages/.. (the docs root) the root and serve core files through

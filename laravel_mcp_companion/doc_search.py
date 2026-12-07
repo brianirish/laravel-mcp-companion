@@ -232,6 +232,8 @@ MAX_RESIDENT_INDEXES = 8
 
 _registry: "OrderedDict[str, DocIndex]" = OrderedDict()
 _registry_lock = threading.Lock()
+# The lock of each index being built, held by whoever builds it.
+_building: "dict[str, threading.Lock]" = {}
 
 
 class DocIndex:
@@ -279,16 +281,30 @@ def get_index(
         if existing is not None:
             _registry.move_to_end(key)
             return existing
+        # One build per key. Each caller used to build its own copy, so forty
+        # concurrent searches on a cold index held forty copies at once: about
+        # 2 GB, from one client, without a token.
+        build_lock = _building.setdefault(key, threading.Lock())
 
-    # Built outside the lock: loading and indexing is slow and must not block
-    # other lookups.
-    index = DocIndex(loader())
-
-    with _registry_lock:
-        _registry[key] = index
-        _registry.move_to_end(key)
-        while len(_registry) > MAX_RESIDENT_INDEXES:
-            _registry.popitem(last=False)
+    # Built outside the registry lock: loading and indexing is slow and must
+    # not block lookups of other keys.
+    with build_lock:
+        with _registry_lock:
+            existing = _registry.get(key)
+            if existing is not None:
+                _registry.move_to_end(key)
+                return existing
+        try:
+            index = DocIndex(loader())
+            with _registry_lock:
+                _registry[key] = index
+                _registry.move_to_end(key)
+                while len(_registry) > MAX_RESIDENT_INDEXES:
+                    _registry.popitem(last=False)
+        finally:
+            with _registry_lock:
+                if _building.get(key) is build_lock:
+                    del _building[key]
     return index
 
 

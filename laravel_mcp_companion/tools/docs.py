@@ -126,7 +126,11 @@ CONTENT_DESCRIPTION = """Read a whole documentation page, or just its outline.
 mode="outline" returns the page's headings, which is the way to see what a page covers before reading any of it. mode="full" returns the entire page as markdown. Full pages are large; when you want one topic, search and read_laravel_doc_section cost a fraction of the tokens."""
 
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-_HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
+# The text is stripped after the match, not by the pattern. Written as
+# `\s+(.*\S)\s*$`, a line of `#` and spaces with nothing else took time
+# quadratic in its length, holding the interpreter lock: 60,000 spaces in a
+# fetched page stalled every request, /healthz included, for five seconds.
+_HEADING = re.compile(r"^(#{1,6})[ \t]+(.*)$")
 _ANCHOR_BEFORE = re.compile(r'<a name="([^"]+)"></a>\s*$')
 
 
@@ -145,7 +149,7 @@ def outline(markdown: str) -> List[Dict[str, Any]]:
             fence = opening.group(1)
         else:
             heading = _HEADING.match(line)
-            if heading:
+            if heading and heading.group(2).strip():
                 level, text = len(heading.group(1)), heading.group(2).strip()
                 anchor = _ANCHOR_BEFORE.search(previous)
                 section = (anchor.group(1) if anchor else slugify(text)) if level == 2 else ""

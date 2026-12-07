@@ -63,6 +63,23 @@ called out under Changed.
   only by a FastMCP OAuth proxy the server does not run, the fastmcp fixes are
   in gateway and client code, and soupsieve's slow selectors are not ones the
   updater uses.
+- **Resource URIs are held to the 1,000-character limit tool arguments are.**
+  Resolving a path takes time quadratic in its length, and the three resource
+  schemes did not go through the tool wrapper: over HTTP one long `laravel://`
+  URI held a worker thread for seconds, and a few dozen at once held them all.
+  An over-long part is now refused before any path is resolved.
+- **A malformed `DOCS_GITHUB_TOKEN` is not sent, and not repeated.** A token
+  read from a file with two lines held a line break. http.client refused the
+  header with an error quoting the whole token, which reached the log and the
+  result of `update_laravel_docs`. Such a token is now left out, with a warning
+  that does not include it.
+- **Searches that arrive while an index is being built wait for that build**
+  instead of each building their own copy. Forty concurrent searches on a cold
+  index held about 2 GB.
+- **The outline of a page is no longer slow on a heading line that holds
+  nothing but spaces.** The heading pattern went quadratic on one, and holds
+  the interpreter lock while it matches: 60,000 spaces in a fetched page stalled
+  every request for five seconds.
 
 ### Changed
 - **`update_laravel_docs` is off on an HTTP server with no authentication.** It

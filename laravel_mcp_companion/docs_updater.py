@@ -160,12 +160,29 @@ USER_AGENT = "Laravel-MCP-Companion (+https://github.com/brianirish/laravel-mcp-
 GITHUB_TOKEN_VARIABLE = "DOCS_GITHUB_TOKEN"
 
 
+_warned_about_malformed_token = False
+
+
 def github_api_headers() -> Dict[str, str]:
-    """Headers for a request to GitHub's API, with the token when one is set."""
+    """Headers for a request to GitHub's API, with the token when one is set.
+
+    A token is printable ASCII with no spaces. One read from a file with two
+    lines holds a line break, and http.client refuses such a header with an
+    error that quotes the whole value; that error reached the log and the
+    result of update_laravel_docs. A token like that is not sent, and the
+    warning about it does not repeat it.
+    """
+    global _warned_about_malformed_token
     headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github.v3+json"}
     token = os.environ.get(GITHUB_TOKEN_VARIABLE, "").strip()
-    if token:
+    if token and re.fullmatch(r"[\x21-\x7e]+", token):
         headers["Authorization"] = f"Bearer {token}"
+    elif token and not _warned_about_malformed_token:
+        _warned_about_malformed_token = True
+        logger.warning(
+            f"{GITHUB_TOKEN_VARIABLE} holds a character a GitHub token cannot have, such as a line break "
+            "or a space, so it is not used. Requests to GitHub's API go without a token."
+        )
     return headers
 
 # Default cache file path (relative to this script)
