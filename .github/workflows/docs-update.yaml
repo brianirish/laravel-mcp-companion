@@ -61,7 +61,7 @@ jobs:
         run: |
           # What uv.lock pins, the same versions CI tests and the image ships,
           # without the development tools.
-          pipx install uv==0.13.7
+          pipx install uv==0.13.10
           uv sync --frozen --no-dev --python 3.12
           .venv/bin/python --version
 

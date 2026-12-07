@@ -40,7 +40,7 @@ jobs:
           # The same uv the Dockerfile pins, and what uv.lock pins, development
           # tools included. The image installs from the same lockfile, so the
           # versions tested here are the versions shipped.
-          pipx install uv==0.13.7
+          pipx install uv==0.13.10
           uv sync --frozen --python 3.12
           .venv/bin/python --version
           echo "${PWD}/.venv/bin" >> "${GITHUB_PATH}"
@@ -100,8 +100,15 @@ jobs:
           node-version: "22"
 
       - name: MCP Inspector smoke test
+        env:
+          # npm runs a package's install scripts by default, which is how the
+          # Shai-Hulud npm worms of 2025 spread. The Inspector needs none.
+          NPM_CONFIG_IGNORE_SCRIPTS: "true"
         run: |
-          npx --yes @modelcontextprotocol/inspector@2 --cli .venv/bin/python -m laravel_mcp_companion --method tools/list \
+          # An exact version, not "@2": npx otherwise installs whatever 2.x is
+          # newest when the job runs, including one published minutes before.
+          # Dependabot cannot see this line; move it by hand.
+          npx --yes @modelcontextprotocol/inspector@2.18.0 --cli .venv/bin/python -m laravel_mcp_companion --method tools/list \
             | grep -q "search_laravel_docs"
 
   newest-python:
@@ -122,7 +129,7 @@ jobs:
 
       - name: Install the package and the test tools
         run: |
-          pipx install uv==0.13.7
+          pipx install uv==0.13.10
           uv venv --python 3.15
           uv pip install -e . --group dev
           .venv/bin/python --version

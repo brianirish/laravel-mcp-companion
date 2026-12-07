@@ -30,6 +30,9 @@ on:
         required: true
         type: string
 
+# Nothing by default; the job below asks for what it needs.
+permissions: {}
+
 jobs:
   publish:
     runs-on: ubuntu-latest

@@ -4,7 +4,7 @@
 FROM python:3.12-alpine AS build
 
 RUN apk add --no-cache build-base libffi-dev openssl-dev git && \
-    pip install --no-cache-dir uv==0.13.7
+    pip install --no-cache-dir uv==0.13.10
 
 WORKDIR /app
 

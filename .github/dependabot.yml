@@ -15,6 +15,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Propose a release only once it is a week old, so that a compromised
+    # release has time to be noticed and pulled first. Security updates are
+    # not held back by this.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -23,6 +28,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     ignore:
       # The image runs the Python that uv.lock was resolved for and that
       # ci-test runs. Moving to a newer Python is a decision made here, with
