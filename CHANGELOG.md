@@ -18,9 +18,17 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
-A security review before 1.0. Nothing below changes a tool's arguments or
-results. Three things a client can now be told that it could not before are
-called out under Changed.
+## [1.0.0] - 2026-12-07
+
+The first stable release. The twelve tools, their arguments and their results
+are the ones 0.15 introduced and 1.0.0-rc1 carried: `tests/protocol/contract.json`
+has not changed since 0.15.0. From here that surface changes only as
+[VERSIONING.md](VERSIONING.md) says.
+
+What is new since the candidate is two security reviews, on 23 November and
+7 December. Nothing they changed alters a tool's arguments or results. What a
+client or an operator can now be refused that it could not before is under
+Changed, and one documentation source is under Removed.
 
 ### Security
 - **A redirect during an update is followed only over https, and only to GitHub
@@ -49,8 +57,10 @@ called out under Changed.
   With `LARAVEL_MCP_COMPANION_HOME` pointed at a project directory, the
   project's own `docs` folder was replaced by the Laravel documentation.
 - **The Docker image upgrades Alpine's packages when it is built** and no longer
-  carries the base image's pip. A fresh build had 35 known vulnerabilities in
-  zlib, OpenSSL and krb5; it now has two, neither with a fix published.
+  carries the base image's pip. The 0.15.1 image as rebuilt on 6 December had
+  36 known vulnerabilities, one critical, in zlib, OpenSSL, krb5 and others.
+  The 1.0.0 image has three, in musl, sqlite and busybox, none with a fix
+  published for Alpine 3.24.
 - **The workflows name every action by commit**, and the MCP Registry publisher
   by release and checksum. Dependabot proposes updates to the pins and to the
   base image.
@@ -88,7 +98,6 @@ called out under Changed.
   nothing but spaces.** The heading pattern went quadratic on one, and holds
   the interpreter lock while it matches: 60,000 spaces in a fetched page stalled
   every request for five seconds.
-
 - **What one documentation site can cost an update is bounded.** A source may
   list at most 1,000 pages and write at most 100 MB in a sync, and an HTML page
   over 2 MB, or nested more than 200 elements deep, is not parsed. The walks
@@ -792,7 +801,8 @@ failing without any signal, and CI itself had not run since 2026-08-04.
 - Startup reads the supported-version list from cache with a 24-hour TTL, and
   all network calls have timeouts.
 
-[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0-rc1...HEAD
+[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0-rc1...v1.0.0
 [1.0.0-rc1]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.15.1...v1.0.0-rc1
 [0.15.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.14.0...v0.15.0
