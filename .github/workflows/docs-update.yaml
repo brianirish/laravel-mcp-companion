@@ -9,6 +9,18 @@
 # PAT_FOR_WORKFLOWS secret. Anything done with the workflow's own token starts
 # no other workflow, so the pull request would get no CI and the tag no image.
 #
+# Three jobs, so that secret is never on a machine that runs the updater:
+#
+#   token    checks the secret still works, before twenty minutes of fetching
+#   sync     installs the dependencies and runs the updater over what it
+#            downloads, with a token that can only read. Its result is a patch.
+#   publish  holds the secret. It runs git, gh and scripts/apply_docs_patch.sh,
+#            which refuses a patch that changes anything outside docs/. It
+#            installs nothing and runs no code the sync job could have touched.
+#
+# A dependency compromised on PyPI therefore runs where there is nothing to
+# steal that can push, tag or publish.
+#
 # When a run fails, GitHub emails whoever last changed the schedule below. A
 # run that never starts sends nothing; .github/workflows/docs-sync-watch.yml
 # covers that by looking for a recent docs tag.
@@ -37,39 +49,22 @@ concurrency:
   group: docs-update
   cancel-in-progress: false
 
+env:
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+  BRANCH: update-laravel-docs
+
 jobs:
-  sync:
-    name: Sync the documentation
+  token:
+    name: Check the token used for pushing
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: read
-      issues: write # the degraded-sync issue
-    env:
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-      BRANCH: update-laravel-docs
+    timeout-minutes: 5
+    permissions: {}
     steps:
-      - name: Checkout main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          # Left in place, the workflow's own token would be used for every
-          # push below, whatever the remote URL says.
-          persist-credentials: false
-
-      - name: Install dependencies
-        run: |
-          # What uv.lock pins, the same versions CI tests and the image ships,
-          # without the development tools.
-          pipx install uv==0.13.10
-          uv sync --frozen --no-dev --python 3.12
-          .venv/bin/python --version
-
       - name: Check the token used for pushing
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
         run: |
-          # Fail here, in a step that says why, and not twenty minutes later
+          # Fail here, in a job that says why, and not twenty minutes later
           # at the push.
           if [ -z "${GH_TOKEN}" ]; then
             echo "::error::The PAT_FOR_WORKFLOWS secret is not set"
@@ -85,13 +80,41 @@ jobs:
             exit 1
           fi
 
+  sync:
+    name: Sync the documentation
+    needs: token
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # This job runs the updater and everything it depends on. It gets no
+    # secret and a token that can only read; see the top of the file.
+    permissions:
+      contents: read
+    outputs:
+      updates_available: ${{ steps.sync.outputs.updates_available }}
+      degraded: ${{ steps.sync.outputs.degraded }}
+      fail_without_publishing: ${{ steps.sync.outputs.fail_without_publishing }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          # What uv.lock pins, the same versions CI tests and the image ships,
+          # without the development tools.
+          pipx install uv==0.13.10
+          uv sync --frozen --no-dev --python 3.12
+          .venv/bin/python --version
+
       - name: Fetch the documentation and report on it
         id: sync
         env:
           # GitHub's API allows 60 requests an hour without a token, counted
           # against the runner's address, which other jobs share. This is the
-          # workflow's own read-only token and not PAT_FOR_WORKFLOWS: the
-          # step runs code over what it downloads.
+          # workflow's own read-only token. The step runs code over what it
+          # downloads, which is why PAT_FOR_WORKFLOWS is not in this job at all.
           DOCS_GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
@@ -137,6 +160,11 @@ jobs:
           git add -A docs/
           METADATA='(^|/)\.cache_metadata\.json$|/\.metadata/[^/]+\.json$|(^|/)\.versions_cache\.json$'
           CONTENT_CHANGES=$(git diff --cached --no-renames --name-status -- docs/ | grep -vE "${METADATA}" || true)
+
+          # Everything staged, metadata included, as the patch the publish job
+          # applies. --no-renames, so that a page moved upstream is a deletion
+          # and an addition, each with a path of its own to check.
+          git diff --cached --binary --no-renames -- docs/ > docs.patch
 
           if [ -z "${CONTENT_CHANGES}" ]; then
             echo "No documentation content changed"
@@ -188,8 +216,51 @@ jobs:
           } >> "${GITHUB_OUTPUT}"
           echo "updates_available=${UPDATES_AVAILABLE} degraded=${DEGRADED} dry_run=${DRY_RUN}"
 
+      - name: Hand the result to the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-sync
+          path: |
+            docs.patch
+            sync_report.md
+            pr_body.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish the documentation
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write # the degraded-sync issue
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # main itself, and never a commit the sync job names: that job's
+          # outputs are not trusted to choose what gets pushed.
+          ref: main
+          # Left in place, the workflow's own token would be used for every
+          # push below, whatever the remote URL says.
+          persist-credentials: false
+
+      - name: Fetch the result of the sync job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-sync
+          path: sync-output
+
+      - name: Stage the documentation changes
+        if: needs.sync.outputs.updates_available == 'true'
+        run: |
+          # Runs in a dry run too, so that a dry run shows whether the patch
+          # would have been accepted. Refuses anything outside docs/.
+          bash scripts/apply_docs_patch.sh sync-output/docs.patch
+
       - name: Report a degraded sync
-        if: steps.sync.outputs.degraded == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.degraded == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -198,13 +269,13 @@ jobs:
           # explicitly further on.
           EXISTING="$(gh issue list --state open --search "Docs sync degraded in:title" --json number -q '.[0].number' 2>/dev/null || true)"
           if [ -n "${EXISTING}" ]; then
-            gh issue edit "${EXISTING}" --body-file sync_report.md || echo "Could not update issue #${EXISTING}"
+            gh issue edit "${EXISTING}" --body-file sync-output/sync_report.md || echo "Could not update issue #${EXISTING}"
           else
-            gh issue create --title "Docs sync degraded" --body-file sync_report.md || echo "Could not open an issue"
+            gh issue create --title "Docs sync degraded" --body-file sync-output/sync_report.md || echo "Could not open an issue"
           fi
 
       - name: Close any earlier sync pull request
-        if: steps.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
         run: |
@@ -216,26 +287,27 @@ jobs:
             || echo "No existing remote branch to delete"
 
       - name: Commit and push the changes
-        if: steps.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          # The index was staged by scripts/apply_docs_patch.sh. Nothing is
+          # added from the working tree, which it never wrote to.
           git checkout -b "${BRANCH}"
-          git add -A docs/
           git commit -m "Update Laravel and external services documentation"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${BRANCH}" --force
 
       - name: Open the pull request and let GitHub merge it
         id: pr
-        if: steps.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
         run: |
           PR_URL="$(gh pr create \
             --title "Update Laravel and external services documentation" \
-            --body-file pr_body.md \
+            --body-file sync-output/pr_body.md \
             --head "${BRANCH}" \
             --base main)"
           PR_NUMBER="${PR_URL##*/}"
@@ -251,15 +323,15 @@ jobs:
           gh pr merge "${PR_NUMBER}" --auto --squash
 
       - name: Fail when degraded with nothing to publish
-        if: steps.sync.outputs.fail_without_publishing == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.fail_without_publishing == 'true' && env.DRY_RUN != 'true'
         run: |
           echo "::error::The docs sync is degraded and there was nothing to publish"
-          cat sync_report.md
+          cat sync-output/sync_report.md
           exit 1
 
       - name: Wait for the pull request to merge
         id: merge
-        if: steps.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
@@ -284,7 +356,7 @@ jobs:
           exit 1
 
       - name: Create the docs tag
-        if: steps.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.updates_available == 'true' && env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_FOR_WORKFLOWS }}
           MERGE_COMMIT: ${{ steps.merge.outputs.commit }}
@@ -313,7 +385,7 @@ jobs:
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "${TAG}"
 
       - name: Fail when the sync is degraded
-        if: steps.sync.outputs.degraded == 'true' && env.DRY_RUN != 'true'
+        if: needs.sync.outputs.degraded == 'true' && env.DRY_RUN != 'true'
         run: |
           # The healthy sources were merged and tagged above. Fail last, so a
           # degraded source turns the run red without holding back everything

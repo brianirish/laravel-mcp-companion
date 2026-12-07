@@ -63,6 +63,12 @@ called out under Changed.
   only by a FastMCP OAuth proxy the server does not run, the fastmcp fixes are
   in gateway and client code, and soupsieve's slow selectors are not ones the
   updater uses.
+- **The nightly sync no longer runs the updater on the machine that holds the
+  token it pushes with.** A dependency compromised on PyPI would have run
+  beside a token that can push to `main` and create a release tag. The fetch
+  now runs in a job with no secret and a read-only token, and hands a patch to
+  a second job, which runs no project code and refuses a patch that changes
+  anything but regular files under `docs/`.
 - **Resource URIs are held to the 1,000-character limit tool arguments are.**
   Resolving a path takes time quadratic in its length, and the three resource
   schemes did not go through the tool wrapper: over HTTP one long `laravel://`

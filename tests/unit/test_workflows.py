@@ -156,6 +156,41 @@ class TestDocsUpdate:
         fetch = next(step for step in steps if "docs_updater --all-versions" in step.get("run", ""))
         assert fetch["env"] == {"DOCS_GITHUB_TOKEN": "${{ github.token }}"}
 
+    def test_the_job_that_runs_the_updater_holds_nothing_worth_stealing(self):
+        """The updater and its dependencies run over what they download. A
+        dependency compromised on PyPI runs there too, and a runner is sent
+        every secret its job names, so that job names none and its token can
+        only read."""
+        workflow = load("docs-update.yaml")
+        runs_the_updater = [
+            name for name, job in workflow["jobs"].items()
+            if any("docs_updater" in step.get("run", "") or "uv sync" in step.get("run", "") for step in job["steps"])
+        ]
+        assert runs_the_updater == ["sync"]
+        assert workflow["jobs"]["sync"]["permissions"] == {"contents": "read"}
+        assert "secrets." not in yaml.safe_dump(workflow["jobs"]["sync"])
+
+    def test_the_job_that_can_push_runs_nothing_the_sync_could_have_touched(self):
+        publish = load("docs-update.yaml")["jobs"]["publish"]
+        scripts = "\n".join(step.get("run", "") for step in publish["steps"])
+
+        assert "secrets.PAT_FOR_WORKFLOWS" in yaml.safe_dump(publish)
+        # Whole words: `set -euo pipefail` is not pip.
+        assert re.findall(r"(?<![\w-])(uv|pipx?|python3?|npm|npx|node)(?![\w-])|\.venv", scripts) == []
+        assert "git add" not in scripts
+
+    def test_the_job_that_can_push_starts_from_main_and_checks_the_patch(self):
+        """Not from a commit the sync job names: its outputs are not trusted
+        to choose what is pushed. And its patch is staged by the script that
+        refuses anything outside docs/, before any step that holds the secret."""
+        steps = load("docs-update.yaml")["jobs"]["publish"]["steps"]
+        checkout = next(step for step in steps if "actions/checkout@" in step.get("uses", ""))
+        assert checkout["with"]["ref"] == "main"
+
+        staged = next(i for i, step in enumerate(steps) if "scripts/apply_docs_patch.sh" in step.get("run", ""))
+        first_secret = next(i for i, step in enumerate(steps) if "secrets." in yaml.safe_dump(step))
+        assert staged < first_secret
+
     def test_tags_by_date_and_does_not_publish_a_release(self):
         script = run_scripts(load("docs-update.yaml"))
         assert "docs-$(date -u +%Y-%m-%d)" in script

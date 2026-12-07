@@ -17,8 +17,14 @@ Each can also be started from the Actions tab, or with `gh workflow run`.
 GitHub may start a scheduled workflow late: the sync is scheduled for 00:17
 UTC, and its first run began six hours after that.
 The nightly sync pushes with the `PAT_FOR_WORKFLOWS` repository secret, a
-personal access token. When that token expires the sync fails at its first
-step and says so.
+personal access token. When that token expires the sync fails in its first
+job and says so.
+
+The sync is three jobs so that the secret is never on a machine that runs the
+updater. `sync` installs the dependencies and fetches, with a token that can
+only read, and hands a patch to `publish`. `publish` holds the secret and runs
+only git, gh and `scripts/apply_docs_patch.sh`, which refuses a patch that
+changes anything but regular files under `docs/`.
 
 ## The image, the registry entry and the PyPI package
 
