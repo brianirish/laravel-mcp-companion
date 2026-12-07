@@ -42,7 +42,7 @@ project open, or where the documentation has to stay on the machine.
 - **Package documentation:** Livewire, Filament, Inertia, and Spatie's Permission, Media Library
   and Backup, each for the package's current major version, and the smaller docs of Debugbar and
   IDE Helper.
-- **Learning material:** the courses at laravel.com/learn and an index of Laracasts topics.
+- **Learning material:** an index of Laracasts topics.
 - **A package catalog.** Separate from the documentation above: a hand-written list of
   42 curated packages, saying what each is for, how to install it, what goes with it, and which
   ones have been superseded.

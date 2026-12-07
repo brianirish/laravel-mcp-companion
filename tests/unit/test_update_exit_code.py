@@ -20,7 +20,7 @@ def updater(temp_dir):
     updater = MultiSourceDocsUpdater(temp_dir, "12.x")
     updater.update_external_docs = Mock(return_value={"forge": True, "vapor": True})
     updater.update_package_docs = Mock(return_value={"livewire": True})
-    updater.update_learning_docs = Mock(return_value={"laravel-bootcamp": True})
+    updater.update_learning_docs = Mock(return_value={"laracasts-index": True})
     return updater
 
 

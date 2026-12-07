@@ -1,4 +1,4 @@
-"""Three defects found in review of the docs-sync change (PR #499).
+"""Defects found in review of the docs-sync change (PR #499).
 
 1. `--all-versions` exited 1 whenever a version was already up to date, which
    is every day for the old Laravel versions. The pipeline reads that exit code
@@ -6,9 +6,9 @@
 2. Spatie, Livewire and Debugbar recorded how many pages they fetched but not
    how many they wanted, so a fetch that got one page of thirty-six looked
    healthy in the sync report.
-3. When a Laravel Learn course page failed to load, its lessons were simply
-   absent from the list, the remaining lessons counted as a complete sync, and
-   the failed course's saved lessons were pruned.
+
+A third, about Laravel Learn course discovery, went with that source when it
+was dropped in December 2026.
 """
 
 import json
@@ -18,7 +18,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from laravel_mcp_companion import docs_updater
-from laravel_mcp_companion.docs_updater import CommunityPackageFetcher, LearningResourceFetcher, build_sync_report
+from laravel_mcp_companion.docs_updater import CommunityPackageFetcher, build_sync_report
 
 
 class TestAllVersionsExitCode:
@@ -117,71 +117,6 @@ class TestPackageFetchesRecordCompleteness:
         _, problems = build_sync_report(temp_dir)
 
         assert "livewire: fetched 1 of 4 pages" in problems
-
-
-LANDING = '<a href="/learn/course-a">A</a><a href="/learn/course-b">B</a>'
-COURSE_PAGES = {
-    "course-a": '<a href="/learn/course-a/first-lesson">First</a>',
-    "course-b": '<a href="/learn/course-b/other-lesson">Other</a>',
-}
-LESSON = "<html><body><main><h1>Lesson</h1>" + "<p>Lesson explanation text.</p>" * 12 + "</main></body></html>"
-
-
-def _learn_site(broken_course=None, empty_course=None):
-    def respond(url, *args, **kwargs):
-        path = url.split("laravel.com/learn", 1)[1].strip("/")
-        if path == "":
-            return LANDING.encode()
-        if path == broken_course:
-            raise urllib.error.HTTPError(url, 500, "Server Error", None, None)
-        if path == empty_course:
-            return b"<main>Lessons coming soon</main>"
-        if path in COURSE_PAGES:
-            return COURSE_PAGES[path].encode()
-        return LESSON.encode()
-    return respond
-
-
-class TestLearnCourseDiscoveryFailures:
-    @pytest.fixture
-    def fetcher(self, temp_dir):
-        return LearningResourceFetcher(temp_dir)
-
-    def _sync(self, fetcher, **site):
-        saved = fetcher.get_source_cache_path("laravel-bootcamp") / "course-b-other-lesson.md"
-        saved.write_text("lesson saved by an earlier sync")
-        with patch.object(fetcher, "_retry_request", side_effect=_learn_site(**site)):
-            ok = fetcher.fetch_learning_source("laravel-bootcamp", force=True)
-        metadata = json.loads(fetcher.get_cache_metadata_path("laravel-bootcamp").read_text())
-        return ok, saved, metadata
-
-    def test_a_course_page_that_fails_to_load_does_not_cost_its_saved_lessons(self, fetcher):
-        ok, saved, _ = self._sync(fetcher, broken_course="course-b")
-
-        assert ok is True
-        assert saved.read_text() == "lesson saved by an earlier sync"
-
-    def test_a_course_page_that_fails_to_load_is_not_a_complete_sync(self, fetcher, temp_dir):
-        _, _, metadata = self._sync(fetcher, broken_course="course-b")
-
-        assert metadata["success_rate"] == 0.5
-        _, problems = build_sync_report(temp_dir)
-        assert [p for p in problems if p.startswith("laravel-bootcamp:")] != []
-
-    def test_a_course_that_lists_no_lessons_does_not_cost_its_saved_lessons(self, fetcher):
-        _, saved, metadata = self._sync(fetcher, empty_course="course-b")
-
-        assert saved.exists()
-        assert metadata["success_rate"] == 0.5
-
-    def test_when_every_course_loads_the_stale_lesson_is_still_pruned(self, fetcher):
-        stale = fetcher.get_source_cache_path("laravel-bootcamp") / "creating-chirps.md"
-        stale.write_text("old bootcamp page")
-
-        with patch.object(fetcher, "_retry_request", side_effect=_learn_site()):
-            fetcher.fetch_learning_source("laravel-bootcamp", force=True)
-
-        assert not stale.exists()
 
 
 class TestImageStrippingKeepsParagraphBreaks:

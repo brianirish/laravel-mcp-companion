@@ -142,6 +142,9 @@ TOPIC_DIFFICULTY_MAP: Dict[str, DifficultyLevel] = {
     "boost": DifficultyLevel.BEGINNER,
     "ai-sdk": DifficultyLevel.INTERMEDIATE,
     "mcp": DifficultyLevel.ADVANCED,
+    "ai-getting-started": DifficultyLevel.BEGINNER,
+    "agent-kit": DifficultyLevel.INTERMEDIATE,
+    "converse": DifficultyLevel.INTERMEDIATE,
 }
 
 
@@ -215,7 +218,7 @@ EXPANDED_CATEGORIES: Dict[str, List[str]] = {
         "processes", "packages"
     ],
     "ai": [
-        "ai", "boost", "mcp"
+        "ai", "boost", "mcp", "agent-kit", "converse"
     ],
     "communication": [
         "mail", "notifications", "broadcasting"
@@ -410,6 +413,16 @@ NEED_MAPPINGS: Dict[str, List[str]] = {
     "upgrade laravel": ["upgrade", "releases"],
     "generate urls": ["urls"],
     "asset bundling": ["vite", "mix"],
+
+    # Pages added with Laravel's AI packages in December 2026
+    "add ai": ["ai-getting-started", "ai-sdk"],
+    "ai features": ["ai-getting-started", "ai-sdk"],
+    "agent starter kit": ["agent-kit", "ai-sdk", "converse"],
+    "chat bot": ["converse", "ai-sdk"],
+    "chatbot": ["converse", "ai-sdk"],
+    "slack bot": ["converse"],
+    "telegram bot": ["converse"],
+    "web chat": ["converse"],
 }
 
 
