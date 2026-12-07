@@ -269,6 +269,8 @@ new FilamentNotification()
 
 You can learn more about how to style action buttons [here](https://filamentphp.com/docs/5.x/actions/overview.md).
 
+Actions hidden with ` hidden() `, ` visible() ` or ` authorize() ` are left out of the notification. Their visibility is checked once, when the notification is sent, so a condition on the current user describes the sender of a [database](https://filamentphp.com/docs/5.x/notifications/database-notifications.md) or [broadcast](https://filamentphp.com/docs/5.x/notifications/broadcast-notifications.md) notification, not its recipient.
+
 ### Opening URLs from notification actions
 
 You can open a URL, optionally in a new tab, when clicking on an action:

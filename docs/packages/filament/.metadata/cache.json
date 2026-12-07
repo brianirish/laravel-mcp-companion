@@ -1,11 +1,11 @@
 {
   "package": "filament",
   "name": "Filament",
-  "sections_count": 167,
-  "total_sections": 167,
+  "sections_count": 168,
+  "total_sections": 168,
   "success_rate": 1.0,
   "source_type": "llms_index",
   "index_url": "https://filamentphp.com/docs/llms.txt",
   "version": "5.x",
-  "cached_at": 1796542357.7469854
+  "cached_at": 1796630806.1323278
 }
