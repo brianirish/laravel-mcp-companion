@@ -60,7 +60,7 @@ Add-ons that support all languages work with PHP-FPM, Octane, Node.js, Bun, Deno
 
 | Add-on | What it installs | Languages |
 | - | - | - |
-| **Datadog** | The Datadog PHP tracer 1.26.2, with profiling and App and API Protection enabled, and the Datadog trace agent 7.80.4. See [configuring Datadog](#configuring-datadog-for-php). | PHP |
+| **Datadog** | The Datadog PHP tracer 1.27.2, with profiling and App and API Protection enabled, and the Datadog trace agent 7.86.0. See [configuring Datadog](#configuring-datadog-for-php). | PHP |
 | **Kafka** | The `rdkafka` PHP extension and librdkafka | PHP |
 | **Oracle DB** | The `oci8` and `pdo_oci` PHP extensions, Oracle Instant Client, and SQL\*Plus | PHP |
 

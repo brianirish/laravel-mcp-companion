@@ -125,6 +125,12 @@ The **Authorized applications** section of your [account's security settings](ht
 
 Some agents register using a new client ID each time they connect, so authorizing the same agent again may add a second entry instead of updating the existing one. You can revoke any entries you no longer use.
 
+### Enforcing read-only connections
+
+To limit every MCP connection to an organization to **Read only** access, navigate to the organization's dashboard, click **Settings > API and MCP**, and enable **Read-only connections**.
+
+Enabling the setting switches existing connections to **Read only**, and members may only choose **Read only** or **No access** for the organization. Disabling it doesn't restore previous access levels, so members must edit their connections to raise them again.
+
 ## What your agent can do
 
 The MCP server exposes tools covering most actions available in the Cloud dashboard. The server marks each tool as either read-only or able to make changes. MCP clients may use these annotations to decide which tool calls need your approval.
@@ -183,7 +189,7 @@ The following skills prepare an application for Cloud, one for each stack:
 
 Connecting an agent to Cloud gives it access to your infrastructure. Follow these practices:
 
-* **Grant only the access you need.** Choose **Full access** only for organizations where your agent should be able to delete applications, environments, and resources, **Read only** for organizations your agent only needs to inspect, and **No access** for organizations it doesn't need at all.
+* **Grant only the access you need.** Choose **Full access** only for organizations where your agent should be able to delete applications, environments, and resources, **Read only** for organizations your agent only needs to inspect, and **No access** for organizations it doesn't need at all. To guarantee read-only access across a whole organization, [enforce read-only connections](#enforcing-read-only-connections).
 * **Watch for prompt injection.** Content your agent reads, such as logs, issues, or web pages, may contain instructions written to manipulate it. Be cautious when using the Cloud MCP server alongside other tools that read untrusted content.
 * **Verify the server URL.** Only connect to `https://laravel.com/mcp`, and double-check the URL when installing the server from a third-party directory.
 * **Check the client name.** Cloud is unable to verify the client name shown on the authorization screen. Only authorize requests you started yourself.
