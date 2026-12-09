@@ -57,6 +57,20 @@ Source: https://docs.envoyer.io/introduction.md
 
 If you are restricting SSH access to your server using IP whitelisting, you **must** whitelist the following IP addresses:
 
+> [!WARNING]
+>
+> Envoyer starts using these IP addresses on December 10, 2026. If you do not whitelist them by then, your deployments fail.
+
+* `52.54.75.189`
+
+* `52.86.8.22`
+
+* `98.84.238.200`
+
+### Old IP Addresses
+
+Envoyer uses the following IP addresses until December 10, 2026. Keep them whitelisted until then. You can remove them after that date.
+
 * `159.65.47.205`
 
 * `157.245.120.132`

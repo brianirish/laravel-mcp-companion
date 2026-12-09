@@ -44,6 +44,46 @@ If you have configured notifications on your project, Envoyer will notify these 
 
 If your application firewall requires you to allow access from the health check monitors by IP address, you should allow the following IP addresses so that Envoyer can ping your URL:
 
+> [!WARNING]
+>
+> Envoyer starts sending health checks from these IP addresses on December 10, 2026. If your firewall does not allow them by then, your health checks fail.
+
+**Ohio (replacing New York on December 10, 2026)**
+
+```txt theme={null}
+3.135.136.57     3.149.61.67      3.20.110.34      18.220.252.20
+3.140.62.214     3.139.253.68     18.190.230.163   18.227.57.42
+3.130.42.149     3.132.6.13       3.133.255.106    3.138.161.51
+3.138.252.4      3.18.143.74      3.20.135.79      3.21.14.86
+2600:1f16:e0:8500::/56
+```
+
+**London**
+
+```txt theme={null}
+18.134.215.1     13.43.41.184     35.178.113.65    35.177.172.66
+13.43.150.217    35.176.240.172   13.134.211.205   13.135.101.112
+13.135.255.197   13.135.58.13     13.42.204.232    13.43.79.206
+16.61.207.91     18.135.31.117    3.9.6.209        35.176.192.32
+2a05:d01c:243:e500::/56
+```
+
+**Singapore**
+
+```txt theme={null}
+18.142.79.21     52.77.163.176    18.140.149.49
+18.143.6.95      18.136.215.55    13.251.137.223
+2406:da18:a1e:c100::/56
+```
+
+Envoyer runs health checks on [Laravel Cloud](https://cloud.laravel.com) and sends them from Cloud's public IP addresses. These addresses can change. For the current list, see the [Laravel Cloud network documentation](https://cloud.laravel.com/docs/network#ip-addresses).
+
+To automate your firewall configuration, use `https://cloud.laravel.com/api/ip`. This endpoint returns addresses by AWS region: `us-east-2` (Ohio), `eu-west-2` (London), and `ap-southeast-1` (Singapore).
+
+#### Old Health Check IP Addresses
+
+Envoyer sends health checks from the following IP addresses until December 10, 2026. Keep them in your allow list until then. You can remove them after that date.
+
 * New York: `198.199.84.22`
 * London: `167.71.140.19`
 * Singapore: `167.71.208.72`

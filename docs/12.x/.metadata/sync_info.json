@@ -1,8 +1,8 @@
 {
   "version": "12.x",
-  "commit_sha": "4c30f112964ee5d1a5dd604ad2f59c2f6b2d3dda",
-  "commit_date": "2026-12-07T14:08:45Z",
-  "commit_message": "clarify when a task outlives its withoutOverlapping lock (#11514)",
-  "commit_url": "https://github.com/laravel/docs/commit/4c30f112964ee5d1a5dd604ad2f59c2f6b2d3dda",
-  "sync_time": "2026-12-07T15:17:50Z"
+  "commit_sha": "0eb93701e4d9b99f370afa87fa4e0f21f38d348c",
+  "commit_date": "2026-12-08T14:57:36Z",
+  "commit_message": "[12.x] Document explicit operators for user input in where helpers (#11522)\n\n* [12.x] Document explicit operators for user input in where helpers\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Update eloquent-relationships.md\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Taylor Otwell <taylor@laravel.com>",
+  "commit_url": "https://github.com/laravel/docs/commit/0eb93701e4d9b99f370afa87fa4e0f21f38d348c",
+  "sync_time": "2026-12-09T11:16:31Z"
 }
