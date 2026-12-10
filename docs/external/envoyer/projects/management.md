@@ -30,7 +30,7 @@ From here, you can change the project settings, source control settings, and del
 
 When your site has finished deploying, Envoyer can ping it to ensure that it is still available. Health checks are performed from three locations:
 
-* New York
+* Ohio
 * London
 * Singapore
 
@@ -44,11 +44,7 @@ If you have configured notifications on your project, Envoyer will notify these 
 
 If your application firewall requires you to allow access from the health check monitors by IP address, you should allow the following IP addresses so that Envoyer can ping your URL:
 
-> [!WARNING]
->
-> Envoyer starts sending health checks from these IP addresses on December 10, 2026. If your firewall does not allow them by then, your health checks fail.
-
-**Ohio (replacing New York on December 10, 2026)**
+**Ohio**
 
 ```txt theme={null}
 3.135.136.57     3.149.61.67      3.20.110.34      18.220.252.20
@@ -80,13 +76,9 @@ Envoyer runs health checks on [Laravel Cloud](https://cloud.laravel.com) and sen
 
 To automate your firewall configuration, use `https://cloud.laravel.com/api/ip`. This endpoint returns addresses by AWS region: `us-east-2` (Ohio), `eu-west-2` (London), and `ap-southeast-1` (Singapore).
 
-#### Old Health Check IP Addresses
-
-Envoyer sends health checks from the following IP addresses until December 10, 2026. Keep them in your allow list until then. You can remove them after that date.
-
-* New York: `198.199.84.22`
-* London: `167.71.140.19`
-* Singapore: `167.71.208.72`
+> [!NOTE]
+>
+> Envoyer changed its health check IP addresses on December 10, 2026. Remove the previous addresses from your allow list: `198.199.84.22`, `167.71.140.19`, and `167.71.208.72`.
 
 ### Source Control
 

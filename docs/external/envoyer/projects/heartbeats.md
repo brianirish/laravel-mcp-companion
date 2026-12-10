@@ -19,7 +19,7 @@ If Envoyer does not receive a check-in from your job within the specified monito
 If you are manually modifying your server's `/etc/crontab` file to define scheduled tasks, you can simply append a curl request to your Cron command. For example:
 
 ```text /etc/crontab theme={null}
-* * * * * user php command && curl http://beats.envoyer.io/heartbeat-id
+* * * * * user php command && curl https://beats.envoyer.io/heartbeat-id
 ```
 
 ### Calling With Laravel
@@ -27,5 +27,5 @@ If you are manually modifying your server's `/etc/crontab` file to define schedu
 If you're using Laravel's task scheduler, you may use the `thenPing` method on your scheduled job.
 
 ```php app/Console/Kernel.php theme={null}
-$schedule->command('foo')->thenPing('http://beats.envoyer.io/heartbeat-id');
+$schedule->command('foo')->thenPing('https://beats.envoyer.io/heartbeat-id');
 ```

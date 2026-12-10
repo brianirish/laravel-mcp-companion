@@ -4,5 +4,5 @@
   "commit_date": "2026-12-08T14:59:58Z",
   "commit_message": "Note Image::resolved when registering drivers for queues (#11521)\n\n* Note Image::resolved when registering drivers for queues\n\n* Cover transformUsing with Image::resolved in the queue note\n\n* Update images.md\n\n---------\n\nCo-authored-by: Taylor Otwell <taylor@laravel.com>",
   "commit_url": "https://github.com/laravel/docs/commit/3106604fb4a4a4c3c55dd6ffa63c47ea29f5ac14",
-  "sync_time": "2026-12-09T11:16:33Z"
+  "sync_time": "2026-12-10T14:27:41Z"
 }
