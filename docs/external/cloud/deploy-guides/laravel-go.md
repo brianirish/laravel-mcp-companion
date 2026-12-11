@@ -41,7 +41,7 @@ Cloud generates an `APP_KEY` for each environment when you create it, and sets `
 
 ### Health checks
 
-New Laravel Go applications serve a health route at `/up`, set by `Health: "/up"` in `bootstrap/app.go`. The route responds before any middleware runs. Point your environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at `/up` so a deployment goes live only once your application can serve requests.
+New Laravel Go applications serve a health route at `/up`, set by `Health: "/up"` in `bootstrap/app.go`. The route responds before any middleware runs. When you create an environment, Laravel Cloud reads this path and points the environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at it, so a deployment goes live only once your application can serve requests.
 
 ## Run commands
 

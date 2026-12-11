@@ -860,10 +860,19 @@ Fully managed WebSocket clusters powered by Laravel Reverb.
 <td>10kb</td>
 <td>\$200</td>
 </tr>
+
+<tr>
+<td>10,000</td>
+<td>32M</td>
+<td>10kb</td>
+<td>\$400</td>
+</tr>
 </tbody>
 </table>
 
-Each message received from a client and each message sent to a client counts separately toward the daily message allowance. For example, a server broadcast delivered to 100 subscribers counts as 100 messages. Connection, subscription, and presence messages count, along with `pusher:ping` and `pusher:pong` messages. Native WebSocket ping and pong control frames do not count.
+Only events count toward the daily message allowance, such as the events your application broadcasts and the client events your users send. Each event received from a client and each event sent to a client counts separately. For example, a server broadcast delivered to 100 subscribers counts as 100 messages.
+
+Pusher protocol messages don't count, including connection, subscription, presence, `pusher:ping`, and `pusher:pong` messages. Native WebSocket ping and pong control frames don't count either.
 
 ## Example scenarios
 

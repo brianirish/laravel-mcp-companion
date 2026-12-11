@@ -123,7 +123,7 @@ If your application runs queue workers that poll the database frequently, such a
 
 ### Backup retention planning
 
-Backups are essential, especially for production databases. If you're working with a disposable or development database, it's fine to set the retention period to 0 days.
+Backups are essential, especially for production databases. If you're working with a disposable or development database, it's fine to turn off automatic backups.
 
 For anything else, we recommend at least 2 days of backup retention for basic protection and recovery.
 
@@ -315,16 +315,16 @@ The upgrade causes several minutes of downtime, depending on the size of your da
 For critical security fixes, Laravel Cloud may need to apply updates to your database cluster during its maintenance window.
 
 
-Updates may take up to a minute, during which **your database cluster will be briefly unavailable**. We recommend placing your 30-minute maintenance window during a low-traffic period.
+During updates, **your database cluster will be briefly unavailable**. We recommend placing your 30-minute maintenance window during a low-traffic period.
+
+The window controls when maintenance starts, not when it finishes. If you don't set a window, maintenance starts between 2 a.m. and 6 a.m. in the local time of your database's region.
 
 To set your maintenance window:
 
 1. Click the **...** menu
 2. Select **Edit settings**
 3. Select **Set time** in your maintenance window dropdown
-4. Select a day and a timeslot (UTC)
-
-By default, your Laravel MySQL database cluster's maintenance window starts at 2AM in the location of your database.
+4. Select a day and a 30-minute timeslot (UTC)
 
 ## Binary logs and storage usage
 

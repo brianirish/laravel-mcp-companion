@@ -1,5 +1,17 @@
 Source: https://laravel.com/forge/docs/resources/network.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://forge.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://forge.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Network
 
 > Learn how to manage your server network and firewall.
@@ -71,11 +83,9 @@ Mail ports (25, 465, 587) are blocked by default on Laravel VPS servers to preve
 
 ### Health check service IP addresses
 
-If you have enabled [deployment health checks](https://forge.laravel.com/docs/sites/deployments.md#deployment-health-checks) for your sites, you should ensure that the following IP addresses are allowed through your HTTP and HTTPS firewall rules. Health check requests are made from these addresses to verify your application is accessible after deployments. These IPs will **not make** SSH connections to the server.
+If you have enabled [deployment health checks](https://forge.laravel.com/docs/sites/deployments.md#deployment-health-checks) for your sites, you should ensure that the health check IP addresses are allowed through your HTTP and HTTPS firewall rules. Health check requests are made from these addresses to verify your application is accessible after deployments. These IPs will **not make** SSH connections to the server.
 
-* 209.38.170.132
-* 206.189.255.228
-* 139.59.222.70
+See [health check service IP addresses](https://forge.laravel.com/docs/sites/deployments.md#health-check-service-ip-addresses) for the current list, grouped by region. Forge changed these addresses on December 10, 2026, so remove the previous addresses (`209.38.170.132`, `206.189.255.228`, and `139.59.222.70`) from your firewall rules.
 
 Alternatively, you can allow the health check service by its `User-Agent` header value: `Laravel-Healthcheck/1.0`.
 

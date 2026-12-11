@@ -71,7 +71,7 @@ Each environment can have up to five webhooks. Create them from your environment
 
 You can now configure health checks for your App cluster, so a deployment only goes live once your application can serve requests. Laravel Cloud supports startup, readiness, and liveness checks. A startup check tells Cloud when a new release has finished booting, a readiness check controls when an instance receives traffic, and a liveness check restarts an instance that stops responding.
 
-Point each check at a path in your application, such as Laravel's or Rails' `/up` route, or choose **Custom TCP check** to pass as soon as a connection to a port succeeds. You can also tune each check's port, timeout, delay, interval, and tries. New Laravel 11+ and Rails 7.1+ environments detect your framework's health endpoint automatically. Any check you leave empty uses Cloud's built-in default.
+Point each check at a path in your application, such as Laravel's or Rails' `/up` route, or choose **Custom TCP check** to pass as soon as a connection to a port succeeds. You can also tune each check's port, timeout, delay, interval, and tries. New Laravel Rust, Laravel Go, Laravel PHP 11+, and Rails 7.1+ environments detect your framework's health endpoint automatically. Any check you leave empty uses Cloud's built-in default.
 
 When a health check fails during a deployment, your previous release keeps serving traffic, and the deployment page names the check that failed, the request Cloud made, and what went wrong. Configure health checks from your environment's **Settings > Deployments** page, or with the `probes` attribute in the [Cloud API](https://laravel.com/cloud/docs/api/instances/update-instance).
 

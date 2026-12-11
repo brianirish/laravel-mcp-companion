@@ -1,5 +1,17 @@
 Source: https://nova.laravel.com/docs/v5/filters/defining-filters.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://nova.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://nova.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Defining Filters
 
 > Nova filters are simple classes that allow you to scope your Nova index queries with custom conditions.
