@@ -48,7 +48,7 @@ Deleting a secret permanently removes it from the organization and from any envi
 
 A secret affects an environment only after you link it. To link secrets from an environment, open the environment's general settings, scroll to the injected variables section, and click **Link secrets**.
 
-From the link secrets dialog, you may select one or more organization secrets to attach to the environment. Environments have a hard limit of 30 linked secrets.
+From the link secrets dialog, you may select one or more organization secrets to attach to the environment. Environments can link up to 30 secrets by default.
 
 ### Preview environments
 

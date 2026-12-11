@@ -1,8 +1,8 @@
 Source: https://laravel.com/cloud/docs/mcp-server.md
 
-# MCP server
+# Laravel Cloud MCP
 
-Connect AI agents to Laravel Cloud using the Model Context Protocol.
+Connect Claude Code, Cursor, Codex, and other AI agents to Laravel Cloud MCP. Let them deploy, debug, and scale your apps with OAuth sign-in.
 
 ## Introduction
 

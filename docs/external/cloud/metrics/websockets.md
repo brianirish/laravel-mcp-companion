@@ -15,9 +15,14 @@ Use the time range selector to choose a period, depending on your plan's [retent
 
 ## Message rate
 
-The **Message rate** chart shows how many messages per second pass through Reverb, such as the events your application broadcasts to channels. The headline **Avg** value is the average rate across the selected range.
+The **Message rate** chart shows how many messages per second pass through Reverb, split into two lines:
 
-Spikes in the message rate usually follow events in your application, such as a broadcast sent to a busy channel, which Reverb delivers to every subscribed connection.
+* **Events:** the events your application broadcasts to channels and the client events your users send. Events count toward your cluster's [daily message allowance](https://laravel.com/cloud/docs/pricing#laravel-reverb).
+* **Protocol:** Pusher protocol messages, such as connection, subscription, presence, ping, and pong messages. Protocol messages don't count toward the allowance.
+
+The headline values show the average rate of each line across the selected range.
+
+Spikes in the **Events** line usually follow events in your application, such as a broadcast sent to a busy channel, which Reverb delivers to every subscribed connection. Spikes in the **Protocol** line usually mean many clients connected at once, such as when they reconnect after a cluster restart.
 
 ## Connections
 

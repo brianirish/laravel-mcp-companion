@@ -1,5 +1,17 @@
 Source: https://laravel.com/forge/docs/knowledge-base/php-security-advisory-november-2026.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://forge.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://forge.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # PHP security advisory (November 2026)
 
 > Security advisory for the critical PHP vulnerabilities fixed in PHP 8.5.13, 8.4.28, 8.3.37, and 8.2.36, and how to patch PHP on Laravel Forge servers.

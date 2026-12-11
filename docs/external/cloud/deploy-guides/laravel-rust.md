@@ -59,7 +59,7 @@ Cloud generates an `APP_KEY` for each environment when you create it, and sets `
 
 ### Health checks
 
-New Laravel Rust applications serve a health route at `/up`, registered with `.health("/up")` in `src/app.rs`. The route responds once your application has started. Point your environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at `/up` so a deployment goes live only once your application can serve requests.
+New Laravel Rust applications serve a health route at `/up`, registered with `.health("/up")` in `src/app.rs`. The route responds once your application has started. When you create an environment, Laravel Cloud reads this path and points the environment's startup and readiness [health checks](https://laravel.com/cloud/docs/health-checks) at it, so a deployment goes live only once your application can serve requests.
 
 ## Run commands
 

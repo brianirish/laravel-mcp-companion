@@ -1,5 +1,17 @@
 Source: https://nova.laravel.com/docs/v5/resources/panels.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://nova.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://nova.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Field Panels
 
 If your resource contains many fields, your resource "detail" page can become crowded. For that reason, you may choose to break up groups of fields into their own "panels":

@@ -1,5 +1,17 @@
 Source: https://laravel.com/forge/docs/sites/deployments.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://forge.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://forge.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Deployments
 
 > Manage code deployments with scripts, queues, and CI tools
@@ -295,11 +307,43 @@ To enable health checks, navigate to your site's "Settings" tab, then click "Dep
 
 Health check requests are made from the following IP addresses, which should be added to your HTTP and HTTPS firewall allow rules. These IPs will **not make** SSH connections to the server.
 
-* 209.38.170.132
-* 206.189.255.228
-* 139.59.222.70
+**Ohio**
+
+```txt theme={null}
+3.135.136.57     3.149.61.67      3.20.110.34      18.220.252.20
+3.140.62.214     3.139.253.68     18.190.230.163   18.227.57.42
+3.130.42.149     3.132.6.13       3.133.255.106    3.138.161.51
+3.138.252.4      3.18.143.74      3.20.135.79      3.21.14.86
+2600:1f16:e0:8500::/56
+```
+
+**London**
+
+```txt theme={null}
+18.134.215.1     13.43.41.184     35.178.113.65    35.177.172.66
+13.43.150.217    35.176.240.172   13.134.211.205   13.135.101.112
+13.135.255.197   13.135.58.13     13.42.204.232    13.43.79.206
+16.61.207.91     18.135.31.117    3.9.6.209        35.176.192.32
+2a05:d01c:243:e500::/56
+```
+
+**Singapore**
+
+```txt theme={null}
+18.142.79.21     52.77.163.176    18.140.149.49
+18.143.6.95      18.136.215.55    13.251.137.223
+2406:da18:a1e:c100::/56
+```
+
+Forge runs health checks on [Laravel Cloud](https://cloud.laravel.com) and sends them from Cloud's public IP addresses. These addresses can change. For the current list, see the [Laravel Cloud network documentation](https://cloud.laravel.com/docs/network#ip-addresses).
+
+To automate your firewall configuration, use `https://cloud.laravel.com/api/ip`. This endpoint returns addresses by AWS region: `us-east-2` (Ohio), `eu-west-2` (London), and `ap-southeast-1` (Singapore).
 
 Alternatively, you can allow the health check service by its `User-Agent` header value: `Laravel-Healthcheck/1.0`.
+
+> [!NOTE]
+>
+> Forge changed its health check IP addresses on December 10, 2026. Remove the previous addresses from your firewall rules: `209.38.170.132`, `206.189.255.228`, and `139.59.222.70`.
 
 ## Deployment notifications
 

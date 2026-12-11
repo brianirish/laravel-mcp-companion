@@ -1,5 +1,17 @@
 Source: https://laravel.com/forge/docs/knowledge-base/php-security-release-october-2026.md
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://forge.laravel.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://forge.laravel.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # PHP security advisory (CVE-2026-109618, CVE-2026-109619)
 
 > Security advisory for the critical PHP vulnerabilities fixed in the October 21, 2026 PHP security release, and how to patch PHP on Laravel Forge servers.
