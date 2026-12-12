@@ -115,6 +115,8 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 
 **Advanced settings.** Organizations with the advanced managed queues entitlement can override visibility and graceful shutdown timeouts from a queue's **Advanced** tab. Flex queues cannot extend the graceful shutdown timeout beyond 90 seconds. Most applications should use Laravel Cloud's defaults.
 
+**Worker options.** A queue's settings also include its worker's options. Laravel PHP queues offer `--tries`, `--backoff`, `--timeout`, and `--force`, and Rails queues offer `--tries` and `--backoff`. Laravel Rust, Laravel Go, and Symfony applications configure retries and timeouts themselves, so their queues have no worker options.
+
 ## Connect your application
 
 > [tab] Laravel Rust
