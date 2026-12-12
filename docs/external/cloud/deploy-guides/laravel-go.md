@@ -75,6 +75,8 @@ Laravel Go supports [managed queues](https://laravel.com/cloud/docs/queues). Whe
 
 To process jobs on your own compute instead, add a queue worker to your App cluster or a [worker cluster](https://laravel.com/cloud/docs/workers). Cloud runs your binary's `queue:work` command, such as `./app queue:work database`. Without a managed queue, Laravel Go uses its `database` queue connection when your environment has a database.
 
+Each job sets its own tries, backoff, and timeout, so the queue worker takes only the connection, `--queue`, and `--sleep` options. A job that doesn't set them gets one attempt and a 60-second timeout, so set a longer timeout on jobs that run longer.
+
 ## Task scheduling
 
 To run your application's scheduled tasks, click your environment's App cluster or a worker cluster on the infrastructure canvas and enable the **Scheduler** toggle. Then, save and redeploy. Cloud runs `./app schedule:work`, which runs your due tasks every minute. When your environment [scales to zero](https://laravel.com/cloud/docs/compute#scale-to-zero), Cloud wakes it to run scheduled tasks.

@@ -37,6 +37,16 @@ To configure a background process, click the App or worker cluster in your envir
 Laravel Rust, Laravel Go, Laravel PHP, and Symfony applications can use the queue worker configuration. Choose it and set the number of worker processes to run. Laravel Cloud runs your framework's worker command, such as your binary's `queue:work` command for Laravel Rust or `php artisan queue:work` for Laravel PHP, and restarts the workers after each deployment, so you do not need to restart them yourself. For other runtimes, run your worker as a [custom background process](#custom-background-processes).
 
 
+The queue worker settings show only the options that your framework's worker command accepts:
+
+| Framework | Worker options |
+| - | - |
+| Laravel PHP | connection, `--queue`, `--backoff`, `--sleep`, `--rest`, `--timeout`, `--tries`, `--force` |
+| Laravel Rust, Laravel Go | connection, `--queue`, `--sleep` |
+| Symfony | connection, `--queue`, `--sleep` |
+
+Laravel Rust and Laravel Go jobs set their own tries, backoff, and timeout. For Symfony, the connection is the Messenger transport, and Symfony configures retries with Messenger's [retry strategy](https://laravel.com/cloud/docs/queues#delays-and-retries). The Laravel Cloud API rejects a new value for an option that your framework's worker does not use.
+
 ### Custom background processes
 
 For arbitrary long-lived processes, select the **Custom worker** tab and provide the command and number of processes to run. Laravel Cloud automatically restarts a custom process if it exits prematurely.
