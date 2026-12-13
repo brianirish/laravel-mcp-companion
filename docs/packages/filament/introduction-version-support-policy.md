@@ -11,8 +11,8 @@ Source: https://filamentphp.com/docs/5.x/introduction/version-support-policy.md
 | --- | --- | --- | --- |
 | 1.x | ❌ ended Jan 1 2022 | ❌ ended Jan 1 2025 | ❌ ended Jul 1 2025 |
 | 2.x | ❌ ended Jul 1 2023 | ❌ ended Jan 1 2025 | ❌ ended Jan 1 2026 |
-| 3.x | ❌ ended Aug 1 2024 | ❌ ended Aug 1 2026 | ✅ until Jan 1 2028 |
-| 4.x | ✅ | ✅ until Jan 15 2027 | ✅ until Jan 15 2028 |
+| 3.x | ❌ ended Aug 1 2024 | ❌ ended Aug 1 2026 | ✅ until Jan 1 2027 |
+| 4.x | ❌ ended Dec 1 2026 | ✅ until Jan 1 2027 | ✅ until Jan 1 2028 |
 | 5.x | ✅ until 6.x stable release | ✅ ~1 year after 6.x stable release | ✅ ~2 years after 6.x stable release |
 
 
