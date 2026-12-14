@@ -4,6 +4,16 @@ Source: https://laravel.com/cloud/docs/changelog.md
 
 See the latest Laravel Cloud updates, improvements, and platform changes.
 
+**December 14, 2026**
+
+## Wildcard subdomains for preview environments
+
+Preview environments can now serve subdomains of their Cloud domain, so you can test applications that route by subdomain, such as multi-tenant applications.
+
+Enable **Wildcard subdomains** on a preview automation, and a preview at `feature-x.laravel.cloud` also serves `tenant.feature-x.laravel.cloud` over HTTPS.
+
+[Read the preview environments documentation](https://laravel.com/cloud/docs/preview-environments#wildcard-subdomains) to learn more.
+
 **December 1, 2026**
 
 ## Laravel Cloud for every framework

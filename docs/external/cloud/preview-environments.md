@@ -141,6 +141,12 @@ WebSockets settings are available for frameworks that support Laravel Reverb.
 
 Enable HTTP basic authentication for every preview created by the automation. Visitors enter the username `admin` and the password you set before traffic reaches your application. HTTP basic authentication guards preview links shared in pull requests and keeps automated bots from waking sleeping previews. HTTP basic authentication is available on the [Growth plan](https://laravel.com/cloud/docs/pricing) or higher.
 
+#### Wildcard subdomains
+
+Enable **Wildcard subdomains** to test applications that route by subdomain, such as multi-tenant applications. A preview at `feature-x.laravel.cloud` then also serves `tenant.feature-x.laravel.cloud` over HTTPS. The wildcard covers one level of subdomains only.
+
+The subdomains take a few minutes to become ready, and the pull request comment reports their status. If setup fails, the preview's main URL keeps working. The setting applies only to previews created after you change it.
+
 #### Error monitoring
 
 Choose whether previews created by the automation capture [errors](https://laravel.com/cloud/docs/issues):
