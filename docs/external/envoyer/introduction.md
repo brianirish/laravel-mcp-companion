@@ -67,7 +67,7 @@ agent:
 
 ## Envoyer IP Addresses
 
-If you are restricting SSH access to your server using IP whitelisting, you **must** whitelist the following IP addresses:
+If you are restricting SSH access to your server, self-hosted GitLab, or Bitbucket workspace using IP whitelisting, you **must** whitelist the following IP addresses:
 
 * `52.54.75.189`
 

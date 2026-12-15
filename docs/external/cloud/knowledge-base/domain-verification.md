@@ -100,7 +100,7 @@ Add the record at your DNS provider like any other record, and keep it in place 
 
 Most domains verify within 15 minutes once the correct DNS records are publicly visible. Propagation can take longer depending on your DNS provider and the record's TTL (time-to-live). The TTL controls how long resolvers cache DNS results before refreshing them.
 
-Laravel Cloud automatically retries verification checks for approximately 12 hours. If verification still cannot complete after that period, the domain times out. You may then need to correct your DNS records and retry.
+Laravel Cloud automatically retries verification checks for about 12 hours from when you add the domain. If you pre-verified the domain, it must prove ownership within those 12 hours, and then gets 48 more hours to connect, so you can switch its origin records later. If verification still cannot complete in time, the domain times out. You may then need to correct your DNS records and retry.
 
 ## Check your records in the terminal
 
@@ -126,15 +126,19 @@ If any command returns no output, that record is either missing or has not finis
 
 ## Common verification issues
 
+### Domain shows Action required
+
+A pre-verified domain shows **Action required** when Laravel Cloud has confirmed ownership and is waiting for its origin records. Select the domain to see the records you still need to add, add them at your DNS provider, then select **Start connecting**. The domain then shows **Connecting** until the records propagate.
+
 ### Missing `www` records when redirects are enabled
 
 Laravel Cloud's **Redirect from [www](http://www).** setting is enabled by default and is the recommended configuration. When the setting is enabled, Laravel Cloud validates both `example.com` and `www.example.com`, so both hostnames need DNS records.
 
 If you added records only for `example.com` and skipped `www`, verification can fail. Make sure you added records for both hostnames exactly as shown in the domain configuration screen.
 
-### Records have propagated but the domain is still verifying
+### Records have propagated but the domain is still connecting
 
-If your records look correct when checked with `dig` or an external DNS tool, but the domain is still showing as **Verifying** or **Timed out** in Laravel Cloud, our network provider (Cloudflare) may have flagged the domain for manual review. Cloudflare can flag your domain even if it is not hosted on Cloudflare, because Laravel Cloud uses Cloudflare's infrastructure to manage SSL certificates and routing.
+If your records look correct when checked with `dig` or an external DNS tool, but the domain is still showing as **Verifying ownership**, **Connecting**, or **Timed out** in Laravel Cloud, our network provider (Cloudflare) may have flagged the domain for manual review. Cloudflare can flag your domain even if it is not hosted on Cloudflare, because Laravel Cloud uses Cloudflare's infrastructure to manage SSL certificates and routing.
 
 Cloudflare's automated systems occasionally flag domains over potential abuse concerns. Some of these flags are false positives, and resolving them requires intervention on the Cloudflare side. If you believe a flag is affecting your domain, [contact support](#when-to-contact-support) so the team can help.
 
