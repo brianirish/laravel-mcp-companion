@@ -10,7 +10,7 @@ A dedicated edge network gives your organization its own isolated edge zone with
 
 A dedicated edge network includes everything in the [shared Cloud edge network](https://laravel.com/cloud/docs/network), plus:
 
-* **Rule builder**: Create cache rules and custom rules with execution ordering inside each rule type.
+* **Rule builder**: Create cache rules and custom rules with execution ordering inside each rule type, or write their conditions as [custom expressions](#custom-expressions).
 * **Custom rules**: Match requests on conditions like path, IP, country, or headers, and apply a challenge, block, or IP access action.
 * **Cache rules**: Override default caching with per-path control over cache eligibility, edge TTL, browser TTL, stale-while-revalidate, and ETag handling.
 * **Traffic visibility**: Review the top IP addresses and paths hitting your edge over the last 24 hours, 7 days, or 30 days.
@@ -51,6 +51,18 @@ Cache rules execute in order within the cache rules section, independent of cust
 > [!NOTE]
 >
 > Cache rules do not display per-rule hit counts. Use the traffic cards on the network overview to understand cache performance instead.
+
+## Custom expressions
+
+When the rule builder does not offer the condition you need, you may write the rule's conditions as an expression in [Cloudflare's Rules language](https://developers.cloudflare.com/ruleset-engine/rules-language/) instead. Custom rules, cache rules, and rate limit rules all accept expressions.
+
+To write an expression, open the rule and select **Expression** next to **Conditions**. Cloud starts the editor with the expression your builder conditions produce. For example, the following expression matches requests to `/admin` paths from outside your office network:
+
+```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+starts_with(http.request.uri.path, "/admin") and not ip.src in {203.0.113.0/24}
+```
+
+An expression replaces the builder conditions, so clear it to return to the builder. Cloudflare validates the expression when you save the rule.
 
 ## Traffic visibility
 

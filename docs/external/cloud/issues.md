@@ -133,7 +133,7 @@ Each occurrence includes the exception's class, message, and stack trace. Cloud 
 
 ### Capture settings
 
-When error monitoring is on, the environment's **General** settings show the following options. Changes take effect on the next deployment.
+When error monitoring is on, click **Configure** in the **Issues** section of the environment's settings to change the following options. Changes take effect on the next deployment.
 
 * **Capture request payload:** Include the request's input with errors from HTTP requests. This option is off by default. Uploaded files are listed by name, type, and size, but their contents are never sent.
 * **Redacted request payload fields:** Use exact field names, including for nested fields. Listing a parent field alone leaves its nested values visible.

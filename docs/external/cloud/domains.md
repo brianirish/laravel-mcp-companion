@@ -51,7 +51,7 @@ If you selected the uninterrupted path, add the ownership and SSL validation rec
 
 **3. Point the domain to Laravel Cloud**
 
-Add the origin records shown in the UI. Origin records are the DNS entries that direct your domain's traffic to Laravel Cloud's servers.
+Add the origin records shown in the UI, then select **Start connecting**. Origin records are the DNS entries that direct your domain's traffic to Laravel Cloud's servers. If you pre-verified the domain and closed the dialog before adding them, the domain shows **Action required**. Select the domain to see the records you still need to add.
 
 **4. Refresh until connected**
 
@@ -112,11 +112,12 @@ A domain is fully connected once Laravel Cloud verifies three components:
 As verification progresses, the dashboard shows one of the following statuses:
 
 * **Verifying ownership**: Laravel Cloud is waiting for your ownership and SSL validation DNS records to become visible. This is the propagation stage.
-* **Verifying**: Ownership and SSL are confirmed, but origin routing has not been detected yet. Your origin DNS record may still be propagating.
+* **Action required**: The domain is pre-verified, and Laravel Cloud is waiting for you to add its origin records. Select the domain to see the records, add them at your DNS provider, then select **Start connecting**.
+* **Connecting**: Ownership and SSL are confirmed, but origin routing has not been detected yet. Your origin DNS record may still be propagating.
 * **Connected**: All three components are verified and your domain is live.
 * **Timed out**: Verification did not complete within the allowed window. Review your DNS records for errors and retry.
 
-Laravel Cloud retries verification checks for approximately 12 hours before timing out, so you do not need to re-trigger verification manually during this period.
+Laravel Cloud retries verification checks automatically, so you do not need to re-trigger verification manually. A domain has about 12 hours from when you add it to connect. A pre-verified domain must prove ownership within those 12 hours, and then gets 48 more hours to connect. This gives you time to pre-verify a domain well ahead of switching its origin records. Laravel Cloud checks a pre-verified domain every 15 minutes during the extra 48 hours.
 
 If you are using real-time verification, visiting your domain in a browser can help Laravel Cloud detect traffic flowing through the network and speed up the final verification step.
 
