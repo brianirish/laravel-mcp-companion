@@ -1,28 +1,36 @@
-Source: https://inertiajs.com/docs/v3/installation/client-side-setup.md
+Source: https://laravel.com/inertia/docs/3.x/client-side-setup.md
 
 # Client-Side Setup
 
-Once you have your [server-side framework configured](https://inertiajs.com/docs/v3/installation/server-side-setup.md), you then need to set up your client-side framework. Inertia currently provides support for React, Vue, and Svelte.
+Once you have your [server-side framework configured](/inertia/docs/server-side-setup), you then need to set up your client-side framework. Inertia currently provides support for React, Vue, and Svelte.
 
 ## Prerequisites
 
 Inertia requires your client-side framework and its corresponding [Vite plugin](https://laravel.com/docs/vite#vue) to be installed and configured. You may skip this section if your application already has these set up.
 
-```bash Vue icon="vuejs" theme={null}
+**Vue**
+
+```bash
 npm install vue @vitejs/plugin-vue
 ```
 
-```bash React icon="react" theme={null}
+**React**
+
+```bash
 npm install react react-dom @vitejs/plugin-react
 ```
 
-```bash Svelte icon="s" theme={null}
+**Svelte**
+
+```bash
 npm install svelte @sveltejs/vite-plugin-svelte
 ```
 
 Then, add the framework plugin to your `vite.config.js` file.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import vue from '@vitejs/plugin-vue'
@@ -38,7 +46,9 @@ export default defineConfig({
 })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import react from '@vitejs/plugin-react'
@@ -54,7 +64,9 @@ export default defineConfig({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
@@ -76,27 +88,33 @@ For more information on configuring these plugins, consult Laravel's [Vite docum
 
 The `@inertiajs/vite` plugin supports Vite 7 and Vite 8.
 
-**1. Install dependencies**
+### 1. Install dependencies
 
 Install the Inertia client-side adapter and Vite plugin.
 
-```bash Vue icon="vuejs" theme={null}
+**Vue**
+
+```bash
 npm install @inertiajs/vue3 @inertiajs/vite
 ```
 
-```bash React icon="react" theme={null}
+**React**
+
+```bash
 npm install @inertiajs/react @inertiajs/vite
 ```
 
-```bash Svelte icon="s" theme={null}
+**Svelte**
+
+```bash
 npm install @inertiajs/svelte @inertiajs/vite
 ```
 
-**2. Configure Vite**
+### 2. Configure Vite
 
 Add the Inertia plugin to your `vite.config.js` file.
 
-```js vite.config.js theme={null}
+```js
 import inertia from '@inertiajs/vite'
 import laravel from 'laravel-vite-plugin'
 import { defineConfig } from 'vite'
@@ -112,23 +130,29 @@ export default defineConfig({
 })
 ```
 
-**3. Initialize the Inertia app**
+### 3. Initialize the Inertia app
 
 Update your main JavaScript file to boot your Inertia app. The Vite plugin handles page resolution and mounting automatically, so a minimal entry point is all you need.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { createInertiaApp } from '@inertiajs/vue3'
 
 createInertiaApp()
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { createInertiaApp } from '@inertiajs/react'
 
 createInertiaApp()
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { createInertiaApp } from '@inertiajs/svelte'
 
 createInertiaApp()
@@ -140,7 +164,7 @@ The plugin generates a default resolver that looks for pages in both `./pages` a
 
 The React adapter supports enabling React's [Strict Mode](https://react.dev/reference/react/StrictMode) via the `strictMode` option.
 
-```jsx theme={null}
+```jsx
 createInertiaApp({
     strictMode: true,
     // ...
@@ -151,21 +175,27 @@ createInertiaApp({
 
 You may use the `pages` shorthand to customize which directory to search for page components.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 createInertiaApp({
     pages: './AppPages',
     // ...
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 createInertiaApp({
     pages: './AppPages',
     // ...
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 createInertiaApp({
     pages: './AppPages',
     // ...
@@ -174,7 +204,7 @@ createInertiaApp({
 
 An object may also be provided for more control over how pages are resolved. You only need to include the options you wish to customize.
 
-```js theme={null}
+```js
 createInertiaApp({
     pages: {
         path: './Pages',
@@ -186,17 +216,19 @@ createInertiaApp({
 ```
 
 | Option | Description |
-| - | - |
+|---|---|
 | `path` | The directory to search for page components. |
 | `extension` | A string or array of file extensions (e.g., `'.tsx'` or `['.tsx', '.jsx']`). Defaults to your framework's extension. |
-| `lazy` | Whether to lazy-load page components. Defaults to `true`. See [code splitting](https://inertiajs.com/docs/v3/advanced/code-splitting.md). |
+| `lazy` | Whether to lazy-load page components. Defaults to `true`. See [code splitting](/inertia/docs/code-splitting). |
 | `transform` | A callback that receives the page name and page object, returning a transformed name. |
 
 ## Customizing the App
 
 Sometimes, you may wish to customize the app instance, for example, to register plugins, wrap it with providers, or set context values. Pass the `withApp` callback to `createInertiaApp` to customize the app before it renders.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { createInertiaApp } from '@inertiajs/vue3'
 import { createI18n } from 'vue-i18n'
 
@@ -211,7 +243,9 @@ createInertiaApp({
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { createInertiaApp } from '@inertiajs/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
@@ -228,7 +262,9 @@ createInertiaApp({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { createInertiaApp } from '@inertiajs/svelte'
 
 createInertiaApp({
@@ -238,15 +274,23 @@ createInertiaApp({
 })
 ```
 
+**Vue:**
+
 The callback receives the Vue app instance, allowing you to call `app.use()`, `app.provide()`, `app.component()`, and any other app-level method.
 
+**React:**
+
 The callback receives the React element and must return a new element. This is where you may wrap your app with context providers.
+
+**Svelte:**
 
 The callback receives a `Map` that serves as Svelte's component context. Values set here are accessible in your components via `getContext()`.
 
 A second argument provides the current rendering environment via `ssr`, allowing you to conditionally apply logic based on where the app is running.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 createInertiaApp({
     withApp(app, { ssr }) {
         app.use(i18n)
@@ -258,7 +302,9 @@ createInertiaApp({
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 createInertiaApp({
     withApp(app, { ssr }) {
         if (!ssr) {
@@ -270,7 +316,9 @@ createInertiaApp({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 createInertiaApp({
     withApp(context, { ssr }) {
         context.set('theme', 'dark')
@@ -284,7 +332,9 @@ createInertiaApp({
 
 The second argument also includes the current `page` object, giving you access to the component name, URL, version, and shared props before the app renders. This is useful for configuring plugins or providers with server-driven state, such as the user's locale.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 createInertiaApp({
     withApp(app, { page }) {
         const i18n = createI18n({ locale: page.props.locale })
@@ -294,7 +344,9 @@ createInertiaApp({
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 createInertiaApp({
     withApp(app, { page }) {
         const i18n = createI18n({ locale: page.props.locale })
@@ -304,7 +356,9 @@ createInertiaApp({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 createInertiaApp({
     withApp(context, { page }) {
         context.set('locale', page.props.locale)
@@ -318,7 +372,7 @@ AI assistants and IDE integrations often write state files into your project roo
 
 You may extend Vite's `server.watch.ignored` option to exclude these paths.
 
-```js vite.config.js theme={null}
+```js
 export default defineConfig({
     server: {
         watch: {
@@ -337,13 +391,14 @@ Adjust the list to match your installed tools. See Vite's [server.watch](https:/
 
 ## Manual Setup
 
-If you prefer not to use the Vite plugin, you may provide the `resolve` and `setup` callbacks manually. The `resolve` callback tells Inertia how to load a page component and receives the component name and the full [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md). The `setup` callback initializes the client-side framework.
+If you prefer not to use the Vite plugin, you may provide the `resolve` and `setup` callbacks manually. The `resolve` callback tells Inertia how to load a page component and receives the component name and the full [page object](/inertia/docs/the-protocol). The `setup` callback initializes the client-side framework.
 
 > [!NOTE]
->
-> A manual `setup` callback prevents the Vite plugin from auto-generating [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) handling. You should create a [separate SSR entry point](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#ssr-entry-point) and update your app to use [client-side hydration](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md#client-side-hydration).
+> A manual `setup` callback prevents the Vite plugin from auto-generating [SSR](/inertia/docs/server-side-rendering) handling. You should create a [separate SSR entry point](/inertia/docs/server-side-rendering#ssr-entry-point) and update your app to use [client-side hydration](/inertia/docs/server-side-rendering#client-side-hydration).
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { createApp, h } from 'vue'
 import { createInertiaApp } from '@inertiajs/vue3'
 
@@ -360,7 +415,9 @@ createInertiaApp({
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { createInertiaApp } from '@inertiajs/react'
 import { createRoot } from 'react-dom/client'
 
@@ -375,7 +432,9 @@ createInertiaApp({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { createInertiaApp } from '@inertiajs/svelte'
 import { mount } from 'svelte'
 
@@ -390,23 +449,31 @@ createInertiaApp({
 })
 ```
 
-By default, page components are lazy-loaded, splitting each page into its own bundle. To eagerly bundle all pages into a single file instead, see the [code splitting](https://inertiajs.com/docs/v3/advanced/code-splitting.md) documentation.
+By default, page components are lazy-loaded, splitting each page into its own bundle. To eagerly bundle all pages into a single file instead, see the [code splitting](/inertia/docs/code-splitting) documentation.
+
+**Laravel PHP:**
 
 The `laravel-vite-plugin` package also provides a [`resolvePageComponent`](https://laravel.com/docs/vite#inertia) helper that may be used to resolve page components.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 
 resolve: name => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 
 resolve: name => resolvePageComponent(`./Pages/${name}.jsx`, import.meta.glob('./Pages/**/*.jsx')),
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 
 resolve: name => resolvePageComponent(`./Pages/${name}.svelte`, import.meta.glob('./Pages/**/*.svelte')),
@@ -416,7 +483,7 @@ resolve: name => resolvePageComponent(`./Pages/${name}.svelte`, import.meta.glob
 
 You may pass a `defaults` object to `createInertiaApp()` to configure default settings for various features. You don't have to pass a default for every key, just the ones you want to tweak.
 
-```js theme={null}
+```js
 createInertiaApp({
   defaults: {
     form: {
@@ -439,13 +506,15 @@ createInertiaApp({
 });
 ```
 
-The `visitOptions` callback receives the target URL and the current visit options, and should return an object with any options you want to override. For more details on the available configuration options, see the [forms](https://inertiajs.com/docs/v3/the-basics/forms.md#form-errors), [prefetching](https://inertiajs.com/docs/v3/data-props/prefetching.md), and [manual visits](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#global-visit-options) documentation.
+The `visitOptions` callback receives the target URL and the current visit options, and should return an object with any options you want to override. For more details on the available configuration options, see the [forms](/inertia/docs/forms#form-errors), [prefetching](/inertia/docs/prefetching), and [manual visits](/inertia/docs/manual-visits#global-visit-options) documentation.
 
 ### Updating Configuration at Runtime
 
 You may also update configuration values at runtime using the exported `config` instance. This is particularly useful when you need to adjust settings based on user preferences or application state.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { config } from "@inertiajs/vue3";
 
 // Set a single value using dot notation...
@@ -459,7 +528,9 @@ config.set({
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { config } from "@inertiajs/react";
 
 // Set a single value using dot notation...
@@ -476,7 +547,9 @@ config.set({
 const duration = config.get("form.recentlySuccessfulDuration");
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { config } from "@inertiajs/svelte";
 
 // Set a single value using dot notation...
@@ -497,20 +570,20 @@ const duration = config.get("form.recentlySuccessfulDuration");
 
 By default, Inertia assumes that your application's root template has a root element with an `id` of `app`. If your application's root element has a different `id`, you can provide it using the `id` property.
 
-```js theme={null}
+```js
 createInertiaApp({
   id: "my-app",
   // ...
 });
 ```
 
-If you change the `id` of the root element, be sure to update it [server-side](https://inertiajs.com/docs/v3/installation/server-side-setup.md#root-template) as well.
+If you change the `id` of the root element, be sure to update it [server-side](/inertia/docs/server-side-setup#root-template) as well.
 
 ## Content Security Policy
 
-For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()`. The nonce is applied to the inline styles Inertia injects for the [progress bar](https://inertiajs.com/docs/v3/advanced/progress-indicators.md) and the [error modal](https://inertiajs.com/docs/v3/advanced/error-handling.md), allowing them through your CSP.
+For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()`. The nonce is applied to the inline styles Inertia injects for the [progress bar](/inertia/docs/progress-indicators) and the [error modal](/inertia/docs/error-handling), allowing them through your CSP.
 
-```js theme={null}
+```js
 createInertiaApp({
   nonce: "your-csp-nonce",
   // ...
@@ -525,7 +598,7 @@ Unlike Inertia 2 and earlier, Inertia 3 uses a built-in XHR client for all reque
 
 You may provide the `axiosAdapter` as the `http` option when creating your Inertia app. This is useful when your application requires a custom Axios instance.
 
-```js theme={null}
+```js
 import { axiosAdapter } from '@inertiajs/core'
 
 createInertiaApp({
@@ -536,7 +609,7 @@ createInertiaApp({
 
 A custom Axios instance may also be provided to the adapter.
 
-```js theme={null}
+```js
 import axios from 'axios'
 import { axiosAdapter } from '@inertiajs/core'
 
@@ -554,7 +627,9 @@ createInertiaApp({
 
 The built-in XHR client supports interceptors for modifying requests, inspecting responses, or handling errors. These interceptors apply to all HTTP requests made by Inertia, including those from the router, `useForm`, `<Form>`, and `useHttp`.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { http } from '@inertiajs/vue3'
 
 const removeRequestHandler = http.onRequest((config) => {
@@ -575,7 +650,9 @@ const removeErrorHandler = http.onError((error) => {
 removeRequestHandler()
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { http } from '@inertiajs/react'
 
 const removeRequestHandler = http.onRequest((config) => {
@@ -596,7 +673,9 @@ const removeErrorHandler = http.onError((error) => {
 removeRequestHandler()
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { http } from '@inertiajs/svelte'
 
 const removeRequestHandler = http.onRequest((config) => {

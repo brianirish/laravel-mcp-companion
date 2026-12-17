@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/flash-data.md
+Source: https://laravel.com/inertia/docs/3.x/flash-data.md
 
 # Flash Data
 
@@ -6,9 +6,11 @@ Flash data lets you send one-time data to your front end that won't reappear whe
 
 ## Flashing Data
 
-You may flash data using `inertia::flash()``inertia.Flash()``Inertia::flash()`.
+You may flash data using `inertia::flash()` / `inertia.Flash()` / `Inertia::flash()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia;
 use laravel::model::create;
 use laravel::prelude::*;
@@ -25,7 +27,9 @@ pub async fn store(Valid(input): Valid<NewUser>) -> laravel::Result<Redirect> {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -54,7 +58,9 @@ func Store(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 public function store(Request $request)
 {
     $user = User::create($request->validated());
@@ -71,9 +77,11 @@ public function store(Request $request)
 }
 ```
 
+**Laravel Rust:**
+
 Chaining with `back()` is also supported.
 
-```rust Laravel Rust icon="rust" theme={null}
+```rust Laravel Rust icon="rust"
 use laravel::inertia::{HttpResponse, Inertia};
 
 pub async fn store(inertia: Inertia, Valid(input): Valid<NewUser>) -> laravel::Result<HttpResponse> {
@@ -83,15 +91,19 @@ pub async fn store(inertia: Inertia, Valid(input): Valid<NewUser>) -> laravel::R
 }
 ```
 
+**Laravel PHP:**
+
 Chaining with `back()` is also supported.
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 return Inertia::flash('newUserId', $user->id)->back();
 ```
 
-You may also chain `flash()` onto `render()`, or vice versa.To flash data onto a page you are rendering directly, call `inertia.Flash()` before `inertia.Render()`.You may also chain `flash()` onto `render()`, or vice versa.
+You may also chain `flash()` onto `render()`, or vice versa. / To flash data onto a page you are rendering directly, call `inertia.Flash()` before `inertia.Render()`. / You may also chain `flash()` onto `render()`, or vice versa.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Projects/Index", props! { projects })
     .flash("highlight", project.id)
 
@@ -102,13 +114,17 @@ inertia
     .render("Projects/Index", props! { projects })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 inertia.Flash(r, "highlight", project.ID)
 
 return inertia.Render("Projects/Index", inertia.Props{"projects": projects})
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Projects/Index', [
     'projects' => $projects,
 ])->flash('highlight', $project->id);
@@ -125,7 +141,9 @@ Flash data is scoped to the current request. The middleware automatically persis
 
 Flash data is available on `page.flash`. You may also listen for the global `flash` event or use the `onFlash` callback.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { usePage } from "@inertiajs/vue3";
 
@@ -139,7 +157,9 @@ const page = usePage();
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { usePage } from "@inertiajs/react";
 
 export default function Layout({ children }) {
@@ -154,7 +174,9 @@ export default function Layout({ children }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { page } from '@inertiajs/svelte'
 </script>
@@ -168,7 +190,9 @@ export default function Layout({ children }) {
 
 You may use the `onFlash` callback to handle flash data when making requests.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.post("/users", data, {
@@ -178,7 +202,9 @@ router.post("/users", data, {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.post("/users", data, {
@@ -188,7 +214,9 @@ router.post("/users", data, {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.post("/users", data, {
@@ -200,9 +228,11 @@ router.post("/users", data, {
 
 ## Global Flash Event
 
-You may use the global `flash` event to handle flash data in a central location, such as a layout component. For more information on events, see the [events documentation](https://inertiajs.com/docs/v3/advanced/events.md).
+You may use the global `flash` event to handle flash data in a central location, such as a layout component. For more information on events, see the [events documentation](/inertia/docs/events).
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.on("flash", (event) => {
@@ -212,7 +242,9 @@ router.on("flash", (event) => {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.on("flash", (event) => {
@@ -222,7 +254,9 @@ router.on("flash", (event) => {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.on("flash", (event) => {
@@ -233,27 +267,32 @@ router.on("flash", (event) => {
 ```
 
 > [!WARNING]
->
 > Event listeners registered inside components should be cleaned up when the
-> component unmounts to prevent them from accumulating and firing multiple
-> times. This is especially important in non-persistent layouts. See [removing
-> event listeners](https://inertiajs.com/docs/v3/advanced/events.md#removing-listeners) for more information.
+>   component unmounts to prevent them from accumulating and firing multiple
+>   times. This is especially important in non-persistent layouts. See [removing
+>   event listeners](/inertia/docs/events#removing-listeners) for more information.
 
 Native browser events are also supported.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 document.addEventListener("inertia:flash", (event) => {
   console.log(event.detail.flash);
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 document.addEventListener("inertia:flash", (event) => {
   console.log(event.detail.flash);
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 document.addEventListener("inertia:flash", (event) => {
   console.log(event.detail.flash);
 });
@@ -265,21 +304,27 @@ The `flash` event is not cancelable and fires on every response that carries fla
 
 You may set flash data on the client without a server request using the `router.flash()` method. Values are merged with existing flash data.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.flash("foo", "bar");
 router.flash({ foo: "bar" });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.flash("foo", "bar");
 router.flash({ foo: "bar" });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.flash("foo", "bar");
@@ -288,21 +333,27 @@ router.flash({ foo: "bar" });
 
 A callback may also be passed to access the current flash data or replace it entirely.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.flash((current) => ({ ...current, bar: "baz" }));
 router.flash(() => ({}));
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.flash((current) => ({ ...current, bar: "baz" }));
 router.flash(() => ({}));
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.flash((current) => ({ ...current, bar: "baz" }));
@@ -311,8 +362,8 @@ router.flash(() => ({}));
 
 ## TypeScript
 
-You may configure the flash data type globally using [TypeScript's declaration merging](https://inertiajs.com/docs/v3/advanced/typescript.md#flash-data).
+You may configure the flash data type globally using [TypeScript's declaration merging](/inertia/docs/typescript#flash-data).
 
 ## Testing
 
-For information on testing flash data, see the [testing documentation](https://inertiajs.com/docs/v3/advanced/testing.md#testing-flash-data).
+For information on testing flash data, see the [testing documentation](/inertia/docs/testing#testing-flash-data).

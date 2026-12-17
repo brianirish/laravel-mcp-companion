@@ -5,7 +5,7 @@
   "total_sections": 53,
   "success_rate": 1.0,
   "source_type": "llms_index",
-  "index_url": "https://inertiajs.com/docs/llms.txt",
-  "version": "v3",
-  "cached_at": 1796656886.1210163
+  "index_url": "https://laravel.com/inertia/docs/llms.txt",
+  "version": "3.x",
+  "cached_at": 1797503232.7306185
 }

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/core-concepts/who-is-it-for.md
+Source: https://laravel.com/inertia/docs/3.x/who-is-it-for.md
 
 # Who Is Inertia.js For?
 

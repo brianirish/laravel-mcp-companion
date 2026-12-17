@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/advanced/code-splitting.md
+Source: https://laravel.com/inertia/docs/3.x/code-splitting.md
 
 # Code Splitting
 
@@ -10,7 +10,7 @@ You may disable lazy loading to eagerly bundle all pages into a single file. Eag
 
 The `lazy` option in the `pages` shorthand controls how page components are loaded. It defaults to `true`.
 
-```js theme={null}
+```js
 createInertiaApp({
     pages: {
         lazy: false, // Bundle all pages into a single file
@@ -23,7 +23,9 @@ createInertiaApp({
 
 You may configure code splitting manually using Vite's `import.meta.glob()` function when not using the Inertia Vite plugin. Pass `{ eager: true }` to bundle all pages, or omit it to lazy-load them.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 resolve: name => {
     const pages = import.meta.glob('./Pages/**/*.vue') // [!code --:2]
     return pages[`./Pages/${name}.vue`]()
@@ -32,7 +34,9 @@ resolve: name => {
 },
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 resolve: name => {
     const pages = import.meta.glob('./Pages/**/*.jsx') // [!code --:2]
     return pages[`./Pages/${name}.jsx`]()
@@ -41,7 +45,9 @@ resolve: name => {
 },
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 resolve: name => {
     const pages = import.meta.glob('./Pages/**/*.svelte') // [!code --:2]
     return pages[`./Pages/${name}.svelte`]()
@@ -52,29 +58,41 @@ resolve: name => {
 
 ## Preloading the Initial Page
 
-On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to Vite in your root template (`{{ vite(...) }}``{{vite ...}}``@vite`), which preloads the page component and its dependencies alongside your main bundle.
+On the first visit to your application, the browser must download and execute your main JavaScript bundle before it knows which page component to load. You may avoid this extra round trip by passing the current page component to Vite in your root template (`{{ vite(...) }}` / `{{vite ...}}` / `@vite`), which preloads the page component and its dependencies alongside your main bundle.
 
-```html Laravel Rust icon="rust" resources/views/app.html theme={null}
+**Laravel Rust:**
+
+```html Laravel Rust icon="rust" resources/views/app.html
 {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
 ```
 
-```html Laravel Go icon="golang" resources/views/app.html theme={null}
+**Laravel Go:**
+
+```html Laravel Go icon="golang" resources/views/app.html
 {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
 ```
 
-```blade Vue icon="vuejs" theme={null}
+**Laravel PHP:**
+
+**Vue**
+
+```blade
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
 ```
 
-```blade React icon="react" theme={null}
+**React**
+
+```blade
 @vite(['resources/js/app.jsx', "resources/js/Pages/{$page['component']}.jsx"])
 ```
 
-```blade Svelte icon="s" theme={null}
+**Svelte**
+
+```blade
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.svelte"])
 ```
 
-The `page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).The `.Component` field is available on the `inertia.Root` value passed to your root template.The `$page` variable is available in your root template and contains the [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object).
+The `page` variable is available in your root template and contains the [page object](/inertia/docs/the-protocol#the-page-object). / The `.Component` field is available on the `inertia.Root` value passed to your root template. / The `$page` variable is available in your root template and contains the [page object](/inertia/docs/the-protocol#the-page-object).
 
 ### Link Headers
 
@@ -82,7 +100,7 @@ The `AddLinkHeadersForPreloadedAssets` middleware, included in the Laravel PHP s
 
 You may limit the number of assets included in the header using the middleware's `using()` method, which is available as of Laravel 12.12.
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 
@@ -100,13 +118,13 @@ Assets beyond the limit are still preloaded by the `<link>` tags rendered by the
 
 To use code splitting with Webpack, enable [dynamic imports](https://github.com/tc39/proposal-dynamic-import) with a Babel plugin:
 
-```bash theme={null}
+```bash
 npm install @babel/plugin-syntax-dynamic-import
 ```
 
 Next, create a `.babelrc` file in your project with the following configuration:
 
-```json theme={null}
+```json
 {
     "plugins": ["@babel/plugin-syntax-dynamic-import"]
 }
@@ -116,24 +134,30 @@ If you're using Laravel Mix, the Babel plugin for dynamic imports is already ins
 
 Finally, update the `resolve` callback in your app's initialization code to use `import` instead of `require`.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 resolve: name => require(`./Pages/${name}`), // [!code --]
 resolve: name => import(`./Pages/${name}`), // [!code ++]
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 resolve: name => require(`./Pages/${name}`), // [!code --]
 resolve: name => import(`./Pages/${name}`), // [!code ++]
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 resolve: name => require(`./Pages/${name}.svelte`), // [!code --]
 resolve: name => import(`./Pages/${name}.svelte`), // [!code ++]
 ```
 
 You should also consider using cache busting to force browsers to load the latest version of your assets. To accomplish this, add the following configuration to your Webpack configuration file.
 
-```js theme={null}
+```js
 output: {
     chunkFilename: 'js/[name].js?id=[chunkhash]',
 }

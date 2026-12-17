@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/file-uploads.md
+Source: https://laravel.com/inertia/docs/3.x/file-uploads.md
 
 # File Uploads
 
@@ -8,7 +8,9 @@ When making Inertia requests that include files (even nested files), Inertia wil
 
 If you would like the request to always use a `FormData` object regardless of whether a file is present in the data, you may provide the `forceFormData` option when making the request.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.post("/users", data, {
@@ -16,7 +18,9 @@ router.post("/users", data, {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.post("/users", data, {
@@ -24,7 +28,9 @@ router.post("/users", data, {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.post("/users", data, {
@@ -38,7 +44,9 @@ You can learn more about the `FormData` interface via its [MDN documentation](ht
 
 Let's examine a complete file upload example using Inertia. This example includes both a `name` text input and an `avatar` file input.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useForm } from "@inertiajs/vue3";
 
@@ -64,7 +72,9 @@ function submit() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useForm } from "@inertiajs/react";
 
 const { data, setData, post, progress } = useForm({
@@ -95,7 +105,9 @@ return (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { useForm } from '@inertiajs/svelte'
 
@@ -122,7 +134,7 @@ return (
 </form>
 ```
 
-This example uses the [Inertia form helper](https://inertiajs.com/docs/v3/the-basics/forms.md#form-helper) for convenience, since the form helper provides easy access to the current upload progress. However, you are free to submit your forms using [manual Inertia visits](https://inertiajs.com/docs/v3/the-basics/manual-visits.md) as well.
+This example uses the [Inertia form helper](/inertia/docs/forms#form-helper) for convenience, since the form helper provides easy access to the current upload progress. However, you are free to submit your forms using [manual Inertia visits](/inertia/docs/manual-visits) as well.
 
 ## Multipart Limitations
 
@@ -130,15 +142,19 @@ Uploading files using a `multipart/form-data` request is not natively supported 
 
 However, frameworks such as [Laravel](https://laravel.com/docs/routing#form-method-spoofing) and [Rails](https://guides.rubyonrails.org/form_helpers.html#how-do-forms-with-patch-put-or-delete-methods-work-questionmark) support form method spoofing, which allows you to upload the files using `POST`, while having the framework handle the request as a `PUT` or `PATCH` request. This is done by including a `_method` attribute in the data of your request.
 
+**Laravel Rust:**
+
 > [!NOTE]
->
 > This limitation does not apply to Laravel Rust, which natively parses `multipart/form-data` requests for `PUT`, `PATCH`, and `DELETE` routes without requiring `_method` spoofing.
 
+**Laravel Go:**
+
 > [!NOTE]
->
 > This limitation does not apply to Laravel Go, which natively parses `multipart/form-data` requests for `PUT`, `PATCH`, and `DELETE` routes without requiring `_method` spoofing.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.post(`/users/${user.id}`, {
@@ -147,7 +163,9 @@ router.post(`/users/${user.id}`, {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.post(`/users/${user.id}`, {
@@ -156,7 +174,9 @@ router.post(`/users/${user.id}`, {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.post(`/users/${user.id}`, {

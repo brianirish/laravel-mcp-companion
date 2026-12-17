@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/shared-data.md
+Source: https://laravel.com/inertia/docs/3.x/shared-data.md
 
 # Shared Data
 
@@ -8,9 +8,11 @@ Sometimes you need to access specific pieces of data on numerous pages within yo
 
 All of Inertia's server-side adapters provide a method to make shared data available for every request. This is typically done outside of your controllers. Shared data is automatically merged with the page props provided in your controller.
 
-In Laravel applications, this is typically handled by the `HandleInertiaRequests` middlewarethe `Share` function on `inertia.Middleware`the `HandleInertiaRequests` middleware configured during [server-side setup](https://inertiajs.com/docs/v3/installation/server-side-setup.md#middleware).
+In Laravel applications, this is typically handled by the `HandleInertiaRequests` middleware / the `Share` function on `inertia.Middleware` / the `HandleInertiaRequests` middleware configured during [server-side setup](/inertia/docs/server-side-setup#middleware).
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 
@@ -37,7 +39,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package bootstrap
 
 import (
@@ -66,7 +70,9 @@ func share(r *web.Request) (inertia.Props, error) {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request)
@@ -84,9 +90,11 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+**Laravel Rust:**
+
 Alternatively, you can manually share data using `inertia::share()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+```rust Laravel Rust icon="rust"
 use laravel::inertia::{self, Page};
 use laravel::prelude::*;
 
@@ -105,18 +113,22 @@ pub async fn index(request: Request) -> laravel::Result<Page> {
 }
 ```
 
+**Laravel Go:**
+
 Register your `share` function on `inertia.Middleware` in `bootstrap/app.go`:
 
-```go Laravel Go icon="golang" theme={null}
+```go Laravel Go icon="golang"
 m.Web.Append(inertia.Middleware{
     Share:     share,
     ErrorPage: "Error",
 })
 ```
 
+**Laravel PHP:**
+
 Alternatively, you can manually share data using `Inertia::share()`.
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 use Inertia\Inertia;
 
 // Synchronously...
@@ -135,9 +147,11 @@ Page props and shared data are merged together, so be sure to namespace your sha
 
 ## Sharing Once Props
 
-You may share data that is resolved only once and remembered by the client across subsequent navigations using [once props](https://inertiajs.com/docs/v3/data-props/once-props.md).
+You may share data that is resolved only once and remembered by the client across subsequent navigations using [once props](/inertia/docs/once-props).
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 
@@ -152,7 +166,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package bootstrap
 
 import (
@@ -170,7 +186,9 @@ func share(r *web.Request) (inertia.Props, error) {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request)
@@ -182,9 +200,11 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+**Laravel PHP:**
+
 Alternatively, you may define a dedicated `shareOnce()` method in the middleware. The middleware will evaluate both `share()` and `shareOnce()`, merging the results.
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 class HandleInertiaRequests extends Middleware
 {
     public function shareOnce(Request $request): array
@@ -196,15 +216,19 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+**Laravel Rust:**
+
 You may also share once props manually by passing `inertia::once()` to `inertia::share()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+```rust Laravel Rust icon="rust"
 inertia::share("countries", inertia::once(async || Country::all().await))?;
 ```
 
+**Laravel PHP:**
+
 You may also share once props manually using `Inertia::shareOnce()`.
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 Inertia::shareOnce('countries', fn () => Country::all());
 ```
 
@@ -212,7 +236,9 @@ Inertia::shareOnce('countries', fn () => Country::all());
 
 Once you have shared the data server-side, you will be able to access it within any of your pages or components. Here's an example of how to access shared data in a layout component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { computed } from "vue";
 import { usePage } from "@inertiajs/vue3";
@@ -232,7 +258,9 @@ const user = computed(() => page.props.auth.user);
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { usePage } from "@inertiajs/react";
 
 export default function Layout({ children }) {
@@ -247,7 +275,9 @@ export default function Layout({ children }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { page } from '@inertiajs/svelte'
 </script>
@@ -264,8 +294,8 @@ export default function Layout({ children }) {
 
 ## TypeScript
 
-You may configure the shared props type globally using [TypeScript's declaration merging](https://inertiajs.com/docs/v3/advanced/typescript.md#shared-page-props).
+You may configure the shared props type globally using [TypeScript's declaration merging](/inertia/docs/typescript#shared-page-props).
 
 ## Flash Data
 
-For one-time notifications like toast messages or success alerts, you may use [flash data](https://inertiajs.com/docs/v3/data-props/flash-data.md). Unlike shared data, flash data is not persisted in the browser's history state, so it won't reappear when navigating through history.
+For one-time notifications like toast messages or success alerts, you may use [flash data](/inertia/docs/flash-data). Unlike shared data, flash data is not persisted in the browser's history state, so it won't reappear when navigating through history.

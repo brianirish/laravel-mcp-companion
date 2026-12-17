@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/title-and-meta.md
+Source: https://laravel.com/inertia/docs/3.x/title-and-meta.md
 
 # Title & Meta
 
@@ -12,7 +12,9 @@ The `<Head>` component is not available in the Svelte adapter, as Svelte already
 
 To add `<head>` elements to your page, use the `<Head>` component. Within this component, you can include the elements that you wish to add to the document `<head>`.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Head } from '@inertiajs/vue3'
 
 <Head>
@@ -21,7 +23,9 @@ import { Head } from '@inertiajs/vue3'
 </Head>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Head } from "@inertiajs/react";
 
 <Head>
@@ -30,7 +34,9 @@ import { Head } from "@inertiajs/react";
 </Head>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <svelte:head>
     <title>Your page title</title>
     <meta name="description" content="Your page description" />
@@ -41,19 +47,25 @@ import { Head } from "@inertiajs/react";
 
 If you only need to add a `<title>` to the document `<head>`, you may simply pass the title as a prop to the `<Head>` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Head } from '@inertiajs/vue3'
 
 <Head title="Your page title" />
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Head } from "@inertiajs/react";
 
 <Head title="Your page title" />;
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
@@ -61,16 +73,16 @@ import { Head } from "@inertiajs/react";
 
 You can globally modify the page `<title>` using the `title` callback in the `createInertiaApp` setup method. Typically, this method is invoked in your application's main JavaScript file. A common use case for the title callback is automatically adding an app name before or after each page title.
 
-```js theme={null}
+```js
 createInertiaApp({
   title: (title) => `${title} - My App`,
   // ...
 });
 ```
 
-The callback also receives the current [page object](https://inertiajs.com/docs/v3/the-basics/pages.md) as its second argument, which you may use to build titles from the page's props.
+The callback also receives the current [page object](/inertia/docs/pages) as its second argument, which you may use to build titles from the page's props.
 
-```js theme={null}
+```js
 createInertiaApp({
   title: (title, page) => `${title} - ${page.props.appName}`,
   // ...
@@ -79,31 +91,39 @@ createInertiaApp({
 
 After defining the `title` callback, the callback will automatically be invoked when you set a title using the `<Head>` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Head } from '@inertiajs/vue3'
 
 <Head title="Home">
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Head } from '@inertiajs/react'
 
 <Head title="Home">
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
 In this example, this results in the following `<title>` tag.
 
-```html theme={null}
+```html
 <title>Home - My App</title>
 ```
 
 The `title` callback will also be invoked when you set the title using a `<title>` tag within your `<Head>` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Head } from '@inertiajs/vue3'
 
 <Head>
@@ -111,7 +131,9 @@ import { Head } from '@inertiajs/vue3'
 </Head>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Head } from "@inertiajs/react";
 
 <Head>
@@ -119,7 +141,9 @@ import { Head } from "@inertiajs/react";
 </Head>;
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
@@ -127,7 +151,9 @@ import { Head } from "@inertiajs/react";
 
 It's possible to have multiple instances of the `<Head>` component throughout your application. For example, your layout can set some default `<Head>` elements, and then your individual pages can override those defaults.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 // Layout.vue import { Head } from '@inertiajs/vue3'
 
 <Head>
@@ -144,7 +170,9 @@ It's possible to have multiple instances of the `<Head>` component throughout yo
 </Head>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 // Layout.js
 
 import { Head } from "@inertiajs/react";
@@ -173,7 +201,9 @@ import { Head } from "@inertiajs/react";
 </Head>;
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
@@ -181,7 +211,7 @@ Inertia will only ever render one `<title>` tag; however, all other tags will be
 
 The code example above will render the following HTML.
 
-```html theme={null}
+```html
 <head>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>About - My app</title>
@@ -193,7 +223,9 @@ The code example above will render the following HTML.
 
 When building a real application, it can sometimes be helpful to create a custom head component that extends Inertia's `<Head>` component. This gives you a place to set app-wide defaults, such as appending the app name to the page title.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <!-- AppHead.vue -->
 
 <script setup>
@@ -209,7 +241,9 @@ defineProps({ title: String });
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 // AppHead.js
 
 import { Head } from "@inertiajs/react";
@@ -226,37 +260,45 @@ const Site = ({ title, children }) => {
 export default Site;
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
 Once you have created the custom component, you can just start using it in your pages.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import AppHead from './AppHead'
 
 <AppHead title="About" />
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import AppHead from './AppHead'
 
 <AppHead title="About">
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 // Not supported
 ```
 
 ## Server-Side Head Elements
 
-You may wish to include default head elements like `<title>` or `<meta>` tags in your root template. This creates two challenges: preventing duplicates when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
+You may wish to include default head elements like `<title>` or `<meta>` tags in your root template. This creates two challenges: preventing duplicates when [SSR](/inertia/docs/server-side-rendering) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
 
 ### SSR Fallback
 
-In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
+In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](/inertia/docs/server-side-rendering) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
 
-```blade resources/views/app.blade.php theme={null}
+```blade
 <head>
     @vite('resources/js/app.js')
     <x-inertia::head>
@@ -268,9 +310,11 @@ In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content
 
 ### Server-Managed Head
 
-In Laravel Rust and Laravel Go, you can manage document head metadata directly on the server. Your root template renders the head with `{{ inertia_head }}``{{.Head}}``{{ inertia_head }}` (Rust) or `{{.Head}}` (Go), and `createInertiaApp` receives `serverHead: true` so Inertia updates the document head from the server-provided `head` prop on every navigation.
+In Laravel Rust and Laravel Go, you can manage document head metadata directly on the server. Your root template renders the head with `{{ inertia_head }}` / `{{.Head}}` / `{{ inertia_head }}` (Rust) or `{{.Head}}` (Go), and `createInertiaApp` receives `serverHead: true` so Inertia updates the document head from the server-provided `head` prop on every navigation.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 
@@ -283,7 +327,9 @@ pub async fn show(product: Product) -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package products
 
 import (
@@ -316,7 +362,9 @@ The client-side `<Head>` component tracks the elements it manages by marking the
 
 You may add the `data-inertia` attribute to elements in your root template to have the `<Head>` component adopt them. On the first client-side navigation, it will match these elements by key and replace or remove them as needed.
 
-```html Laravel Rust icon="rust" resources/views/app.html theme={null}
+**Laravel Rust** (`resources/views/app.html`)
+
+```html
 <head>
     {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
     <title>My App</title>
@@ -324,7 +372,9 @@ You may add the `data-inertia` attribute to elements in your root template to ha
 </head>
 ```
 
-```html Laravel Go icon="golang" resources/views/app.html theme={null}
+**Laravel Go** (`resources/views/app.html`)
+
+```html
 <head>
     {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
     <title>My App</title>
@@ -332,7 +382,9 @@ You may add the `data-inertia` attribute to elements in your root template to ha
 </head>
 ```
 
-```blade Laravel PHP icon="php" resources/views/app.blade.php theme={null}
+**Laravel PHP** (`resources/views/app.blade.php`)
+
+```blade
 <head>
     @vite('resources/js/app.js')
     <title>{{ config('app.name') }}</title>

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/layouts.md
+Source: https://laravel.com/inertia/docs/3.x/layouts.md
 
 # Layouts
 
@@ -8,7 +8,9 @@ Most applications share common UI elements across pages, such as a primary navig
 
 A layout is a standard component that accepts child content. There is nothing Inertia-specific about it.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Link } from "@inertiajs/vue3"
 </script>
@@ -27,7 +29,9 @@ import { Link } from "@inertiajs/vue3"
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react"
 
 export default function Layout({ children }) {
@@ -44,7 +48,9 @@ export default function Layout({ children }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { inertia } from '@inertiajs/svelte'
 
@@ -65,7 +71,9 @@ export default function Layout({ children }) {
 
 You may use a layout by wrapping your page content with it directly. However, this approach forces the layout instance to be destroyed and recreated between visits.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import Layout from './Layout'
 
@@ -80,7 +88,9 @@ defineProps({ user: Object })
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from './Layout'
 
 export default function Welcome({ user }) {
@@ -93,7 +103,9 @@ export default function Welcome({ user }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import Layout from './Layout.svelte'
 
@@ -112,7 +124,9 @@ Wrapping a page with a layout as a child component works, but it means the layou
 
 Persistent layouts solve this by telling Inertia which layout to use for a page. Inertia then manages the layout instance separately, keeping it alive between visits.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script>
 import Layout from './Layout'
 
@@ -131,7 +145,9 @@ defineProps({ user: Object })
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from './Layout'
 
 const Welcome = ({ user }) => {
@@ -148,7 +164,9 @@ Welcome.layout = (page) => <Layout>{page}</Layout>
 export default Welcome
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     export { default as layout } from './Layout.svelte'
 </script>
@@ -161,18 +179,22 @@ export default Welcome
 <p>Hello {user.name}, welcome to your first Inertia app!</p>
 ```
 
+**Vue:**
+
 Vue 3.3+ users may alternatively use [defineOptions](https://vuejs.org/api/sfc-script-setup.html#defineoptions) to define a layout within `<script setup>`:
 
-```vue theme={null}
+```vue
 <script setup>
 import Layout from './Layout'
 defineOptions({ layout: Layout })
 </script>
 ```
 
+**React:**
+
 Arrow function components should be wrapped in an array. Without the array, Inertia cannot distinguish them from render functions at runtime:
 
-```jsx theme={null}
+```jsx
 const ArrowLayout = ({ children }) => <main>{children}</main>
 
 Welcome.layout = [ArrowLayout]
@@ -182,7 +204,9 @@ Welcome.layout = [ArrowLayout]
 
 You may create more complex layout arrangements using nested layouts. Pass an array of layout components to wrap the page in multiple layers.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script>
 import SiteLayout from './SiteLayout'
 import NestedLayout from './NestedLayout'
@@ -202,7 +226,9 @@ defineProps({ user: Object })
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import SiteLayout from './SiteLayout'
 import NestedLayout from './NestedLayout'
 
@@ -220,7 +246,9 @@ Welcome.layout = [SiteLayout, NestedLayout]
 export default Welcome
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     import SiteLayout from './SiteLayout.svelte'
     import NestedLayout from './NestedLayout.svelte'
@@ -240,7 +268,7 @@ export default Welcome
 
 The `layout` option in `createInertiaApp` lets you define a default layout for all pages, saving you from defining it on every page individually. Per-page layouts always take precedence over the default.
 
-```js theme={null}
+```js
 import Layout from './Layout'
 
 createInertiaApp({
@@ -251,7 +279,7 @@ createInertiaApp({
 
 You may also conditionally return a layout based on the page name. For example, you may wish to exclude public pages from the default layout.
 
-```js theme={null}
+```js
 import Layout from './Layout'
 
 createInertiaApp({
@@ -274,7 +302,9 @@ The `layout` callback supports all layout formats, including arrays for [nested 
 
 You may also set a default layout inside the `resolve` callback by mutating the resolved page component. The callback receives the component name and the full page object, which is useful when you need to conditionally apply layouts based on page data.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import Layout from './Layout'
 
 createInertiaApp({
@@ -288,7 +318,9 @@ createInertiaApp({
 })
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from './Layout'
 
 createInertiaApp({
@@ -302,7 +334,9 @@ createInertiaApp({
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import Layout from './Layout'
 
 createInertiaApp({
@@ -323,7 +357,9 @@ Persistent layouts often need dynamic data from the current page, such as a page
 
 Layout props are defined as regular component props with default values.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 const props = withDefaults(defineProps<{
     title?: string
@@ -343,7 +379,9 @@ const props = withDefaults(defineProps<{
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 export default function Layout({ title = 'My App', showSidebar = true, children }) {
     return (
         <>
@@ -355,7 +393,9 @@ export default function Layout({ title = 'My App', showSidebar = true, children 
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 let { title = 'My App', showSidebar = true, children } = $props()
 </script>
@@ -373,7 +413,9 @@ let { title = 'My App', showSidebar = true, children } = $props()
 
 You may pass static props directly in your persistent layout definition using a tuple. These props are set once when the layout is defined and don't change between page navigations.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import Layout from './Layout'
 
@@ -388,7 +430,9 @@ defineOptions({
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from './Layout'
 
 const Dashboard = ({ user }) => {
@@ -400,7 +444,9 @@ Dashboard.layout = [Layout, { title: 'Dashboard' }]
 export default Dashboard
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     import Layout from './Layout.svelte'
 
@@ -418,7 +464,9 @@ export default Dashboard
 
 Sometimes layout props need to be derived from the current page's props. A callback function receives the page props and returns a layout definition with computed static props.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import Layout from './Layout'
 
@@ -432,7 +480,9 @@ defineOptions({
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from './Layout'
 
 const Profile = () => {
@@ -444,7 +494,9 @@ Profile.layout = (props) => [Layout, { title: 'Profile: ' + props.auth.user.name
 export default Profile
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     import Layout from './Layout.svelte'
 
@@ -454,13 +506,15 @@ export default Profile
 <h1>Profile</h1>
 ```
 
-The callback receives the page's props and may return any valid layout format: a single component, a tuple with static props, an array for nested layouts, or a named layout object. TypeScript users may use the [`LayoutCallback`](https://inertiajs.com/docs/v3/advanced/typescript#layout-callbacks) type for type safety.
+The callback receives the page's props and may return any valid layout format: a single component, a tuple with static props, an array for nested layouts, or a named layout object. TypeScript users may use the [`LayoutCallback`](/inertia/docs/typescript#layout-callbacks) type for type safety.
 
 #### Returning Props Only
 
 When a [default layout](#default-layouts) is configured in `createInertiaApp`, callbacks may return a plain props object instead of a full layout definition. Inertia will automatically use the default layout and merge the returned props onto it.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 defineOptions({
     layout: (props) => ({ title: 'Profile: ' + props.auth.user.name, showSidebar: false }),
@@ -472,7 +526,9 @@ defineOptions({
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 const Profile = () => {
     return <h1>Profile</h1>
 }
@@ -482,7 +538,9 @@ Profile.layout = (props) => ({ title: 'Profile: ' + props.auth.user.name, showSi
 export default Profile
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     export const layout = (props) => ({
         title: 'Profile: ' + props.auth.user.name,
@@ -495,15 +553,17 @@ export default Profile
 
 A static object may also be used when the props don't depend on page data.
 
-```js theme={null}
+```js
 Dashboard.layout = { title: 'Dashboard', showSidebar: true }
 ```
 
 ### Dynamic Props
 
-You may also update layout props dynamically from any page component using the `setLayoutProps` function. TypeScript users may [type these props](https://inertiajs.com/docs/v3/advanced/typescript.md#layout-props) globally.
+You may also update layout props dynamically from any page component using the `setLayoutProps` function. TypeScript users may [type these props](/inertia/docs/typescript#layout-props) globally.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { setLayoutProps } from '@inertiajs/vue3'
 
@@ -518,7 +578,9 @@ setLayoutProps({
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { setLayoutProps } from '@inertiajs/react'
 
 export default function Dashboard() {
@@ -531,7 +593,9 @@ export default function Dashboard() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 import { setLayoutProps } from '@inertiajs/svelte'
 
@@ -548,7 +612,9 @@ setLayoutProps({
 
 [Nested layouts](#nested-layouts) may also be defined as a named object instead of an array, allowing you to target specific layouts with props.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script>
 import AppLayout from './AppLayout'
 import ContentLayout from './ContentLayout'
@@ -562,7 +628,9 @@ export default {
 </script>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import AppLayout from './AppLayout'
 import ContentLayout from './ContentLayout'
 
@@ -572,7 +640,9 @@ Dashboard.layout = {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module>
     import AppLayout from './AppLayout.svelte'
     import ContentLayout from './ContentLayout.svelte'
@@ -586,7 +656,9 @@ Dashboard.layout = {
 
 You may target a specific named layout by passing the layout name as the first argument to `setLayoutProps`.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { setLayoutProps } from '@inertiajs/vue3'
 
 setLayoutProps('sidebar', {
@@ -594,7 +666,9 @@ setLayoutProps('sidebar', {
 })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { setLayoutProps } from '@inertiajs/react'
 
 setLayoutProps('sidebar', {
@@ -602,7 +676,9 @@ setLayoutProps('sidebar', {
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { setLayoutProps } from '@inertiajs/svelte'
 
 setLayoutProps('sidebar', {
@@ -612,7 +688,7 @@ setLayoutProps('sidebar', {
 
 [Nested layouts](#nested-layouts) and named layouts may also include static props using the tuple syntax.
 
-```js theme={null}
+```js
 // Nested layouts with static props
 Dashboard.layout = [
     [AppLayout, { title: 'Dashboard' }],
@@ -642,19 +718,25 @@ Dynamic layout props are automatically reset when navigating to a new page (unle
 
 You may also manually reset all dynamic layout props using `resetLayoutProps`.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { resetLayoutProps } from '@inertiajs/vue3'
 
 resetLayoutProps()
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { resetLayoutProps } from '@inertiajs/react'
 
 resetLayoutProps()
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { resetLayoutProps } from '@inertiajs/svelte'
 
 resetLayoutProps()

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/advanced/error-handling.md
+Source: https://laravel.com/inertia/docs/3.x/error-handling.md
 
 # Error Handling
 
@@ -10,13 +10,15 @@ The challenge is, if you're making an XHR request (which Inertia does) and you h
 
 Inertia solves this issue by showing all non-Inertia responses in a modal. This means you get the same beautiful error-reporting you're accustomed to, even though you've made that request over XHR.
 
-For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()` to permit the inline styles the error modal injects. See [Content Security Policy](https://inertiajs.com/docs/v3/installation/client-side-setup.md#content-security-policy) for details.
+For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()` to permit the inline styles the error modal injects. See [Content Security Policy](/inertia/docs/client-side-setup#content-security-policy) for details.
 
 ## Production
 
-In production you will want to return a proper Inertia error response instead of relying on the modal-driven error reporting that is present during development. Override `error_page()` on your `HandleInertiaRequests` middleware.Set the `ErrorPage` field on `inertia.Middleware` in `bootstrap/app.go`.Use `Inertia::handleExceptionsUsing()` in your application's service provider.
+In production you will want to return a proper Inertia error response instead of relying on the modal-driven error reporting that is present during development. Override `error_page()` on your `HandleInertiaRequests` middleware. / Set the `ErrorPage` field on `inertia.Middleware` in `bootstrap/app.go`. / Use `Inertia::handleExceptionsUsing()` in your application's service provider.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia;
 
 impl inertia::Middleware for HandleInertiaRequests {
@@ -26,14 +28,18 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" bootstrap/app.go theme={null}
+**Laravel Go** (`bootstrap/app.go`)
+
+```go
 m.Web.Append(inertia.Middleware{
     Share:     share,
     ErrorPage: "Error",
 })
 ```
 
-```php Laravel PHP icon="php" app/Providers/AppServiceProvider.php theme={null}
+**Laravel PHP** (`app/Providers/AppServiceProvider.php`)
+
+```php
 use Inertia\Inertia;
 use Inertia\ExceptionResponse;
 
@@ -49,19 +55,25 @@ public function boot(): void
 }
 ```
 
+**Laravel Rust:**
+
 The error component receives an `error` prop holding `status` and `message`, along with your shared props (treat shared props as optional, since any shared prop that fails to resolve is omitted from the error page). Because unmatched URLs don't run route middleware, add `route.fallback(async || laravel::abort(404))` at the end of `src/routes/web.rs` so `404` pages render through your Inertia error component as well. Requests that expect JSON still receive JSON, and server errors in debug mode (`APP_DEBUG=true`) still show the debug page.
 
+**Laravel Go:**
+
 The error component receives an `error` prop holding `status` and `message`, along with your shared props. Because unmatched URLs don't run route middleware, add `route.Fallback(func(*web.Request) *web.Response { return web.Abort(http.StatusNotFound) })` at the end of `routes/web.go` so `404` pages render through your Inertia error component as well. Requests that expect JSON still receive JSON, and server errors in debug mode (`APP_DEBUG=true`) still display the debug page.
+
+**Laravel PHP:**
 
 Since exceptions like `404`s occur outside of the Inertia middleware (the request never reaches your routes), the error response won't have access to shared data or the root view by default. Calling `withSharedData()` explicitly resolves the Inertia middleware and includes your shared props in the error page.
 
 The `ExceptionResponse` instance provides the `exception`, `request`, and `response` as public readonly properties, along with the following methods:
 
-* `render($component, $props)` - Render an Inertia page component with the given props
-* `withSharedData()` - Include shared data from the Inertia middleware
-* `usingMiddleware($class)` - Specify which Inertia middleware to use for shared data and root view resolution
-* `rootView($view)` - Set a custom root view for the error response
-* `statusCode()` - Get the HTTP status code of the original response
+- `render($component, $props)` - Render an Inertia page component with the given props
+- `withSharedData()` - Include shared data from the Inertia middleware
+- `usingMiddleware($class)` - Specify which Inertia middleware to use for shared data and root view resolution
+- `rootView($view)` - Set a custom root view for the error response
+- `statusCode()` - Get the HTTP status code of the original response
 
 The Inertia middleware is auto-resolved from the matched route or the kernel's middleware groups, so `withSharedData()` typically works without specifying a middleware class. Returning `null` from the callback falls through to Laravel's default exception rendering.
 
@@ -69,7 +81,9 @@ The Inertia middleware is auto-resolved from the matched route or the kernel's m
 
 You'll need to create the error page components referenced above. Here's an example you may use as a starting point.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { computed } from "vue";
 
@@ -102,7 +116,9 @@ const description = computed(() => {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 export default function ErrorPage({ status }) {
   const title = {
     503: "503: Service Unavailable",
@@ -127,7 +143,9 @@ export default function ErrorPage({ status }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     let { status } = $props()
 
@@ -154,13 +172,21 @@ export default function ErrorPage({ status }) {
 
 ### Manual Exception Handling
 
+**Laravel Rust:**
+
 You may render a specific error type with a dedicated Inertia page by registering an error renderer with `with_errors` in `src/app.rs` and rendering through `request.inertia()`.
+
+**Laravel Go:**
 
 To render a specific error type with a dedicated Inertia page, give the error type a `Respond(r *web.Request) *web.Response` method that renders the page. Laravel sends the response that `Respond` builds instead of rendering your `ErrorPage` component.
 
+**Laravel PHP:**
+
 Under the hood, `handleExceptionsUsing()` registers a `$exceptions->respond()` callback in your application's `bootstrap/app.php` file, which you may register manually if you prefer.
 
-```rust Laravel Rust icon="rust" src/app.rs theme={null}
+**Laravel Rust** (`src/app.rs`)
+
+```rust
 use laravel::inertia::props;
 use laravel::prelude::*;
 
@@ -176,7 +202,9 @@ Application::configure()
     })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 type CardDeclined struct {
     Code string
 }
@@ -191,7 +219,9 @@ func (e *CardDeclined) Respond(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" bootstrap/app.php theme={null}
+**Laravel PHP** (`bootstrap/app.php`)
+
+```php
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Inertia\Inertia;

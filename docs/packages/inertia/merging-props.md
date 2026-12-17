@@ -1,16 +1,18 @@
-Source: https://inertiajs.com/docs/v3/data-props/merging-props.md
+Source: https://laravel.com/inertia/docs/3.x/merging-props.md
 
 # Merging Props
 
-Inertia overwrites props with the same name when reloading a page. However, you may need to merge new data with existing data instead. For example, when implementing a "load more" button for paginated results. The [Infinite scroll](https://inertiajs.com/docs/v3/data-props/infinite-scroll.md) component uses prop merging under the hood.
+Inertia overwrites props with the same name when reloading a page. However, you may need to merge new data with existing data instead. For example, when implementing a "load more" button for paginated results. The [Infinite scroll](/inertia/docs/infinite-scroll) component uses prop merging under the hood.
 
-Prop merging only works during [partial reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md). Full page visits will always replace props entirely, even if you've marked them for merging.
+Prop merging only works during [partial reloads](/inertia/docs/partial-reloads). Full page visits will always replace props entirely, even if you've marked them for merging.
 
 ## Merge Methods
 
-To merge a prop instead of overwriting it, you may use `inertia::merge()``inertia.Merge()``Inertia::merge()` when returning your response.
+To merge a prop instead of overwriting it, you may use `inertia::merge()` / `inertia.Merge()` / `Inertia::merge()` when returning your response.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 use laravel::pagination;
 
@@ -31,7 +33,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package items
 
 import (
@@ -56,7 +60,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/items', function () {
     // Static array of tags...
     $allTags = [
@@ -78,7 +84,9 @@ Route::get('/items', function () {
 
 By default, merging appends new items to existing arrays at the root level. You may change this behavior to prepend items instead.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 // Append at root level (default)...
 inertia::merge(items);
 
@@ -86,7 +94,9 @@ inertia::merge(items);
 inertia::merge(items).prepend();
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 // Append at root level (default)...
 inertia.Merge(items)
 
@@ -94,7 +104,9 @@ inertia.Merge(items)
 inertia.Merge(items).Prepend()
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 // Append at root level (default)...
 Inertia::merge($items);
 
@@ -102,9 +114,11 @@ Inertia::merge($items);
 Inertia::merge($items)->prepend();
 ```
 
-For more precise control, you can target specific nested properties for merging while replacing the rest of the object by passing the property path to `append_at()` or `prepend_at()``AppendAt()` or `PrependAt()``append()` or `prepend()`.
+For more precise control, you can target specific nested properties for merging while replacing the rest of the object by passing the property path to `append_at()` or `prepend_at()` / `AppendAt()` or `PrependAt()` / `append()` or `prepend()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 // Only append to the 'data' array, replace everything else...
 inertia::merge(User::query().order_by(User::id).paginate(15).await?).append_at("data");
 
@@ -112,7 +126,9 @@ inertia::merge(User::query().order_by(User::id).paginate(15).await?).append_at("
 inertia::merge(chat_data).prepend_at("messages");
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 // Only append to the 'data' array, replace everything else...
 users, err := model.Query[models.User]().OrderBy("id").Paginate(r, r.Page(15))
 if err != nil {
@@ -124,7 +140,9 @@ inertia.Merge(users).AppendAt("data")
 inertia.Merge(chatData).PrependAt("messages")
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 // Only append to the 'data' array, replace everything else...
 Inertia::merge(User::paginate())->append('data');
 
@@ -134,7 +152,9 @@ Inertia::merge($chatData)->prepend('messages');
 
 You can combine multiple operations and target several properties at once.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::merge(forum_data)
     .append_at("posts")
     .prepend_at("announcements");
@@ -145,7 +165,9 @@ inertia::merge(dashboard_data)
     .append_at("activities");
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 inertia.Merge(forumData).
 	AppendAt("posts").
 	PrependAt("announcements")
@@ -156,7 +178,9 @@ inertia.Merge(dashboardData).
 	AppendAt("activities")
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Inertia::merge($forumData)
     ->append('posts')
     ->prepend('announcements');
@@ -170,9 +194,11 @@ On the client side, Inertia handles all the merging automatically according to y
 
 ## Matching Items
 
-When merging arrays, you may match existing items by a specific field and update them instead of appending duplicates by chaining `.match_on(...)` with the nested path to the keychaining `.MatchOn(...)` with the nested path to the keypassing `matchOn` to `append()`.
+When merging arrays, you may match existing items by a specific field and update them instead of appending duplicates by chaining `.match_on(...)` with the nested path to the key / chaining `.MatchOn(...)` with the nested path to the key / passing `matchOn` to `append()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 // Match posts by ID, update existing ones...
 inertia::merge(post_data)
     .append_at("data")
@@ -186,7 +212,9 @@ inertia::merge(complex_data)
     .match_on("messages.uuid");
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 // Match posts by ID, update existing ones...
 inertia.Merge(postData).
 	AppendAt("data").
@@ -200,7 +228,9 @@ inertia.Merge(complexData).
 	MatchOn("messages.uuid")
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 // Match posts by ID, update existing ones...
 Inertia::merge($postData)->append('data', matchOn: 'id');
 
@@ -215,9 +245,11 @@ In the first example, Inertia will iterate over the `data` array and attempt to 
 
 ## Deep Merge
 
-Instead of specifying which nested paths should be merged, you may use `inertia::deep_merge()``inertia.DeepMerge()``Inertia::deepMerge()` to ensure a deep merge of the entire structure.
+Instead of specifying which nested paths should be merged, you may use `inertia::deep_merge()` / `inertia.DeepMerge()` / `Inertia::deepMerge()` to ensure a deep merge of the entire structure.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 use serde_json::json;
 
@@ -236,7 +268,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package chat
 
 import (
@@ -259,7 +293,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/chat', function () {
     $chatData = [
         'messages' => [
@@ -279,13 +315,15 @@ Deep merging was introduced before `merge()` supported prepending and targeting 
 
 ## Client-Side Visits
 
-You can also merge props directly on the client side without making a server request using [client side visits](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#client-side-visits). Inertia provides [prop helper methods](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#prop-helpers) that allow you to append, prepend, or replace prop values.
+You can also merge props directly on the client side without making a server request using [client side visits](/inertia/docs/manual-visits#client-side-visits). Inertia provides [prop helper methods](/inertia/docs/manual-visits#prop-helpers) that allow you to append, prepend, or replace prop values.
 
 ## Combining with Deferred Props
 
-You may combine [deferred props](https://inertiajs.com/docs/v3/data-props/deferred-props.md) with mergeable props to defer the loading of the prop and ultimately mark it as mergeable once it's loaded.
+You may combine [deferred props](/inertia/docs/deferred-props) with mergeable props to defer the loading of the prop and ultimately mark it as mergeable once it's loaded.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::User;
@@ -299,7 +337,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -322,7 +362,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/users', function () {
     $page = request()->input('page', 1);
     $perPage = request()->input('per_page', 10);
@@ -335,9 +377,11 @@ Route::get('/users', function () {
 
 ## Combining with Once Props
 
-You may chain the `once()``Once()``once()` modifier onto a merge prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
+You may chain the `once()` / `Once()` / `once()` modifier onto a merge prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Users/Index", props! {
     activity => inertia::lazy(async move || user.recent_activity().await)
         .merge()
@@ -345,7 +389,9 @@ inertia::render("Users/Index", props! {
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 return inertia.Render("Users/Index", inertia.Props{
 	"activity": inertia.Lazy(func(ctx context.Context) ([]models.Activity, error) {
 		return model.Query[models.Activity]().
@@ -356,13 +402,15 @@ return inertia.Render("Users/Index", inertia.Props{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Users/Index', [
     'activity' => Inertia::merge(fn () => $user->recentActivity())->once(),
 ]);
 ```
 
-For more information on once props, see the [once props](https://inertiajs.com/docs/v3/data-props/once-props.md) documentation.
+For more information on once props, see the [once props](/inertia/docs/once-props) documentation.
 
 ## Resetting Props
 
@@ -370,7 +418,7 @@ On the client side, you can indicate to the server that you would like to reset 
 
 The `reset` request option accepts an array of the prop keys you would like to reset.
 
-```js theme={null}
+```js
 router.reload({
   reset: ["results"],
   // ...

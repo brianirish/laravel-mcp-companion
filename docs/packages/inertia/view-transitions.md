@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/view-transitions.md
+Source: https://laravel.com/inertia/docs/3.x/view-transitions.md
 
 # View Transitions
 
@@ -10,19 +10,25 @@ The View Transitions API is a [relatively new browser feature](https://caniuse.c
 
 You may enable view transitions for a visit by setting the `viewTransition` option to `true`. By default, this will apply a cross-fade transition between pages.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.visit("/another-page", { viewTransition: true });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.visit("/another-page", { viewTransition: true });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.visit("/another-page", { viewTransition: true });
@@ -32,7 +38,9 @@ router.visit("/another-page", { viewTransition: true });
 
 You may also pass a callback to the `viewTransition` option, which will receive the standard [`ViewTransition`](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition) instance provided by the browser. This allows you to hook into the various promises provided by the API.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.visit("/another-page", {
@@ -44,7 +52,9 @@ router.visit("/another-page", {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.visit("/another-page", {
@@ -56,7 +66,9 @@ router.visit("/another-page", {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.visit("/another-page", {
@@ -72,13 +84,17 @@ router.visit("/another-page", {
 
 The `viewTransition` option is also available on the `Link` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/another-page" view-transition>Navigate</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/another-page" viewTransition>
@@ -86,7 +102,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link href="/another-page" viewTransition>Navigate</Link>
@@ -94,7 +112,9 @@ import { Link } from '@inertiajs/svelte'
 
 You may also pass a callback to access the `ViewTransition` instance.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link
@@ -107,7 +127,9 @@ import { Link } from '@inertiajs/vue3'
 </Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link
@@ -120,7 +142,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link
@@ -133,9 +157,11 @@ import { Link } from '@inertiajs/svelte'
 
 ## Global Configuration
 
-You may enable view transitions globally for all visits by configuring the `visitOptions` callback when [initializing your Inertia app](https://inertiajs.com/docs/v3/installation/client-side-setup.md#configuring-defaults).
+You may enable view transitions globally for all visits by configuring the `visitOptions` callback when [initializing your Inertia app](/inertia/docs/client-side-setup#configuring-defaults).
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { createInertiaApp } from "@inertiajs/vue3";
 
 createInertiaApp({
@@ -148,7 +174,9 @@ createInertiaApp({
 });
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { createInertiaApp } from "@inertiajs/react";
 
 createInertiaApp({
@@ -161,7 +189,9 @@ createInertiaApp({
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { createInertiaApp } from "@inertiajs/svelte";
 
 createInertiaApp({
@@ -178,7 +208,7 @@ createInertiaApp({
 
 You may customize the transition animations using CSS. The View Transitions API uses several pseudo-elements that you can target with CSS to create custom animations. The following examples are taken from the [Chrome documentation](https://developer.chrome.com/docs/web-platform/view-transitions/same-document#customize_the_transition).
 
-```css theme={null}
+```css
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -213,7 +243,9 @@ You may customize the transition animations using CSS. The View Transitions API 
 
 You may also animate individual elements between pages by assigning them a unique `view-transition-name`. For example, you may animate an avatar from a large size on a profile page to a small size on a dashboard.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <!-- Profile.vue -->
 <template>
   <img src="/avatar.jpg" alt="User" class="avatar-large" />
@@ -241,7 +273,9 @@ You may also animate individual elements between pages by assigning them a uniqu
 </style>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 // Profile.jsx
 export default function Profile() {
     return <img src="/avatar.jpg" alt="User" className="avatar-large" />
@@ -267,7 +301,9 @@ export default function Dashboard() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <!-- Profile.svelte -->
 <img src="/avatar.jpg" alt="User" class="avatar-large" />
 

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/load-when-visible.md
+Source: https://laravel.com/inertia/docs/3.x/load-when-visible.md
 
 # Load When Visible
 
@@ -6,7 +6,9 @@ Inertia supports lazy loading data on scroll using the Intersection Observer API
 
 The `WhenVisible` component accepts a `data` prop that specifies the key of the prop to load. It also accepts a `fallback` prop that specifies a component to render while the data is loading. The `WhenVisible` component should wrap the component that depends on the data.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -24,7 +26,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -34,7 +38,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -54,7 +60,9 @@ export default () => (
 
 If you'd like to load multiple props when an element becomes visible, you can provide an array to the `data` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -70,7 +78,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -80,7 +90,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -100,7 +112,9 @@ export default () => (
 
 If you'd like to start loading data before the element is visible, you can provide a value to the `buffer` prop. The buffer value is a number that represents the number of pixels before the element is visible.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -118,7 +132,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -132,7 +148,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -154,7 +172,9 @@ In the above example, the data will start loading 500 pixels before the element 
 
 By default, the `WhenVisible` component wraps the fallback template in a `div` element so it can ensure the element is visible in the viewport. If you want to customize the wrapper element, you can provide the `as` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -166,7 +186,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -176,7 +198,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -192,11 +216,13 @@ export default () => (
 
 By default, the `WhenVisible` component will only trigger once when the element becomes visible. If you want to always trigger the data loading when the element is visible, you can provide the `always` prop.
 
-This is useful when you want to load data every time the element becomes visible, such as when the element is at the end of an infinite scroll list and you want to load more data. Alternatively, you can use the [Infinite scroll](https://inertiajs.com/docs/v3/data-props/infinite-scroll.md) component which handles this use case for you.
+This is useful when you want to load data every time the element becomes visible, such as when the element is at the end of an infinite scroll list and you want to load more data. Alternatively, you can use the [Infinite scroll](/inertia/docs/infinite-scroll) component which handles this use case for you.
 
 Note that if the data loading request is already in flight, the component will wait until it is finished to start the next request if the element is still visible in the viewport.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -208,7 +234,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -218,7 +246,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -234,7 +264,9 @@ export default () => (
 
 The `WhenVisible` component exposes a `fetching` slot prop that you may use to display a loading indicator during subsequent requests. This is useful because the `fallback` is only shown on the initial load, while `fetching` allows you to indicate that data is being refreshed on subsequent loads.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { WhenVisible } from "@inertiajs/vue3";
 </script>
@@ -253,7 +285,9 @@ import { WhenVisible } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { WhenVisible } from "@inertiajs/react";
 
 export default () => (
@@ -268,7 +302,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { WhenVisible } from '@inertiajs/svelte'
 
@@ -293,19 +329,25 @@ export default () => (
 
 The `WhenVisible` component sets `preserveErrors: true` by default, ensuring that validation errors are not cleared when it triggers a reload. You may override this via the `params` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <WhenVisible data="comments" :params="{ preserveErrors: false }">
     <!-- ... -->
 </WhenVisible>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 <WhenVisible data="comments" params={{ preserveErrors: false }}>
     {/* ... */}
 </WhenVisible>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <WhenVisible data="comments" params={{ preserveErrors: false }}>
     <!-- ... -->
 </WhenVisible>
@@ -315,7 +357,9 @@ The `WhenVisible` component sets `preserveErrors: true` by default, ensuring tha
 
 When submitting forms, you may want to use the `except` option to exclude the props that are being used by the `WhenVisible` component. This prevents the props from being reloaded when you get redirected back to the current page because of validation errors.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useForm, WhenVisible } from "@inertiajs/vue3";
 
@@ -342,7 +386,9 @@ function submit() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useForm, WhenVisible } from "@inertiajs/react";
 
 export default function CreateUser() {
@@ -368,7 +414,9 @@ export default function CreateUser() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { useForm, WhenVisible } from '@inertiajs/svelte'
 

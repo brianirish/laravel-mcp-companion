@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/advanced/asset-versioning.md
+Source: https://laravel.com/inertia/docs/3.x/asset-versioning.md
 
 # Asset Versioning
 
@@ -8,9 +8,11 @@ One common challenge when building single-page apps is refreshing site assets wh
 
 To enable automatic asset refreshing, you need to tell Inertia the current version of your assets. This can be any arbitrary string (letters, numbers, or a file hash), as long as it changes when your assets have been updated.
 
-Typically, your application's asset version can be specified within the `version` method of the Inertia `HandleInertiaRequests` middlewareusing the `Version` field of `inertia.Middleware`within the `version` method of the Inertia `HandleInertiaRequests` middleware.
+Typically, your application's asset version can be specified within the `version` method of the Inertia `HandleInertiaRequests` middleware / using the `Version` field of `inertia.Middleware` / within the `version` method of the Inertia `HandleInertiaRequests` middleware.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia;
 
 impl inertia::Middleware for HandleInertiaRequests {
@@ -20,7 +22,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 m.Web.Append(inertia.Middleware{
     Version: func(r *web.Request) string {
         return os.Getenv("RELEASE")
@@ -28,7 +32,9 @@ m.Web.Append(inertia.Middleware{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function version(Request $request)
@@ -38,9 +44,11 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
-Alternatively, the asset version can be provided manually using `config.version()` or `config.version_with()``inertia.Middleware.Version``Inertia::version()`.
+Alternatively, the asset version can be provided manually using `config.version()` or `config.version_with()` / `inertia.Middleware.Version` / `Inertia::version()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia;
 
 impl inertia::Middleware for HandleInertiaRequests {
@@ -52,7 +60,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 m.Web.Append(inertia.Middleware{
     Version: func(r *web.Request) string {
         return "1.0.0"
@@ -62,7 +72,9 @@ m.Web.Append(inertia.Middleware{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 use Inertia\Inertia;
 
 Inertia::version($version);
@@ -77,17 +89,19 @@ With Laravel's Vite integration, asset versioning is done automatically. If you'
 
 ## Background Requests
 
-v3.6.0+
+`v3.6.0+`
 
-A version change detected on a background request, such as polling or a `router.reload()`, does not force a full-page navigation. Reloading a request the user never initiated could wipe out unsaved state, so the current page stays untouched and the next user-initiated visit picks up the new assets. You may hook into the [`location` event](https://inertiajs.com/docs/v3/advanced/events#location) to detect an asset version change and show a notification instead of reloading.
+A version change detected on a background request, such as polling or a `router.reload()`, does not force a full-page navigation. Reloading a request the user never initiated could wipe out unsaved state, so the current page stays untouched and the next user-initiated visit picks up the new assets. You may hook into the [`location` event](/inertia/docs/events#location) to detect an asset version change and show a notification instead of reloading.
 
 ## Manual Refreshing
 
-If you want to take control of asset refreshing, you can return a fixed value from the `version` method in the `HandleInertiaRequests` middlewarethe `Version` field of `inertia.Middleware`the `version` method in the `HandleInertiaRequests` middleware. This disables Inertia's automatic asset versioning.
+If you want to take control of asset refreshing, you can return a fixed value from the `version` method in the `HandleInertiaRequests` middleware / the `Version` field of `inertia.Middleware` / the `version` method in the `HandleInertiaRequests` middleware. This disables Inertia's automatic asset versioning.
 
-For example, if you want to notify users when a new version of your front end is available, you can still expose the actual asset version to the front end by including it as [shared data](https://inertiajs.com/docs/v3/data-props/shared-data.md).
+For example, if you want to notify users when a new version of your front end is available, you can still expose the actual asset version to the front end by including it as [shared data](/inertia/docs/shared-data).
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::http::Request;
 use laravel::inertia::{self, Props, props};
 
@@ -104,7 +118,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 m.Web.Append(inertia.Middleware{
     Version: func(r *web.Request) string {
         return ""
@@ -119,7 +135,9 @@ m.Web.Append(inertia.Middleware{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function version(Request $request)
