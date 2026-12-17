@@ -23,11 +23,12 @@ Teams permissions
 ### On this page
 
 1. Enabling Teams Permissions Feature
-2. Working with Teams Permissions
-3. Roles Creating
-4. Roles/Permissions Assignment and Removal
-5. Changing The Active Team ID
-6. Defining a Super-Admin on Teams
+2. Using Laravel's Starter Kits with Teams
+3. Working with Teams Permissions
+4. Roles Creating
+5. Roles/Permissions Assignment and Removal
+6. Changing The Active Team ID
+7. Defining a Super-Admin on Teams
 
 When enabled, teams permissions offers you flexible control for a variety of scenarios. The idea behind teams permissions is inspired by the default permission implementation of Laratrust.
 
@@ -53,6 +54,30 @@ Also, if you want to use a custom foreign key for teams you set it in the permis
     'team_foreign_key' => 'custom_team_id',
 ],
 ```
+##Using Laravel's Starter Kits with Teams
+-----------------------------------------
+
+The `HasRoles` trait has a `teams()` relation. Laravel's starter kits with teams add a `HasTeams` trait to the `User` model that also has a `teams()` method, so using both causes a fatal error:
+
+```php
+Trait method App\Concerns\HasTeams::teams has not been applied as App\Models\User::teams, because of collision with Spatie\Permission\Traits\HasRoles::teams
+```
+This happens whether or not the teams feature of this package is enabled. Keep the starter kit's `teams()`, since the kit relies on it, and give this package's relation another name:
+
+```php
+use App\Concerns\HasTeams;
+use Spatie\Permission\Traits\HasRoles;
+
+class User extends Authenticatable
+{
+    use HasRoles, HasTeams {
+        HasTeams::teams insteadof HasRoles;
+        HasRoles::teams as permissionTeams;
+    }
+}
+```
+The package does not call `teams()` itself, so roles and permissions keep working. Use `$user->permissionTeams` when you need the teams the user has roles in.
+
 ##Working with Teams Permissions
 --------------------------------
 
