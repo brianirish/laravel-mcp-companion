@@ -1,14 +1,16 @@
-Source: https://inertiajs.com/docs/v3/data-props/once-props.md
+Source: https://laravel.com/inertia/docs/3.x/once-props.md
 
 # Once Props
 
-Some data rarely changes, is expensive to compute, or is simply large. Rather than including this data in every response, you may use once props. These props are remembered by the client and reused on subsequent pages that include the same prop. This makes them ideal for [shared data](https://inertiajs.com/docs/v3/data-props/shared-data.md).
+Some data rarely changes, is expensive to compute, or is simply large. Rather than including this data in every response, you may use once props. These props are remembered by the client and reused on subsequent pages that include the same prop. This makes them ideal for [shared data](/inertia/docs/shared-data).
 
 ## Creating Once Props
 
-To create a once prop, use `inertia::once()``inertia.Once()``Inertia::once()` when returning your response. This receives a callback that returns the prop data.
+To create a once prop, use `inertia::once()` / `inertia.Once()` / `Inertia::once()` when returning your response. This receives a callback that returns the prop data.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::Plan;
@@ -20,7 +22,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package billing
 
 import (
@@ -38,7 +42,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all()),
 ]);
@@ -50,35 +56,45 @@ Navigating to a page without the once prop will forget the remembered value, and
 
 ## Forcing a Refresh
 
-You may force a once prop to be refreshed using the `fresh()``Fresh()``fresh()` method.
+You may force a once prop to be refreshed using the `fresh()` / `Fresh()` / `fresh()` method.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Billing", props! {
     plans => inertia::once(async || Plan::all().await).fresh(),
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 return inertia.Render("Billing", inertia.Props{
 	"plans": inertia.Once(model.Query[models.Plan]().Get).Fresh(),
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all())->fresh(),
 ]);
 ```
 
-You may also refresh a once prop conditionally using `fresh_if()`by calling `Fresh()` inside an `if` statementby passing a boolean to `fresh()`.
+You may also refresh a once prop conditionally using `fresh_if()` / by calling `Fresh()` inside an `if` statement / by passing a boolean to `fresh()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Billing", props! {
     plans => inertia::once(async || Plan::all().await).fresh_if(condition),
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 plans := inertia.Once(model.Query[models.Plan]().Get)
 if condition {
 	plans.Fresh()
@@ -89,7 +105,9 @@ return inertia.Render("Billing", inertia.Props{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Billing', [
     'plans' => Inertia::once(fn () => Plan::all())->fresh($condition),
 ]);
@@ -97,21 +115,27 @@ return Inertia::render('Billing', [
 
 ## Refreshing from the Client
 
-You may refresh a once prop from the client-side using a [partial reload](https://inertiajs.com/docs/v3/data-props/partial-reloads.md). The server will always resolve a once prop when explicitly requested.
+You may refresh a once prop from the client-side using a [partial reload](/inertia/docs/partial-reloads). The server will always resolve a once prop when explicitly requested.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.reload({ only: ["plans"] });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.reload({ only: ["plans"] });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.reload({ only: ["plans"] });
@@ -119,9 +143,11 @@ router.reload({ only: ["plans"] });
 
 ## Expiration
 
-You may set an expiration time using the `until()``Until()``until()` method, which accepts a time span (such as `1.day()`) or a `std::time::Duration`a `time.Time`a `DateTimeInterface`, `DateInterval`, or an integer (seconds). The prop will be refreshed on a subsequent visit after the expiration time has passed.
+You may set an expiration time using the `until()` / `Until()` / `until()` method, which accepts a time span (such as `1.day()`) or a `std::time::Duration` / a `time.Time` / a `DateTimeInterface`, `DateInterval`, or an integer (seconds). The prop will be refreshed on a subsequent visit after the expiration time has passed.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
@@ -134,7 +160,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package dashboard
 
 import (
@@ -155,7 +183,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Dashboard', [
     'rates' => Inertia::once(fn () => ExchangeRate::all())->until(now()->addDay()),
 ]);
@@ -163,9 +193,11 @@ return Inertia::render('Dashboard', [
 
 ## Custom Keys
 
-You may assign a custom key to the prop using `once_as()``As()``as()`. This is useful when you want to share data across multiple pages while using different prop names.
+You may assign a custom key to the prop using `once_as()` / `As()` / `as()`. This is useful when you want to share data across multiple pages while using different prop names.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 // Team member list...
 inertia::render("Team/Index", props! {
     memberRoles => inertia::once(async || Role::all().await).once_as("roles"),
@@ -177,7 +209,9 @@ inertia::render("Team/Invite", props! {
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 // Team member list...
 return inertia.Render("Team/Index", inertia.Props{
 	"memberRoles": inertia.Once(model.Query[models.Role]().Get).As("roles"),
@@ -189,7 +223,9 @@ return inertia.Render("Team/Invite", inertia.Props{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 // Team member list...
 return Inertia::render('Team/Index', [
     'memberRoles' => Inertia::once(fn () => Role::all())->as('roles'),
@@ -205,13 +241,17 @@ Both pages share the same underlying data because they use the same custom key, 
 
 ## Sharing Once Props
 
-You may share once props globally using `HandleInertiaRequests::share` or `inertia::share()`the `Share` function on `inertia.Middleware``Inertia::share()`.
+You may share once props globally using `HandleInertiaRequests::share` or `inertia::share()` / the `Share` function on `inertia.Middleware` / `Inertia::share()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::share("countries", inertia::once(async || Country::all().await))?;
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
 		"countries": inertia.Once(model.Query[models.Country]().Get),
@@ -219,17 +259,21 @@ func share(r *web.Request) (inertia.Props, error) {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Inertia::share('countries', Inertia::once(fn () => Country::all()));
 ```
 
+**Laravel PHP:**
+
 You may also use the `shareOnce()` convenience method (which supports chaining `as()`, `fresh()`, and `until()`), or define a dedicated `shareOnce()` method in your middleware:
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 Inertia::shareOnce('countries', fn () => Country::all())->until(now()->addDay());
 ```
 
-```php Laravel PHP icon="php" theme={null}
+```php Laravel PHP icon="php"
 class HandleInertiaRequests extends Middleware
 {
     public function shareOnce(Request $request): array
@@ -247,7 +291,9 @@ Some shared data is mostly stable but changes at specific moments, like the auth
 
 Returning `null` on signed-out requests overwrites the remembered user on every response, while returning a once prop when authenticated lets the client remember the user across visits.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 
@@ -265,7 +311,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package bootstrap
 
 import (
@@ -287,7 +335,9 @@ func share(r *web.Request) (inertia.Props, error) {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function share(Request $request): array
@@ -304,15 +354,17 @@ class HandleInertiaRequests extends Middleware
 
 ## Prefetching
 
-Once props are compatible with [prefetching](https://inertiajs.com/docs/v3/data-props/prefetching.md). The client automatically includes any remembered once props in prefetched responses, so navigating to a prefetched page will already have the once props available.
+Once props are compatible with [prefetching](/inertia/docs/prefetching). The client automatically includes any remembered once props in prefetched responses, so navigating to a prefetched page will already have the once props available.
 
 Prefetched pages containing an expired once prop will be invalidated from the cache.
 
 ## Combining with Other Prop Types
 
-The `once()``Once()``once()` modifier may be chained onto [deferred](https://inertiajs.com/docs/v3/data-props/deferred-props.md), [merge](https://inertiajs.com/docs/v3/data-props/merging-props.md), and [optional](https://inertiajs.com/docs/v3/data-props/partial-reloads.md#lazy-data-evaluation) props.
+The `once()` / `Once()` / `once()` modifier may be chained onto [deferred](/inertia/docs/deferred-props), [merge](/inertia/docs/merging-props), and [optional](/inertia/docs/partial-reloads#lazy-data-evaluation) props.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Dashboard", props! {
     permissions => inertia::defer(async || Permission::all().await).once(),
     activity => inertia::lazy(async move || user.recent_activity().await).merge().once(),
@@ -320,7 +372,9 @@ inertia::render("Dashboard", props! {
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 return inertia.Render("Dashboard", inertia.Props{
 	"permissions": inertia.Defer(model.Query[models.Permission]().Get).Once(),
 	"activity": inertia.Lazy(func(ctx context.Context) ([]models.Activity, error) {
@@ -333,7 +387,9 @@ return inertia.Render("Dashboard", inertia.Props{
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Dashboard', [
     'permissions' => Inertia::defer(fn () => Permission::all())->once(),
     'activity' => Inertia::merge(fn () => $user->recentActivity())->once(),

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/advanced/typescript.md
+Source: https://laravel.com/inertia/docs/3.x/typescript.md
 
 # TypeScript
 
@@ -10,13 +10,13 @@ Due to pnpm's strict dependency isolation, `@inertiajs/core` is not accessible a
 
 You may fix this by configuring pnpm to [hoist the package](https://pnpm.io/settings#publichoistpattern). Add the following to your `.npmrc` file and run `pnpm install`.
 
-```ini theme={null}
+```ini
 public-hoist-pattern[]=@inertiajs/core
 ```
 
 Alternatively, you may add `@inertiajs/core` as a direct dependency in your project.
 
-```bash theme={null}
+```bash
 pnpm add @inertiajs/core
 ```
 
@@ -24,7 +24,7 @@ pnpm add @inertiajs/core
 
 You may configure Inertia's types globally by augmenting the `InertiaConfig` interface in the `@inertiajs/core` module. This is typically done in a `global.d.ts` file in your project's root or `types` directory.
 
-```ts theme={null}
+```ts
 // global.d.ts
 import '@inertiajs/core'
 
@@ -51,14 +51,13 @@ declare module "@inertiajs/core" {
 ```
 
 > [!NOTE]
->
 > The `import` statement (or `export {}`) is required to make this file a module. Without it, `declare module` replaces the module definition instead of augmenting it. Your `tsconfig.json` also needs to include `.d.ts` files, so make sure a pattern like `"resources/js/**/*.d.ts"` is present in the `include` array.
 
 ### Shared Page Props
 
-The `sharedPageProps` option defines the type of data that is [shared](https://inertiajs.com/docs/v3/data-props/shared-data.md) with every page in your application. With this configuration, `page.props.auth` and `page.props.appName` will be properly typed everywhere.
+The `sharedPageProps` option defines the type of data that is [shared](/inertia/docs/shared-data) with every page in your application. With this configuration, `page.props.auth` and `page.props.appName` will be properly typed everywhere.
 
-```ts theme={null}
+```ts
 sharedPageProps: {
     auth: { user: { id: number; name: string } | null }
     appName: string
@@ -67,9 +66,9 @@ sharedPageProps: {
 
 ### Flash Data
 
-The `flashDataType` option defines the type of [flash data](https://inertiajs.com/docs/v3/data-props/flash-data.md) in your application.
+The `flashDataType` option defines the type of [flash data](/inertia/docs/flash-data) in your application.
 
-```ts theme={null}
+```ts
 flashDataType: {
     toast?: { type: 'success' | 'error'; message: string }
 }
@@ -77,9 +76,9 @@ flashDataType: {
 
 ### Error Values
 
-By default, validation error values are typed as `string`. You may configure TypeScript to expect arrays instead for [multiple errors per field](https://inertiajs.com/docs/v3/the-basics/validation.md#multiple-errors-per-field).
+By default, validation error values are typed as `string`. You may configure TypeScript to expect arrays instead for [multiple errors per field](/inertia/docs/validation#multiple-errors-per-field).
 
-```ts theme={null}
+```ts
 errorValueType: string[]
 ```
 
@@ -87,7 +86,7 @@ errorValueType: string[]
 
 The `layoutProps` option types the data accepted by `setLayoutProps()`. The `namedLayoutProps` option types the data accepted by `setLayoutProps('name', props)`, keyed by layout name.
 
-```ts theme={null}
+```ts
 layoutProps: {
     title: string
     showSidebar: boolean
@@ -102,24 +101,25 @@ With this configuration, `setLayoutProps({ title: 'Dashboard' })` is type-checke
 
 You may also pass a generic type parameter directly to `setLayoutProps` for ad-hoc typing without configuring the global `InertiaConfig` interface.
 
-```ts theme={null}
+```ts
 setLayoutProps<{ custom: string }>({ custom: 'value' })
 setLayoutProps<{ collapsed: boolean }>('sidebar', { collapsed: true })
 ```
 
 > [!NOTE]
->
 > The next version of [Laravel
-> Wayfinder](https://github.com/laravel/wayfinder/tree/next) may automatically
-> generate these types for you by analyzing your Laravel PHP application. It
-> generates TypeScript types for shared props, page props, form requests, and
-> Eloquent models. This version is currently in beta.
+>   Wayfinder](https://github.com/laravel/wayfinder/tree/next) may automatically
+>   generate these types for you by analyzing your Laravel PHP application. It
+>   generates TypeScript types for shared props, page props, form requests, and
+>   Eloquent models. This version is currently in beta.
 
 ## Page Components
 
 You may type the `import.meta.glob` result for better type safety when resolving page components.
 
-```ts Vue icon="vuejs" theme={null}
+**Vue**
+
+```ts
 import { createInertiaApp } from "@inertiajs/vue3";
 import type { DefineComponent } from "vue";
 
@@ -132,7 +132,9 @@ createInertiaApp({
 });
 ```
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { createInertiaApp, type ResolvedComponent } from "@inertiajs/react";
 
 createInertiaApp({
@@ -144,7 +146,9 @@ createInertiaApp({
 });
 ```
 
-```ts Svelte icon="s" theme={null}
+**Svelte**
+
+```ts
 import { createInertiaApp, type ResolvedComponent } from "@inertiajs/svelte";
 
 createInertiaApp({
@@ -160,7 +164,9 @@ createInertiaApp({
 
 You may type page-specific props by passing a generic to `usePage()`. These are merged with your global `sharedPageProps`, giving you autocomplete and type checking for both shared and page-specific data.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup lang="ts">
 import { usePage } from "@inertiajs/vue3";
 
@@ -170,7 +176,9 @@ const page = usePage<{
 </script>
 ```
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { usePage } from "@inertiajs/react";
 
 export default function Posts() {
@@ -188,7 +196,9 @@ export default function Posts() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script lang="ts">
     import { usePage } from '@inertiajs/svelte'
 
@@ -200,9 +210,11 @@ export default function Posts() {
 
 ## Form Helper
 
-The [form helper](https://inertiajs.com/docs/v3/the-basics/forms.md#form-helper) accepts a generic type parameter for type-safe form data and error handling. This provides autocomplete for form fields and errors, and prevents typos in field names.
+The [form helper](/inertia/docs/forms#form-helper) accepts a generic type parameter for type-safe form data and error handling. This provides autocomplete for form fields and errors, and prevents typos in field names.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup lang="ts">
 import { useForm } from "@inertiajs/vue3";
 
@@ -218,7 +230,9 @@ const form = useForm<{
 </script>
 ```
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { useForm } from "@inertiajs/react";
 
 export default function CreateUser() {
@@ -236,7 +250,9 @@ export default function CreateUser() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script lang="ts">
     import { useForm } from '@inertiajs/svelte'
 
@@ -256,7 +272,7 @@ export default function CreateUser() {
 
 Form types fully support nested objects and arrays. You may access and update nested fields using dot notation, and error keys are automatically typed to match.
 
-```ts theme={null}
+```ts
 import { useForm } from "@inertiajs/react";
 
 const form = useForm<{
@@ -272,7 +288,9 @@ const form = useForm<{
 
 The `<Form>` component accepts a generic type parameter for type-safe slot props. In React, you may pass the generic directly. In Vue and Svelte, you may use the `createForm` helper to create a typed form component.
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { Form } from "@inertiajs/react";
 
 interface UserForm {
@@ -295,7 +313,9 @@ export default function CreateUser() {
 }
 ```
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup lang="ts">
 import { createForm } from "@inertiajs/vue3";
 
@@ -316,7 +336,9 @@ const TypedForm = createForm<UserForm>();
 </template>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script lang="ts">
     import { createForm } from '@inertiajs/svelte'
 
@@ -343,13 +365,17 @@ The generic provides autocomplete and type checking for the `errors` object, `se
 
 The `useFormContext()` function also accepts a generic type parameter, providing type-safe access to the form context from child components.
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { useFormContext } from "@inertiajs/react";
 
 const form = useFormContext<UserForm>();
 ```
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup lang="ts">
 import { useFormContext } from "@inertiajs/vue3";
 
@@ -357,7 +383,9 @@ const form = useFormContext<UserForm>();
 </script>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script lang="ts">
     import { useFormContext } from '@inertiajs/svelte'
 
@@ -367,9 +395,9 @@ const form = useFormContext<UserForm>();
 
 ## HTTP Helper
 
-The [`useHttp`](https://inertiajs.com/docs/v3/the-basics/http-requests) hook accepts two generic type parameters: the form data type and an optional default response type.
+The [`useHttp`](/inertia/docs/http-requests) hook accepts two generic type parameters: the form data type and an optional default response type.
 
-```ts theme={null}
+```ts
 import { useHttp } from "@inertiajs/react";
 
 interface UserForm {
@@ -387,9 +415,11 @@ const http = useHttp<UserForm, UserResponse>({ name: "", email: "" });
 
 ## Layout Callbacks
 
-The `LayoutCallback` type provides type safety for [layout callbacks](https://inertiajs.com/docs/v3/the-basics/layouts.md#callback-props). The callback receives the page's props (typed via your global `sharedPageProps` configuration) and should return a valid layout definition.
+The `LayoutCallback` type provides type safety for [layout callbacks](/inertia/docs/layouts#callback-props). The callback receives the page's props (typed via your global `sharedPageProps` configuration) and should return a valid layout definition.
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import type { LayoutCallback } from "@inertiajs/react";
 import Layout from "./Layout";
 
@@ -404,7 +434,9 @@ Profile.layout = callback;
 export default Profile;
 ```
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script lang="ts">
 import Layout from "./Layout.vue";
 import type { LayoutCallback } from "@inertiajs/vue3";
@@ -419,7 +451,9 @@ export default {
 </script>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script module lang="ts">
     import Layout from './Layout.svelte'
     import type { LayoutCallback } from '@inertiajs/svelte'
@@ -434,7 +468,9 @@ export default {
 
 The `useRemember` hook accepts a generic type parameter for type-safe local state persistence, providing autocomplete and ensuring values match the expected types.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup lang="ts">
 import { useRemember } from "@inertiajs/vue3";
 
@@ -448,7 +484,9 @@ const filters = useRemember<{
 </script>
 ```
 
-```tsx React icon="react" theme={null}
+**React**
+
+```tsx
 import { useRemember } from "@inertiajs/react";
 
 export default function Users() {
@@ -464,7 +502,9 @@ export default function Users() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script lang="ts">
     import { useRemember } from '@inertiajs/svelte'
 
@@ -480,9 +520,9 @@ export default function Users() {
 
 ## Restoring State
 
-The `router.restore()` method accepts a generic for typing state restored from [history](https://inertiajs.com/docs/v3/data-props/remembering-state.md#manually-saving-state).
+The `router.restore()` method accepts a generic for typing state restored from [history](/inertia/docs/remembering-state#manually-saving-state).
 
-```ts theme={null}
+```ts
 import { router } from "@inertiajs/react";
 
 interface TableState {
@@ -502,7 +542,7 @@ if (restored) {
 
 Router methods accept a generic for typing request data, providing type checking for the data being sent.
 
-```ts theme={null}
+```ts
 import { router } from "@inertiajs/react";
 
 interface CreateUserData {
@@ -520,7 +560,7 @@ router.post<CreateUserData>("/users", {
 
 The `router.flash()` method accepts a generic for typing page or section-specific flash data, separate from the global `flashDataType` configuration.
 
-```ts theme={null}
+```ts
 import { router } from "@inertiajs/react";
 
 router.flash<{ paymentError: string }>({ paymentError: "Card declined" });
@@ -528,9 +568,9 @@ router.flash<{ paymentError: string }>({ paymentError: "Card declined" });
 
 ## Client-Side Visits
 
-The `router.push()` and `router.replace()` methods accept a generic for typing [client-side visit](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#client-side-visits) props.
+The `router.push()` and `router.replace()` methods accept a generic for typing [client-side visit](/inertia/docs/manual-visits#client-side-visits) props.
 
-```ts theme={null}
+```ts
 import { router } from "@inertiajs/react";
 
 interface UserPageProps {

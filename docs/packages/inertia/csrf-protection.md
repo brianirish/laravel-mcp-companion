@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/security/csrf-protection.md
+Source: https://laravel.com/inertia/docs/3.x/csrf-protection.md
 
 # CSRF Protection
 
@@ -12,7 +12,9 @@ Some server-side frameworks, such as Laravel, automatically include the CSRF tok
 
 However, if you need to handle CSRF protection manually, one approach is to include the CSRF token as a prop on every response. You can then use the token when making Inertia requests.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router, usePage } from "@inertiajs/vue3";
 
 const page = usePage();
@@ -24,7 +26,9 @@ router.post("/users", {
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router, usePage } from "@inertiajs/react";
 
 const props = usePage().props;
@@ -36,7 +40,9 @@ router.post("/users", {
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { page, router } from "@inertiajs/svelte";
 
 router.post("/users", {
@@ -46,7 +52,7 @@ router.post("/users", {
 });
 ```
 
-You can even use Inertia's [shared data](https://inertiajs.com/docs/v3/data-props/shared-data.md) functionality to automatically include the `csrf_token` with each response.
+You can even use Inertia's [shared data](/inertia/docs/shared-data) functionality to automatically include the `csrf_token` with each response.
 
 A better approach is to use Inertia's built-in XSRF token handling. Inertia's HTTP client automatically checks for the existence of an `XSRF-TOKEN` cookie and, when present, includes the token in an `X-XSRF-TOKEN` header for every request it makes.
 
@@ -54,7 +60,7 @@ The easiest way to implement this is using server-side middleware. Simply includ
 
 You may customize the cookie and header names via the `http` option in `createInertiaApp`.
 
-```js theme={null}
+```js
 createInertiaApp({
   http: {
     xsrfCookieName: 'MY-XSRF-TOKEN',
@@ -68,13 +74,15 @@ createInertiaApp({
 
 When a CSRF token mismatch occurs, your server-side framework will likely return an error response. For example, Laravel returns a `419` error page when CSRF verification fails. Since that isn't a valid Inertia response, the error is shown in a modal.
 
-<video controls src="https://mintcdn.com/inertiajs/X4AKX_y_0pX0Y95-/mp4/csrf-mismatch-modal.mp4?fit=max&auto=format&n=X4AKX_y_0pX0Y95-&q=85&s=25545a6fdb2bc79216314e656dddcad6" />
+[Video](https://raw.githubusercontent.com/inertiajs/docs/refs/heads/main/mp4/csrf-mismatch-modal.mp4)
 
-Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](https://inertiajs.com/docs/shared-data.md#flash-messages) with Inertia for this to work.
+Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](/inertia/docs/shared-data#flash-messages) with Inertia for this to work.
 
-When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `src/app.rs``Respond` function in `bootstrap/app.go``respond` callback in `bootstrap/app.php`.
+When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `src/app.rs` / `Respond` function in `bootstrap/app.go` / `respond` callback in `bootstrap/app.php`.
 
-```rust Laravel Rust icon="rust" src/app.rs theme={null}
+**Laravel Rust** (`src/app.rs`)
+
+```rust
 use laravel::prelude::*;
 
 Application::configure()
@@ -92,7 +100,9 @@ Application::configure()
     })
 ```
 
-```go Laravel Go icon="golang" bootstrap/app.go theme={null}
+**Laravel Go** (`bootstrap/app.go`)
+
+```go
 package bootstrap
 
 import (
@@ -122,7 +132,9 @@ func finishError(r *web.Request, res *web.Response, err error) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" bootstrap/app.php theme={null}
+**Laravel PHP** (`bootstrap/app.php`)
+
+```php
 use Symfony\Component\HttpFoundation\Response;
 
 ->withExceptions(function (Exceptions $exceptions) {
@@ -140,4 +152,4 @@ use Symfony\Component\HttpFoundation\Response;
 
 The result is a much better experience: instead of seeing the error modal, users see a message that the page has expired and are asked to try again.
 
-<video controls src="https://mintcdn.com/inertiajs/X4AKX_y_0pX0Y95-/mp4/csrf-mismatch-warning.mp4?fit=max&auto=format&n=X4AKX_y_0pX0Y95-&q=85&s=75f0899947cae6f9ce9125edc45891ab" />
+[Video](https://raw.githubusercontent.com/inertiajs/docs/refs/heads/main/mp4/csrf-mismatch-warning.mp4)

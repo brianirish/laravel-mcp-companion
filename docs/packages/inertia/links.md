@@ -1,26 +1,32 @@
-Source: https://inertiajs.com/docs/v3/the-basics/links.md
+Source: https://laravel.com/inertia/docs/3.x/links.md
 
 # Links
 
-To create links to other pages within an Inertia app, you will typically use the Inertia `<Link>` component. This component is a light wrapper around a standard anchor `<a>` link that intercepts click events and prevents full page reloads. This is [how Inertia provides a single-page app experience](https://inertiajs.com/docs/v3/core-concepts/how-it-works.md) once your application has been loaded.
+To create links to other pages within an Inertia app, you will typically use the Inertia `<Link>` component. This component is a light wrapper around a standard anchor `<a>` link that intercepts click events and prevents full page reloads. This is [how Inertia provides a single-page app experience](/inertia/docs/how-it-works) once your application has been loaded.
 
 ## Creating Links
 
 To create an Inertia link, use the Inertia `<Link>` component. Any attributes you provide to this component will be proxied to the underlying HTML tag.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/">Home</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/">Home</Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <a href="/" use:inertia>Home</a>
@@ -30,7 +36,9 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 By default, Inertia renders links as anchor `<a>` elements. However, you can change the tag using the `as` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/logout" method="post" as="button">Logout</Link>
@@ -39,7 +47,9 @@ import { Link } from '@inertiajs/vue3'
 <button type="button">Logout</button>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from '@inertiajs/react'
 
 <Link href="/logout" method="post" as="button">Logout</Link>
@@ -48,7 +58,9 @@ import { Link } from '@inertiajs/react'
 <button type="button">Logout</button>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link href="/logout" method="post" as="button">Logout</Link>
@@ -58,20 +70,23 @@ import { Link } from '@inertiajs/svelte'
 ```
 
 > [!NOTE]
->
 > Creating anchor (`<a>`) links that issue `POST`, `PUT`, `PATCH`, `DELETE`, or `QUERY` requests is discouraged because it causes accessibility issues with "Open Link in New Tab / Window". The component automatically renders a `<button>` element when using these methods.
 
 ## Method
 
 You may specify the HTTP request method for an Inertia link request using the `method` prop. Links use `GET` by default, but the `method` prop also accepts `POST`, `PUT`, `PATCH`, `DELETE`, and `QUERY`.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/logout" method="post" as="button">Logout</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/logout" method="post" as="button">
@@ -79,7 +94,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <button use:inertia={{ href: '/logout', method: 'post' }} type="button">Logout</button>
@@ -87,17 +104,21 @@ import { inertia, Link } from '@inertiajs/svelte'
 <Link href="/logout" method="post">Logout</Link>
 ```
 
-v3.10.0+
+`v3.10.0+`
 
-Links using the `query` method send their [data](#data) in the request body instead of the query string. See the [QUERY method](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#query-method) documentation for more information.
+Links using the `query` method send their [data](#data) in the request body instead of the query string. See the [QUERY method](/inertia/docs/manual-visits#query-method) documentation for more information.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/products" method="query" :data="{ brand: 'Acme' }">Acme products</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/products" method="query" data={{ brand: "Acme" }}>
@@ -105,7 +126,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link href="/products" method="query" data={{ brand: 'Acme' }}>Acme products</Link>
@@ -115,21 +138,27 @@ import { Link } from '@inertiajs/svelte'
 
 When using [Wayfinder](https://github.com/laravel/wayfinder) in conjunction with the `Link` component, you can simply pass the resulting object directly to the `href` prop. The `Link` will infer the HTTP method and URL directly from the Wayfinder object.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3' import { show } from
 'App/Http/Controllers/UserController'
 
 <Link :href="show(1)">John Doe</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 import { show } from "App/Http/Controllers/UserController";
 
 <Link href={show(1)}>John Doe</Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 import { show } from 'App/Http/Controllers/UserController'
 
@@ -142,13 +171,17 @@ import { show } from 'App/Http/Controllers/UserController'
 
 When making `POST` or `PUT` requests, you may wish to add additional data to the request. You can accomplish this using the `data` prop. The provided data can be an `object` or `FormData` instance.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/endpoint" method="post" :data="{ foo: bar }">Save</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/endpoint" method="post" data={{ foo: bar }}>
@@ -156,7 +189,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <button use:inertia={{ href: '/endpoint', method: 'post', data: { foo: bar } }} type="button">Save</button>
@@ -168,13 +203,17 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 The `headers` prop allows you to add custom headers to an Inertia link. However, the headers Inertia uses internally to communicate its state to the server take priority and therefore cannot be overwritten.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/endpoint" :headers="{ foo: bar }">Save</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/endpoint" headers={{ foo: bar }}>
@@ -182,7 +221,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <button use:inertia={{ href: '/endpoint', headers: { foo: bar } }}>Save</button>
@@ -194,13 +235,17 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 The `replace` prop allows you to specify the browser's history behavior. By default, page visits push (new) state (`window.history.pushState`) into the history; however, it's also possible to replace state (`window.history.replaceState`) by setting the `replace` prop to `true`. This will cause the visit to replace the current history state instead of adding a new history state to the stack.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/" replace>Home</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link replace href="/">
@@ -208,7 +253,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <a href="/" use:inertia={{ replace: true }}>Home</a>
@@ -220,7 +267,9 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 You can preserve a page component's local state using the `preserve-state` prop. This will prevent a page component from fully re-rendering. The `preserve-state` prop is especially helpful on pages that contain forms, since you can avoid manually repopulating input fields and can also maintain a focused input.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <input v-model="query" type="text" />
@@ -228,7 +277,9 @@ import { Link } from '@inertiajs/vue3'
 <Link href="/search" :data="{ query }" preserve-state>Search</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from '@inertiajs/react'
 
 <input onChange={this.handleChange} value={query} type="text" />
@@ -236,7 +287,9 @@ import { Link } from '@inertiajs/react'
 <Link href="/search" data={query} preserveState>Search</Link>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <input bind:value={query} type="text" />
@@ -250,13 +303,17 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 You can use the `preserveScroll` prop to prevent Inertia from automatically resetting the scroll position when making a page visit.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/" preserve-scroll>Home</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link preserveScroll href="/">
@@ -264,7 +321,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <a href="/" use:inertia={{ preserveScroll: true }}>Home</a>
@@ -272,19 +331,23 @@ import { inertia, Link } from '@inertiajs/svelte'
 <Link href="/" preserveScroll>Home</Link>
 ```
 
-For more information on managing scroll position, check out the documentation on [scroll management](https://inertiajs.com/docs/v3/advanced/scroll-management.md).
+For more information on managing scroll position, check out the documentation on [scroll management](/inertia/docs/scroll-management).
 
 ## Partial Reloads
 
 The `only` prop allows you to specify that only a subset of a page's props (data) should be retrieved from the server on subsequent visits to that page.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users?active=true" :only="['users']">Show active</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users?active=true" only={["users"]}>
@@ -292,7 +355,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link } from '@inertiajs/svelte'
 
 <a href="/users?active=true" use:inertia={{ only: ['users'] }}>Show active</a>
@@ -300,19 +365,23 @@ import { inertia, Link } from '@inertiajs/svelte'
 <Link href="/users?active=true" only={['users']}>Show active</Link>
 ```
 
-For more information on this topic, check out the complete documentation on [partial reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md).
+For more information on this topic, check out the complete documentation on [partial reloads](/inertia/docs/partial-reloads).
 
 ## View Transitions
 
-You may enable [View transitions](https://inertiajs.com/docs/v3/the-basics/view-transitions.md) for a link by setting the `viewTransition` prop to `true`. This will use the browser's View Transitions API to animate the page transition.
+You may enable [View transitions](/inertia/docs/view-transitions) for a link by setting the `viewTransition` prop to `true`. This will use the browser's View Transitions API to animate the page transition.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/another-page" view-transition>Navigate</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/another-page" viewTransition>
@@ -320,7 +389,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link href="/another-page" viewTransition>Navigate</Link>
@@ -330,7 +401,9 @@ import { Link } from '@inertiajs/svelte'
 
 It's common to set an active state for navigation links based on the current page. This can be accomplished when using Inertia by inspecting the `page` object and doing string comparisons against the `page.url` and `page.component` properties.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3' // URL exact match...
 <Link href="/users" :class="{ active: $page.url === '/users' }">Users</Link>
 
@@ -353,7 +426,9 @@ import { Link } from '@inertiajs/vue3' // URL exact match...
 >Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { usePage } from '@inertiajs/react'
 
 const { url, component } = usePage()
@@ -371,7 +446,9 @@ const { url, component } = usePage()
 <Link href="/users" className={component.startsWith('Users') ? 'active' : ''}>Users</Link>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia, Link, page } from '@inertiajs/svelte'
 
 // URL exact match...

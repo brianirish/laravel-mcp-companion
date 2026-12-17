@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/deferred-props.md
+Source: https://laravel.com/inertia/docs/3.x/deferred-props.md
 
 # Deferred Props
 
@@ -6,9 +6,11 @@ Inertia's deferred props feature allows you to defer the loading of certain page
 
 ## Server-Side
 
-To defer a prop, you can use `inertia::defer()``inertia.Defer()``Inertia::defer()` when returning your response. This receives a callback that returns the prop data. The callback will be executed in a separate request after the initial page render.
+To defer a prop, you can use `inertia::defer()` / `inertia.Defer()` / `Inertia::defer()` when returning your response. This receives a callback that returns the prop data. The callback will be executed in a separate request after the initial page render.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::{Permission, Role, User};
@@ -25,7 +27,9 @@ pub async fn index() -> laravel::Result<Page> {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -55,7 +59,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'users' => User::all(),
@@ -67,9 +73,11 @@ Route::get('/users', function () {
 
 ### Grouping Requests
 
-By default, all deferred props are fetched in a single request after the initial page is rendered. However, you may fetch props in parallel by grouping them. Chain `.group(...)` onto `inertia::defer()`.Pass the group name as the second argument to `inertia.Defer()`.Pass the group name as the second argument to `Inertia::defer()`.
+By default, all deferred props are fetched in a single request after the initial page is rendered. However, you may fetch props in parallel by grouping them. Chain `.group(...)` onto `inertia::defer()`. / Pass the group name as the second argument to `inertia.Defer()`. / Pass the group name as the second argument to `Inertia::defer()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::{Permission, Project, Role, Task, Team, User};
@@ -89,7 +97,9 @@ pub async fn index() -> laravel::Result<Page> {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -122,7 +132,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'users' => User::all(),
@@ -141,7 +153,9 @@ In the example above, the `teams`, `projects`, and `tasks` props will be fetched
 
 On the client side, Inertia provides the `Deferred` component to help you manage deferred props. This component will automatically wait for the specified deferred props to be available before rendering its children.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Deferred } from "@inertiajs/vue3";
 </script>
@@ -159,7 +173,9 @@ import { Deferred } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Deferred } from "@inertiajs/react";
 
 export default () => (
@@ -169,7 +185,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { Deferred } from '@inertiajs/svelte'
 
@@ -191,7 +209,9 @@ export default () => (
 
 If you need to wait for multiple deferred props to become available, you can specify an array to the `data` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Deferred } from "@inertiajs/vue3";
 </script>
@@ -207,7 +227,9 @@ import { Deferred } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Deferred } from "@inertiajs/react";
 
 export default () => (
@@ -217,7 +239,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { Deferred } from '@inertiajs/svelte'
 
@@ -237,7 +261,9 @@ export default () => (
 
 When deferred props are being reloaded via a partial reload, the `Deferred` component exposes a `reloading` boolean through its slot. This allows you to show a loading indicator while still displaying the previously loaded data.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Deferred } from "@inertiajs/vue3";
 </script>
@@ -257,7 +283,9 @@ import { Deferred } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Deferred } from "@inertiajs/react";
 
 export default () => (
@@ -271,7 +299,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { Deferred } from '@inertiajs/svelte'
 
@@ -297,9 +327,11 @@ The `reloading` prop is `false` on the initial load and becomes `true` whenever 
 
 ## Error Handling
 
-By default, errors raised while resolving a deferred prop result in an error response. You may instruct Inertia to rescue these errors by chaining `.rescue()` onto `inertia::defer()`chaining `.Rescue()` onto `inertia.Defer()`passing `rescue: true` to `Inertia::defer()`.
+By default, errors raised while resolving a deferred prop result in an error response. You may instruct Inertia to rescue these errors by chaining `.rescue()` onto `inertia::defer()` / chaining `.Rescue()` onto `inertia.Defer()` / passing `rescue: true` to `Inertia::defer()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::Permission;
@@ -311,7 +343,9 @@ pub async fn index() -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -329,7 +363,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::get('/users', function () {
     return Inertia::render('Users/Index', [
         'permissions' => Inertia::defer(fn () => Permission::all(), rescue: true),
@@ -341,7 +377,9 @@ When a deferred prop is rescued, it is omitted from the response and the error i
 
 On the client side, you may provide a `rescue` slot to the `Deferred` component to render a fallback UI when a prop fails to load.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Deferred, router } from "@inertiajs/vue3";
 </script>
@@ -366,7 +404,9 @@ import { Deferred, router } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Deferred, router } from "@inertiajs/react";
 
 export default () => (
@@ -385,7 +425,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { Deferred, router } from '@inertiajs/svelte'
 
@@ -414,24 +456,30 @@ The rescue state is preserved until you explicitly reload the rescued prop. The 
 
 ## Combining with Once Props
 
-You may chain the `once()``Once()``once()` modifier onto a deferred prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
+You may chain the `once()` / `Once()` / `once()` modifier onto a deferred prop to ensure the data is resolved only once and remembered by the client across subsequent navigations.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 inertia::render("Dashboard", props! {
     stats => inertia::defer(async || Stats::generate().await).once(),
 })
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 return inertia.Render("Dashboard", inertia.Props{
     "stats": inertia.Defer(stats.Generate).Once(),
 })
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 return Inertia::render('Dashboard', [
     'stats' => Inertia::defer(fn () => Stats::generate())->once(),
 ]);
 ```
 
-For more information on once props, see the [once props](https://inertiajs.com/docs/v3/data-props/once-props.md) documentation.
+For more information on once props, see the [once props](/inertia/docs/once-props) documentation.

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/pages.md
+Source: https://laravel.com/inertia/docs/3.x/pages.md
 
 # Pages
 
@@ -10,7 +10,9 @@ In addition, all of the data needed for the page can be retrieved before the pag
 
 Inertia pages are simply JavaScript components. If you have ever written a Vue, React, or Svelte component, you will feel right at home. As you can see in the example below, pages receive data from your application's controllers or handlers as props.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import Layout from "./Layout";
 import { Head } from "@inertiajs/vue3";
@@ -27,7 +29,9 @@ defineProps({ user: Object });
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import Layout from "./Layout";
 import { Head } from "@inertiajs/react";
 
@@ -42,7 +46,9 @@ export default function Welcome({ user }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import Layout from './Layout.svelte'
 
@@ -60,14 +66,15 @@ export default function Welcome({ user }) {
 ```
 
 Given the page above, you can render the page by returning an [Inertia
-response](https://inertiajs.com/docs/v3/the-basics/responses.md) from a controller, handler, or route. In this
-example, let's assume this page is stored at&#x20;
-`resources/js/Pages/User/Show.vue`
-`resources/js/Pages/User/Show.jsx`
-`resources/js/Pages/User/Show.svelte`within a
-Laravel application.
+  response](/inertia/docs/responses) from a controller, handler, or route. In this
+  example, let's assume this page is stored at 
+  `resources/js/Pages/User/Show.vue`
+  `resources/js/Pages/User/Show.jsx`
+  `resources/js/Pages/User/Show.svelte`within a
+  Laravel application.
+**Laravel Rust**
 
-```rust Laravel Rust icon="rust" theme={null}
+```rust
 use laravel::inertia::{self, Page, props};
 
 use crate::models::User;
@@ -77,7 +84,9 @@ pub async fn show(user: User) -> Page {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -98,7 +107,9 @@ func Show(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 use Inertia\Inertia;
 
 class UserController extends Controller
@@ -114,15 +125,19 @@ class UserController extends Controller
 
 If you attempt to render a page that does not exist, the response will typically be a blank screen.
 
+**Laravel PHP:**
+
 You may set the `inertia.ensure_pages_exist` configuration option to `true`, and the adapter will throw an `Inertia\ComponentNotFoundException` when a page cannot be found.
 
 ## Transforming Component Names
 
-Sometimes you may wish to transform component names. This may be done on the client side using the [`pages.transform`](https://inertiajs.com/docs/v3/installation/client-side-setup#pages-shorthand) option, or on the server using the `Inertia::transformComponentUsing()` method.
+Sometimes you may wish to transform component names. This may be done on the client side using the [`pages.transform`](/inertia/docs/client-side-setup#pages-shorthand) option, or on the server using the `Inertia::transformComponentUsing()` method.
+
+**Laravel PHP:**
 
 The transformed name is sent to the browser and used for `ensure_pages_exist` checks.
 
-```php theme={null}
+```php
 use Inertia\Inertia;
 
 Inertia::transformComponentUsing(function (string $name): string {
@@ -132,4 +147,4 @@ Inertia::transformComponentUsing(function (string $name): string {
 
 ## Layouts
 
-Most applications share common UI elements across pages. Inertia provides persistent layouts that survive page navigations, along with layout props for passing dynamic data between pages and their layouts. Visit the [layouts documentation](https://inertiajs.com/docs/v3/the-basics/layouts.md) to learn more.
+Most applications share common UI elements across pages. Inertia provides persistent layouts that survive page navigations, along with layout props for passing dynamic data between pages and their layouts. Visit the [layouts documentation](/inertia/docs/layouts) to learn more.

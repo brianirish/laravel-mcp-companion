@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/remembering-state.md
+Source: https://laravel.com/inertia/docs/3.x/remembering-state.md
 
 # Remembering State
 
@@ -12,7 +12,9 @@ To mitigate this issue, you can tell Inertia which local component state to save
 
 To save local component state to the history state, use the `useRemember` feature to tell Inertia which data it should remember.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useRemember } from "@inertiajs/vue3";
 
 const form = useRemember({
@@ -21,7 +23,9 @@ const form = useRemember({
 });
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useRemember } from "@inertiajs/react";
 
 export default function Profile() {
@@ -35,7 +39,9 @@ export default function Profile() {
 }
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { useRemember } from "@inertiajs/svelte";
 
 const form = useRemember({
@@ -52,7 +58,9 @@ Now, whenever your local `form` state changes, Inertia will automatically save t
 
 If your page contains multiple components that use the remember functionality provided by Inertia, you need to provide a unique key for each component so that Inertia knows which data to restore to each component.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useRemember } from "@inertiajs/vue3";
 
 const form = useRemember(
@@ -64,7 +72,9 @@ const form = useRemember(
 );
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useRemember } from "@inertiajs/react";
 
 export default function Profile() {
@@ -78,7 +88,9 @@ export default function Profile() {
 }
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { page, useRemember } from "@inertiajs/svelte";
 
 const form = useRemember(
@@ -92,7 +104,9 @@ const form = useRemember(
 
 If you have multiple instances of the same component on the page using the remember functionality, be sure to also include a unique key for each component instance, such as a model identifier.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useRemember } from "@inertiajs/vue3";
 
 const props = defineProps({ user: Object });
@@ -106,7 +120,9 @@ const form = useRemember(
 );
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useRemember } from "@inertiajs/react";
 
 export default function Profile() {
@@ -120,7 +136,9 @@ export default function Profile() {
 }
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { page, useRemember } from "@inertiajs/svelte";
 
 const form = useRemember(
@@ -134,30 +152,36 @@ const form = useRemember(
 
 ## Form Helper
 
-If you're using the [Inertia form helper](https://inertiajs.com/docs/v3/the-basics/forms.md#form-helper), you can pass a unique form key as the first argument when instantiating your form. This will cause the form data and errors to automatically be remembered.
+If you're using the [Inertia form helper](/inertia/docs/forms#form-helper), you can pass a unique form key as the first argument when instantiating your form. This will cause the form data and errors to automatically be remembered.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useForm } from "@inertiajs/vue3";
 
 const form = useForm("CreateUser", data);
 const form = useForm(`EditUser:${props.user.id}`, data);
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { useForm } from "@inertiajs/react";
 
 const form = useForm("CreateUser", data);
 const form = useForm(`EditUser:${user.id}`, data);
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { useForm } from "@inertiajs/svelte";
 
 const form = useForm("CreateUser", data);
 const form = useForm(`EditUser:${user.id}`, data);
 ```
 
-You may [exclude specific fields](https://inertiajs.com/docs/v3/the-basics/forms.md#excluding-fields) from being remembered using the `dontRemember()` method. This is useful for sensitive fields like passwords that should not be stored in history state.
+You may [exclude specific fields](/inertia/docs/forms#excluding-fields) from being remembered using the `dontRemember()` method. This is useful for sensitive fields like passwords that should not be stored in history state.
 
 ## Manually Saving State
 
@@ -165,7 +189,9 @@ The `useRemember` hook watches for data changes and automatically saves those ch
 
 However, it's also possible to manage this manually using the underlying `remember()` and `restore()` methods exposed by Inertia.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 // Save local component state to history state
@@ -175,7 +201,9 @@ router.remember(data, "my-key");
 let data = router.restore("my-key");
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 // Save local component state to history state
@@ -185,7 +213,9 @@ router.remember(data, "my-key");
 let data = router.restore("my-key");
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 // Save local component state to history state
@@ -196,9 +226,8 @@ let data = router.restore("my-key");
 ```
 
 > [!WARNING]
->
 > Some browsers limit the number of `history.replaceState()` calls allowed
-> within a short time period. Inertia catches this error and logs it to the
-> console, but the state update will be lost. Avoid calling `router.remember()`
-> too frequently, and consider debouncing or batching state updates in
-> high-frequency scenarios.
+>   within a short time period. Inertia catches this error and logs it to the
+>   console, but the state update will be lost. Avoid calling `router.remember()`
+>   too frequently, and consider debouncing or batching state updates in
+>   high-frequency scenarios.

@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/http-requests.md
+Source: https://laravel.com/inertia/docs/3.x/http-requests.md
 
 # HTTP Requests
 
@@ -8,7 +8,9 @@ Not every request needs to trigger an Inertia page visit. For calls to an extern
 
 The `useHttp` hook accepts initial data and returns reactive state along with methods for making HTTP requests.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useHttp } from '@inertiajs/vue3'
 
@@ -31,7 +33,9 @@ function search() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useHttp } from '@inertiajs/react'
 
 export default function Search() {
@@ -57,7 +61,9 @@ export default function Search() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 import { useHttp } from '@inertiajs/svelte'
 
@@ -86,7 +92,9 @@ Unlike router visits, `useHttp` requests do not trigger page navigation or inter
 
 The hook provides `get`, `post`, `put`, `patch`, `delete`, and `query` convenience methods. A generic `submit` method is also available for dynamic HTTP methods.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 http.get(url, options)
 http.post(url, options)
 http.put(url, options)
@@ -96,7 +104,9 @@ http.query(url, options)
 http.submit(method, url, options)
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const { get, post, put, patch, delete: destroy, query, submit } = useHttp({ ... })
 
 get(url, options)
@@ -108,7 +118,9 @@ query(url, options)
 submit(method, url, options)
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 http.get(url, options)
 http.post(url, options)
 http.put(url, options)
@@ -118,13 +130,15 @@ http.query(url, options)
 http.submit(method, url, options)
 ```
 
-Each method returns a `Promise` that resolves with the parsed JSON response data. TypeScript users may [type the request data and response](https://inertiajs.com/docs/v3/advanced/typescript.md#http-helper).
+Each method returns a `Promise` that resolves with the parsed JSON response data. TypeScript users may [type the request data and response](/inertia/docs/typescript#http-helper).
 
 ### Pre-binding the Endpoint
 
 You may pass the HTTP method and URL as the first two arguments to `useHttp()`, then call `submit()` without arguments to dispatch the request. This also unlocks real-time validation. See [Precognition](#precognition) for details.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 const response = await http.post('/api/comments', {
     onError: (errors) => {
         console.log(errors)
@@ -132,7 +146,9 @@ const response = await http.post('/api/comments', {
 })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const response = await post('/api/comments', {
     onError: (errors) => {
         console.log(errors)
@@ -140,7 +156,9 @@ const response = await post('/api/comments', {
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 const response = await http.post('/api/comments', {
     onError: (errors) => {
         console.log(errors)
@@ -152,17 +170,23 @@ const response = await http.post('/api/comments', {
 
 Each `useHttp` instance tracks its own `processing`, `errors`, and other reactive state. When making independent requests, you may create a separate instance for each one so their states don't collide.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 const search = useHttp({ query: '' })
 const upload = useHttp({ file: null })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const search = useHttp({ query: '' })
 const upload = useHttp({ file: null })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 const search = useHttp({ query: '' })
 const upload = useHttp({ file: null })
 ```
@@ -172,7 +196,7 @@ const upload = useHttp({ file: null })
 The `useHttp` hook exposes the same reactive properties as `useForm`:
 
 | Property | Type | Description |
-| - | - | - |
+|---|---|---|
 | `errors` | `object` | Validation errors keyed by field name |
 | `hasErrors` | `boolean` | Whether validation errors exist |
 | `processing` | `boolean` | Whether a request is in progress |
@@ -185,7 +209,9 @@ The `useHttp` hook exposes the same reactive properties as `useForm`:
 
 When a request returns a `422` status code, the hook automatically parses validation errors and makes them available through the `errors` property.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useHttp } from '@inertiajs/vue3'
 
@@ -210,7 +236,9 @@ function save() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useHttp } from '@inertiajs/react'
 
 export default function CreateUser() {
@@ -238,7 +266,9 @@ export default function CreateUser() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 import { useHttp } from '@inertiajs/svelte'
 
@@ -269,7 +299,9 @@ function save() {
 
 By default, validation errors are simplified to the first error message for each field. You may chain `withAllErrors()` to receive all error messages as arrays, which is useful for fields with multiple validation rules.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 const http = useHttp({
     name: '',
     email: '',
@@ -278,7 +310,9 @@ const http = useHttp({
 // http.errors.name === ['Name is required.', 'Name must be at least 3 characters.']
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const http = useHttp({
     name: '',
     email: '',
@@ -287,7 +321,9 @@ const http = useHttp({
 // http.errors.name === ['Name is required.', 'Name must be at least 3 characters.']
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 const http = useHttp({
     name: '',
     email: '',
@@ -296,13 +332,15 @@ const http = useHttp({
 // http.errors.name === ['Name is required.', 'Name must be at least 3 characters.']
 ```
 
-The same method is available on the [`useForm`](https://inertiajs.com/docs/v3/the-basics/forms#options-2) helper and the [`<Form>`](https://inertiajs.com/docs/v3/the-basics/forms#options) component.
+The same method is available on the [`useForm`](/inertia/docs/forms#options-2) helper and the [`<Form>`](/inertia/docs/forms#options) component.
 
 ## File Uploads
 
 When the data includes files, the hook automatically sends the request as `multipart/form-data`. Upload progress is available through the `progress` property.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useHttp } from '@inertiajs/vue3'
 
@@ -322,7 +360,9 @@ function upload() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useHttp } from '@inertiajs/react'
 
 export default function Upload() {
@@ -340,7 +380,9 @@ export default function Upload() {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 import { useHttp } from '@inertiajs/svelte'
 
@@ -364,31 +406,41 @@ function upload() {
 
 You may cancel an in-progress request using the `cancel()` method.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 http.cancel()
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const { cancel } = useHttp({ ... })
 
 cancel()
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 http.cancel()
 ```
 
 ## Optimistic Updates
 
-The `useHttp` hook supports [optimistic updates](https://inertiajs.com/docs/v3/the-basics/optimistic-updates.md) via the `optimistic()` method. The callback receives the current data and should return a partial update to apply immediately.
+The `useHttp` hook supports [optimistic updates](/inertia/docs/optimistic-updates) via the `optimistic()` method. The callback receives the current data and should return a partial update to apply immediately.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 http.optimistic((data) => ({
     likes: data.likes + 1,
 })).post('/api/likes')
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const { optimistic, post } = useHttp({ likes: 0 })
 
 optimistic((data) => ({
@@ -397,7 +449,9 @@ optimistic((data) => ({
 post('/api/likes')
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 http.optimistic((data) => ({
     likes: data.likes + 1,
 })).post('/api/likes')
@@ -409,7 +463,7 @@ The update is applied synchronously. If the request fails, the data is rolled ba
 
 Each submit method accepts an options object with lifecycle callbacks:
 
-```js theme={null}
+```js
 http.post('/api/users', {
     onBefore: () => { ... },
     onStart: () => { ... },
@@ -429,7 +483,7 @@ You may return `false` from `onBefore` to cancel the request.
 
 The `onSuccess` callback receives the parsed response data as its first argument and the HTTP response object as its second argument. The response object contains `status`, `data`, and `headers` properties, which is useful when you need to inspect the status code or response headers.
 
-```js theme={null}
+```js
 http.post('/api/users', {
     onSuccess: (data, response) => {
         console.log(response.status) // 200, 201, etc.
@@ -441,7 +495,7 @@ http.post('/api/users', {
 
 The `onHttpException` callback fires when the server returns a non-422 HTTP error, such as a `500` or `403`. The callback receives the HTTP response object, giving you access to the status code, response body, and headers.
 
-```js theme={null}
+```js
 http.post('/api/users', {
     onHttpException: (response) => {
         console.log(response.status) // 500, 403, etc.
@@ -454,7 +508,7 @@ http.post('/api/users', {
 
 The `onNetworkError` callback fires when the request fails due to a network issue, such as when the user loses their internet connection. The callback receives the `Error` object.
 
-```js theme={null}
+```js
 http.post('/api/users', {
     onNetworkError: (error) => {
         console.log(error.message)
@@ -466,7 +520,9 @@ http.post('/api/users', {
 
 The `useHttp` hook supports [Laravel Precognition](https://laravel.com/docs/precognition) for real-time validation. Enable it by chaining `withPrecognition()` with the HTTP method and validation endpoint.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useHttp } from '@inertiajs/vue3'
 
 const http = useHttp({
@@ -475,7 +531,9 @@ const http = useHttp({
 }).withPrecognition('post', '/api/users')
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { useHttp } from '@inertiajs/react'
 
 const http = useHttp({
@@ -484,7 +542,9 @@ const http = useHttp({
 }).withPrecognition('post', '/api/users')
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { useHttp } from '@inertiajs/svelte'
 
 const http = useHttp({
@@ -493,25 +553,31 @@ const http = useHttp({
 }).withPrecognition('post', '/api/users')
 ```
 
-Once enabled, the `validate()`, `touch()`, `touched()`, `valid()`, and `invalid()` methods become available, working identically to [form precognition](https://inertiajs.com/docs/v3/the-basics/forms.md#precognition-1).
+Once enabled, the `validate()`, `touch()`, `touched()`, `valid()`, and `invalid()` methods become available, working identically to [form precognition](/inertia/docs/forms#precognition-1).
 
 ## History State
 
 You may persist data and errors in browser history state by providing a remember key as the first argument.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 const http = useHttp('SearchData', {
     query: '',
 })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 const http = useHttp('SearchData', {
     query: '',
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 const http = useHttp('SearchData', {
     query: '',
 })
@@ -519,7 +585,7 @@ const http = useHttp('SearchData', {
 
 You may exclude sensitive fields from being stored in history state using the `dontRemember()` method.
 
-```js theme={null}
+```js
 const http = useHttp('Login', {
     email: '',
     token: '',

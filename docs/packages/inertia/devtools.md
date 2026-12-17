@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/advanced/devtools.md
+Source: https://laravel.com/inertia/docs/3.x/devtools.md
 
 # DevTools
 
@@ -8,29 +8,28 @@ DevTools is a local development tool, designed to run alongside your local devel
 
 ## Installation
 
-**1. Bump the client-side and server-side libraries**
+### 1. Bump the client-side and server-side libraries
 
 There is no separate package to install in your app. DevTools ships inside the libraries you already use, so you only need the client-side adapter at `^3.6` and the Laravel PHP adapter (`inertiajs/inertia-laravel`) at `^3.2`.
 
-**2. Install the browser extension**
+### 2. Install the browser extension
 
 Install Inertia DevTools from the [Chrome Web Store](https://chromewebstore.google.com/detail/inertiajs-devtools/cbaffpghpcbmgbnlpamegieokkpdlnih) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/inertia-js-devtools/), or download the latest release from [GitHub](https://github.com/inertiajs/inertia-devtools/releases) and load it unpacked.
 
-**3. Enable or disable (optional)**
+### 3. Enable or disable (optional)
 
 DevTools is enabled automatically in development, so most applications need no configuration to get started. To turn it on or off explicitly, or to access it from another environment, see [Enabling DevTools](#enabling-devtools).
 
-**4. Open the panel**
+### 4. Open the panel
 
 Open your browser's DevTools on your Inertia app and select the "Inertia" panel. Navigate around your application and each visit will appear in the timeline.
 
 > [!NOTE]
->
 > Run the Vite development server for full functionality. In dev mode Inertia exposes the hooks the panel relies on for client-side detail such as visit options and request grouping. Without it, requests are still recorded, but some client-side features are unavailable.
 
 ## The Timeline
 
-Every Inertia request is listed in the timeline on the left, with a live indicator while it is in flight. You may filter by method, request type, or status, or search by URL and component. Request types include full visits, [partial reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md), [deferred prop loads](https://inertiajs.com/docs/v3/data-props/deferred-props.md), [polls](https://inertiajs.com/docs/v3/data-props/polling.md), [prefetches](https://inertiajs.com/docs/v3/data-props/prefetching.md), and [Precognition validation](https://inertiajs.com/docs/v3/the-basics/forms.md#precognition). Related requests are grouped rather than listed separately, so a page visit and its follow-up requests appear together. The grouping is determined on the client because only the browser can distinguish a poll from a full navigation or know whether a prefetch was served from cache.
+Every Inertia request is listed in the timeline on the left, with a live indicator while it is in flight. You may filter by method, request type, or status, or search by URL and component. Request types include full visits, [partial reloads](/inertia/docs/partial-reloads), [deferred prop loads](/inertia/docs/deferred-props), [polls](/inertia/docs/polling), [prefetches](/inertia/docs/prefetching), and [Precognition validation](/inertia/docs/forms#precognition). Related requests are grouped rather than listed separately, so a page visit and its follow-up requests appear together. The grouping is determined on the client because only the browser can distinguish a poll from a full navigation or know whether a prefetch was served from cache.
 
 
 ## Inspecting a Request
@@ -43,7 +42,7 @@ The **Page** tab shows the full page state after Inertia has handled the respons
 
 ## Client-Side Events
 
-Some interactions never reach the server, so the Network tab shows nothing for them. The extension records them as their own timeline entries: [Client Side Visits](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#client-side-visits) and requests served from the [prefetch](https://inertiajs.com/docs/v3/data-props/prefetching.md) cache.
+Some interactions never reach the server, so the Network tab shows nothing for them. The extension records them as their own timeline entries: [Client Side Visits](/inertia/docs/manual-visits#client-side-visits) and requests served from the [prefetch](/inertia/docs/prefetching) cache.
 
 ## Editor Links
 
@@ -51,7 +50,7 @@ File references throughout the panel link directly to your editor. You may use t
 
 ## How It Works
 
-DevTools consists of two pieces that split the work across each request. The server adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](https://inertiajs.com/docs/v3/advanced/devtools-protocol.md) that any server adapter may implement, with the Laravel PHP adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
+DevTools consists of two pieces that split the work across each request. The server adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](/inertia/docs/devtools-protocol) that any server adapter may implement, with the Laravel PHP adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
 
 ## Enabling DevTools
 
@@ -59,13 +58,13 @@ DevTools has two independent switches, one server-side and one client-side, both
 
 The server recorder is controlled by the `INERTIA_DEVTOOLS_ENABLED` environment variable, enabled automatically in your local environment. You may set it explicitly to override that default.
 
-```env theme={null}
+```env
 INERTIA_DEVTOOLS_ENABLED=false
 ```
 
 The client hooks are controlled by the `dev` option in `createInertiaApp()`, which defaults to Vite's development mode. These hooks expose the visit options and request grouping described above, so turning them off leaves the timeline recording requests without that client-side detail.
 
-```js theme={null}
+```js
 createInertiaApp({
     // ...
     dev: import.meta.env.DEV,
@@ -92,7 +91,7 @@ Entries are written to `storage/inertia-devtools` and pruned automatically. You 
 
 The recorder is restricted to your local environment by default. To allow access beyond it, define a gate and reference it with the `INERTIA_DEVTOOLS_GATE` environment variable.
 
-```php theme={null}
+```php
 // app/Providers/AppServiceProvider.php
 use Illuminate\Support\Facades\Gate;
 
@@ -101,7 +100,7 @@ Gate::define('viewInertiaDevTools', function ($user) {
 });
 ```
 
-```env theme={null}
+```env
 INERTIA_DEVTOOLS_ENABLED=true
 INERTIA_DEVTOOLS_GATE=viewInertiaDevTools
 ```

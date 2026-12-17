@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/data-props/prefetching.md
+Source: https://laravel.com/inertia/docs/3.x/prefetching.md
 
 # Prefetching
 
@@ -6,15 +6,19 @@ Inertia supports prefetching data for pages that are likely to be visited next. 
 
 ## Link Prefetching
 
-To prefetch data for a page, you can add the `prefetch` prop to the Inertia link component. By default, Inertia will prefetch the data for the page when the user hovers over the link for more than 75ms. You may customize this hover delay by setting the `prefetch.hoverDelay` option in your [application defaults](https://inertiajs.com/docs/v3/installation/client-side-setup.md#configuring-defaults).
+To prefetch data for a page, you can add the `prefetch` prop to the Inertia link component. By default, Inertia will prefetch the data for the page when the user hovers over the link for more than 75ms. You may customize this hover delay by setting the `prefetch.hoverDelay` option in your [application defaults](/inertia/docs/client-side-setup#configuring-defaults).
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" prefetch>Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users" prefetch>
@@ -22,15 +26,19 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: true }}>Users</a>
 ```
 
-By default, data is cached for 30 seconds before being evicted. You may customize this default value by setting the `prefetch.cacheFor` option in your [application defaults](https://inertiajs.com/docs/v3/installation/client-side-setup.md#configuring-defaults). You may also customize the cache duration on a per-link basis by passing a `cacheFor` prop to the `Link` component.
+By default, data is cached for 30 seconds before being evicted. You may customize this default value by setting the `prefetch.cacheFor` option in your [application defaults](/inertia/docs/client-side-setup#configuring-defaults). You may also customize the cache duration on a per-link basis by passing a `cacheFor` prop to the `Link` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" prefetch cache-for="1m">Users</Link>
@@ -38,7 +46,9 @@ import { Link } from '@inertiajs/vue3'
 <Link href="/users" prefetch :cache-for="5000">Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from '@inertiajs/react'
 
 <Link href="/users" prefetch cacheFor="1m">Users</Link>
@@ -46,7 +56,9 @@ import { Link } from '@inertiajs/react'
 <Link href="/users" prefetch cacheFor={5000}>Users</Link>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: true, cacheFor: '1m' }}>Users</a>
@@ -56,13 +68,17 @@ import { inertia } from '@inertiajs/svelte'
 
 Instead of prefetching on hover, you can also start prefetching on `mousedown` by passing the `click` value to the `prefetch` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" prefetch="click">Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users" prefetch="click">
@@ -70,7 +86,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: 'click' }}>Users</a>
@@ -78,13 +96,17 @@ import { inertia } from '@inertiajs/svelte'
 
 If you're confident that the user will visit a page next, you can prefetch the data on mount as well.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" prefetch="mount">Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users" prefetch="mount">
@@ -92,7 +114,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: 'mount' }}>Users</a>
@@ -100,13 +124,17 @@ import { inertia } from '@inertiajs/svelte'
 
 You can also combine prefetch strategies by passing an array of values to the `prefetch` prop.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" :prefetch="['mount', 'hover']">Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users" prefetch={["mount", "hover"]}>
@@ -114,7 +142,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: ['mount', 'hover'] }}>Users</a>
@@ -122,17 +152,21 @@ import { inertia } from '@inertiajs/svelte'
 
 ### QUERY Method
 
-v3.10.0+
+`v3.10.0+`
 
-[`QUERY` requests](https://inertiajs.com/docs/v3/the-basics/manual-visits#query-method) are safe, so links using the `query` method may be prefetched as well. Prefetched responses are cached per request body, so links to the same URL with different data are cached separately.
+[`QUERY` requests](/inertia/docs/manual-visits#query-method) are safe, so links using the `query` method may be prefetched as well. Prefetched responses are cached per request body, so links to the same URL with different data are cached separately.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/products" method="query" :data="{ brand: 'Acme' }" prefetch>Acme products</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/products" method="query" data={{ brand: "Acme" }} prefetch>
@@ -140,7 +174,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { Link } from '@inertiajs/svelte'
 
 <Link href="/products" method="query" data={{ brand: 'Acme' }} prefetch>Acme products</Link>
@@ -152,7 +188,7 @@ You can prefetch data programmatically using `router.prefetch`. This method's si
 
 When the `cacheFor` option is not specified, it defaults to 30 seconds.
 
-```js theme={null}
+```js
 router.prefetch("/users", { method: "get", data: { page: 2 } });
 
 router.prefetch(
@@ -164,19 +200,25 @@ router.prefetch(
 
 Inertia also provides a `usePrefetch` hook that allows you to track the prefetch state for the current page. It returns information about whether the page is currently prefetching, has been prefetched, when it was last updated, and a `flush` method that flushes the cache for the current page only.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { usePrefetch } from "@inertiajs/vue3";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch();
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { usePrefetch } from "@inertiajs/react";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch();
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { usePrefetch } from "@inertiajs/svelte";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch();
@@ -184,7 +226,9 @@ const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch();
 
 You can also pass visit options when you need to differentiate between different request configurations for the same URL.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { usePrefetch } from "@inertiajs/vue3";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch({
@@ -192,7 +236,9 @@ const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch({
 });
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { usePrefetch } from "@inertiajs/react";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch({
@@ -200,7 +246,9 @@ const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch({
 });
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { usePrefetch } from "@inertiajs/svelte";
 
 const { lastUpdatedAt, isPrefetching, isPrefetched, flush } = usePrefetch({
@@ -214,7 +262,9 @@ Cache tags allow you to group related prefetched data and invalidate all cached 
 
 To tag cached data, pass a `cacheTags` prop to your `Link` component.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Link } from "@inertiajs/vue3";
 </script>
@@ -227,14 +277,18 @@ import { Link } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from '@inertiajs/react'
 
 <Link href="/users" prefetch cacheTags="users">Users</Link>
 <Link href="/dashboard" prefetch cacheTags={['dashboard', 'stats']}>Dashboard</Link>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: true, cacheTags: 'users' }}>Users</a>
@@ -243,7 +297,7 @@ import { inertia } from '@inertiajs/svelte'
 
 When prefetching programmatically, pass `cacheTags` in the third argument to `router.prefetch`.
 
-```js theme={null}
+```js
 router.prefetch("/users", {}, { cacheTags: "users" });
 router.prefetch("/dashboard", {}, { cacheTags: ["dashboard", "stats"] });
 ```
@@ -252,7 +306,7 @@ router.prefetch("/dashboard", {}, { cacheTags: ["dashboard", "stats"] });
 
 You can manually flush the prefetch cache by calling `router.flushAll` to remove all cached data, or `router.flush` to remove cache for a specific page.
 
-```js theme={null}
+```js
 // Flush all prefetch cache
 router.flushAll();
 
@@ -266,9 +320,9 @@ const { flush } = usePrefetch();
 flush();
 ```
 
-For more granular control, you can flush cached data by their tags using `router.flushByCacheTags`. This removes any cached response that contains *any* of the specified tags.
+For more granular control, you can flush cached data by their tags using `router.flushByCacheTags`. This removes any cached response that contains _any_ of the specified tags.
 
-```js theme={null}
+```js
 // Flush all responses tagged with 'users'
 router.flushByCacheTags("users");
 
@@ -280,19 +334,25 @@ router.flushByCacheTags(["dashboard", "stats"]);
 
 By default, Inertia does not automatically flush the prefetch cache when you navigate to new pages. Cached data is only evicted when it expires based on the cache duration. If you want to flush all cached data on every navigation, you can set up an event listener.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from "@inertiajs/vue3";
 
 router.on("navigate", () => router.flushAll());
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from "@inertiajs/react";
 
 router.on("navigate", () => router.flushAll());
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from "@inertiajs/svelte";
 
 router.on("navigate", () => router.flushAll());
@@ -302,7 +362,9 @@ router.on("navigate", () => router.flushAll());
 
 To automatically invalidate caches when making requests, pass an `invalidateCacheTags` prop to the `Form` component. The specified tags will be flushed when the form submission succeeds.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { Form } from "@inertiajs/vue3";
 </script>
@@ -320,7 +382,9 @@ import { Form } from "@inertiajs/vue3";
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Form } from "@inertiajs/react";
 
 export default () => (
@@ -336,7 +400,9 @@ export default () => (
 );
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
     import { Form } from '@inertiajs/svelte'
 </script>
@@ -350,7 +416,9 @@ export default () => (
 
 When using the `useForm` helper, you can include `invalidateCacheTags` in the visit options.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useForm } from "@inertiajs/vue3";
 
 const form = useForm({
@@ -365,7 +433,9 @@ const submit = () => {
 };
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { useForm } from "@inertiajs/react";
 
 const { data, setData, post } = useForm({
@@ -381,7 +451,9 @@ function submit(e) {
 }
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { useForm } from "@inertiajs/svelte";
 
 const form = useForm({
@@ -398,7 +470,7 @@ function submit() {
 
 You can also invalidate cache tags with programmatic visits by including `invalidateCacheTags` in the options.
 
-```js theme={null}
+```js
 router.delete(`/users/${userId}`, {
   invalidateCacheTags: ["users", "dashboard"],
 });
@@ -414,13 +486,17 @@ By default, Inertia will fetch a fresh copy of the data when the user visits the
 
 The first value in the array represents the number of seconds the cache is considered fresh, while the second value defines how long it can be served as stale data before fetching data from the server is necessary.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 import { Link } from '@inertiajs/vue3'
 
 <Link href="/users" prefetch :cacheFor="['30s', '1m']">Users</Link>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { Link } from "@inertiajs/react";
 
 <Link href="/users" prefetch cacheFor={["30s", "1m"]}>
@@ -428,7 +504,9 @@ import { Link } from "@inertiajs/react";
 </Link>;
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 import { inertia } from '@inertiajs/svelte'
 
 <a href="/users" use:inertia={{ prefetch: true, cacheFor: ['30s', '1m'] }}>Users</a>

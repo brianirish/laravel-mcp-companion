@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/security/authorization.md
+Source: https://laravel.com/inertia/docs/3.x/authorization.md
 
 # Authorization
 
@@ -6,7 +6,9 @@ When using Inertia, authorization is best handled server-side in your applicatio
 
 The simplest approach is to pass the results of your authorization checks directly to your page components as props.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde_json::json;
@@ -39,7 +41,9 @@ pub async fn index(current_user: Authenticated<User>) -> laravel::Result<Page> {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -89,7 +93,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class UsersController extends Controller
 {
     public function index()

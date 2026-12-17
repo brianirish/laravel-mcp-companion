@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/core-concepts/how-it-works.md
+Source: https://laravel.com/inertia/docs/3.x/how-it-works.md
 
 # How It Works
 
@@ -18,4 +18,4 @@ When Inertia makes an XHR visit, the server detects that it's an Inertia visit a
 
 **The end result is a silky smooth single-page experience.**
 
-The [protocol](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md) page describes the requests and responses behind this exchange in detail. To bring Inertia to another server-side framework, read the protocol first, then follow the [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide.
+The [protocol](/inertia/docs/the-protocol) page describes the requests and responses behind this exchange in detail. To bring Inertia to another server-side framework, read the protocol first, then follow the [building an adapter](/inertia/docs/building-an-adapter) guide.

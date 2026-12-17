@@ -1,16 +1,18 @@
-Source: https://inertiajs.com/docs/v3/the-basics/routing.md
+Source: https://laravel.com/inertia/docs/3.x/routing.md
 
 # Routing
 
 ## Defining Routes
 
-When using Inertia, all of your application's routes are defined server-side. This means that you don't need Vue Router or React Router. Instead, you can simply define Laravel routes and return [Inertia responses](https://inertiajs.com/docs/v3/the-basics/responses.md) from those routes.
+When using Inertia, all of your application's routes are defined server-side. This means that you don't need Vue Router or React Router. Instead, you can simply define Laravel routes and return [Inertia responses](/inertia/docs/responses) from those routes.
 
 ## Shorthand Routes
 
-If you have a [page](https://inertiajs.com/docs/v3/the-basics/pages.md) that doesn't need a corresponding controller method or handler, like an "FAQ" or "about" page, you can route directly to a component via `route.inertia()``route.Inertia()``Route::inertia()`.
+If you have a [page](/inertia/docs/pages) that doesn't need a corresponding controller method or handler, like an "FAQ" or "about" page, you can route directly to a component via `route.inertia()` / `route.Inertia()` / `Route::inertia()`.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::prelude::*;
 
 pub fn routes(route: &mut Router) {
@@ -18,7 +20,9 @@ pub fn routes(route: &mut Router) {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package routes
 
 import (
@@ -31,7 +35,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 Route::inertia('/about', 'About');
 ```
 
@@ -41,7 +47,9 @@ Some server-side frameworks allow you to generate URLs from named routes or hand
 
 The first option is to generate URLs server-side and include them as props. Notice in this example how we're passing the `edit_url` and `create_url` to the `Users/Index` component.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde_json::json;
@@ -69,7 +77,9 @@ pub async fn index() -> laravel::Result<Page> {
 }
 ```
 
-```go Laravel Go icon="golang" theme={null}
+**Laravel Go**
+
+```go
 package users
 
 import (
@@ -114,7 +124,9 @@ func Index(r *web.Request) *web.Response {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class UsersController extends Controller
 {
     public function index()
@@ -136,19 +148,19 @@ When using Laravel PHP, you also have several options to make your server-side r
 
 ### Wayfinder
 
-When using [Wayfinder](https://github.com/laravel/wayfinder), you can pass the generated TypeScript method directly to the [Link component](https://inertiajs.com/docs/v3/the-basics/links.md#wayfinder), [form helpers](https://inertiajs.com/docs/v3/the-basics/forms.md#wayfinder), or [router methods](https://inertiajs.com/docs/v3/the-basics/manual-visits.md#wayfinder) and Inertia understands how to handle it. In fact, if you are developing an application using one of Laravel's [starter kits](https://laravel.com/docs/starter-kits), Wayfinder is already configured for you.
+When using [Wayfinder](https://github.com/laravel/wayfinder), you can pass the generated TypeScript method directly to the [Link component](/inertia/docs/links#wayfinder), [form helpers](/inertia/docs/forms#wayfinder), or [router methods](/inertia/docs/manual-visits#wayfinder) and Inertia understands how to handle it. In fact, if you are developing an application using one of Laravel's [starter kits](https://laravel.com/docs/starter-kits), Wayfinder is already configured for you.
 
 ### Ziggy
 
 The [Ziggy](https://github.com/tighten/ziggy) library can make your named, server-side routes available to you via a global `route()` function. If you're using the Vue plugin included with Ziggy, you may use the `route()` function directly in your templates.
 
-```vue theme={null}
+```vue
 <Link :href="route('users.create')">Create User</Link>
 ```
 
-When [server-side rendering](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md) is enabled, you may pass an options object to the Ziggy plugin in your `ssr.js` file. This should include the route definitions and current location.
+When [server-side rendering](/inertia/docs/server-side-rendering) is enabled, you may pass an options object to the Ziggy plugin in your `ssr.js` file. This should include the route definitions and current location.
 
-```js theme={null}
+```js
 .use(ZiggyVue, {
     ...page.props.ziggy,
     location: new URL(page.props.ziggy.location),
@@ -157,11 +169,13 @@ When [server-side rendering](https://inertiajs.com/docs/v3/advanced/server-side-
 
 ## Customizing the Page URL
 
-The [page object](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md#the-page-object) includes a `url` that represents the current page's URL. By default, Inertia resolves this as a relative URL from the incoming request.
+The [page object](/inertia/docs/the-protocol#the-page-object) includes a `url` that represents the current page's URL. By default, Inertia resolves this as a relative URL from the incoming request.
 
 If you need to customize how the URL is resolved, you may provide a custom URL resolver in your `HandleInertiaRequests` middleware.
 
-```rust Laravel Rust icon="rust" theme={null}
+**Laravel Rust**
+
+```rust
 use laravel::inertia;
 
 impl inertia::Middleware for HandleInertiaRequests {
@@ -174,7 +188,9 @@ impl inertia::Middleware for HandleInertiaRequests {
 }
 ```
 
-```php Laravel PHP icon="php" theme={null}
+**Laravel PHP**
+
+```php
 class HandleInertiaRequests extends Middleware
 {
     public function urlResolver()
@@ -186,9 +202,11 @@ class HandleInertiaRequests extends Middleware
 }
 ```
 
+**Laravel PHP:**
+
 You may also define the resolver using the `Inertia::resolveUrlUsing()` method.
 
-```php theme={null}
+```php
 Inertia::resolveUrlUsing(function (Request $request) {
     // Return the URL for the request...
 });

@@ -1,37 +1,28 @@
-Source: https://inertiajs.com/docs/v3/installation/community-adapters.md
+Source: https://laravel.com/inertia/docs/3.x/community-adapters.md
 
 # Community Adapters
 
-The [Inertia protocol](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md) is framework-agnostic, so Inertia isn't limited to Laravel. The community maintains adapters for many other frameworks, such as Rails, Django, and Phoenix.
+The [Inertia protocol](/inertia/docs/the-protocol) is framework-agnostic, so Inertia isn't limited to Laravel. The community maintains adapters for many other frameworks, such as Rails, Django, and Phoenix.
 
-The official [Laravel](https://laravel.com/) adapters (for Laravel Rust, Laravel Go, and Laravel PHP) are the [reference implementations](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel Rust, Laravel Go, and Laravel PHP. Each community adapter has its own documentation for installation and framework-specific APIs.
+The official [Laravel](https://laravel.com/) adapters (for Laravel Rust, Laravel Go, and Laravel PHP) are the [reference implementations](/inertia/docs/building-an-adapter#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel Rust, Laravel Go, and Laravel PHP. Each community adapter has its own documentation for installation and framework-specific APIs.
 
 > [!NOTE]
->
 > The Inertia core team does not maintain community adapters. Support for newer protocol features varies from adapter to adapter.
 
 ## Inertia Organization
 
 The [inertiajs](https://github.com/inertiajs) GitHub organization hosts the following adapters.
 
-> [card] [Rails](https://github.com/inertiajs/inertia-rails)
->
-> The Ruby on Rails adapter.
-
-> [card] [Django](https://github.com/inertiajs/inertia-django)
->
-> The Django adapter for Python.
-
-> [card] [Phoenix](https://github.com/inertiajs/inertia-phoenix)
->
-> The Phoenix adapter for Elixir.
+- [Rails](https://github.com/inertiajs/inertia-rails) — The Ruby on Rails adapter.
+- [Django](https://github.com/inertiajs/inertia-django) — The Django adapter for Python.
+- [Phoenix](https://github.com/inertiajs/inertia-phoenix) — The Phoenix adapter for Elixir.
 
 ## Community
 
 Community members build and maintain the following adapters.
 
 | Language | Framework | Adapter | Inertia |
-| :- | :- | :- | :- |
+| :--- | :--- | :--- | :--- |
 | C# | ASP.NET Core | [pmd-coutinho/dotnet-inertia-adapter](https://github.com/pmd-coutinho/dotnet-inertia-adapter) | v3 |
 | Go | Any | [petaki/inertia-go](https://github.com/petaki/inertia-go) | v3 |
 | Go | Any | [romsar/gonertia](https://github.com/romsar/gonertia) | v3 (partial) |
@@ -59,9 +50,9 @@ A partial adapter implements the core protocol but lacks some newer features, su
 
 To list your adapter on this page, open a pull request against the [documentation repository](https://github.com/inertiajs/docs). Before you open the pull request, make sure that your adapter meets these requirements:
 
-* It implements the [protocol](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md) for a supported Inertia version.
-* It documents its installation, root template, and shared data APIs.
-* It states which Inertia version and protocol features it supports.
-* It has an active maintainer and a release on its language's package registry.
+- It implements the [protocol](/inertia/docs/the-protocol) for a supported Inertia version.
+- It documents its installation, root template, and shared data APIs.
+- It states which Inertia version and protocol features it supports.
+- It has an active maintainer and a release on its language's package registry.
 
-The [building an adapter](https://inertiajs.com/docs/v3/advanced/building-an-adapter.md) guide lists the features of a complete adapter.
+The [building an adapter](/inertia/docs/building-an-adapter) guide lists the features of a complete adapter.

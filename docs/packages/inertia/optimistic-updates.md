@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/the-basics/optimistic-updates.md
+Source: https://laravel.com/inertia/docs/3.x/optimistic-updates.md
 
 # Optimistic Updates
 
@@ -8,7 +8,9 @@ Inertia allows you to update the UI immediately without waiting for the server t
 
 You may chain the `optimistic()` method before any router visit. The callback receives the current page props and should return a partial update to apply immediately.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from '@inertiajs/vue3'
 
 router.optimistic((props) => ({
@@ -19,7 +21,9 @@ router.optimistic((props) => ({
 })).post(`/posts/${post.id}/like`)
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from '@inertiajs/react'
 
 router.optimistic((props) => ({
@@ -30,7 +34,9 @@ router.optimistic((props) => ({
 })).post(`/posts/${post.id}/like`)
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from '@inertiajs/svelte'
 
 router.optimistic((props) => ({
@@ -47,7 +53,9 @@ The optimistic update is applied immediately to the current page's props, so you
 
 The `<Form>` component supports optimistic updates via the `optimistic` prop. Since the component manages input data internally, the form data is provided as a second callback argument.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <template>
   <Form
     action="/todos"
@@ -62,7 +70,9 @@ The `<Form>` component supports optimistic updates via the `optimistic` prop. Si
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 <Form
   action="/todos"
   method="post"
@@ -75,7 +85,9 @@ The `<Form>` component supports optimistic updates via the `optimistic` prop. Si
 </Form>
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <Form
     action="/todos"
     method="post"
@@ -92,7 +104,9 @@ The `<Form>` component supports optimistic updates via the `optimistic` prop. Si
 
 The `useForm` helper also supports optimistic updates via the same `optimistic()` method.
 
-```vue Vue icon="vuejs" theme={null}
+**Vue**
+
+```vue
 <script setup>
 import { useForm } from '@inertiajs/vue3'
 
@@ -115,7 +129,9 @@ function save() {
 </template>
 ```
 
-```jsx React icon="react" theme={null}
+**React**
+
+```jsx
 import { useForm } from '@inertiajs/react'
 
 export default function Posts({ posts }) {
@@ -140,7 +156,9 @@ export default function Posts({ posts }) {
 }
 ```
 
-```svelte Svelte icon="s" theme={null}
+**Svelte**
+
+```svelte
 <script>
 import { useForm } from '@inertiajs/svelte'
 
@@ -163,9 +181,11 @@ function save() {
 
 ## HTTP Requests
 
-The [`useHttp`](https://inertiajs.com/docs/v3/the-basics/http-requests) hook supports optimistic updates as well. Since HTTP requests don't interact with Inertia's page props, the optimistic callback receives and updates the form's own data. On failure, the form data is reverted to its pre-request state.
+The [`useHttp`](/inertia/docs/http-requests) hook supports optimistic updates as well. Since HTTP requests don't interact with Inertia's page props, the optimistic callback receives and updates the form's own data. On failure, the form data is reverted to its pre-request state.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { useHttp } from '@inertiajs/vue3'
 
 const form = useHttp({
@@ -177,7 +197,9 @@ form.optimistic((data) => ({
 })).post('/api/likes')
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { useHttp } from '@inertiajs/react'
 
 const { optimistic, post } = useHttp({
@@ -190,7 +212,9 @@ optimistic((data) => ({
 post('/api/likes')
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { useHttp } from '@inertiajs/svelte'
 
 const form = useHttp({
@@ -218,9 +242,9 @@ The callback should return a **partial** object containing only the keys you wis
 
 Optimistic state is automatically reverted in several scenarios:
 
-* **Validation errors (422)**: The optimistic state is reverted and the validation errors are preserved
-* **Server errors**: When the request fails for any other reason, the original state is restored
-* **Interrupted visits**: When a new visit interrupts an in-flight request, the previous optimistic state is restored before the new optimistic update is applied
+- **Validation errors (422)**: The optimistic state is reverted and the validation errors are preserved
+- **Server errors**: When the request fails for any other reason, the original state is restored
+- **Interrupted visits**: When a new visit interrupts an in-flight request, the previous optimistic state is restored before the new optimistic update is applied
 
 ### Concurrent Updates
 
@@ -230,7 +254,9 @@ Multiple optimistic requests may be in flight at the same time. Inertia tracks w
 
 You may also pass the optimistic callback directly in the visit options instead of chaining.
 
-```js Vue icon="vuejs" theme={null}
+**Vue**
+
+```js
 import { router } from '@inertiajs/vue3'
 
 router.post(`/posts/${post.id}/like`, {}, {
@@ -240,7 +266,9 @@ router.post(`/posts/${post.id}/like`, {}, {
 })
 ```
 
-```js React icon="react" theme={null}
+**React**
+
+```js
 import { router } from '@inertiajs/react'
 
 router.post(`/posts/${post.id}/like`, {}, {
@@ -250,7 +278,9 @@ router.post(`/posts/${post.id}/like`, {}, {
 })
 ```
 
-```js Svelte icon="s" theme={null}
+**Svelte**
+
+```js
 import { router } from '@inertiajs/svelte'
 
 router.post(`/posts/${post.id}/like`, {}, {
@@ -262,7 +292,7 @@ router.post(`/posts/${post.id}/like`, {}, {
 
 The inline option works with `useHttp` submit methods as well.
 
-```js theme={null}
+```js
 form.post('/api/likes', {
     optimistic: (data) => ({
         likes: data.likes + 1,

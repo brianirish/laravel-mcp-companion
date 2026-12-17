@@ -1,4 +1,4 @@
-Source: https://inertiajs.com/docs/v3/getting-started/demo-application.md
+Source: https://laravel.com/inertia/docs/3.x/demo-application.md
 
 # Demo Application
 
