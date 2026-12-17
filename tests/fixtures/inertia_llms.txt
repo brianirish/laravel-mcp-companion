@@ -1,52 +1,84 @@
-# Inertia.js Documentation
+---
+title: Inertia Documentation
+description: Table of contents for Inertia 3.x documentation with links to all pages.
+url: https://laravel.com/inertia/docs
+---
 
-## Docs
+# Inertia Documentation (3.x)
 
-- [Asset Versioning](https://inertiajs.com/docs/v3/advanced/asset-versioning.md)
-- [Code Splitting](https://inertiajs.com/docs/v3/advanced/code-splitting.md)
-- [DevTools](https://inertiajs.com/docs/v3/advanced/devtools.md)
-- [Error Handling](https://inertiajs.com/docs/v3/advanced/error-handling.md)
-- [Events](https://inertiajs.com/docs/v3/advanced/events.md)
-- [Progress Indicators](https://inertiajs.com/docs/v3/advanced/progress-indicators.md)
-- [Scroll Management](https://inertiajs.com/docs/v3/advanced/scroll-management.md)
-- [Server-Side Rendering (SSR)](https://inertiajs.com/docs/v3/advanced/server-side-rendering.md)
-- [Testing](https://inertiajs.com/docs/v3/advanced/testing.md)
-- [TypeScript](https://inertiajs.com/docs/v3/advanced/typescript.md)
-- [How It Works](https://inertiajs.com/docs/v3/core-concepts/how-it-works.md)
-- [The Protocol](https://inertiajs.com/docs/v3/core-concepts/the-protocol.md)
-- [Who Is Inertia.js For?](https://inertiajs.com/docs/v3/core-concepts/who-is-it-for.md)
-- [Deferred Props](https://inertiajs.com/docs/v3/data-props/deferred-props.md)
-- [Flash Data](https://inertiajs.com/docs/v3/data-props/flash-data.md)
-- [Infinite Scroll](https://inertiajs.com/docs/v3/data-props/infinite-scroll.md)
-- [Load When Visible](https://inertiajs.com/docs/v3/data-props/load-when-visible.md)
-- [Merging Props](https://inertiajs.com/docs/v3/data-props/merging-props.md)
-- [Once Props](https://inertiajs.com/docs/v3/data-props/once-props.md)
-- [Partial Reloads](https://inertiajs.com/docs/v3/data-props/partial-reloads.md)
-- [Polling](https://inertiajs.com/docs/v3/data-props/polling.md)
-- [Prefetching](https://inertiajs.com/docs/v3/data-props/prefetching.md)
-- [Remembering State](https://inertiajs.com/docs/v3/data-props/remembering-state.md)
-- [Shared Data](https://inertiajs.com/docs/v3/data-props/shared-data.md)
-- [Demo Application](https://inertiajs.com/docs/v3/getting-started/demo-application.md)
-- [Introduction](https://inertiajs.com/docs/v3/getting-started/index.md)
-- [Upgrade Guide for v3.0](https://inertiajs.com/docs/v3/getting-started/upgrade-guide.md)
-- [Client-Side Setup](https://inertiajs.com/docs/v3/installation/client-side-setup.md)
-- [Server-Side Setup](https://inertiajs.com/docs/v3/installation/server-side-setup.md)
-- [Authentication](https://inertiajs.com/docs/v3/security/authentication.md)
-- [Authorization](https://inertiajs.com/docs/v3/security/authorization.md)
-- [CSRF Protection](https://inertiajs.com/docs/v3/security/csrf-protection.md)
-- [History Encryption](https://inertiajs.com/docs/v3/security/history-encryption.md)
-- [File Uploads](https://inertiajs.com/docs/v3/the-basics/file-uploads.md)
-- [Forms](https://inertiajs.com/docs/v3/the-basics/forms.md)
-- [HTTP Requests](https://inertiajs.com/docs/v3/the-basics/http-requests.md)
-- [Instant Visits](https://inertiajs.com/docs/v3/the-basics/instant-visits.md)
-- [Layouts](https://inertiajs.com/docs/v3/the-basics/layouts.md)
-- [Links](https://inertiajs.com/docs/v3/the-basics/links.md)
-- [Manual Visits](https://inertiajs.com/docs/v3/the-basics/manual-visits.md)
-- [Optimistic Updates](https://inertiajs.com/docs/v3/the-basics/optimistic-updates.md)
-- [Pages](https://inertiajs.com/docs/v3/the-basics/pages.md)
-- [Redirects](https://inertiajs.com/docs/v3/the-basics/redirects.md)
-- [Responses](https://inertiajs.com/docs/v3/the-basics/responses.md)
-- [Routing](https://inertiajs.com/docs/v3/the-basics/routing.md)
-- [Title & Meta](https://inertiajs.com/docs/v3/the-basics/title-and-meta.md)
-- [Validation](https://inertiajs.com/docs/v3/the-basics/validation.md)
-- [View Transitions](https://inertiajs.com/docs/v3/the-basics/view-transitions.md)
+## Getting Started
+
+- [Introduction](/inertia/docs/3.x/introduction.md)
+- [Demo Application](/inertia/docs/3.x/demo-application.md)
+- [Upgrade Guide](/inertia/docs/3.x/upgrade-guide.md)
+
+## Installation
+
+- [Server-Side Setup](/inertia/docs/3.x/server-side-setup.md)
+- [Client-Side Setup](/inertia/docs/3.x/client-side-setup.md)
+- [Community Adapters](/inertia/docs/3.x/community-adapters.md)
+
+## Core Concepts
+
+- [Who Is It For?](/inertia/docs/3.x/who-is-it-for.md)
+- [How It Works](/inertia/docs/3.x/how-it-works.md)
+- [The Protocol](/inertia/docs/3.x/the-protocol.md)
+
+## The Basics
+
+- [Pages](/inertia/docs/3.x/pages.md)
+- [Responses](/inertia/docs/3.x/responses.md)
+- [Redirects](/inertia/docs/3.x/redirects.md)
+- [Routing](/inertia/docs/3.x/routing.md)
+- [Title & Meta](/inertia/docs/3.x/title-and-meta.md)
+- [Links](/inertia/docs/3.x/links.md)
+- [Manual Visits](/inertia/docs/3.x/manual-visits.md)
+- [Instant Visits](/inertia/docs/3.x/instant-visits.md)
+- [Forms](/inertia/docs/3.x/forms.md)
+- [HTTP Requests](/inertia/docs/3.x/http-requests.md)
+- [Optimistic Updates](/inertia/docs/3.x/optimistic-updates.md)
+- [File Uploads](/inertia/docs/3.x/file-uploads.md)
+- [Validation](/inertia/docs/3.x/validation.md)
+- [Layouts](/inertia/docs/3.x/layouts.md)
+- [View Transitions](/inertia/docs/3.x/view-transitions.md)
+
+## Data & Props
+
+- [Shared Data](/inertia/docs/3.x/shared-data.md)
+- [Flash Data](/inertia/docs/3.x/flash-data.md)
+- [Partial Reloads](/inertia/docs/3.x/partial-reloads.md)
+- [Deferred Props](/inertia/docs/3.x/deferred-props.md)
+- [Merging Props](/inertia/docs/3.x/merging-props.md)
+- [Once Props](/inertia/docs/3.x/once-props.md)
+- [Live Props](/inertia/docs/3.x/live-props.md)
+- [Polling](/inertia/docs/3.x/polling.md)
+- [Prefetching](/inertia/docs/3.x/prefetching.md)
+- [Load When Visible](/inertia/docs/3.x/load-when-visible.md)
+- [Infinite Scroll](/inertia/docs/3.x/infinite-scroll.md)
+- [Remembering State](/inertia/docs/3.x/remembering-state.md)
+
+## Security
+
+- [Authentication](/inertia/docs/3.x/authentication.md)
+- [Authorization](/inertia/docs/3.x/authorization.md)
+- [CSRF Protection](/inertia/docs/3.x/csrf-protection.md)
+- [History Encryption](/inertia/docs/3.x/history-encryption.md)
+
+## Advanced
+
+- [Asset Versioning](/inertia/docs/3.x/asset-versioning.md)
+- [Big Integers](/inertia/docs/3.x/big-integers.md)
+- [Code Splitting](/inertia/docs/3.x/code-splitting.md)
+- [DevTools](/inertia/docs/3.x/devtools.md)
+- [Error Handling](/inertia/docs/3.x/error-handling.md)
+- [Events](/inertia/docs/3.x/events.md)
+- [Progress Indicators](/inertia/docs/3.x/progress-indicators.md)
+- [Scroll Management](/inertia/docs/3.x/scroll-management.md)
+- [Server-Side Rendering](/inertia/docs/3.x/server-side-rendering.md)
+- [Testing](/inertia/docs/3.x/testing.md)
+- [TypeScript](/inertia/docs/3.x/typescript.md)
+
+## Server Adapters
+
+- [Building an Adapter](/inertia/docs/3.x/building-an-adapter.md)
+- [DevTools Protocol](/inertia/docs/3.x/devtools-protocol.md)

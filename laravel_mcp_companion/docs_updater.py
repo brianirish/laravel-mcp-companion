@@ -208,7 +208,7 @@ ALLOWED_FETCH_HOSTS = frozenset({
     "api.github.com", "github.com", "codeload.github.com", "raw.githubusercontent.com",
     "laravel.com", "docs.vapor.build", "docs.envoyer.io", "nova.laravel.com",
     "nightwatch.laravel.com", "herd.laravel.com",
-    "spatie.be", "livewire.laravel.com", "inertiajs.com", "filamentphp.com",
+    "spatie.be", "livewire.laravel.com", "filamentphp.com",
     "laraveldebugbar.com", "laracasts.com",
 })
 
@@ -418,12 +418,20 @@ def fetch_llms_index_docs(
         logger.error(f"Error fetching {name} docs index: {str(e)}")
         return None
 
-    # Only URLs on the site's own docs path qualify: the index is remote
-    # input, and following arbitrary URLs from it would let a compromised
-    # page turn the fetcher into a generic downloader.
-    page_urls = list(dict.fromkeys(re.findall(
-        rf"\(({re.escape(page_prefix)}[A-Za-z0-9/._-]+\.md)\)", index_text
-    )))
+    # Links may be absolute or relative to the index ("/inertia/docs/3.x/
+    # routing.md"), so each is resolved against the index URL first. Only
+    # URLs on the site's own docs path qualify: the index is remote input,
+    # and following arbitrary URLs from it would let a compromised page turn
+    # the fetcher into a generic downloader. Resolving first also means a
+    # "//host/..." or "../" link is judged by where it really points.
+    page_path = re.compile(r"[A-Za-z0-9/._-]+\.md")
+    page_urls = list(dict.fromkeys(
+        url for url in (
+            urllib.parse.urljoin(index_url, link)
+            for link in re.findall(r"\(([^()\s]+\.md)\)", index_text)
+        )
+        if url.startswith(page_prefix) and page_path.fullmatch(url[len(page_prefix):])
+    ))
 
     def path_of(url: str) -> str:
         return url[len(page_prefix):-len(".md")]
@@ -1612,8 +1620,12 @@ class CommunityPackageFetcher:
                 # The old JSX source repo (inertiajs/inertiajs.com) was deleted
                 # upstream; the site publishes markdown endpoints indexed by
                 # llms.txt, and the fetcher discovers pages from that index.
-                "llms_index": "https://inertiajs.com/docs/llms.txt",
-                "llms_page_prefix": "https://inertiajs.com/docs/",
+                # In 2026-12 the docs moved under laravel.com (inertiajs.com/
+                # docs/llms.txt now redirects there) and the index switched to
+                # site-relative links. Relative links resolve against
+                # llms_index, so it names the final URL, not the redirect.
+                "llms_index": "https://laravel.com/inertia/docs/llms.txt",
+                "llms_page_prefix": "https://laravel.com/inertia/docs/",
                 # Final URL segment ("routing.md"): unique within one major
                 # version, and what existing catalog links point at.
                 "llms_filenames": "basename",

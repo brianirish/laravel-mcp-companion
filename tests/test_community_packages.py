@@ -221,8 +221,10 @@ More content"""
     def test_fetch_inertia_docs_from_llms_index(self, fetcher, monkeypatch):
         """The fetcher discovers pages from llms.txt and saves clean markdown.
 
-        Recorded fixtures from 2026-08: the old JSX repo is gone upstream and
-        the site serves .md endpoints with a banner blockquote to strip.
+        The index fixture was recorded in 2026-12, after the docs moved under
+        laravel.com: its links are site-relative ("/inertia/docs/3.x/
+        routing.md"). The page fixture, from 2026-08, opens with the banner
+        blockquote the site used to serve, which is stripped.
         """
         from tests.conftest import load_fixture, urlopen_returning
 
@@ -236,10 +238,11 @@ More content"""
         config = fetcher.community_packages["inertia"]
         assert fetcher._fetch_inertia_docs(config) is True
 
-        routing = fetcher.get_package_cache_path("inertia") / "routing.md"
+        package_dir = fetcher.get_package_cache_path("inertia")
+        routing = package_dir / "routing.md"
         assert routing.exists()
         content = routing.read_text()
-        assert content.startswith("Source: https://inertiajs.com/docs/")
+        assert content.startswith("Source: https://laravel.com/inertia/docs/3.x/routing.md")
         assert "# Routing" in content
         assert "Documentation Index" not in content  # banner stripped
 
@@ -247,6 +250,9 @@ More content"""
         meta = json_mod.loads(fetcher.get_cache_metadata_path("inertia").read_text())
         assert meta["success_rate"] == 1.0
         assert meta["source_type"] == "llms_index"
+        assert meta["total_sections"] == 53
+        assert meta["version"] == "3.x"
+        assert len(list(package_dir.glob("*.md"))) == 53
 
     def test_inertia_saves_only_the_newest_version_listed_in_the_index(self, fetcher, monkeypatch):
         """The index lists every maintained major version (v3, then v2, then
@@ -259,16 +265,16 @@ More content"""
             return f"# Routing\n\nThis is the Inertia {version} routing guide. ".encode() + b"Details. " * 20
 
         index = (
-            "- [Routing](https://inertiajs.com/docs/v3/the-basics/routing.md)\n"
-            "- [Layouts](https://inertiajs.com/docs/v3/the-basics/layouts.md)\n"
-            "- [Routing](https://inertiajs.com/docs/v2/the-basics/routing.md)\n"
-            "- [Routing](https://inertiajs.com/docs/v1/the-basics/routing.md)\n"
+            "- [Routing](/inertia/docs/3.x/the-basics/routing.md)\n"
+            "- [Layouts](/inertia/docs/3.x/the-basics/layouts.md)\n"
+            "- [Routing](/inertia/docs/2.x/the-basics/routing.md)\n"
+            "- [Routing](/inertia/docs/1.x/the-basics/routing.md)\n"
         )
         monkeypatch.setattr(
             "laravel_mcp_companion.docs_updater.urllib.request.urlopen",
             urlopen_returning(b"", url_map={
                 "docs/llms.txt": index.encode(),
-                "docs/v3/": page("v3"),
+                "docs/3.x/": page("v3"),
                 # v2 and v1 are deliberately unmapped: requesting them fails the test.
             }),
         )
@@ -322,6 +328,42 @@ More content"""
         fetcher._fetch_inertia_docs(fetcher.community_packages["inertia"])
         assert stale.exists()
 
+    def test_llms_index_relative_links_resolve_and_stay_on_the_docs_path(self, temp_dir):
+        """Relative links are resolved against the index URL before the
+        docs-path check, so one that points elsewhere -- another path on
+        the same host, another host, or out of the docs through "../" -- is
+        still refused rather than fetched."""
+        from laravel_mcp_companion.docs_updater import fetch_llms_index_docs
+
+        prefix = "https://laravel.com/inertia/docs/"
+        index = (
+            "- [Routing](/inertia/docs/3.x/routing.md)\n"
+            "- [Pages](3.x/pages.md)\n"
+            "- [Absolute](https://laravel.com/inertia/docs/3.x/forms.md)\n"
+            "- [Forge](/forge/docs/servers.md)\n"
+            "- [Other host](//evil.example/inertia/docs/3.x/x.md)\n"
+            "- [Escape](/inertia/docs/../../forge/docs/secret.md)\n"
+            "- [Off site](https://evil.example/inertia/docs/3.x/y.md)\n"
+        )
+        requested = []
+
+        def fetch(url: str) -> bytes:
+            requested.append(url)
+            if url.endswith("llms.txt"):
+                return index.encode()
+            return ("# Page\n\n" + "Words about Inertia. " * 10).encode()
+
+        result = fetch_llms_index_docs("Inertia.js", f"{prefix}llms.txt", prefix, temp_dir, fetch)
+
+        assert result is not None
+        assert result["version"] == "3.x"
+        assert result["sections"] == ["routing", "pages", "forms"]
+        assert requested[1:] == [
+            f"{prefix}3.x/routing.md",
+            f"{prefix}3.x/pages.md",
+            f"{prefix}3.x/forms.md",
+        ]
+
     def test_fetch_inertia_docs_empty_index_fails(self, fetcher, monkeypatch):
         from tests.conftest import urlopen_returning
 
@@ -338,7 +380,10 @@ More content"""
 
         assert inertia_config["name"] == "Inertia.js"
         assert inertia_config["type"] == DocumentationSourceType.DIRECT_URL
-        assert inertia_config["llms_index"].startswith("https://inertiajs.com/")
+        # The docs moved under laravel.com in 2026-12. The index's links are
+        # relative, so it must name the final URL, not the old redirect.
+        assert inertia_config["llms_index"] == "https://laravel.com/inertia/docs/llms.txt"
+        assert inertia_config["llms_page_prefix"] == "https://laravel.com/inertia/docs/"
         assert "repo" not in inertia_config
     
     def test_livewire_configuration_fixed(self, fetcher):
