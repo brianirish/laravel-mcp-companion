@@ -67,7 +67,25 @@ When you attach a database, Cloud uncomments this command so your migrations run
 
 When you attach a database, Cloud sets the `DATABASE_URL` environment variable. Laravel Go compiles only the database driver your application registers in `bootstrap/app.go`. New applications register the Postgres driver, so they're ready for [Serverless Postgres](https://laravel.com/cloud/docs/resources/databases/postgres). To use [Laravel MySQL](https://laravel.com/cloud/docs/resources/databases/laravel-mysql) instead, replace `postgres.Driver` with `mysql.Driver` in `bootstrap/app.go`, then run `go mod tidy`.
 
-When you attach a cache, such as [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey), Cloud sets `REDIS_URL` and `CACHE_STORE=redis`. Without a cache, Laravel Go stores cached values in each instance's memory, so instances don't share them. If your application runs on more than one instance, attach a cache or set `CACHE_STORE` to another shared store, such as `database`.
+### Caching
+
+When you attach a cache, such as [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey), Cloud sets `REDIS_URL` and `CACHE_STORE=redis`.
+
+If you attach a database without a cache, Cloud automatically sets `CACHE_STORE=database` as long as your migrations create the cache tables. That way, all of your instances share cached values, locks, and rate limits. Cloud checks your migrations on each deploy; if it doesn't find the cache tables, it leaves `CACHE_STORE` unset so your application keeps its current cache instead of failing on a missing table.
+
+Without a shared store, Laravel Go keeps cached values in each instance's memory, so they aren't shared across instances.
+
+### Sessions and recommended variables
+
+By default, Laravel Go stores sessions in an encrypted cookie unless you set `SESSION_DRIVER`. When you attach a database or cache, Cloud's review dialog suggests **Recommended changes** for your session and queue drivers, such as `SESSION_DRIVER=database` and `QUEUE_CONNECTION=database`. These options are selected by default and added to your custom environment variables when you confirm.
+
+Cloud only sets `CACHE_STORE=database` or recommends a `database` driver for sessions and queues when it finds the corresponding table helper in `database/migrations/migrations.go` (either called in a migration or listed in `All`) or in a matching file inside `database/migrations`:
+
+| Feature | Migration helper | File name in `database/migrations` |
+| - | - | - |
+| Cache (`CACHE_STORE=database`) | `cache.CreateTables` | `migrations.go` or any file containing `cache` |
+| Sessions (`SESSION_DRIVER=database`) | `session.CreateTable` | `migrations.go` or any file containing `session` |
+| Queues (`QUEUE_CONNECTION=database`) | `queue.CreateTables` | `migrations.go` or any file containing `job` |
 
 ## Queues
 

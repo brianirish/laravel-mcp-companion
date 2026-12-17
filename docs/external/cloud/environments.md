@@ -294,14 +294,17 @@ When a variable that a reference depends on changes, such as `REDIS_URL` after y
 
 #### Limits
 
-An environment's custom variables may contain up to 20,000 characters in total. The limit counts the variables as they appear in the custom environment variables editor, including names, values, quotes, and line breaks. It counts characters, not bytes. A single variable has no size limit of its own, so one variable may use the whole allowance. Variables that Laravel Cloud injects and [secrets](https://laravel.com/cloud/docs/secrets) linked to the environment don't count toward the limit. To make room, move large values to secrets, which may each hold up to 7,500 characters.
+Each environment can store up to 25,000 bytes (25 KB) of custom variables in total. This limit is shared across the dashboard, the [API](https://laravel.com/cloud/docs/api/introduction), the [CLI](https://laravel.com/cloud/docs/api/cli), and preview environment automations. There is no cap on how many variables an environment can have, and no individual variable size limit.
 
-When you manage variables through the [API](https://laravel.com/cloud/docs/api/introduction) or the [CLI](https://laravel.com/cloud/docs/api/cli), these limits also apply:
+The limit measures the full text stored in the custom environment variables editor, including variable names, `=` signs, values, quotes, comments, and line breaks. Standard ASCII characters take 1 byte each, while accented letters, emoji, and other non-ASCII characters take 2 to 4 bytes. When you set a variable through the API or CLI, Laravel Cloud saves it as a `KEY=value` line. Values containing spaces or special characters (such as `#`, `$`, or quotes) are wrapped in double quotes and escaped as needed, and those extra characters count toward the limit too.
 
-* A request may set up to 210 variables.
-* An environment may have up to 210 custom variables. A request that would exceed this number fails.
+Automatically injected variables and [secrets](https://laravel.com/cloud/docs/secrets) linked to your environment don't count toward this limit. If you ever need more room, you can move large values to secrets, which can each hold up to 7,500 characters.
+
+When managing variables through the API or CLI, a few additional rules apply:
+
+* Each request may set up to 1,000 variables.
 * Variable names must start with a letter or underscore and contain only letters, digits, and underscores.
-* Values must be strings, numbers, booleans, or `null`. Laravel Cloud stores numbers and booleans as text and `null` as an empty value.
+* Values must be strings, numbers, booleans, or `null`. Numbers and booleans are stored as text, and `null` is stored as an empty value.
 
 ### HTTP basic authentication
 

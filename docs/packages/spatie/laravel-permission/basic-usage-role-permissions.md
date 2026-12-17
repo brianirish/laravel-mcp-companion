@@ -99,6 +99,8 @@ If you need to assign the role to different model types in the same call, pass t
 ```php
 $role->assignToModels([$user, $admin, $apiClient]);
 ```
+When the teams feature is enabled, these methods only affect assignments in the current team (set with `setPermissionsTeamId()`), just like `assignRole`, `removeRole`, and `syncRoles`. For example, `syncModels` replaces the models that have the role in the current team and leaves the role's assignments in other teams untouched.
+
 ##Checking Roles
 ----------------
 
@@ -153,8 +155,9 @@ Or revoke & add new permissions in one go:
 ```php
 $role->syncPermissions(['edit articles', 'delete articles']);
 ```
-The `givePermissionTo` and `revokePermissionTo` functions can accept a
-string or a `Spatie\Permission\Models\Permission` object.
+The `givePermissionTo` and `revokePermissionTo` functions can accept a permission name,
+a permission ID, a `Spatie\Permission\Models\Permission` object, a backed enum, or an
+array or Collection of these.
 
 **NOTE: Permissions are inherited from roles automatically.**
 

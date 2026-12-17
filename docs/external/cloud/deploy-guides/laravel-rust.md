@@ -85,7 +85,27 @@ When you attach a database, Cloud uncomments this command so your migrations run
 
 When you attach a database, Cloud sets the `DATABASE_URL` environment variable, and Laravel Rust chooses its driver from the URL. Make sure your `laravel-rust` dependency enables the [matching Cargo feature](#cargo-features).
 
-When you attach a cache, such as [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey), Cloud sets `REDIS_URL` and `CACHE_STORE=redis`. Without a cache, Laravel Rust stores cached values in each instance's memory, so instances don't share them. If your application runs on more than one instance, attach a cache or set `CACHE_STORE` to another shared store, such as `database`.
+### Caching
+
+When you attach a cache, such as [Laravel Valkey](https://laravel.com/cloud/docs/resources/caches/valkey), Cloud sets `REDIS_URL` and `CACHE_STORE=redis`.
+
+If you attach a database without a cache, Cloud automatically sets `CACHE_STORE=database` as long as your migrations create the cache tables. That way, all of your instances share cached values and locks. Cloud checks your migrations on each deploy; if it doesn't find the cache tables, it leaves `CACHE_STORE` unset so your application keeps its current cache instead of failing on a missing table.
+
+Without a shared store, Laravel Rust keeps cached values in each instance's memory, so they aren't shared across instances.
+
+### Sessions and recommended variables
+
+By default, Laravel Rust stores sessions in an encrypted cookie unless you set `SESSION_DRIVER`. When you attach a database or cache, Cloud's review dialog suggests **Recommended changes** for your session and queue drivers, such as `SESSION_DRIVER=redis` and `QUEUE_CONNECTION=redis`. These options are selected by default and added to your custom environment variables when you confirm.
+
+Cloud only sets `CACHE_STORE=database` or recommends a `database` driver for sessions and queues when it finds the corresponding migration macro in `database/migrations`:
+
+| Feature | Migration macro | File name in `database/migrations` |
+| - | - | - |
+| Cache (`CACHE_STORE=database`) | `laravel::cache::tables!()` | Any file containing `cache` |
+| Sessions (`SESSION_DRIVER=database`) | `laravel::session::table!()` | Any file containing `session` |
+| Queues (`QUEUE_CONNECTION=database`) | `laravel::queue::tables!()` | Any file containing `job` |
+
+Keep in mind that Cloud only sets `CACHE_STORE` and suggests these recommended changes when your `laravel-rust` dependency enables the attached resource's [Cargo feature](#cargo-features).
 
 ## Queues
 

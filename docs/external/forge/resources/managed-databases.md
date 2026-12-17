@@ -95,7 +95,7 @@ By default, backups are taken daily at 5:30 AM UTC. You can change the backup ti
 
 ### Restoring from a backup
 
-You can restore your cluster from any of the daily backups taken in the last 7 days. To restore, navigate to the cluster's "Backups" page and either click "Restore" next to a backup in the list, or use the "Restore from point in time" section and select one of the available daily backups. You will need to provide a name for the new cluster.
+You can restore your cluster from any of the daily backups taken in the last 7 days. To restore, navigate to the cluster's "Backups" page and either open the action menu next to a backup in the list and select "Restore", or click "Restore" in the "Restore from a daily backup" section and select one of the available backups. You will need to provide a name for the new cluster.
 
 Restores apply to the entire cluster; individual databases can't be restored on their own.
 
