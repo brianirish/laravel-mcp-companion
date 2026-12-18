@@ -73,5 +73,6 @@ Domain registration does not currently support:
 * Transferring a registration to Laravel Cloud from another registrar
 * Email hosting or forwarding
 * Premium or aftermarket domains
+* Top-level domains whose registries require registrant details beyond your billing details, such as `.fr`, `.us`, and `.it`. These don't appear in search results.
 
-You can still manage DNS for a domain registered elsewhere by [delegating its nameservers](https://laravel.com/cloud/docs/dns-management#delegate-nameservers-to-laravel-cloud) to Laravel Cloud. You can add MX records to any domain whose DNS is hosted by Laravel Cloud, so you can keep using your existing email provider.
+If the domain you want isn't available in Laravel Cloud, register it with another registrar and [connect it to an environment](https://laravel.com/cloud/docs/domains#custom-domains). You can also [delegate its nameservers](https://laravel.com/cloud/docs/dns-management#delegate-nameservers-to-laravel-cloud) to Laravel Cloud to manage its DNS here. You can add MX records to any domain whose DNS is hosted by Laravel Cloud, so you can keep using your existing email provider.

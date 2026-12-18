@@ -36,7 +36,7 @@ Symbols: `useForm`
 
 ### 5. Server-Side Validation (0.6 KB)
 Validation errors automatically populate the errors object; Inertia handles server-side validation as part of redirect flow without 422 status checks.
-Mentions: `server-side validation`, `server-side`, `validation`, `status code`, `bags`, `useform`, `validation errors`, `error bags`, `form component`, `error`, `form submissions`, `form`, `error handling`, `helper`, `component`, `inertia`
+Mentions: `server-side validation`, `server-side`, `validation`, `status code`, `error bags`, `bags`, `useform`, `validation errors`, `form component`, `error`, `form submissions`, `form`, `error handling`, `helper`, `component`, `inertia`
 Symbols: `useForm`
 [Section 5 verbatim](/inertia/docs/forms/sections/5-server-side-validation.md)
 
@@ -54,7 +54,7 @@ Symbols: `FormData`, `useForm`
 
 ### 8. Optimistic Updates (0.3 KB)
 Form component and useForm helper support optimistic UI updates that reflect changes immediately before server responds.
-Mentions: `optimistic`, `optimistic updates`, `useform`, `form component`, `helper`, `component`, `immediately`, `form`, `ui`
+Mentions: `optimistic`, `optimistic updates`, `useform`, `form component`, `helper`, `immediately`, `component`, `form`, `ui`
 Symbols: `useForm`
 [Section 8 verbatim](/inertia/docs/forms/sections/8-optimistic-updates.md)
 

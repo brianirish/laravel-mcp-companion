@@ -55,6 +55,7 @@
     "knowledge-base/networks",
     "knowledge-base/scheduled-jobs",
     "knowledge-base/source-control",
+    "knowledge-base/php-security-advisory-december-2026",
     "knowledge-base/php-security-advisory-november-2026",
     "knowledge-base/nginx-to-root",
     "knowledge-base/php-security-release-october-2026",
@@ -65,9 +66,9 @@
     "api-reference/filtering",
     "api-reference/relationships"
   ],
-  "total_sections": 63,
+  "total_sections": 64,
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://laravel.com/forge/docs/llms.txt",
-  "cached_at": 1797503104.084853
+  "cached_at": 1797571123.490895
 }

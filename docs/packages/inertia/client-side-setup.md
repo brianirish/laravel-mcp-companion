@@ -479,6 +479,30 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
 resolve: name => resolvePageComponent(`./Pages/${name}.svelte`, import.meta.glob('./Pages/**/*.svelte')),
 ```
 
+### React Children Callback
+
+The React `App` component accepts a `children` callback for rendering components next to every page. Unlike the [`withApp`](#customizing-the-app) callback, these components render inside the `App`, so they may use hooks like `usePage()`.
+
+```jsx
+createInertiaApp({
+    // ...
+    setup({ el, App, props }) {
+        createRoot(el).render(
+            <App {...props}>
+                {({ renderPage }) => (
+                    <>
+                        {renderPage()}
+                        <Toaster />
+                    </>
+                )}
+            </App>
+        )
+    },
+})
+```
+
+The `renderPage` function renders the current page with its [persistent layouts](/inertia/docs/layouts#persistent-layouts) and [layout props](/inertia/docs/layouts#layout-props).
+
 ## Configuring Defaults
 
 You may pass a `defaults` object to `createInertiaApp()` to configure default settings for various features. You don't have to pass a default for every key, just the ones you want to tweak.

@@ -17,7 +17,7 @@ Mentions: `request lifecycle`, `lifecycle`, `sequence diagram`, `page object`, `
 
 ### 2. HTML Responses (1.9 KB)
 Initial requests receive complete HTML documents with CSS, JavaScript, and a JSON-encoded page object in a script tag that the client uses to boot and render the first component.
-Mentions: `html`, `responses`, `page object`, `html entity escaping`, `initial page`, `script`, `json parsing`, `div`, `full-page navigation`, `escaping`, `attribute`, `document`, `encoding`, `parsing`, `client-side`, `inertia`
+Mentions: `html`, `responses`, `page object`, `html entity escaping`, `initial page`, `script`, `json parsing`, `div`, `full-page navigation`, `attribute`, `document`, `escaping`, `encoding`, `client-side`, `inertia`, `parsing`
 [Section 2 verbatim](/inertia/docs/the-protocol/sections/2-html-responses.md)
 
 ### 3. Inertia Responses (1.0 KB)
@@ -33,7 +33,7 @@ Symbols: `X-Inertia: true`, `GET`
 
 ### 5. Request Headers (2.5 KB)
 Inertia requests include X-Inertia, X-Requested-With, X-Inertia-Version, partial reload headers, reset, error bag, infinite scroll, socket ID, and once-props headers.
-Mentions: `request headers`, `headers`, `comma-separated`, `xmlhttprequest`, `same-origin`, `precognition validation`, `precognition`, `partial reload`, `partial`, `props`, `string`, `prefetch`, `live props`, `client sends`, `error bag`, `requests`
+Mentions: `request headers`, `headers`, `comma-separated`, `xmlhttprequest`, `same-origin`, `precognition validation`, `precognition`, `partial reload`, `partial`, `prefetch`, `props`, `string`, `live props`, `client sends`, `error bag`, `requests`
 Symbols: `XMLHttpRequest`, `GET`
 [Section 5 verbatim](/inertia/docs/the-protocol/sections/5-request-headers.md)
 
@@ -52,7 +52,7 @@ Symbols: `encryptHistory`, `clearHistory`, `preserveBigIntegers`, `BigInt`, `pre
 ### 8. Prop Evaluation Model (4.4 KB)
 Props resolve based on categories (regular, always, optional, deferred) with different rules for full visits versus partial reloads, emitting metadata fields conditionally.
 Subheadings: Always Props · Composing Categories
-Mentions: `prop evaluation`, `prop`, `evaluation`, `model`, `deferredprops`, `merge`, `deepmergeprops`, `prepend props`, `matchpropson`, `scrollprops`, `liveprops`, `rescuedprops`, `always props`, `merge props`, `deep merge`, `partial reload`
+Mentions: `prop evaluation`, `prop`, `evaluation`, `model`, `deferredprops`, `merge`, `deepmergeprops`, `prepend props`, `matchpropson`, `scrollprops`, `liveprops`, `rescuedprops`, `always props`, `merge props`, `partial reload`, `deep merge`
 Symbols: `deferredProps`, `mergeProps`, `deepMergeProps`, `prependProps`, `matchPropsOn`, `onceProps`, `scrollProps`, `liveProps`, `rescuedProps`
 [Section 8 verbatim](/inertia/docs/the-protocol/sections/8-prop-evaluation-model.md)
 
@@ -73,7 +73,7 @@ Symbols: `deferredProps`, `rescuedProps`
 ### 11. Merging Props (1.8 KB)
 Merge props combine new data with existing page data via mergeProps, prependProps, or deepMergeProps labels, with matchPropsOn identifying fields for item-level updates.
 Subheadings: Matching Items
-Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `notifications`, `matching`, `page object`
+Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `matching`, `notifications`, `page object`
 Symbols: `mergeProps`, `prependProps`, `deepMergeProps`, `matchPropsOn`
 [Section 11 verbatim](/inertia/docs/the-protocol/sections/11-merging-props.md)
 
