@@ -137,6 +137,17 @@ return Inertia::flash('highlight', $project->id)
 
 Flash data is scoped to the current request. The middleware automatically persists it to the session when redirecting. After the flash data is sent to the client, it is cleared and will not appear in subsequent requests.
 
+**Laravel PHP:**
+
+You may remove keys from the flashed data before it reaches the page using `Inertia::forgetFlashed()`. The method accepts a single key or an array of keys, and supports "dot" notation for nested values.
+
+```php Laravel PHP icon="php"
+return Inertia::forgetFlashed('toast')->render('Users/Edit');
+
+// Or forget multiple keys...
+return Inertia::forgetFlashed(['toast', 'user.name'])->render('Users/Edit');
+```
+
 ## Accessing Flash Data
 
 Flash data is available on `page.flash`. You may also listen for the global `flash` event or use the `onFlash` callback.

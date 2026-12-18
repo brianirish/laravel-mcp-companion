@@ -8,7 +8,7 @@ Call models from every major AI provider with a single key and prepaid credits
 
 Laravel Cloud's model gateway gives your applications access to models from Anthropic, OpenAI, Google, Mistral, xAI, and many other providers through one API key. You don't need an account with each provider or a separate bill for each one. Instead, you add credits to your organization once, and every request your applications make through the gateway draws from that balance.
 
-The gateway speaks the OpenAI Chat Completions and Anthropic Messages formats, so it works with the [Laravel AI SDK](https://laravel.com/docs/ai-sdk) and with any client that already talks to those APIs.
+The gateway speaks the Anthropic Messages, OpenAI Chat Completions, OpenAI Responses, and OpenAI Embeddings APIs, so it works with the [Laravel AI SDK](https://laravel.com/docs/ai-sdk) and with any client that already talks to those APIs.
 
 > [!NOTE]
 >
@@ -24,7 +24,7 @@ From your organization, open **Resources > Model gateway**, then click the **Cre
 
 **2. Attach a key to your environment**
 
-Open the environment's canvas, click **Add resource**, then choose **Model gateway**. Select an existing key or click **Create new gateway key**, review the variable Laravel Cloud will inject, then click **Confirm and attach key**.
+Open the environment's canvas, click **Add resource**, then choose **Model gateway**. Select an existing key or click **New gateway key**, review the variable Laravel Cloud will inject, then click **Confirm and attach key**.
 
 **3. Deploy the environment**
 
@@ -32,20 +32,70 @@ Deploy the environment for your application to receive the `LARAVEL_CLOUD_MODEL_
 
 ## Models
 
-To browse the available models, open **Resources > Model gateway > Models**. You may search the list and filter it by provider or by API format. Each model's page lists its model ID, context window, maximum output, pricing, and links to the provider's documentation and terms.
+To browse the available models, open **Resources > Model gateway > Models**. You may search the list and filter it by provider or by API. Each model's page lists its model ID, provider, context window, maximum output, pricing, [data retention](#data-retention), and links to the API format's documentation and the provider's terms.
 
 You reference a model by its ID. Most IDs include the provider, such as `openai/gpt-5-5` or `mistral/mistral-large-3`. Anthropic models omit the provider, so you reference them as `claude-sonnet-5`.
 
 ### API formats
 
-Every model uses exactly one API format, shown on the model's page. Use the endpoint that matches the model you are calling:
+Every chat model has one native API format, shown on the model's page: Anthropic Messages for Claude models, and OpenAI Chat Completions for every other model. The Responses API accepts every chat model, whatever its format.
 
 | Format | Base URL | Authentication header |
 | - | - | - |
-| OpenAI Chat Completions | `https://gateway.laravel.cloud/v1/openai/v1` | `Authorization: Bearer <key>` |
 | Anthropic Messages | `https://gateway.laravel.cloud/v1/anthropic` | `x-api-key: <key>` |
+| OpenAI Chat Completions, Responses, and Embeddings | `https://gateway.laravel.cloud/v1/openai/v1` | `Authorization: Bearer <key>` |
+
+Both base URLs accept either header. The Anthropic SDKs add `/v1/messages` to the base URL themselves. A client that adds only `/messages` needs `https://gateway.laravel.cloud/v1/anthropic/v1` instead.
+
+The gateway serves these endpoints:
+
+| Endpoint | Models |
+| - | - |
+| `POST /v1/anthropic/v1/messages` | Claude models |
+| `POST /v1/openai/v1/chat/completions` | Every model except Claude models |
+| `POST /v1/openai/v1/responses` | Every chat model |
+| `POST /v1/openai/v1/embeddings` | [Embedding models](#embedding-models) |
+| `POST /v1/cloudflare/v1/evaluate` | [Clef 2](#clef-2) |
+| `GET /v1/anthropic/v1/models` | Lists Claude models |
+| `GET /v1/openai/v1/models` | Lists every other model |
 
 The **REST API** section of the model gateway's **Overview** page shows the full URL for each format, along with ready-to-copy examples for the Laravel AI SDK and cURL.
+
+### Responses API
+
+The gateway stores nothing between requests, so send the full conversation with every request. Requests that set `previous_response_id`, `conversation`, or `background` fail. Only function tools are accepted.
+
+### Embedding models
+
+The embeddings endpoint accepts a string or an array of up to 96 strings, and takes these models:
+
+| Model | Dimensions |
+| - | - |
+| `amazon/titan-text-embeddings-v2` | 256, 512, or 1024 (default) |
+| `amazon/nova-2-multimodal-embeddings` | 256, 384, 1024, or 3072 (default) |
+| `baai/bge-m3` | 1024 |
+| `qwen/qwen3-embedding-0.6b` | 1024 |
+
+Nova embeds documents and search queries differently. Pass `input_type` as `search_document`, the default, when you embed your content, and as `search_query` when you embed the queries you search it with. Titan ignores `input_type`, and the BGE and Qwen models refuse it.
+
+### Clef 2
+
+Cloudflare's Clef 2, `cloudflare/clef-2`, isn't a chat model. You send it a `state` and up to 64 questions about it, each a yes-or-no (`noul`), `choice`, or `score` question, and it answers each one with a probability. The gateway takes Cloudflare's [request and response format](https://developers.cloudflare.com/workers-ai/models/clef-2/), at its own endpoint:
+
+```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+curl https://gateway.laravel.cloud/v1/cloudflare/v1/evaluate \
+  -H "Authorization: Bearer $LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{"state":"Great product, arrived late.","questions":{"positive":{"type":"noul","instructions":"Is the review positive?"}}}'
+```
+
+Images, up to 32, must be base64 PNG, JPEG, or WebP.
+
+### Limitations
+
+* Images and documents must be sent inline as base64. The gateway refuses URLs, since models can't fetch from the web.
+* Tools that run on the provider's side, such as web search, web fetch, code execution, and remote MCP servers, aren't supported. Tools your application runs work with every model that supports tools.
+* Files, batches, image generation, audio, and reranking aren't supported.
 
 ## Gateway keys
 
@@ -68,17 +118,27 @@ Each key has one of two access levels:
 | External | The gateway accepts requests using this key from anywhere, including your local machine and servers outside Laravel Cloud |
 | Internal | The gateway only accepts requests using this key from Laravel Cloud |
 
-Keys are external by default. If a key will only ever be used by your Cloud environments, make it internal, so a leaked key is useless anywhere else. You may change a key's access level at any time, and the change takes effect immediately.
+Keys you create from the model gateway's **Overview** page are external by default, while keys you create from an environment's canvas are internal. If a key will only ever be used by your Cloud environments, make it internal, so a leaked key is useless anywhere else. An internal key attached only to [Private Cloud](https://laravel.com/cloud/docs/private-cloud) environments works only from your Private Cloud. You may change a key's access level at any time, and the gateway applies the change within two minutes.
+
+### Budgets
+
+You may give a key a **Monthly budget**, between $1 and $100,000: the most it may spend each billing period. Keys have no budget by default. Once a key reaches its budget, the gateway rejects its requests with a `402` status until the next billing period, or until you raise or remove the budget. Usage may go slightly over the budget before the key stops. Other keys in your organization keep working.
+
+You may set a budget when you create or edit a key, or with the [CLI](https://laravel.com/cloud/docs/api/cli#model-gateway)'s `--budget` option. The key list shows how much of each budget remains and when it resets, and marks keys that reached theirs as **Over budget**. When a key reaches its budget, Laravel Cloud notifies you through your organization's **Monthly spend alert** [notifications](https://laravel.com/cloud/docs/notifications).
+
+### Rate limits
+
+Each key may make about 600 requests a minute. Beyond that, the gateway responds with a `429` status and a `retry-after` header that says how many seconds to wait.
 
 ### Editing and revoking keys
 
-To rename a key or change its access level, open the key's **...** menu and select **Edit**. The key's panel also shows its ID, the last four characters of the key, and when it was last used.
+To rename a key, change its access level, or change its budget, open the key's **...** menu and select **Edit**. The key's panel also shows its ID, the last four characters of the key, and when it was last accessed.
 
-To revoke a key, open the key's **...** menu and select **Revoke**, then type the key's name to confirm. Revoking a key immediately stops every request that uses it and detaches it from all of its environments. You can't undo this. Revoked keys remain in the list for 14 days, and you may reuse a revoked key's name for a new key.
+To revoke a key, open the key's **...** menu and select **Revoke**, then type the key's name to confirm. Revoking a key detaches it from all of its environments, and the gateway rejects it within two minutes. You can't undo this. Revoked keys remain in the list for 14 days, and you may reuse a revoked key's name for a new key.
 
 > [!WARNING]
 >
-> Revoking a key that is attached to an environment breaks that environment's AI requests right away. Attach a new key and deploy the environment before revoking the old one.
+> Revoking a key that is attached to an environment breaks that environment's AI requests within two minutes. Attach a new key and deploy the environment before revoking the old one.
 
 ## Attaching a key to an environment
 
@@ -90,7 +150,7 @@ Open the environment's canvas, click **Add resource**, then choose **Model gatew
 
 **2. Select or create a key**
 
-Select one of your organization's keys, or click **Create new gateway key** to create one for this environment.
+Select one of your organization's keys, or click **New gateway key** to create one for this environment.
 
 **3. Review and confirm**
 
@@ -102,7 +162,9 @@ Deploy the environment for your application to receive the key.
 
 After you attach a key, the canvas displays a **Model gateway** card with the key's name and your organization's remaining credits. To view metrics or detach the key, open the card's **...** menu.
 
-Attaching a key to an environment that already has one replaces the existing key. Detaching a key stops Laravel Cloud from injecting it, but leaves the key itself active for any other environments that use it. Both changes take effect on your next deployment.
+To switch an environment to another key, detach the current key first, then attach the new one. Detaching a key stops Laravel Cloud from injecting it, but leaves the key itself active for any other environments that use it. Both changes take effect on your next deployment.
+
+When you replicate an environment or create one from a [preview automation](https://laravel.com/cloud/docs/preview-environments), you may create a new internal key for it, with a monthly budget, share the source environment's key, or attach none. A shared key shares its budget and its revocation with every environment that uses it.
 
 ### Injected environment variables
 
@@ -118,25 +180,12 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 
 > [tab] Laravel AI SDK
 >
-> Add a `laravel-cloud` provider to your application's `config/ai.php` configuration file. For models that use the OpenAI Chat Completions format, use the `openai-compatible` driver:
+> The Laravel AI SDK includes a `laravel-cloud` driver, from version 1.5.0. Make sure your application's `config/ai.php` configuration file has a `laravel-cloud` provider:
 >
 > ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > 'providers' => [
 >     'laravel-cloud' => [
->         'driver' => 'openai-compatible',
->         'url' => 'https://gateway.laravel.cloud/v1/openai/v1',
->         'key' => env('LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY'),
->     ],
-> ],
-> ```
->
-> For models that use the Anthropic Messages format, use the `anthropic` driver and the Anthropic base URL:
->
-> ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-> 'providers' => [
->     'laravel-cloud' => [
->         'driver' => 'anthropic',
->         'url' => 'https://gateway.laravel.cloud/v1/anthropic/v1',
+>         'driver' => 'laravel-cloud',
 >         'key' => env('LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY'),
 >     ],
 > ],
@@ -147,6 +196,8 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 > ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > agent()->prompt('Hello', provider: 'laravel-cloud', model: 'openai/gpt-5-5');
 > ```
+>
+> The driver picks the API for you: the Messages API for Claude models and the Responses API for every other model. It supports text generation, streaming, tools, structured output, and attachments sent inline. To create embeddings, call the [embeddings endpoint](#embedding-models) directly.
 
 > [tab] cURL
 >
@@ -168,6 +219,24 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 >   -H "content-type: application/json" \
 >   -d '{"model":"claude-sonnet-5","max_tokens":1024,"messages":[{"role":"user","content":"Hello"}]}'
 > ```
+>
+> For any chat model, through the Responses API:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> curl https://gateway.laravel.cloud/v1/openai/v1/responses \
+>   -H "Authorization: Bearer $LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY" \
+>   -H "content-type: application/json" \
+>   -d '{"model":"claude-sonnet-5","input":"Hello"}'
+> ```
+>
+> For embeddings:
+>
+> ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> curl https://gateway.laravel.cloud/v1/openai/v1/embeddings \
+>   -H "Authorization: Bearer $LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY" \
+>   -H "content-type: application/json" \
+>   -d '{"model":"amazon/titan-text-embeddings-v2","input":"Hello"}'
+> ```
 
 > [tab] Other clients
 >
@@ -177,11 +246,11 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 
 The model gateway is prepaid. Your organization keeps a single credit balance, and Laravel Cloud deducts the cost of each request from it based on the tokens the request used. Gateway usage is billed separately from your plan, so your plan's included usage does not cover it.
 
-Your remaining balance appears on the **Credits** button of the model gateway's **Overview** page and on the **Model gateway** card of every environment with an attached key. Both show a **Running low** warning when your balance drops below \$5.
+Your remaining balance appears on the **Credits** button of the model gateway's **Overview** page and on the **Model gateway** card of every environment with an attached key. Both show a **Running low** warning when your balance drops below \$5, and **Out of credits** once it reaches zero.
 
 ### Adding credits
 
-To add credits, click the **Credits** button on the model gateway's **Overview** page, enter an amount between $10 and $10,000, then click **Pay**. The first time you add credits, you must accept the [model gateway terms](https://laravel.com/cloud/legal/terms#model-gateway).
+To add credits, click the **Credits** button on the model gateway's **Overview** page, enter an amount between $10 and $10,000, then click **Pay**. The first time you add credits or enable automatic top-up, you must accept the [model gateway terms](https://laravel.com/cloud/legal/terms#model-gateway). Credits require a card: organizations billed by manual invoice or through AWS Marketplace can't add them.
 
 To prevent abuse, new organizations may add up to \$50 in credits per billing period and can't enable automatic top-up. These limits lift as your organization builds a payment history with Laravel Cloud.
 
@@ -193,7 +262,7 @@ If an automatic top-up fails, Laravel Cloud notifies you through your organizati
 
 ### Running out of credits
 
-When your balance reaches zero, the gateway rejects requests from every key in your organization. Your applications should handle these failures gracefully. As soon as you add credits, the gateway accepts requests again without any further action.
+When your balance reaches zero, or your organization no longer has an active subscription, the gateway rejects requests from every key in your organization with a `402` status. Your applications should handle these failures gracefully. Once you add credits, the gateway accepts requests again within two minutes, without any further action.
 
 ## Logs and metrics
 
@@ -207,6 +276,33 @@ Laravel Cloud records metadata about each request, but it never stores your prom
 >
 > The gateway's logs show what each request cost. [Laravel Nightwatch](https://nightwatch.laravel.com) shows where it came from, tracing each outgoing request to the gateway back to the route, job, or command that made it.
 
+### Data retention
+
+The gateway runs most models on Amazon Bedrock. For a few of them, AWS keeps requests for up to 30 days to detect abuse, and never shares them with the model's provider:
+
+| Models | What AWS keeps |
+| - | - |
+| OpenAI's GPT-5 and GPT-6 models | Only requests its classifiers flag |
+| Claude Fable models | Every request, and AWS staff may read flagged ones |
+
+No other model keeps your requests.
+
+## Errors
+
+Errors from the gateway itself use the error format of the API you called, so SDKs read them as they would the provider's own. Each carries a `code`:
+
+| Status | Code | Cause |
+| - | - | - |
+| 400 | `invalid_request` | The gateway doesn't support the request, such as a provider-side tool or an image URL |
+| 401 | `invalid_token` | The key is missing, unknown, or revoked |
+| 402 | `payment_required` | Your organization is out of credits, or the key reached its [budget](#budgets) |
+| 403 | `network_not_allowed` | An [internal](#access-levels) key was used from outside Laravel Cloud |
+| 403 | `organization_disabled` | Your organization's gateway access is suspended |
+| 404 | `unknown_model` | The model doesn't exist, or doesn't use the endpoint's format |
+| 429 | `rate_limited` | The key went over its [rate limit](#rate-limits), or one IP sent too many invalid keys |
+
+Errors from the model pass through with the provider's status and format. Every response carries an `x-laravel-request-id` header. Include it when you contact support about a request.
+
 ## Permissions
 
 The model gateway has its own permissions:
@@ -215,7 +311,7 @@ The model gateway has its own permissions:
 | - | - |
 | View Model gateway keys | Viewing keys, as well as the gateway's overview, logs, models, and credits |
 | Create Model gateway keys | Creating keys |
-| Edit Model gateway keys | Renaming keys and changing their access level |
+| Edit Model gateway keys | Renaming keys and changing their access level and budget |
 | Revoke Model gateway keys | Revoking keys |
 
-The Admin, Manager, and Developer roles include all four permissions, while the Viewer role can only view. With [custom roles](https://laravel.com/cloud/docs/rbac#custom-roles), you may grant them separately. Attaching a key to an environment requires the **Edit environments** permission, and adding credits requires the **Edit organization billing** permission.
+The Admin, Manager, and Developer roles include all four permissions, while the Viewer role can only view. With [custom roles](https://laravel.com/cloud/docs/rbac#custom-roles), you may grant them separately. Attaching a key to an environment requires the **Edit environments** permission, and adding credits requires the **Edit billing** permission, which only the Admin and Finance roles include.

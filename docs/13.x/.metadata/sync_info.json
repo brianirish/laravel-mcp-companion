@@ -1,8 +1,8 @@
 {
   "version": "13.x",
-  "commit_sha": "ea87849c25d248186f2f6ad80c685f3c56d67a64",
-  "commit_date": "2026-12-15T13:39:56Z",
-  "commit_message": "Pass the HTTPS flag to Octane in the Nginx example (#11533)\n\nAmp-Thread-ID: https://ampcode.com/threads/T-01a274c9-961f-7090-87c1-49f4ecf265f9",
-  "commit_url": "https://github.com/laravel/docs/commit/ea87849c25d248186f2f6ad80c685f3c56d67a64",
-  "sync_time": "2026-12-17T10:25:01Z"
+  "commit_sha": "4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6",
+  "commit_date": "2026-12-17T14:23:53Z",
+  "commit_message": "[13.x] Document SQS delay limit for Mail and Notifications (#11536)\n\n* document sqs delay limit for mail and notifications\n\n* move sqs backoff limit note to backoff section",
+  "commit_url": "https://github.com/laravel/docs/commit/4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6",
+  "sync_time": "2026-12-18T05:18:28Z"
 }
