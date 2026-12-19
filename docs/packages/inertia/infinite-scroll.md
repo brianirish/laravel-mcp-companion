@@ -10,7 +10,7 @@ This document is split into addressable verbatim sections (< 35 KB each). The co
 
 ### 1. Server-Side (1.6 KB)
 Configure paginated data for infinite scrolling using inertia::scroll_with() or inertia::scroll() in Laravel Rust, Laravel Go, and Laravel PHP, supporting paginate(), simple_paginate(), cursor_paginate(), and Eloquent API resources.
-Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `infinite`, `async`
+Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `infinite`, `func`
 Symbols: `inertia::scroll_with()`, `inertia::scroll()`, `inertia.Scroll()`, `simple_paginate`, `cursor_paginate`, `SimplePaginate`, `CursorPaginate`
 [Section 1 verbatim](/inertia/docs/infinite-scroll/sections/1-server-side.md)
 

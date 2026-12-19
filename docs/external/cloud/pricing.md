@@ -917,12 +917,12 @@ A Laravel or Symfony SaaS application with a few hundred monthly users, quiet on
 | - | - | - |
 | Flex 2GB compute (primary) | 365 hrs × \$0.03571/hr | \$13.04 |
 | Flex 2GB compute (autoscaled) | 73 hrs × \$0.03571/hr | \$2.61 |
-| Laravel MySQL Flex 2GB compute | 672 hrs (capped) × \$0.03274/hr | \$22.00 |
+| Laravel MySQL Flex 2GB compute | 672 hrs (capped) × \$0.03929/hr | \$26.40 |
 | Laravel MySQL storage | 20 GB × \$0.10/GB | \$2.00 |
 | Laravel Valkey 1GB (Flex) | 365 hrs × \$0.03571/hr | \$13.04 |
 | Managed queue workers (Flex 256 MiB) | \~40 worker-hrs × \$0.00548/hr | \$0.22 |
 | Managed queue operations | \~1M ops × \$1.00/1M | \$1.00 |
-| **Total** | | **\~\$53.90** |
+| **Total** | | **\~\$58.30** |
 
 The managed queue replaces a dedicated worker entirely. Workers scale up only while jobs are waiting and back to zero when the queue drains, so background processing costs about \$1, far less than running an always-on worker around the clock.
 

@@ -214,13 +214,11 @@ Before [validation](https://filamentphp.com/docs/5.x/actions/import.md#validatin
 use Filament\Actions\Imports\ImportColumn;
 
 ImportColumn::make('price')
-    ->castStateUsing(function (?string $state): ?float {
+    ->numeric()
+    ->castStateUsing(function (?float $state): ?float {
         if (blank($state)) {
             return null;
         }
-        
-        $state = preg_replace('/[^0-9.]/', '', $state);
-        $state = floatval($state);
     
         return round($state, precision: 2);
     })
@@ -240,7 +238,7 @@ As well as ` $state `, the ` castStateUsing() ` method allows you to inject vari
 | State | ` mixed ` | ` $state ` | The state to cast, after it has been processed by other casting methods. |
 
 
-In this example, we pass in a function that is used to cast the ` $state `. This function removes any non-numeric characters from the string, casts it to a float, and rounds it to two decimal places.
+In this example, ` numeric() ` converts the ` $state ` to a float before passing it to the function, which rounds it to two decimal places. It rejects values that overflow to infinity. For scientific notation, use a number such as ` 1.5e2 ` without currency symbols or thousands separators.
 
 > [!NOTE]
 > An empty cell is passed to the function as ` null `, so the function must accept ` null `. Built-in casting methods such as ` numeric() ` and ` boolean() ` also leave an empty cell as ` null `. If the column [handles multiple values](https://filamentphp.com/docs/5.x/actions/import.md#handling-multiple-values-in-a-single-column), empty items are removed, so an empty cell is passed as an empty array.
@@ -262,6 +260,11 @@ ImportColumn::make('quantity')
 ImportColumn::make('is_visible')
     ->boolean() // Casts the state to a boolean.
 ```
+
+` numeric(decimalPlaces: 0) ` rounds to a whole number and returns a float. Use ` integer() ` to return a PHP integer instead. It rounds decimal values halfway between two integers away from zero. If the value uses scientific notation or the rounded result is outside PHP's integer range, the row fails before ` resolveRecord() ` runs.
+
+> [!WARNING]
+> ` numeric() ` can lose precision for large values. Leave identifiers as strings if you need to preserve leading zeros or values outside PHP's integer range. Neither cast can recover digits already rounded by spreadsheet software.
 
 #### Mutating the state after it has been cast
 
@@ -396,6 +399,8 @@ ImportColumn::make('authors')
 ```
 
 You may repeat a value in the same cell. When looking up records by primary key or the column names passed to ` resolveUsing `, missing related values cause the row to fail validation.
+
+When [updating an existing record](https://filamentphp.com/docs/5.x/actions/import.md#updating-existing-records-when-importing), the related records in the cell are added to the ones that are already attached. A record that is already attached is not attached again, and records that are not in the cell are not detached.
 
 #### Customizing the relationship import resolution
 
@@ -1016,7 +1021,12 @@ The ` Import ` model exposes the column mapping and options the user selected vi
 
 ## Customizing how failed rows are downloaded
 
-By default, failed rows are compiled into a CSV and returned as a streamed response. You may customize how they are downloaded for an importer by overriding the ` getFailedRowsDownloader() ` method:
+By default, failed rows are compiled into a CSV and returned as a streamed response. The CSV includes an error column using the ` filament-actions::import.failure_csv.error_header ` translation for the download's locale, such as ` error ` in English or ` Fehler ` in German. When a failed rows CSV is corrected and imported again, the next download replaces the column with that header with the latest error messages. Error columns from other locales are left unchanged.
+
+> [!WARNING]
+> An uploaded column with the same header as the download's error column is replaced, even if it contains source data. Use a different CSV header for source data that must be preserved in failed rows downloads.
+
+You may customize how failed rows are downloaded for an importer by overriding the ` getFailedRowsDownloader() ` method:
 
 ```php
 use App\Filament\Imports\Downloaders\CustomFailedRowsDownloader;
@@ -1400,7 +1410,7 @@ The restored context covers row processing and importer lifecycle hooks, not cus
 
 When rows fail validation during import, Filament compiles them into a downloadable CSV for the user to review. This failure CSV uses the original row values, rather than any transformations made by your importer. By default, if the uploaded CSV contains values beginning with characters like ` = `, ` + `, ` - `, or ` @ `, they will appear unchanged in the failure CSV. When opened in spreadsheet software such as Microsoft Excel or Google Sheets, these values may be interpreted as formulas, which could pose a security risk if the original CSV was provided by an untrusted source. You should ensure that your users are aware of this risk when reviewing failure CSVs. Changing ` $this->data ` in importer lifecycle hooks does not sanitize the failure CSV.
 
-Alternatively, you may opt in to Filament's built-in protection for the failure CSV. When enabled, any cell that begins with a formula-triggering character (` = `, ` + `, ` - `, ` @ `, a tab, or a carriage return) is prefixed with a single quote (` ' `) so that spreadsheet software treats it as plain text. Purely numeric strings beginning with ` + ` or ` - `, such as ` +42 ` or ` -5 `, remain unchanged. Cells beginning with a byte order mark (BOM) are prefixed as well, since a BOM at the start of a CSV file is dropped when the file is written, which would otherwise leave the character after it at the start of the cell. Because the failure CSV includes every column from the uploaded file — even columns that are not mapped to an ` ImportColumn ` — this protection is applied to the whole file rather than to individual columns.
+Alternatively, you may opt in to Filament's built-in protection for the failure CSV. When enabled, any cell that begins with a formula-triggering character (` = `, ` + `, ` - `, ` @ `, a tab, or a carriage return) is prefixed with a single quote (` ' `) so that spreadsheet software treats it as plain text. Purely numeric strings beginning with ` + ` or ` - `, such as ` +42 ` or ` -5 `, remain unchanged. Cells beginning with a byte order mark (BOM) are prefixed as well, since a BOM at the start of a CSV file is dropped when the file is written, which would otherwise leave the character after it at the start of the cell. This protection applies to the whole generated file, including headers, error messages, and source columns that are not mapped to an ` ImportColumn `.
 
 To enable it for a single importer, set the ` $shouldPreventFormulaInjection ` property on your importer class:
 
