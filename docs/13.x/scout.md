@@ -118,6 +118,21 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 
 These jobs use Laravel's [unique job locks](/docs/{{version}}/queues#unique-jobs) to avoid dispatching duplicate queued indexing operations for the same searchable model records while a matching job is already queued.
 
+<a name="job-attempts-and-backoff"></a>
+#### Job Attempts and Backoff
+
+Some search engines may occasionally be unavailable or slow to respond, causing Scout's indexing jobs to fail. To give your search engine time to recover, you may configure the [maximum attempts](/docs/{{version}}/queues#max-attempts), [backoff](/docs/{{version}}/queues#dealing-with-failed-jobs), and [maximum exceptions](/docs/{{version}}/queues#max-exceptions) of the `MakeSearchable` and `RemoveFromSearch` jobs by adding a `jobs` option to your `config/scout.php` configuration file:
+
+```php
+'jobs' => [
+    'tries' => 3,
+    'backoff' => [1, 5, 10],
+    'max_exceptions' => 2,
+],
+```
+
+If you have registered custom job classes using the `Scout::makeSearchableUsing` or `Scout::removeFromSearchUsing` methods, any `tries`, `backoff`, or `maxExceptions` values defined by those classes will take precedence over these options.
+
 <a name="driver-prerequisites"></a>
 ## Driver Prerequisites
 
@@ -231,6 +246,47 @@ class Post extends Model
 }
 ```
 
+Alternatively, you may list the model's searchable fields using the `SearchUsing` attribute. Scout will build the model's searchable array from these fields, so you do not need to define a `toSearchableArray` method. You may include the attributes of related models using "dot" notation, and values within JSON columns using the `->` operator:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Searchable;
+
+#[SearchUsing(['title', 'body', 'meta->subtitle', 'author.name', 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+The searchable array for this model will contain the post's `title` and `body`, the `subtitle` within its `meta` JSON column, the name of its author, and a list of its tags' names. Scout will eager load the `author` and `tags` relationships before the models are indexed. When using the [database engine](#database-engine), related fields are searched using a "where exists" query against the related model's table.
+
+The `SearchUsing` attribute is inherited, so models extending `Post` will be searched using the same fields.
+
+Related and JSON fields are indexed as nested objects, so the searchable array above contains an `author` object with a `name` key. If you would like to index a field under a flat name instead, give it an alias using a string key:
+
+```php
+#[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+An aliased field is indexed under its alias, so the searchable array for this model contains `subtitle`, `author`, and `tags` keys. You may use the alias in [where clauses](#where-clauses) on every engine, and anywhere the field's path is accepted, such as the `SearchUsingPrefix` attribute. When using the database or collection engines, Scout translates a where clause on an alias into a query against the related model or JSON column:
+
+```php
+$posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
+```
+
+> [!NOTE]
+> Third-party engines can only filter on the fields in a model's searchable array, so any field you filter by must be listed in the `SearchUsing` attribute.
+
 <a name="configuring-search-engines-per-model"></a>
 #### Configuring Model Engines
 
@@ -325,6 +381,24 @@ public function toSearchableArray(): array
     ];
 }
 ```
+
+These attributes may also be assigned to the model class, alongside the [SearchUsing](#configuring-searchable-data) attribute. When the `toSearchableArray` method is assigned the same attribute, the attribute on the method takes precedence:
+
+```php
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Attributes\SearchUsingFullText;
+use Laravel\Scout\Attributes\SearchUsingPrefix;
+
+#[SearchUsing(['id', 'name', 'email', 'bio', 'company.name'])]
+#[SearchUsingPrefix(['id', 'email', 'company.name'])]
+#[SearchUsingFullText(['bio'])]
+class User extends Model
+{
+    use Searchable;
+}
+```
+
+When searching a related field, such as `company.name`, Scout uses the search strategies of the related model. For example, if the `Company` model assigns the `SearchUsingFullText` attribute to its `name` column, the `company.name` field will be searched using the full-text index. You may also assign the `SearchUsingPrefix` attribute to a related field directly.
 
 > [!WARNING]
 > Before specifying that a column should use full text query constraints, ensure that the column has been assigned a [full text index](/docs/{{version}}/migrations#available-index-types).

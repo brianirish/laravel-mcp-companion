@@ -110,7 +110,7 @@ Symbols: `PUT`, `PATCH`, `DELETE`, `QUERY`, `GET`, `preserveFragment`
 
 ### 17. Validation Errors (1.1 KB)
 Validation errors appear in errors prop as single messages or arrays keyed by field, with error bag header support for multiple forms and Laravel middleware handling.
-Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `error bag`, `adapters`, `header`, `receives`, `page object`, `inertia`, `overrides`, `client`, `rendered`, `therefore`, `object`
+Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `error bag`, `adapters`, `header`, `receives`, `page object`, `inertia`, `overrides`, `client`, `rendered`, `object`, `therefore`
 [Section 17 verbatim](/inertia/docs/the-protocol/sections/17-validation-errors.md)
 
 ### 18. HTTP Status Codes (2.4 KB)
