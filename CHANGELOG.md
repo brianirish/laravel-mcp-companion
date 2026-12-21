@@ -3,9 +3,10 @@
 All notable changes to this project are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
-this project follows [Semantic Versioning](https://semver.org). While on `0.x` the
-public API is not yet stable, so **breaking changes ship in minor releases** and are
-always called out below.
+this project follows [Semantic Versioning](https://semver.org). From 1.0.0,
+[VERSIONING.md](VERSIONING.md) says what a version number promises. The `0.x`
+releases came before that promise: **their breaking changes shipped in minor
+releases**, and each is called out below.
 
 Releases before v0.10.0 predate this file; see the
 [GitHub releases page](https://github.com/brianirish/laravel-mcp-companion/releases)
@@ -17,6 +18,32 @@ before that pipeline stopped consuming semantic versions. It points at a
 docs-only commit and contains no code change.
 
 ## [Unreleased]
+
+## [1.0.1] - 2026-12-20
+
+One fix, to the updater. The tools, their arguments and their results are
+unchanged, and `tests/protocol/contract.json` is the one 1.0.0 shipped. The
+package on PyPI carries the documentation as it stood on the release date.
+
+### Fixed
+- **Inertia's documentation updates again.** Inertia's documentation moved
+  under laravel.com on about 9 December: `inertiajs.com/docs/llms.txt`
+  redirects to `laravel.com/inertia/docs/llms.txt`, and that index links its
+  pages by path (`/inertia/docs/3.x/routing.md`) and not by full address.
+  1.0.0 accepted only full addresses, so an update found no Inertia pages
+  and kept the copy it had. The updater now reads Inertia from laravel.com,
+  and resolves each link in an index against the index's own address before
+  it checks where the link points. A link to another host or another path is
+  still refused. Every other source that is read from an index yields the
+  same pages as before.
+
+### Changed
+- **`inertiajs.com` is no longer a host a redirect may lead to** during an
+  update, as nothing is fetched from it now.
+
+### Documentation
+- VERSIONING.md, the note at the top of this file and the roadmap no longer
+  describe 1.0.0 as still to come.
 
 ## [1.0.0] - 2026-12-07
 
@@ -801,7 +828,8 @@ failing without any signal, and CI itself had not run since 2026-08-04.
 - Startup reads the supported-version list from cache with a 24-hour TTL, and
   all network calls have timeouts.
 
-[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0-rc1...v1.0.0
 [1.0.0-rc1]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.15.1...v1.0.0-rc1
 [0.15.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.15.0...v0.15.1
