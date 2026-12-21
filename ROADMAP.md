@@ -18,7 +18,7 @@ features and not as the point of the project.
 
 ---
 
-## Current Version: v1.0.0
+## Current Version: v1.0.1
 
 ### What it does today
 - **Framework documentation** for Laravel 6.x through 13.x, with version comparison
@@ -268,6 +268,14 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 
 ---
 
+## ✅ v1.0.1 - Inertia documentation updates again (COMPLETED)
+**Released: December 2026. No change to the tools**
+
+- [x] Inertia's documentation is read from laravel.com, where it moved on about 9 December
+- [x] A documentation index may link its pages relatively
+
+---
+
 ## What We're NOT Building
 
 To maintain focus and deliver quality, we've explicitly decided against:
@@ -326,5 +334,5 @@ We welcome community input! If you have ideas, feature requests, or want to cont
 ## Versioning
 
 [VERSIONING.md](VERSIONING.md) says what a version number promises: what is covered from 1.0.0,
-what is not, and how deprecation works. Until 1.0.0, a minor release may contain breaking changes,
-and the changelog says so.
+what is not, and how deprecation works. Before 1.0.0, a minor release could contain breaking changes,
+and the changelog says which did.

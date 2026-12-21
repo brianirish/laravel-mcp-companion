@@ -1,7 +1,7 @@
 # Versioning and compatibility
 
-This page says what a version number promises. It is a draft until 1.0.0 is
-released; the promise starts there.
+This page says what a version number promises. The promise started with
+1.0.0.
 
 ## Covered by the compatibility promise
 
@@ -54,9 +54,9 @@ codes they do not know.
 
 ## Before 1.0
 
-While the version is `0.x`, a minor release may break anything, and the
-changelog says so under a "Breaking" heading. 0.15 is intended to be the last
-such release.
+While the version was `0.x`, a minor release could break anything, and the
+changelog says so under a "Breaking" heading. 0.15.0 was the last release
+with one.
 
 ## Which versions get fixes
 
