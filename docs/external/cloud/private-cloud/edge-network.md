@@ -2,16 +2,17 @@ Source: https://laravel.com/cloud/docs/private-cloud/edge-network.md
 
 # Dedicated edge network
 
-An isolated edge zone with custom rules, cache rules, and traffic visibility.
+An isolated edge zone with custom rules, rate limit rules, cache rules, and traffic visibility.
 
 ## Introduction
 
-A dedicated edge network gives your organization its own isolated edge zone with full control over caching, custom rules, and traffic visibility. The dedicated edge network appears as the **Private network** card on your environment's canvas.
+A dedicated edge network gives your organization its own isolated edge zone with full control over caching, custom rules, rate limiting, and traffic visibility. To manage it, open the **Network** tab in your organization, select **Private network**, and click your edge network's domain. On an environment's canvas, the shield icon next to the **Network** heading also links to it.
 
 A dedicated edge network includes everything in the [shared Cloud edge network](https://laravel.com/cloud/docs/network), plus:
 
-* **Rule builder**: Create cache rules and custom rules with execution ordering inside each rule type, or write their conditions as [custom expressions](#custom-expressions).
+* **Rule builder**: Create custom rules, rate limit rules, and cache rules with execution ordering inside each rule type, or write their conditions as [custom expressions](#custom-expressions).
 * **Custom rules**: Match requests on conditions like path, IP, country, or headers, and apply a challenge, block, or IP access action.
+* **Rate limit rules**: Limit how many matching requests a visitor, network, user agent, or header value can make in a time window.
 * **Cache rules**: Override default caching with per-path control over cache eligibility, edge TTL, browser TTL, stale-while-revalidate, and ETag handling.
 * **Traffic visibility**: Review the top IP addresses and paths hitting your edge over the last 24 hours, 7 days, or 30 days.
 * **Rule event counts**: See how many requests matched each custom rule and rate limit rule in the last 24 hours.
@@ -32,7 +33,32 @@ Each custom rule has:
 
 Rules execute in order within the custom rules section, and the first matching rule wins. You can reorder rules by dragging them.
 
-To create a custom rule, click the **Private network** card on your environment's canvas, then add a new rule under **Custom rules**.
+To create a custom rule, open your dedicated edge network, click **New rule**, and select **Custom rule**.
+
+## Rate limit rules
+
+Rate limit rules count matching requests over a time window and act on traffic that goes over your threshold. Unlike [rate limiting](https://laravel.com/cloud/docs/network#rate-limiting) in the **Firewall** tab, which counts each IP address separately, rate limit rules let you choose which requests to count, the threshold, and which requests share a limit.
+
+Each rate limit rule has:
+
+* **Conditions**: The requests the rule counts. Rate limit rules use the same conditions as custom rules, or a [custom expression](#custom-expressions).
+* **Requests** and **Interval**: How many matching requests are allowed in each interval, from 10 seconds to 1 hour.
+* **Count by**: Which requests share one limit:
+  * **Visitor**: Each visitor gets their own limit.
+  * **Network (ASN)**: Every address in the same network shares one limit.
+  * **User agent**: Every request with the same user agent shares one limit.
+  * **Header value**: Every request with the same value for the header you name shares one limit. Requests without the header share one count.
+* **Response**: What happens once the limit is exceeded. Choose **Block**, **Managed challenge**, or **JS challenge**, then choose whether the response applies to all matching requests that share the limit for a selected duration, or only to the requests above the limit (**Throttle only excess requests**).
+
+Requests are counted separately in each Cloudflare data center, so traffic spread across many locations can go over your threshold in total before the rule acts.
+
+Rules execute in order within the rate limit rules section. You can reorder rules by dragging them.
+
+> [!TIP]
+>
+> A per-visitor limit does not catch traffic spread across thousands of addresses. To limit a flood that comes from one provider's network, count by **Network (ASN)**, set the threshold well above your normal traffic from any one network, and choose **Throttle only excess requests** so that traffic under the limit keeps reaching your application.
+
+To create a rate limit rule, open your dedicated edge network, click **New rule**, and select **Rate limiting**.
 
 ## Cache rules
 

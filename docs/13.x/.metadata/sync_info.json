@@ -1,8 +1,8 @@
 {
   "version": "13.x",
-  "commit_sha": "003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3",
-  "commit_date": "2026-12-18T22:32:54Z",
-  "commit_message": "Document conversation title configuration (#11546)",
-  "commit_url": "https://github.com/laravel/docs/commit/003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3",
-  "sync_time": "2026-12-19T05:07:40Z"
+  "commit_sha": "e53aa7b71f4c66be6412ee2f7c64c09819a607b6",
+  "commit_date": "2026-12-22T14:45:53Z",
+  "commit_message": "Document CacheMessages and clarify prompt cache TTL order (#11543)\n\nAmp-Thread-ID: https://ampcode.com/threads/T-01a274cc-357e-7312-ba80-a16ce91f3d17\n\nCo-authored-by: Amp <amp@ampcode.com>",
+  "commit_url": "https://github.com/laravel/docs/commit/e53aa7b71f4c66be6412ee2f7c64c09819a607b6",
+  "sync_time": "2026-12-22T16:43:54Z"
 }

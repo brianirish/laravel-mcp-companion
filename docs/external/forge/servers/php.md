@@ -18,7 +18,7 @@ agent:
 
 ## Introduction
 
-Laravel Forge makes it easy to install and configure multiple versions of PHP on your server. Each installed PHP version runs its own FPM process. In addition, you may [update the PHP version used by specific sites at any time](https://forge.laravel.com/docs/sites/the-basics.md#php-version).
+Laravel Forge makes it easy to install and configure multiple versions of PHP on your server. Each installed PHP version runs its own FPM process. In addition, you may [update the PHP version used by specific sites at any time](https://forge.laravel.com/docs/sites/the-basics.md#php-versions).
 
 > [!WARNING]
 >

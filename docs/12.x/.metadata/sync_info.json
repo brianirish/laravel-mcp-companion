@@ -1,8 +1,8 @@
 {
   "version": "12.x",
-  "commit_sha": "0eb93701e4d9b99f370afa87fa4e0f21f38d348c",
-  "commit_date": "2026-12-08T14:57:36Z",
-  "commit_message": "[12.x] Document explicit operators for user input in where helpers (#11522)\n\n* [12.x] Document explicit operators for user input in where helpers\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* Update eloquent-relationships.md\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Taylor Otwell <taylor@laravel.com>",
-  "commit_url": "https://github.com/laravel/docs/commit/0eb93701e4d9b99f370afa87fa4e0f21f38d348c",
-  "sync_time": "2026-12-09T11:16:31Z"
+  "commit_sha": "19b39792ef7448c442a3abb2733b9b268e34c191",
+  "commit_date": "2026-12-22T14:34:13Z",
+  "commit_message": "Warn that @lang and @choice do not escape translation output (#11551)\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_url": "https://github.com/laravel/docs/commit/19b39792ef7448c442a3abb2733b9b268e34c191",
+  "sync_time": "2026-12-22T16:43:50Z"
 }
