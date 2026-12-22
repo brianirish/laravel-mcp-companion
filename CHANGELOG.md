@@ -19,6 +19,13 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+### Changed
+- **CodeQL runs from a workflow in the repository**, `codeql.yaml`, and no
+  longer from GitHub's default setup. The rulesets on `main` wait for its
+  result on every pull request, and from 22 December default setup stopped
+  starting on the nightly documentation pull requests, so the sync could not
+  merge. The same two languages are analysed with the same query suite.
+
 ## [1.0.1] - 2026-12-20
 
 One fix, to the updater. The tools, their arguments and their results are
