@@ -7,6 +7,7 @@ Builds run in GitHub Actions. The workflows are in `.github/workflows/`:
 | Workflow | File | Started by |
 |----------|------|------------|
 | CI | `ci.yaml` | every pull request and every push to `main` |
+| CodeQL | `codeql.yaml` | every pull request, every push to `main`, and weekly |
 | Docs update | `docs-update.yaml` | a schedule, nightly |
 | Release image | `release.yaml` | a `vX.Y.Z` or `docs-*` tag |
 | Publish to MCP Registry | `publish-mcp.yml` | a `vX.Y.Z` tag |
