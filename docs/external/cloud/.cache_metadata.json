@@ -86,6 +86,7 @@
     "knowledge-base/logs",
     "knowledge-base/upgrade-mysql-to-84",
     "knowledge-base/using-yarn-bun-pnpm",
+    "knowledge-base/private-go-modules",
     "migrate-from-heroku",
     "knowledge-base/migrating-rails-to-cloud",
     "migrating-from-vapor",
@@ -101,9 +102,9 @@
     "knowledge-base/sqlite",
     "mcp-server"
   ],
-  "total_sections": 99,
+  "total_sections": 100,
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://laravel.com/cloud/docs/llms.txt",
-  "cached_at": 1797656876.8783643
+  "cached_at": 1797957851.3681684
 }

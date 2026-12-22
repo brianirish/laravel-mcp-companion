@@ -103,6 +103,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -307,13 +308,13 @@ The AI SDK supports a variety of providers across its features. The following ta
 
 | Feature | Providers |
 |---|---|
-| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | Images | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | Reranking | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | Files | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2124,8 +2125,26 @@ Cached prefixes are retained for five minutes by default. Anthropic may retain t
 
 Alternatively, Anthropic's automatic caching may be enabled via a top-level `cache_control` [provider option](#provider-options). This places a single breakpoint after the last block of the request, so the breakpoint advances as the conversation grows and each turn reads the previous turns from the cache. Both mechanisms may be combined.
 
+The `CacheMessages` attribute is the attribute equivalent of automatic caching. It places a breakpoint after the last message, so the breakpoint advances as the conversation grows, and it accepts an optional `'1h'` TTL. It is supported by the `anthropic`, `bedrock`, and `openrouter` providers:
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+If you also pass a top-level `cache_control` provider option, it takes precedence over the `CacheMessages` attribute.
+
 > [!WARNING]
-> Because providers build prompts in the order tools, instructions, and messages, caching instructions for an hour also requires caching tool definitions for an hour. Mixing the two throws an `InvalidArgumentException`.
+> Providers build prompts in the order tools, instructions, and messages, so a one-hour breakpoint may not follow a shorter-lived one. For example, `#[CacheToolDefinitions('1h')]` with `#[CacheInstructions('5m')]` is allowed, but `#[CacheInstructions('1h')]` with `#[CacheToolDefinitions('5m')]` throws an `InvalidArgumentException`. Likewise, a one-hour `CacheMessages` attribute or top-level `cache_control` option throws if your instructions or tool definitions are cached for less than an hour.
 
 <a name="human-tool-approval"></a>
 ## Human Tool Approval
@@ -2889,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### Classifying Images
 
-When using the OpenAI, OpenAI-compatible, Gemini, TypeSafe, or OpenRouter providers, images may be classified alongside the given content by passing them as the second argument to the `of` method. Images may be created using the same [file classes used for attachments](#attachments):
+When using the OpenAI, OpenAI-compatible, Gemini, TypeSafe, OpenRouter, or Laravel Cloud providers, images may be classified alongside the given content by passing them as the second argument to the `of` method. Images may be created using the same [file classes used for attachments](#attachments):
 
 ```php
 use Laravel\Ai\Classification;

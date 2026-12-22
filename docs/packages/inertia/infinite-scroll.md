@@ -10,7 +10,7 @@ This document is split into addressable verbatim sections (< 35 KB each). The co
 
 ### 1. Server-Side (1.6 KB)
 Configure paginated data for infinite scrolling using inertia::scroll_with() or inertia::scroll() in Laravel Rust, Laravel Go, and Laravel PHP, supporting paginate(), simple_paginate(), cursor_paginate(), and Eloquent API resources.
-Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `infinite`, `func`
+Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `func`, `async`
 Symbols: `inertia::scroll_with()`, `inertia::scroll()`, `inertia.Scroll()`, `simple_paginate`, `cursor_paginate`, `SimplePaginate`, `CursorPaginate`
 [Section 1 verbatim](/inertia/docs/infinite-scroll/sections/1-server-side.md)
 
@@ -60,7 +60,7 @@ Symbols: `loadingPrevious`, `loadingNext`, `failedPrevious`, `failedNext`, `hasM
 
 ### 10. Custom Element (0.7 KB)
 Render InfiniteScroll as custom HTML elements using the as prop to change from default div to ul, table, or any other semantic element.
-Mentions: `element`, `infinitescroll`, `svelte`, `vue`, `div`, `customize`, `html`, `component`, `react`, `javascript`
+Mentions: `element`, `infinitescroll`, `svelte`, `vue`, `div`, `customize`, `component`, `html`, `react`, `javascript`
 Symbols: `InfiniteScroll`
 [Section 10 verbatim](/inertia/docs/infinite-scroll/sections/10-custom-element.md)
 
