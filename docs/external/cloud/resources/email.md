@@ -32,7 +32,13 @@ When Resend asks which permission to grant, choose **Full access**. Without it, 
 
 After you approve access, Laravel Cloud imports the sending domains that already exist in your Resend account and begins tracking their verification status.
 
-Connecting and disconnecting a Resend account requires the **Edit organization integrations** permission, which the Admin and Manager roles include. See the [roles and permissions documentation](https://laravel.com/cloud/docs/rbac) to learn more.
+Connecting, reconnecting, and disconnecting a Resend account requires the **Edit organization integrations** permission, which the Admin and Manager roles include. See the [roles and permissions documentation](https://laravel.com/cloud/docs/rbac) to learn more.
+
+### Reconnecting your account
+
+If Laravel Cloud asks you to reconnect Resend, or if email actions such as attaching email to an environment keep failing, reconnect your account. From your organization, go to **Settings**, open the **Integrations** tab, then choose **Reconnect** from the options menu of the **Resend** panel. Laravel Cloud sends you to Resend to approve access again. Choose **Full access**, as you did when you first connected.
+
+Reconnecting only replaces the access Laravel Cloud holds. Your sending domains stay in place, your environments keep their attached email and sending keys, and Laravel Cloud imports any domains you added in Resend since you last connected.
 
 ## Sending domains
 

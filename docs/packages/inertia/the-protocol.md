@@ -12,12 +12,12 @@ This document is split into addressable verbatim sections (< 35 KB each). The co
 
 ### 1. Request Lifecycle Diagram (0.8 KB)
 First visits return HTML with the page object in a script tag, while subsequent Inertia requests use XHR with X-Inertia headers to fetch JSON and swap components without full-page reloads.
-Mentions: `request lifecycle`, `lifecycle`, `sequence diagram`, `page object`, `client`, `xhr requests`, `full-page navigation`, `skeleton`, `inertia`, `ssr`, `xhr`, `html`, `markup`, `page component`, `json`, `object`
+Mentions: `request lifecycle`, `lifecycle`, `sequence diagram`, `page object`, `xhr requests`, `full-page navigation`, `skeleton`, `client`, `inertia`, `ssr`, `xhr`, `html`, `markup`, `page component`, `json`, `object`
 [Section 1 verbatim](/inertia/docs/the-protocol/sections/1-request-lifecycle-diagram.md)
 
 ### 2. HTML Responses (1.9 KB)
 Initial requests receive complete HTML documents with CSS, JavaScript, and a JSON-encoded page object in a script tag that the client uses to boot and render the first component.
-Mentions: `html`, `responses`, `page object`, `html entity escaping`, `initial page`, `script`, `json parsing`, `div`, `full-page navigation`, `attribute`, `document`, `escaping`, `encoding`, `client-side`, `inertia`, `parsing`
+Mentions: `html`, `responses`, `page object`, `html entity escaping`, `initial page`, `script`, `json parsing`, `div`, `full-page navigation`, `attribute`, `escaping`, `document`, `encoding`, `client-side`, `inertia`, `parsing`
 [Section 2 verbatim](/inertia/docs/the-protocol/sections/2-html-responses.md)
 
 ### 3. Inertia Responses (1.0 KB)
@@ -73,7 +73,7 @@ Symbols: `deferredProps`, `rescuedProps`
 ### 11. Merging Props (1.8 KB)
 Merge props combine new data with existing page data via mergeProps, prependProps, or deepMergeProps labels, with matchPropsOn identifying fields for item-level updates.
 Subheadings: Matching Items
-Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `matching`, `notifications`, `page object`
+Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `notifications`, `matching`, `page object`
 Symbols: `mergeProps`, `prependProps`, `deepMergeProps`, `matchPropsOn`
 [Section 11 verbatim](/inertia/docs/the-protocol/sections/11-merging-props.md)
 

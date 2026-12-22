@@ -1,8 +1,8 @@
 {
   "version": "13.x",
-  "commit_sha": "003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3",
-  "commit_date": "2026-12-18T22:32:54Z",
-  "commit_message": "Document conversation title configuration (#11546)",
-  "commit_url": "https://github.com/laravel/docs/commit/003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3",
-  "sync_time": "2026-12-19T05:07:40Z"
+  "commit_sha": "91d3eace84b2f26be4da2288a1ce5637074bb046",
+  "commit_date": "2026-12-21T15:27:09Z",
+  "commit_message": "Document passkeys in starter kits (#11535)\n\nAll four starter kits enable Fortify passkeys by default, but the features example and the authentication section only covered two-factor authentication.\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+  "commit_url": "https://github.com/laravel/docs/commit/91d3eace84b2f26be4da2288a1ce5637074bb046",
+  "sync_time": "2026-12-22T06:42:23Z"
 }

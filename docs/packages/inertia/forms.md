@@ -17,7 +17,7 @@ Symbols: `onChange`, `bind:`, `defaultValue`, `defaultChecked`, `reset()`, `isDi
 
 ### 2. Form Component (Part 2) (7.8 KB)
 Form component slot props expose errors, invalid(), validate(), and validating state; validation timeout and validateFiles option control validation behavior.
-Mentions: `form`, `form component`, `component`, `email`, `gotonextstep`, `onvalidationerror`, `touched fields`, `onblur`, `showerrors`, `touched`, `validationtimeout`, `validatefiles`, `onsuccess`, `phone`, `htmlfor`, `withallerrors`
+Mentions: `form`, `form component`, `component`, `email`, `gotonextstep`, `onvalidationerror`, `touched fields`, `onblur`, `showerrors`, `touched`, `validationtimeout`, `validatefiles`, `onsuccess`, `htmlfor`, `withallerrors`, `validating`
 Symbols: `valid()`, `touch()`, `validate()`, `touched()`, `reset()`
 [Section 2 verbatim](/inertia/docs/forms/sections/2-form-component-part-2.md)
 
