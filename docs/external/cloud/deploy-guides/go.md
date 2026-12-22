@@ -28,6 +28,8 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o app ./cmd/server && CGO_ENA
 
 Remember to use `CGO_ENABLED=1` for any binary that requires cgo. If you change your server binary's name or output path, update your start command to match.
 
+If your application depends on Go modules in private GitHub repositories, see [using private Go modules](https://laravel.com/cloud/docs/knowledge-base/private-go-modules).
+
 ## Run your application
 
 ### Listen on the right port

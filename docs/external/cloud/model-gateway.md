@@ -262,7 +262,7 @@ If an automatic top-up fails, Laravel Cloud notifies you through your organizati
 
 ### Running out of credits
 
-When your balance reaches zero, or your organization no longer has an active subscription, the gateway rejects requests from every key in your organization with a `402` status. Your applications should handle these failures gracefully. Once you add credits, the gateway accepts requests again within two minutes, without any further action.
+When your balance reaches zero, or your organization no longer has an active subscription, the gateway rejects requests from every key in your organization with a `402` status. Usage may go slightly past your balance before requests stop, so your balance may show a small negative amount. Your applications should handle these failures gracefully. Once you add credits, the gateway accepts requests again within two minutes, without any further action.
 
 ## Logs and metrics
 
@@ -283,7 +283,7 @@ The gateway runs most models on Amazon Bedrock. For a few of them, AWS keeps req
 | Models | What AWS keeps |
 | - | - |
 | OpenAI's GPT-5 and GPT-6 models | Only requests its classifiers flag |
-| Claude Fable models | Every request, and AWS staff may read flagged ones |
+| Claude Fable models and Claude Opus 5.6 | Every request, and AWS staff may read flagged ones |
 
 No other model keeps your requests.
 
