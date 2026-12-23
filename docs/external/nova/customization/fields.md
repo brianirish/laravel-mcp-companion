@@ -87,6 +87,31 @@ class ColorPicker extends Field
 }
 ```
 
+#### Configuring Field Defaults
+
+If your field needs default settings, you may override the `configureDefaults` method instead of the constructor. Nova calls this method when the field is created, so you don't need to repeat the parent constructor's signature. Call `parent::configureDefaults()` first so that defaults set by parent classes are kept:
+
+```php nova-components/ColorPicker/src/ColorPicker.php {9-17} theme={null}
+namespace Acme\ColorPicker;
+
+use Laravel\Nova\Fields\Field;
+
+class ColorPicker extends Field
+{
+    // ...
+
+    /**
+     * Configure the default values for the field.
+     */
+    protected function configureDefaults(): void
+    {
+        parent::configureDefaults();
+
+        $this->hues(['red', 'green', 'blue']);
+    }
+}
+```
+
 #### Accessing Field Options
 
 Your field's Vue components receive a `field` Vue `prop`. The `field` property provides access to any field options that may be available:

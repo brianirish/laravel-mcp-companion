@@ -400,6 +400,29 @@ public function boot(): void
 }
 ```
 
+### Setting a Content Security Policy Nonce
+
+If your application uses a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP), you can give Nova a nonce to add to every `<script>` and `<link rel="stylesheet">` tag it renders, including the tags for assets registered by tools, cards, and fields. Call the `cspNonce` method from your `App\Providers\NovaServiceProvider` service provider:
+
+```php app/Providers/NovaServiceProvider.php {1,13} theme={null}
+use Illuminate\Support\Facades\Vite;
+use Laravel\Nova\Nova;
+
+// ...
+
+/**
+ * Boot any application services.
+ */
+public function boot(): void
+{
+    parent::boot();
+
+    Nova::cspNonce(fn () => Vite::cspNonce());
+}
+```
+
+The `cspNonce` method accepts a string or a closure that returns a string. Your application's `Content-Security-Policy` header must send the same nonce value.
+
 ## Error Reporting
 
 Nova uses its own internal exception handler instead of using the default `App\Exceptions\ExceptionHandler`. If you need to integrate third-party error reporting tools with your Nova installation, you should use the `Nova::report` method. Typically, this method should be invoked from the `register` method of your application's `App\Providers\NovaServiceProvider` class:

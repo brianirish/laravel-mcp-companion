@@ -1818,6 +1818,20 @@ use Laravel\Nova\Fields\Textarea;
 Textarea::make('Name')->maxlength(250)->enforceMaxlength(),
 ```
 
+#### Sanitizing Textarea HTML
+
+If a `Textarea` field may receive HTML, you can call the `sanitizeHtml` method to remove unsafe markup, such as `<script>` tags, before the value is stored. Sanitization uses the [`symfony/html-sanitizer`](https://symfony.com/doc/current/html_sanitizer.html) package and keeps only safe elements and attributes:
+
+```php theme={null}
+use Laravel\Nova\Fields\Textarea;
+
+// ...
+
+Textarea::make('Biography')->sanitizeHtml(),
+```
+
+The `Markdown` field also provides the `sanitizeHtml` method.
+
 ### Timezone Field
 
 The `Timezone` field generates a `Select` field containing a list of the world's timezones:
@@ -1850,6 +1864,18 @@ use Laravel\Nova\Fields\Trix;
 // ...
 
 Trix::make('Biography')->alwaysShow(),
+```
+
+#### Trix HTML Sanitization
+
+Trix fields sanitize their HTML before storing it, using the [`symfony/html-sanitizer`](https://symfony.com/doc/current/html_sanitizer.html) package. Only safe elements and attributes are kept, so unsafe markup such as `<script>` tags is removed. If you trust the field's input and need to store the raw HTML, you may turn sanitization off by calling the `sanitizeHtml` method with `false`:
+
+```php theme={null}
+use Laravel\Nova\Fields\Trix;
+
+// ...
+
+Trix::make('Biography')->sanitizeHtml(false),
 ```
 
 #### Trix File Uploads
