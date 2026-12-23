@@ -229,6 +229,28 @@ public function attachAnyTag(User $user, Podcast $podcast)
 }
 ```
 
+If the podcast policy doesn't define the `attachTag` or `attachAnyTag` method, Nova checks for the inverse method on the tag policy before allowing the action. In the example above, Nova falls back to the `attachPodcast` and `attachAnyPodcast` methods on the tag policy:
+
+```php app/Policies/TagPolicy.php theme={null}
+use App\Models\Podcast;
+use App\Models\Tag;
+use App\Models\User;
+
+// ... 
+
+/**
+ * Determine whether the user can attach a podcast to a tag.
+ *
+ * @return mixed
+ */
+public function attachPodcast(User $user, Tag $tag, Podcast $podcast)
+{
+    return $user->isAdmin();
+}
+```
+
+If neither policy defines the method, the action is allowed.
+
 > [!NOTE]
 >
 > When working with many-to-many relationships, make sure you define the proper authorization policy methods on each of the related resource's policy classes.
