@@ -16,6 +16,17 @@ agent:
 
 > New updates and improvements to Laravel Nightwatch
 
+**December 23, 2026**
+
+## Agents can see everything
+
+
+You can see everything in Nightwatch. Now your agent can too.
+
+We've expanded our MCP tooling to give your agent the same capabilities you have in the Nightwatch dashboard. Your agent can spot patterns across environments, drill into a single execution, and show you the queries, calls, and trace spans behind it all.
+
+[Get started](https://nightwatch.laravel.com/docs/mcp-server.md).
+
 **November 25, 2026**
 
 ## Execution Timelines in MCP

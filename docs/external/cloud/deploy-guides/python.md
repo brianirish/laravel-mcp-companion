@@ -251,7 +251,7 @@ The environment variables described in the previous section only apply to Django
 
 ## Object storage
 
-For user uploads and other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html), be sure to pass the endpoint explicitly:
+For user uploads and other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default bucket. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html), be sure to pass the endpoint explicitly:
 
 ```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import os
@@ -263,6 +263,73 @@ s3.upload_file("avatar.png", os.environ["AWS_BUCKET"], "avatars/avatar.png")
 ```
 
 You don't need to pass the region or access keys yourself, since boto3 reads them from the environment automatically. If you use [django-storages](https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html), set its `AWS_STORAGE_BUCKET_NAME` and `AWS_S3_ENDPOINT_URL` settings from these variables.
+
+### Multiple buckets
+
+When you attach another bucket, Cloud injects its variables with a [prefix](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes). boto3 doesn't read prefixed variables, so pass each value to the client yourself. For example, this client connects to a bucket with the prefix `user-uploads`:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+import os
+
+import boto3
+from botocore.config import Config
+
+user_uploads = boto3.client(
+    "s3",
+    region_name=os.environ["USER_UPLOADS_AWS_REGION"],
+    endpoint_url=os.environ["USER_UPLOADS_AWS_ENDPOINT_URL"],
+    aws_access_key_id=os.environ["USER_UPLOADS_AWS_ACCESS_KEY_ID"],
+    aws_secret_access_key=os.environ["USER_UPLOADS_AWS_SECRET_ACCESS_KEY"],
+    config=Config(
+        request_checksum_calculation="when_required",
+        response_checksum_validation="when_required",
+    ),
+)
+user_uploads.upload_file(
+    "avatar.png", os.environ["USER_UPLOADS_AWS_BUCKET"], "avatars/avatar.png"
+)
+```
+
+In Django, you may add the bucket as another storage with django-storages. Add an entry to the `STORAGES` setting, next to your `default` and `staticfiles` storages:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+import os
+
+from botocore.config import Config
+
+STORAGES = {
+    # ...
+    "user_uploads": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": os.environ.get("USER_UPLOADS_AWS_BUCKET"),
+            "region_name": os.environ.get("USER_UPLOADS_AWS_REGION"),
+            "endpoint_url": os.environ.get("USER_UPLOADS_AWS_ENDPOINT_URL"),
+            "access_key": os.environ.get("USER_UPLOADS_AWS_ACCESS_KEY_ID"),
+            "secret_key": os.environ.get("USER_UPLOADS_AWS_SECRET_ACCESS_KEY"),
+            "client_config": Config(
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
+            ),
+        },
+    },
+}
+```
+
+Then, choose the storage on the model field that should use it:
+
+```python theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+from django.core.files.storage import storages
+from django.db import models
+
+def user_uploads_storage():
+    return storages["user_uploads"]
+
+class Profile(models.Model):
+    avatar = models.FileField(storage=user_uploads_storage)
+```
+
+The `os.environ.get` lookups allow Django to load your settings locally without the bucket's variables.
 
 ## Background workers
 

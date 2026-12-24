@@ -306,6 +306,20 @@ When managing variables through the API or CLI, a few additional rules apply:
 * Variable names must start with a letter or underscore and contain only letters, digits, and underscores.
 * Values must be strings, numbers, booleans, or `null`. Numbers and booleans are stored as text, and `null` is stored as an empty value.
 
+### HTTP timeout
+
+The HTTP timeout is the number of seconds Laravel Cloud waits for your application to respond to a request. New environments use a 20-second timeout. You may set it to any value between 5 and 60 seconds with the **HTTP timeout** field on your environment's **General Settings** page, or with the `timeout` field on the API's update environment endpoint. The new timeout applies on your next deployment.
+
+When your application does not respond within the timeout, Cloud ends the request and returns a `504 Gateway Timeout` response. Work that takes longer than 60 seconds, such as generating reports or processing uploaded files, belongs in a [queued job](https://laravel.com/cloud/docs/queues).
+
+### Request size limits
+
+Laravel Cloud's network rejects any request with a body larger than 500 MB with a `413 Payload Too Large` response before it reaches your application.
+
+PHP environments (Laravel and Symfony) have a lower limit. PHP accepts request bodies of up to 100 MB, which covers both the whole request (`post_max_size`) and each uploaded file (`upload_max_filesize`). For other runtimes, your framework or server's own request body limit applies, up to the 500 MB network limit.
+
+After an upload reaches your application, your code must finish handling it, such as copying the file to object storage, within the [HTTP timeout](#http-timeout). To accept larger files, or to keep large uploads off your application's instances, have the browser upload them [directly to your object storage bucket](https://laravel.com/cloud/docs/resources/object-storage#uploading-large-files) instead. Direct uploads bypass your application, so neither the HTTP timeout nor these request size limits apply to them.
+
 ### HTTP basic authentication
 
 HTTP basic authentication lets you protect an environment with a username and password before traffic reaches your application. Basic authentication is useful for staging environments, private demos, preview environments, or sleeping environments that should not wake up because of unauthorized requests or automated bot traffic.

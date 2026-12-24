@@ -188,7 +188,7 @@ If you prefer a separate migration tool, install or compile it during your build
 
 ## Object storage
 
-When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with the [AWS SDK for Go](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/s3), be sure to pass the endpoint explicitly:
+When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default bucket, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with the [AWS SDK for Go](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/s3), be sure to pass the endpoint explicitly:
 
 ```go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 cfg, err := config.LoadDefaultConfig(ctx)
@@ -202,6 +202,26 @@ client := s3.NewFromConfig(cfg, func(o *s3.Options) {
 ```
 
 You don't need to pass the region or access keys yourself, since the SDK reads them from the environment automatically.
+
+### Multiple buckets
+
+When you attach another bucket, Cloud injects its variables with a [prefix](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes). The SDK doesn't read prefixed variables, so set each value on the client yourself. The following client connects to a bucket with the prefix `user-uploads`. It uses the `cfg` value from the previous example and the SDK's `credentials` package:
+
+```go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+userUploads := s3.NewFromConfig(cfg, func(o *s3.Options) {
+    o.Region = os.Getenv("USER_UPLOADS_AWS_REGION")
+    o.BaseEndpoint = aws.String(os.Getenv("USER_UPLOADS_AWS_ENDPOINT_URL"))
+    o.Credentials = credentials.NewStaticCredentialsProvider(
+        os.Getenv("USER_UPLOADS_AWS_ACCESS_KEY_ID"),
+        os.Getenv("USER_UPLOADS_AWS_SECRET_ACCESS_KEY"),
+        "",
+    )
+    o.RequestChecksumCalculation = aws.RequestChecksumCalculationWhenRequired
+    o.ResponseChecksumValidation = aws.ResponseChecksumValidationWhenRequired
+})
+```
+
+When you call this client, pass the value of `USER_UPLOADS_AWS_BUCKET` as the bucket name.
 
 ## Background workers
 

@@ -17,7 +17,7 @@ Mentions: `request lifecycle`, `lifecycle`, `sequence diagram`, `page object`, `
 
 ### 2. HTML Responses (1.9 KB)
 Initial requests receive complete HTML documents with CSS, JavaScript, and a JSON-encoded page object in a script tag that the client uses to boot and render the first component.
-Mentions: `html`, `responses`, `page object`, `html entity escaping`, `initial page`, `script`, `json parsing`, `div`, `full-page navigation`, `attribute`, `escaping`, `document`, `encoding`, `client-side`, `inertia`, `parsing`
+Mentions: `html`, `responses`, `page object`, `html entity escaping`, `json parsing`, `initial page`, `script`, `div`, `full-page navigation`, `attribute`, `document`, `escaping`, `encoding`, `client-side`, `inertia`, `parsing`
 [Section 2 verbatim](/inertia/docs/the-protocol/sections/2-html-responses.md)
 
 ### 3. Inertia Responses (1.0 KB)
@@ -73,7 +73,7 @@ Symbols: `deferredProps`, `rescuedProps`
 ### 11. Merging Props (1.8 KB)
 Merge props combine new data with existing page data via mergeProps, prependProps, or deepMergeProps labels, with matchPropsOn identifying fields for item-level updates.
 Subheadings: Matching Items
-Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `notifications`, `matching`, `page object`
+Mentions: `merging props`, `merging`, `props`, `prepend props`, `deepmergeprops`, `matchpropson`, `matching items`, `merge props`, `proppath`, `deep merge`, `client`, `prepend`, `item`, `matching`, `notifications`, `page object`
 Symbols: `mergeProps`, `prependProps`, `deepMergeProps`, `matchPropsOn`
 [Section 11 verbatim](/inertia/docs/the-protocol/sections/11-merging-props.md)
 
@@ -104,7 +104,7 @@ Symbols: `GET`
 
 ### 16. Redirects (1.0 KB)
 HTTP redirects convert POST/PUT/PATCH/DELETE 302s to 303 See Other, return 409 for external redirects with X-Inertia-Location, and 409 for fragment redirects with X-Inertia-Redirect.
-Mentions: `redirects`, `redirect`, `inertia request headers`, `window.location`, `prefetch requests`, `preserve fragment`, `inertia`, `server-side`, `page object`, `url`, `inertia app`, `xhr`, `prefetch`, `request headers`, `header`, `client`
+Mentions: `redirects`, `redirect`, `inertia request headers`, `window.location`, `preserve fragment`, `prefetch requests`, `inertia`, `server-side`, `page object`, `url`, `inertia app`, `xhr`, `prefetch`, `request headers`, `header`, `client`
 Symbols: `PUT`, `PATCH`, `DELETE`, `QUERY`, `GET`, `preserveFragment`
 [Section 16 verbatim](/inertia/docs/the-protocol/sections/16-redirects.md)
 
