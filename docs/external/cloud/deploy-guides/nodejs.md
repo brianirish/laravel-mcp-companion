@@ -201,7 +201,7 @@ npx prisma migrate deploy
 
 ### Object storage
 
-When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. When creating your S3 client with the AWS SDK for JavaScript, be sure to pass the endpoint explicitly:
+When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default bucket, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. When creating your S3 client with the AWS SDK for JavaScript, be sure to pass the endpoint explicitly:
 
 ```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import { S3Client } from "@aws-sdk/client-s3";
@@ -213,6 +213,8 @@ const s3 = new S3Client({
 ```
 
 You don't need to pass the access keys yourself, since the SDK reads them from the environment automatically.
+
+If you attach more than one bucket, only the default bucket uses the standard `AWS_*` names. See [Bucket variable prefixes](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes) for a JavaScript example that connects to another bucket.
 
 ## Background processes
 

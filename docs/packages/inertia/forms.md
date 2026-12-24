@@ -17,7 +17,7 @@ Symbols: `onChange`, `bind:`, `defaultValue`, `defaultChecked`, `reset()`, `isDi
 
 ### 2. Form Component (Part 2) (7.8 KB)
 Form component slot props expose errors, invalid(), validate(), and validating state; validation timeout and validateFiles option control validation behavior.
-Mentions: `form`, `form component`, `component`, `email`, `gotonextstep`, `onvalidationerror`, `touched fields`, `onblur`, `showerrors`, `touched`, `validationtimeout`, `validatefiles`, `onsuccess`, `htmlfor`, `withallerrors`, `validating`
+Mentions: `form`, `form component`, `component`, `email`, `gotonextstep`, `onvalidationerror`, `touched fields`, `onblur`, `showerrors`, `touched`, `validationtimeout`, `validatefiles`, `onsuccess`, `htmlfor`, `withallerrors`, `onchange`
 Symbols: `valid()`, `touch()`, `validate()`, `touched()`, `reset()`
 [Section 2 verbatim](/inertia/docs/forms/sections/2-form-component-part-2.md)
 
@@ -30,7 +30,7 @@ Symbols: `useForm`, `preserveState`, `preserveScroll`, `onSuccess`, `useForm()`,
 
 ### 4. Server-Side Responses (2.9 KB)
 Redirect-based form responses in Laravel Rust, Go, and PHP automatically handle validation and success flows without XHR response inspection.
-Mentions: `server-side`, `responses`, `email`, `redirect`, `storeuser`, `firstname`, `lastname`, `pub`, `useform`, `userscontroller`, `form`, `inertia`, `web.fail`, `form component`, `validation`, `func`
+Mentions: `server-side`, `responses`, `email`, `redirect`, `firstname`, `lastname`, `storeuser`, `pub`, `useform`, `userscontroller`, `form`, `inertia`, `web.fail`, `form component`, `validation`, `func`
 Symbols: `useForm`
 [Section 4 verbatim](/inertia/docs/forms/sections/4-server-side-responses.md)
 
@@ -60,6 +60,6 @@ Symbols: `useForm`
 
 ### 9. Non-Inertia Submissions (0.4 KB)
 useHttp hook handles standalone HTTP requests without page visits; plain XHR and fetch requests supported as alternative to Inertia form submission.
-Mentions: `submissions`, `usehttp`, `xhr`, `useform`, `requests`, `submit`, `visits`, `library`, `inertia`, `fetch`, `http`
+Mentions: `submissions`, `usehttp`, `xhr`, `useform`, `requests`, `submit`, `visits`, `library`, `fetch`, `inertia`, `http`
 Symbols: `useHttp`, `useForm`
 [Section 9 verbatim](/inertia/docs/forms/sections/9-non-inertia-submissions.md)

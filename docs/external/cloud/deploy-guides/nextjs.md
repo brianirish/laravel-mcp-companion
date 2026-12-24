@@ -73,7 +73,7 @@ Keep in mind that deploy commands must finish within 15 minutes, and Cloud does 
 
 ## Store files in object storage
 
-For user uploads and any other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) to your environment as its default disk. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. When you create your S3 client with the AWS SDK for JavaScript, pass the endpoint explicitly:
+For user uploads and any other files your application needs to keep, attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) to your environment as its default bucket. Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. When you create your S3 client with the AWS SDK for JavaScript, pass the endpoint explicitly:
 
 ```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 import { S3Client } from "@aws-sdk/client-s3";
@@ -83,6 +83,8 @@ const s3 = new S3Client({
   endpoint: process.env.AWS_ENDPOINT_URL,
 });
 ```
+
+If you attach more than one bucket, only the default bucket uses the standard `AWS_*` names. See [Bucket variable prefixes](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes) for a JavaScript example that connects to another bucket.
 
 ## Background processes
 

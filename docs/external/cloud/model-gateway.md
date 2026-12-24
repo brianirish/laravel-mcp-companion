@@ -130,9 +130,11 @@ You may set a budget when you create or edit a key, or with the [CLI](https://la
 
 Each key may make about 600 requests a minute. Beyond that, the gateway responds with a `429` status and a `retry-after` header that says how many seconds to wait.
 
-### Editing and revoking keys
+### Editing, rotating, and revoking keys
 
 To rename a key, change its access level, or change its budget, open the key's **...** menu and select **Edit**. The key's panel also shows its ID, the last four characters of the key, and when it was last accessed.
+
+To replace a key's secret without creating a new key, open the key's **...** menu and select **Rotate**, then click **Rotate key**. The key keeps its ID, name, access level, budget, spend, and attached environments, and Laravel Cloud displays the new key once. Laravel Cloud updates the `LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY` environment variable when each attached environment redeploys, and the key list shows which environments still need redeploying, along with a button to redeploy them. The previous key keeps working until those environments have redeployed and their old deployments have shut down, so update any applications that use the key outside Laravel Cloud before then. If no environments are attached, the previous key stops working within a few minutes. You can rotate a key again once its current rotation finishes. If a key was exposed, revoke it instead.
 
 To revoke a key, open the key's **...** menu and select **Revoke**, then type the key's name to confirm. Revoking a key detaches it from all of its environments, and the gateway rejects it within two minutes. You can't undo this. Revoked keys remain in the list for 14 days, and you may reuse a revoked key's name for a new key.
 
@@ -311,7 +313,7 @@ The model gateway has its own permissions:
 | - | - |
 | View Model gateway keys | Viewing keys, as well as the gateway's overview, logs, models, and credits |
 | Create Model gateway keys | Creating keys |
-| Edit Model gateway keys | Renaming keys and changing their access level and budget |
+| Edit Model gateway keys | Renaming and rotating keys, and changing their access level and budget |
 | Revoke Model gateway keys | Revoking keys |
 
 The Admin, Manager, and Developer roles include all four permissions, while the Viewer role can only view. With [custom roles](https://laravel.com/cloud/docs/rbac#custom-roles), you may grant them separately. Attaching a key to an environment requires the **Edit environments** permission, and adding credits requires the **Edit billing** permission, which only the Admin and Finance roles include.

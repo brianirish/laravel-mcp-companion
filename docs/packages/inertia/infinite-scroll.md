@@ -10,13 +10,13 @@ This document is split into addressable verbatim sections (< 35 KB each). The co
 
 ### 1. Server-Side (1.6 KB)
 Configure paginated data for infinite scrolling using inertia::scroll_with() or inertia::scroll() in Laravel Rust, Laravel Go, and Laravel PHP, supporting paginate(), simple_paginate(), cursor_paginate(), and Eloquent API resources.
-Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `func`, `async`
+Mentions: `server-side`, `paginate`, `cursorpaginate`, `scroll`, `simplepaginate`, `pagination metadata`, `simple paginate`, `cursor paginate`, `inertia`, `props`, `pagination`, `api resources`, `ctx`, `infinite scrolling`, `async`, `func`
 Symbols: `inertia::scroll_with()`, `inertia::scroll()`, `inertia.Scroll()`, `simple_paginate`, `cursor_paginate`, `SimplePaginate`, `CursorPaginate`
 [Section 1 verbatim](/inertia/docs/infinite-scroll/sections/1-server-side.md)
 
 ### 2. Client-Side (1.4 KB)
 Use the InfiniteScroll component in Vue, React, and Svelte to automatically load additional pages via intersection observers, merging new data with existing content instead of replacing it.
-Mentions: `client-side`, `infinitescroll`, `observers`, `div`, `script`, `component`, `import`, `svelte`, `vue`, `replacing`, `scroll`, `detect`, `script setup`, `export default`, `props`, `react`
+Mentions: `client-side`, `infinitescroll`, `observers`, `div`, `script`, `component`, `svelte`, `import`, `vue`, `scroll`, `replacing`, `detect`, `script setup`, `export default`, `props`, `react`
 Symbols: `<InfiniteScroll>`
 [Section 2 verbatim](/inertia/docs/infinite-scroll/sections/2-client-side.md)
 
@@ -32,7 +32,7 @@ Mentions: `url synchronization`, `url`, `infinitescroll`, `preserveurl`, `scroll
 
 ### 5. Resetting (2.2 KB)
 Reset infinite scroll data to start from the beginning when filters change using router.visit() with the reset visit option to replace instead of merge content.
-Mentions: `resetting`, `infinitescroll`, `router.visit`, `results`, `onclick`, `div`, `resetting props`, `router`, `script`, `const`, `admin`, `customers`, `filter`, `import`, `svelte`, `infinite scroll`
+Mentions: `resetting`, `infinitescroll`, `router.visit`, `results`, `onclick`, `div`, `resetting props`, `router`, `script`, `const`, `admin`, `customers`, `filter`, `svelte`, `import`, `infinite scroll`
 [Section 5 verbatim](/inertia/docs/infinite-scroll/sections/5-resetting.md)
 
 ### 6. Loading Direction (1.4 KB)
@@ -47,7 +47,7 @@ Mentions: `reverse mode`, `reverse`, `infinitescroll`, `autoscroll`, `svelte`, `
 
 ### 8. Manual Mode (2.6 KB)
 Disable automatic loading and use manual mode with next and previous slots and manualAfter prop to trigger content loads through buttons or switch to manual after a specified page count.
-Mentions: `manual mode`, `manual`, `infinitescroll`, `hasmore`, `manualafter`, `slots`, `loading`, `onclick`, `v-if`, `fetch`, `svelte`, `div`, `vue`, `script`, `react`, `customization`
+Mentions: `manual mode`, `manual`, `infinitescroll`, `hasmore`, `manualafter`, `slots`, `loading`, `onclick`, `fetch`, `v-if`, `svelte`, `div`, `vue`, `script`, `react`, `customization`
 Symbols: `manualAfter`
 [Section 8 verbatim](/inertia/docs/infinite-scroll/sections/8-manual-mode.md)
 

@@ -367,7 +367,7 @@ A command that calls `perform_later` enqueues work for a queue worker. Keep that
 
 ## Store files in object storage
 
-For user uploads, you should use [object storage](https://laravel.com/cloud/docs/resources/object-storage). To get started, attach a private bucket as your environment's default disk. Cloud provides the bucket's AWS connection variables, but you will need to select and configure an Active Storage service in Rails yourself.
+For user uploads, you should use [object storage](https://laravel.com/cloud/docs/resources/object-storage). To get started, attach a private bucket as your environment's default bucket. Cloud provides the bucket's AWS connection variables, but you will need to select and configure an Active Storage service in Rails yourself.
 
 First, add the `aws-sdk-s3` gem to your production `Gemfile`, run `bundle install` locally, and commit the updated lockfile. Then, add the following service to your `config/storage.yml` file:
 
@@ -398,7 +398,7 @@ The default S3 service generates signed URLs for a private bucket. Keep the buck
 
 ### Public buckets
 
-Only use a public bucket for files that anyone may download. When you attach a public bucket as the environment's default disk, Cloud injects its public base URL as `AWS_URL`. Use that value to generate public file URLs. If you configure a custom domain for the bucket, you may override `AWS_URL` with that domain's HTTPS origin.
+Only use a public bucket for files that anyone may download. When you attach a public bucket as the environment's default bucket, Cloud injects its public base URL as `AWS_URL`. Use that value to generate public file URLs. If you configure a custom domain for the bucket, you may override `AWS_URL` with that domain's HTTPS origin.
 
 Setting `public: true` on Rails' S3 service adds a `public-read` object ACL and generates URLs using the S3 endpoint. R2's public bucket domain is separate from that API endpoint. For Rails 8.1, you can use a custom service to omit the ACL and generate public URLs from the bucket domain.
 
@@ -445,6 +445,33 @@ cloud_public:
 ```
 
 Select `:cloud_public` in `config/environments/production.rb` when the attached bucket is public. Use `AWS_URL` as the public base URL without appending the bucket name. Test server-side uploads, direct uploads, and variant URLs after upgrading Rails, since the service extends Rails' [S3 adapter](https://api.rubyonrails.org/classes/ActiveStorage/Service/S3Service.html).
+
+### Multiple buckets
+
+When you attach another bucket, Cloud injects its variables with a [prefix](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes). Add one Active Storage service per bucket to `config/storage.yml`. For example, a bucket with the prefix `user-uploads` needs this service:
+
+```yaml theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+user_uploads:
+  service: S3
+  access_key_id: <%= ENV["USER_UPLOADS_AWS_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["USER_UPLOADS_AWS_SECRET_ACCESS_KEY"] %>
+  region: <%= ENV.fetch("USER_UPLOADS_AWS_REGION", "auto") %>
+  bucket: <%= ENV["USER_UPLOADS_AWS_BUCKET"] %>
+  endpoint: <%= ENV["USER_UPLOADS_AWS_ENDPOINT_URL"] %>
+  force_path_style: false
+  request_checksum_calculation: when_required
+  response_checksum_validation: when_required
+```
+
+Then, choose the service on the attachment that should use it:
+
+```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+class User < ApplicationRecord
+  has_one_attached :avatar, service: :user_uploads
+end
+```
+
+Rails loads this service in every environment, so the model raises an error wherever the bucket's variables are missing. For development and tests, define a Disk service named `user_uploads` in `config/storage/development.yml` and `config/storage/test.yml`. Rails reads those files instead of `config/storage.yml`, so include the `local` or `test` service that each environment already uses.
 
 ### Use R2 alongside other AWS services
 

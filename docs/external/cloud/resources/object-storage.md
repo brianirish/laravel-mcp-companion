@@ -33,7 +33,7 @@ Visit the [pricing](https://laravel.com/cloud/docs/pricing#laravel-object-storag
 
 ### Bucket disk names
 
-When you create a bucket, Laravel Cloud also prompts you for a "disk name". You use this name to access the bucket's disk through Laravel's `Storage` facade:
+When you attach a bucket to a Laravel PHP, Laravel Go, or Laravel Rust environment, Laravel Cloud also prompts you for a **Disk name**. In Laravel PHP, you use this name to access the bucket's disk through the `Storage` facade:
 
 ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 return Storage::disk('r2')->get('photo.jpg');
@@ -44,6 +44,8 @@ You can also make the disk the "default" disk for the Laravel application. When 
 ```php theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 return Storage::get('photo.jpg');
 ```
+
+Other frameworks do not use disk names. Instead, each bucket you attach after the first gets a [variable prefix](#bucket-variable-prefixes).
 
 ### Bucket location
 
@@ -114,13 +116,19 @@ By default, the CORS policy applied to your buckets allows the following:
 
 You may customize the allowed methods (any of GET, POST, PUT, DELETE, and HEAD), allowed headers, exposed headers, and max age (in seconds) from the bucket's **Edit settings** page. You may also provide these settings in the `cors_settings` field on the API's create and update bucket endpoints. You still manage allowed origins with the **Allowed origins** field.
 
+### Uploading large files
+
+Uploads that pass through your application are limited by your environment's [request size limits](https://laravel.com/cloud/docs/environments#request-size-limits) and [HTTP timeout](https://laravel.com/cloud/docs/environments#http-timeout). To accept larger files, your application can generate a presigned upload URL and let the browser send the file straight to the bucket. In Laravel, the `Storage::temporaryUploadUrl` method [generates these URLs](https://laravel.com/docs/filesystem#temporary-upload-urls). The browser's origin must be one of the bucket's [allowed origins](#cors-policy).
+
+Direct uploads never reach your application, so your environment's request size limits and HTTP timeout do not apply to them. Instead, Laravel Object Storage, which runs on Cloudflare R2, accepts up to 5 GiB (less 5 MiB) in a single upload request. For larger files, use a multipart upload, which allows up to 10,000 parts of up to 5 GiB each and objects of up to 5 TiB (less 5 GiB).
+
 ## Connecting to buckets
 
 ### From your application
 
 When you attach a bucket to a Laravel Rust, Laravel Go, or Laravel PHP environment, Laravel Cloud configures its filesystem disk automatically. If the bucket is your environment's default disk, Cloud also sets `FILESYSTEM_DISK`.
 
-For every other environment, Cloud injects S3-compatible connection variables when you attach a bucket as the environment's default disk. These include `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. You may view these variables in your environment's **General Settings**.
+For every other environment, Cloud injects S3-compatible connection variables when you attach a bucket. In the dashboard, the first bucket you attach becomes the environment's default bucket. Its variables include `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`. Any other bucket receives the same variables with a [prefix](#bucket-variable-prefixes). You may view these variables in your environment's **General Settings**.
 
 For public buckets, Laravel receives the public base URL automatically through its Cloud-managed filesystem disk configuration. For other stacks, Cloud injects the default bucket's public base URL as `AWS_URL`. Cloud omits `AWS_URL` when the default bucket has no public URL. If you use a custom bucket domain, you may override `AWS_URL` through your environment's custom variables.
 
@@ -129,6 +137,47 @@ The AWS SDK for JavaScript (v3) supports [endpoint configuration through environ
 > [!WARNING]
 >
 > The injected `AWS_ENDPOINT_URL`, `AWS_REGION`, and credential variables are global AWS SDK settings rather than S3-specific ones. Clients for other AWS services may read those same values. If your application also talks to other AWS services, define your own `AWS_*` environment variables and configure your bucket's S3 client explicitly. Your own variables take precedence over the injected values.
+
+### Bucket variable prefixes
+
+Every framework except Laravel PHP, Laravel Go, and Laravel Rust uses variable prefixes to tell attached buckets apart. The default bucket keeps the standard `AWS_*` variable names. When you attach another bucket, Laravel Cloud asks for a **Variable prefix** and adds it to the name of each of that bucket's variables. For example, the prefix `user-uploads` gives you `USER_UPLOADS_AWS_BUCKET` and `USER_UPLOADS_AWS_ENDPOINT_URL`. If the bucket is public, you also receive `USER_UPLOADS_AWS_URL`. If no bucket is the default, every bucket uses its prefix.
+
+A prefix may contain up to 40 letters, numbers, dashes, and underscores, and it needs at least one letter. Cloud converts it to uppercase and turns each run of dashes and underscores into a single underscore. It also removes underscores from the start and end. If the result starts with a number, Cloud puts an underscore in front, so `2024-assets` gives you `_2024_ASSETS_AWS_BUCKET`.
+
+Some frameworks make a variable readable in the browser when its name starts with `PUBLIC_`, `NEXT_PUBLIC_`, `VITE_`, or a similar prefix. To keep your bucket's credentials private, Cloud puts `BUCKET_` in front of any prefix that starts with one of these. For example, `public` gives you `BUCKET_PUBLIC_AWS_BUCKET`.
+
+Each bucket in an environment needs a different prefix after this conversion. The default bucket counts too, because the name on its card becomes its prefix if you change the default.
+
+The AWS SDKs do not read prefixed variables on their own. Pass the values to your S3 client, as in this example for the AWS SDK for JavaScript:
+
+```js theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+import { readFile } from "node:fs/promises";
+
+import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+
+const userUploads = new S3Client({
+  region: process.env.USER_UPLOADS_AWS_REGION,
+  endpoint: process.env.USER_UPLOADS_AWS_ENDPOINT_URL,
+  credentials: {
+    accessKeyId: process.env.USER_UPLOADS_AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.USER_UPLOADS_AWS_SECRET_ACCESS_KEY,
+  },
+  requestChecksumCalculation: "WHEN_REQUIRED",
+  responseChecksumValidation: "WHEN_REQUIRED",
+});
+
+await userUploads.send(
+  new PutObjectCommand({
+    Bucket: process.env.USER_UPLOADS_AWS_BUCKET,
+    Key: "avatars/avatar.png",
+    Body: await readFile("avatar.png"),
+  }),
+);
+```
+
+If you leave out the endpoint and credentials, the client connects with the default bucket's values. The checksum options match the settings that Cloud injects for the default bucket.
+
+To change the default bucket, find another bucket's card in your environment's infrastructure canvas. Click its **...** menu, then select **Set as default**. On the next deployment, that bucket's variables lose their prefix, and the previous default bucket's variables gain one made from the name on its card. Update the variable names in your code as part of the same deployment.
 
 ### Access keys
 

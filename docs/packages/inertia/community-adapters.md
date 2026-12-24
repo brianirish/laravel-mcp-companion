@@ -23,17 +23,22 @@ Community members build and maintain the following adapters.
 
 | Language | Framework | Adapter | Inertia |
 | :--- | :--- | :--- | :--- |
+| C# | ASP.NET Core | [adzamkomladev/Inertia.Net](https://github.com/adzamkomladev/Inertia.Net) | v3 |
 | C# | ASP.NET Core | [pmd-coutinho/dotnet-inertia-adapter](https://github.com/pmd-coutinho/dotnet-inertia-adapter) | v3 |
 | Go | Any | [petaki/inertia-go](https://github.com/petaki/inertia-go) | v3 |
 | Go | Any | [romsar/gonertia](https://github.com/romsar/gonertia) | v3 (partial) |
 | Go | Echo | [kohkimakimoto/inertia-echo](https://github.com/kohkimakimoto/inertia-echo) | v3 |
 | Groovy | Grails | [matrei/grails-inertia-plugin](https://github.com/matrei/grails-inertia-plugin) | v3 |
+| Java, Kotlin | Spring Boot, Ktor, Any (Servlet) | [brahimoulhaj/inertia-jvm](https://github.com/brahimoulhaj/inertia-jvm) | v3 |
 | JavaScript | Sails | [inertia-sails](https://github.com/sailscastshq/boring-stack/tree/main/packages/inertia-sails) | v3 |
 | PHP | Any (PSR) | [maskulabs/inertia-psr](https://github.com/maskulabs/inertia-psr) | v3 |
 | PHP | Any (PSR-15) | [sirix777/inertia-psr15](https://github.com/sirix777/inertia-psr15) | v3 |
+| PHP | CodeIgniter 4 | [lipex-org/jengo-inertia](https://github.com/lipex-org/jengo-inertia) | v3 |
 | PHP | Core PHP | [webkul/inertia](https://github.com/webkul/inertia) | v3 (partial) |
 | PHP | Mako | [inventor96/inertia-mako](https://github.com/inventor96/inertia-mako/) | v3 (partial) |
+| PHP | Phalcon | [wielorzeczownik/phalcon-inertia](https://github.com/wielorzeczownik/phalcon-inertia) | v3 |
 | PHP | Symfony | [nytodev/inertia-bundle](https://github.com/nytodev/inertia-bundle) | v3 |
+| PHP | TYPO3 | [leon-wbr/inertia-typo3](https://github.com/leon-wbr/inertia-typo3) | v3 (partial) |
 | PHP | WordPress | [evo-mark/inertia-wordpress](https://github.com/evo-mark/inertia-wordpress) | v2 (partial) |
 | PHP | Yii3 | [maskulabs/inertia-yii](https://github.com/maskulabs/inertia-yii) | v3 |
 | Python | FastAPI, Starlette, Django | [usecross/cross-inertia](https://github.com/usecross/cross-inertia) | v3 |
@@ -42,6 +47,7 @@ Community members build and maintain the following adapters.
 | Rust | Rocket, Axum | [stuarth/inertia-rs](https://github.com/stuarth/inertia-rs) | v3 (partial) |
 | TypeScript | AdonisJS | [@adonisjs/inertia](https://docs.adonisjs.com/guides/frontend/inertia) | v3 |
 | TypeScript | Guren | [@guren/core](https://guren.dev/docs/guides/inertia) | v3 |
+| TypeScript | Hono | [@brachkow/hono-inertia](https://brachkow.github.io/hono-inertia/) | v3 |
 | TypeScript | NestJS | [@dudousxd/nestjs-inertia](https://davidecarvalho.github.io/aviary/docs/inertia) | v3 |
 
 A partial adapter implements the core protocol but lacks some newer features, such as once props, rescued deferred props, or shared prop keys for instant visits. An adapter for Inertia v2 does not work with the v3 client-side adapters.

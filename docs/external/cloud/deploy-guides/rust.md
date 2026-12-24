@@ -187,7 +187,7 @@ Cloud records the output of your deploy commands with each deployment rather tha
 
 ## Object storage
 
-When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default disk, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with the [AWS SDK for Rust](https://docs.rs/aws-sdk-s3), be sure to pass the endpoint explicitly:
+When you attach a [bucket](https://laravel.com/cloud/docs/resources/object-storage) as your environment's default bucket, Cloud injects the `AWS_BUCKET`, `AWS_ENDPOINT_URL`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` variables. For public buckets, Cloud also injects the bucket's public base URL as `AWS_URL`. When creating your S3 client with the [AWS SDK for Rust](https://docs.rs/aws-sdk-s3), be sure to pass the endpoint explicitly:
 
 ```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 let config = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
@@ -200,6 +200,34 @@ let client = aws_sdk_s3::Client::from_conf(s3_config);
 ```
 
 You don't need to pass the region or access keys yourself, since the SDK reads them from the environment automatically.
+
+### Multiple buckets
+
+When you attach another bucket, Cloud injects its variables with a [prefix](https://laravel.com/cloud/docs/resources/object-storage#bucket-variable-prefixes). The SDK doesn't read prefixed variables, so set each value on the client yourself. For example, this client connects to a bucket with the prefix `user-uploads`, using the `config` value from the previous example:
+
+```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+use aws_sdk_s3::config::{
+    Credentials, Region, RequestChecksumCalculation, ResponseChecksumValidation,
+};
+
+let user_uploads_config = aws_sdk_s3::config::Builder::from(&config)
+    .region(Region::new(std::env::var("USER_UPLOADS_AWS_REGION")?))
+    .endpoint_url(std::env::var("USER_UPLOADS_AWS_ENDPOINT_URL")?)
+    .credentials_provider(Credentials::new(
+        std::env::var("USER_UPLOADS_AWS_ACCESS_KEY_ID")?,
+        std::env::var("USER_UPLOADS_AWS_SECRET_ACCESS_KEY")?,
+        None,
+        None,
+        "user-uploads",
+    ))
+    .request_checksum_calculation(RequestChecksumCalculation::WhenRequired)
+    .response_checksum_validation(ResponseChecksumValidation::WhenRequired)
+    .build();
+
+let user_uploads = aws_sdk_s3::Client::from_conf(user_uploads_config);
+```
+
+When you call this client, pass the value of `USER_UPLOADS_AWS_BUCKET` as the bucket name.
 
 ## Background workers
 
