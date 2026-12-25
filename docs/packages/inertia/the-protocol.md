@@ -115,7 +115,7 @@ Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `err
 
 ### 18. HTTP Status Codes (2.4 KB)
 Inertia uses 200 for success, 302/303 for redirects, 409 for version/redirect conflicts, 204 for precognition validation pass, and 422 for validation failures.
-Mentions: `http status codes`, `status codes`, `status`, `http`, `redirect`, `status code`, `inertia json`, `redirects`, `asset version`, `statuscode`, `asset versioning`, `validation`, `inertia`, `description`, `asset`, `responses`
+Mentions: `http status codes`, `status codes`, `status`, `http`, `redirect`, `status code`, `inertia json`, `redirects`, `asset version`, `statuscode`, `asset versioning`, `validation`, `inertia`, `asset`, `description`, `responses`
 Symbols: `PUT`, `PATCH`, `DELETE`, `QUERY`, `GET`
 [Section 18 verbatim](/inertia/docs/the-protocol/sections/18-http-status-codes.md)
 
