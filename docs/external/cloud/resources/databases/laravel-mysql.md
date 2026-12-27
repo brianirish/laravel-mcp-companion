@@ -19,7 +19,7 @@ To create and attach a MySQL database to an environment:
    * **To create a new cluster**: Select **Laravel MySQL** as your database cluster type and configure:
      * **Cluster name**: A unique name for your database cluster
      * **Instance size**: Choose from available compute options (Flex or Pro sizes)
-     * **Storage**: Configure storage from 5GB to 1,000GB
+     * **Storage**: Configure storage from 5 GiB to 1,000 GiB
      * **Region**: Must match your compute cluster's region
 4. Select an existing database within the cluster or create a new one:
    * **Database name**: The name of the database within the cluster
@@ -57,7 +57,7 @@ Changing the compute size restarts your database cluster. Expect under a minute 
 
 Laravel MySQL databases can automatically increase their storage **once they reach 90% of their allocated space**. The database stays online while Laravel Cloud applies the increase, and the additional storage is available immediately.
 
-Each increase grows storage by 50% of the current allocation or by 10GB, whichever is larger, rounded up to the next 5GB, so larger databases receive proportionally more headroom. You can also set a maximum size for each database, and automatic upsizing will not grow a database past that limit. Laravel Cloud upsizes each database at most once every 6 hours.
+Each increase grows storage by 50% of the current allocation or by 10 GiB, whichever is larger, rounded up to the next 5 GiB, so larger databases receive proportionally more headroom. You can also set a maximum size for each database, and automatic upsizing will not grow a database past that limit. Laravel Cloud upsizes each database at most once every 6 hours.
 
 Laravel Cloud sends a [notification](https://laravel.com/cloud/docs/notifications) when a database reaches 75% of its allocated storage, and another at 90%, when the upsize takes place. Each notification states the size the database will grow to and what the change adds to your monthly cost.
 
@@ -105,13 +105,13 @@ The amount of RAM your database cluster has determines how many simultaneous con
 
 | Server memory | MySQL connection limit |
 | - | - |
-| 512 MB | 51 |
-| 1 GB | 102 |
-| 2 GB | 204 |
-| 4 GB | 408 |
-| 8 GB | 816 |
-| 16 GB | 1,632 |
-| 32 GB | 3,264 |
+| 512 MiB | 51 |
+| 1 GiB | 102 |
+| 2 GiB | 204 |
+| 4 GiB | 408 |
+| 8 GiB | 816 |
+| 16 GiB | 1,632 |
+| 32 GiB | 3,264 |
 
 > [!NOTE]
 >
@@ -196,7 +196,7 @@ Once you've downloaded the data, you can disable the public endpoint again and d
 
 ### Backup pricing
 
-Laravel Cloud bills Laravel MySQL backup storage separately from database storage, at the same rate as storage: `$0.10/GB-mo` in US regions and `$0.12/GB-mo` in other regions.
+Laravel Cloud bills Laravel MySQL backup storage separately from database storage, at `$0.10/GB-mo` in US regions and `$0.12/GB-mo` in other regions.
 
 Laravel Cloud bills backups for the gigabyte-months they use. Each day, Laravel Cloud sums the size of all manual and automated snapshots, then averages those daily totals across the billing period.
 
@@ -356,7 +356,7 @@ Laravel Cloud does not report binary log usage separately, so the storage figure
 
 ```sql theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 SELECT table_name,
-       ROUND((data_length + index_length) / 1024 / 1024, 1) AS mb
+       ROUND((data_length + index_length) / 1024 / 1024, 1) AS MiB
 FROM information_schema.tables
 WHERE table_schema = DATABASE()
 ORDER BY data_length + index_length DESC;

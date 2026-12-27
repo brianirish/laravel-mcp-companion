@@ -30,7 +30,7 @@ Symbols: `useForm`, `preserveState`, `preserveScroll`, `onSuccess`, `useForm()`,
 
 ### 4. Server-Side Responses (2.9 KB)
 Redirect-based form responses in Laravel Rust, Go, and PHP automatically handle validation and success flows without XHR response inspection.
-Mentions: `server-side`, `responses`, `email`, `redirect`, `firstname`, `lastname`, `storeuser`, `pub`, `useform`, `userscontroller`, `form`, `inertia`, `web.fail`, `form component`, `validation`, `func`
+Mentions: `server-side`, `responses`, `email`, `redirect`, `firstname`, `lastname`, `storeuser`, `useform`, `pub`, `userscontroller`, `form`, `inertia`, `form component`, `web.fail`, `validation`, `func`
 Symbols: `useForm`
 [Section 4 verbatim](/inertia/docs/forms/sections/4-server-side-responses.md)
 
@@ -54,7 +54,7 @@ Symbols: `FormData`, `useForm`
 
 ### 8. Optimistic Updates (0.3 KB)
 Form component and useForm helper support optimistic UI updates that reflect changes immediately before server responds.
-Mentions: `optimistic`, `optimistic updates`, `useform`, `form component`, `helper`, `immediately`, `component`, `form`, `ui`
+Mentions: `optimistic`, `optimistic updates`, `useform`, `form component`, `helper`, `component`, `immediately`, `form`, `ui`
 Symbols: `useForm`
 [Section 8 verbatim](/inertia/docs/forms/sections/8-optimistic-updates.md)
 

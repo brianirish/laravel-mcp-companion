@@ -42,15 +42,15 @@ Laravel Cloud supports both m8g and m7g instances (depending on your desired reg
 
 | Instance size | MySQL connection limit | Postgres connection limit |
 | - | - | - |
-| large (8GiB RAM) | \~630 | \~831 |
-| xlarge (16GiB RAM) | \~1,260 | \~1,663 |
-| 2xlarge (32GiB RAM) | \~2,520 | \~3,326 |
-| 4xlarge (64GiB RAM) | \~5,040 | 5,000 |
-| 8xlarge (128GiB RAM) | \~10,080 | 5,000 |
-| 12xlarge (192GiB RAM) | \~15,120 | 5,000 |
-| 16xlarge (256GiB RAM) | \~20,160 | 5,000 |
-| 24xlarge (384GiB RAM) | \~30,240 | 5,000 |
-| 48xlarge (768GiB RAM) | \~60,480 | 5,000 |
+| large (8 GiB RAM) | \~630 | \~831 |
+| xlarge (16 GiB RAM) | \~1,260 | \~1,663 |
+| 2xlarge (32 GiB RAM) | \~2,520 | \~3,326 |
+| 4xlarge (64 GiB RAM) | \~5,040 | 5,000 |
+| 8xlarge (128 GiB RAM) | \~10,080 | 5,000 |
+| 12xlarge (192 GiB RAM) | \~15,120 | 5,000 |
+| 16xlarge (256 GiB RAM) | \~20,160 | 5,000 |
+| 24xlarge (384 GiB RAM) | \~30,240 | 5,000 |
+| 48xlarge (768 GiB RAM) | \~60,480 | 5,000 |
 
 These limits come from the default AWS parameter groups for MySQL 8.4 and Postgres 18. The Postgres default caps the limit at 5,000 connections, so 4xlarge and larger instances share the same limit.
 
@@ -58,7 +58,7 @@ You can update your compute size at any point. Changing the compute size restart
 
 ### Provisioning storage
 
-You may provision from 20GB up to 65,536GB of storage on your RDS database cluster. While you can increase this value at any point, **you can never decrease it**.
+You may provision from 20 GiB up to 65,536 GiB of storage on your RDS database cluster. While you can increase this value at any point, **you can never decrease it**.
 
 ### Enabling public endpoint
 

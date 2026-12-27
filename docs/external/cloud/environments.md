@@ -488,7 +488,7 @@ One-off commands are available only through the [API](https://laravel.com/cloud/
 
 Environment filesystems are **ephemeral**, meaning files may not persist across requests or jobs. New deployments and redeployments reset the filesystem. In addition, each replica of your compute cluster has its own filesystem. Treat the filesystem as temporary, unshared disk space that stays consistent only during a single request or job.
 
-The total disk space available on each replica is proportional to the cluster's RAM. Every 1GB of RAM gives 512MB of disk space. For example, a cluster with 2GB of RAM will have 1GB of ephemeral disk space available to it. If you exceed the available disk space, your application may crash and the deployment may need to restart.
+The total disk space available on each replica is proportional to the cluster's RAM. Every 1 GiB of RAM gives 512 MiB of disk space. For example, a cluster with 2 GiB of RAM will have 1 GiB of ephemeral disk space available to it. If you exceed the available disk space, your application may crash and the deployment may need to restart.
 
 For persistent cache and session storage, Laravel PHP applications should use the `redis` or `database` drivers with a [cache](./resources/caches) or [database](./resources/databases/laravel-mysql) resource. JavaScript applications should use their framework's equivalent persistent session and cache adapter backed by one of these resources. Go, Python, Ruby, and Rust applications should connect directly to a cache or database resource using the injected `REDIS_URL` or `DATABASE_URL` connection string. For persistent file storage, use [Laravel Cloud Object Storage](./resources/object-storage).
 

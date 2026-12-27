@@ -53,7 +53,7 @@ You may quickly enable or disable the Laravel scheduler via the "Laravel Schedul
 
 ## Maintenance mode
 
-If you have deployed a Laravel application, Laravel Forge allows you to make use of Laravel's maintenance mode feature. Clicking the "Laravel Maintenance Mode" toggle within the site's "Application" tab will run the `php artisan down` Artisan command within your application, which will make your site unavailable. When the site is in maintenance mode, you can then toggle it off to make your site available again.
+If you have deployed a Laravel application, Laravel Forge allows you to make use of Laravel's maintenance mode feature. To enable it, click the "Maintenance mode" toggle in the "Laravel" section of the site's Overview tab, then confirm in the dialog. Laravel Forge will run the `php artisan down` Artisan command within your application, which will make your site unavailable. When the site is in maintenance mode, click the toggle again and confirm to make your site available again.
 
 ### Maintenance mode "secret"
 

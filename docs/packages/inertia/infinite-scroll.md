@@ -32,7 +32,7 @@ Mentions: `url synchronization`, `url`, `infinitescroll`, `preserveurl`, `scroll
 
 ### 5. Resetting (2.2 KB)
 Reset infinite scroll data to start from the beginning when filters change using router.visit() with the reset visit option to replace instead of merge content.
-Mentions: `resetting`, `infinitescroll`, `router.visit`, `results`, `onclick`, `div`, `resetting props`, `router`, `script`, `const`, `admin`, `customers`, `filter`, `svelte`, `import`, `infinite scroll`
+Mentions: `resetting`, `infinitescroll`, `router.visit`, `results`, `onclick`, `div`, `resetting props`, `router`, `script`, `const`, `admin`, `filter`, `customers`, `svelte`, `import`, `infinite scroll`
 [Section 5 verbatim](/inertia/docs/infinite-scroll/sections/5-resetting.md)
 
 ### 6. Loading Direction (1.4 KB)
@@ -42,7 +42,7 @@ Mentions: `direction`, `loading`, `infinitescroll`, `onlynext`, `onlyprevious`, 
 
 ### 7. Reverse Mode (1.3 KB)
 Enable reverse mode for chat and timeline interfaces with newest items at bottom, loading older content when scrolling up and auto-scrolling to bottom on initial load (disable with auto-scroll prop).
-Mentions: `reverse mode`, `reverse`, `infinitescroll`, `autoscroll`, `svelte`, `vue`, `false`, `component`, `eager loading`, `react`, `javascript`, `interfaces`, `enables`, `disable`, `automatic`, `items`
+Mentions: `reverse mode`, `reverse`, `infinitescroll`, `autoscroll`, `svelte`, `vue`, `component`, `false`, `eager loading`, `react`, `javascript`, `interfaces`, `enables`, `disable`, `automatic`, `items`
 [Section 7 verbatim](/inertia/docs/infinite-scroll/sections/7-reverse-mode.md)
 
 ### 8. Manual Mode (2.6 KB)

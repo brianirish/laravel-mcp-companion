@@ -252,7 +252,7 @@ Your remaining balance appears on the **Credits** button of the model gateway's 
 
 ### Adding credits
 
-To add credits, click the **Credits** button on the model gateway's **Overview** page, enter an amount between $10 and $10,000, then click **Pay**. The first time you add credits or enable automatic top-up, you must accept the [model gateway terms](https://laravel.com/cloud/legal/terms#model-gateway). Credits require a card: organizations billed by manual invoice or through AWS Marketplace can't add them.
+To add credits, click the **Credits** button on the model gateway's **Overview** page, enter an amount between $10 and $10,000, then click **Pay**. The first time you add credits or enable automatic top-up, you must accept the [model gateway terms](https://laravel.com/cloud/legal/terms#model-gateway). Credits require a card: organizations billed by manual invoice or through AWS Marketplace can't add them. Organizations that are restricted, suspended, or locked can't add credits or enable automatic top-up, though they may still turn automatic top-up off.
 
 To prevent abuse, new organizations may add up to \$50 in credits per billing period and can't enable automatic top-up. These limits lift as your organization builds a payment history with Laravel Cloud.
 

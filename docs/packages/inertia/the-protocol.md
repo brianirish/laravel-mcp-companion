@@ -27,13 +27,13 @@ Mentions: `inertia responses`, `inertia`, `responses`, `full-page visit`, `xmlht
 
 ### 4. How the Client Handles Responses (1.4 KB)
 Client handles Inertia responses by applying the page object, processes 409 conflicts with location or redirect headers for navigation, and fires exception events for other response types.
-Mentions: `client`, `responses`, `window.location`, `redirect`, `inertia`, `exception`, `redirects`, `event`, `asset version`, `canceling`, `page object`, `request headers`, `asset`, `error page`, `listener`, `therefore`
+Mentions: `client`, `responses`, `window.location`, `redirect`, `exception`, `inertia`, `redirects`, `event`, `asset version`, `canceling`, `page object`, `request headers`, `asset`, `error page`, `listener`, `therefore`
 Symbols: `X-Inertia: true`, `GET`
 [Section 4 verbatim](/inertia/docs/the-protocol/sections/4-how-the-client-handles-responses.md)
 
 ### 5. Request Headers (2.5 KB)
 Inertia requests include X-Inertia, X-Requested-With, X-Inertia-Version, partial reload headers, reset, error bag, infinite scroll, socket ID, and once-props headers.
-Mentions: `request headers`, `headers`, `comma-separated`, `xmlhttprequest`, `same-origin`, `precognition validation`, `precognition`, `partial reload`, `partial`, `prefetch`, `props`, `string`, `live props`, `client sends`, `error bag`, `requests`
+Mentions: `request headers`, `headers`, `comma-separated`, `xmlhttprequest`, `xsrf token`, `same-origin`, `precognition validation`, `precognition`, `partial reload`, `partial`, `prefetch`, `props`, `string`, `live props`, `client sends`, `error bag`
 Symbols: `XMLHttpRequest`, `GET`
 [Section 5 verbatim](/inertia/docs/the-protocol/sections/5-request-headers.md)
 
@@ -66,7 +66,7 @@ Symbols: `scrollProps[path].reset`
 ### 10. Deferred and Optional Props (1.6 KB)
 Deferred props load in follow-up partial reloads grouped by request group with deferredProps metadata, while optional props are never announced and only resolve on explicit partial reload requests.
 Subheadings: Rescued Deferred Props
-Mentions: `optional props`, `deferred`, `props`, `optional`, `deferredprops`, `rescuedprops`, `relatedposts`, `deferred component`, `deferred props`, `partial reload`, `client sends`, `partial`, `client`, `component`, `analytics`, `group`
+Mentions: `optional props`, `deferred`, `props`, `optional`, `deferredprops`, `rescuedprops`, `relatedposts`, `deferred component`, `deferred props`, `partial reload`, `client sends`, `partial`, `client`, `component`, `error handling`, `analytics`
 Symbols: `deferredProps`, `rescuedProps`
 [Section 10 verbatim](/inertia/docs/the-protocol/sections/10-deferred-and-optional-props.md)
 
@@ -115,7 +115,7 @@ Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `err
 
 ### 18. HTTP Status Codes (2.4 KB)
 Inertia uses 200 for success, 302/303 for redirects, 409 for version/redirect conflicts, 204 for precognition validation pass, and 422 for validation failures.
-Mentions: `http status codes`, `status codes`, `status`, `http`, `redirect`, `status code`, `inertia json`, `redirects`, `asset version`, `statuscode`, `asset versioning`, `validation`, `inertia`, `asset`, `description`, `responses`
+Mentions: `http status codes`, `status codes`, `status`, `http`, `redirect`, `status code`, `inertia json`, `redirects`, `asset version`, `statuscode`, `asset versioning`, `validation`, `inertia`, `description`, `asset`, `responses`
 Symbols: `PUT`, `PATCH`, `DELETE`, `QUERY`, `GET`
 [Section 18 verbatim](/inertia/docs/the-protocol/sections/18-http-status-codes.md)
 

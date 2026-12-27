@@ -10,7 +10,7 @@ When you visit your website on Laravel Cloud, a `502 Gateway Error` means that C
 
 Depending on what your application does, it may consume more memory than your compute instance has available. When your application attempts to allocate more memory than is available, the pod running your application crashes and needs to reboot.
 
-Small compute instances, such as those with 256MB or 512MB RAM, are the most common to run out of memory.
+Small compute instances, such as those with 256 MiB or 512 MiB of RAM, are the most common to run out of memory.
 
 Common sources of high RAM usage include:
 

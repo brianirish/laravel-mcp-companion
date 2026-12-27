@@ -83,14 +83,14 @@ When you create a Laravel Serverless Postgres database cluster, you may configur
 
 | Compute units | vCPUs | RAM |
 | - | - | - |
-| .25 | .25 | 1 GB |
-| .5 | .5 | 2 GB |
-| 1 | 1 | 4 GB |
-| 2 | 2 | 8 GB |
-| 4 | 4 | 16 GB |
-| 8 | 8 | 32 GB |
-| 10 | 10 | 40 GB |
-| 16 | 16 | 64 GB |
+| .25 | .25 | 1 GiB |
+| .5 | .5 | 2 GiB |
+| 1 | 1 | 4 GiB |
+| 2 | 2 | 8 GiB |
+| 4 | 4 | 16 GiB |
+| 8 | 8 | 32 GiB |
+| 10 | 10 | 40 GiB |
+| 16 | 16 | 64 GiB |
 
 The maximum compute units available to your cluster depend on your [plan](https://laravel.com/cloud/docs/pricing#serverless-postgres). Clusters may scale up to 1 CU on the Starter plan, 4 CU on the Growth plan, and 10 CU on the Business and Enterprise plans. If you need more compute units, [contact support](https://laravel.com/cloud/docs/support) to [request a higher limit](https://laravel.com/cloud/docs/pricing#raising-plan-limits), up to 16 CU. A cluster at 16 CU runs at a fixed size, so its minimum and maximum are both 16 CU.
 

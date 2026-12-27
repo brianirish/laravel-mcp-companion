@@ -6,7 +6,7 @@ Fully managed, Redis-compatible cache for your application.
 
 ## Introduction
 
-Laravel Valkey is a fully managed, Redis-compatible cache for your application. Laravel Valkey comes in sizes starting at 250MB. It performs better and costs less than industry averages, and it can scale automatically. Flex sizes can also [scale to zero](#scale-to-zero) when idle. All Laravel Valkey instances support up to 10,000 concurrent connections.
+Laravel Valkey is a fully managed, Redis-compatible cache for your application. Laravel Valkey comes in sizes starting at 250 MiB. It performs better and costs less than industry averages, and it can scale automatically. Flex sizes can also [scale to zero](#scale-to-zero) when idle. All Laravel Valkey instances support up to 10,000 concurrent connections.
 
 Caches can store application data, back queue systems, and manage sessions. You can also access a cache directly through the Redis API. Any Redis client can connect to it, and Laravel applications can also use Laravel's [cache](https://laravel.com/docs/cache), [queues](https://laravel.com/docs/queues), [sessions](https://laravel.com/docs/session), and [Redis API](https://laravel.com/docs/redis) integrations.
 
