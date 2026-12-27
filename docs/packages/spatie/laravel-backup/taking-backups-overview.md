@@ -40,6 +40,11 @@ If you only need to backup the db, run:
 ```php
 php artisan backup:run --only-db
 ```
+If you only need to backup some of the configured databases, pass their connection names. The backup fails if a name is not in the `databases` list of the config file:
+
+```php
+php artisan backup:run --db-name=mysql --db-name=pgsql
+```
 If you only need to backup the files, and want to skip dumping the databases, run:
 
 ```php

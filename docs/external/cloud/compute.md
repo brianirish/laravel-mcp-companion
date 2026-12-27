@@ -116,14 +116,14 @@ Each replica's capacity depends on how your application serves requests.
 
 #### Memory-based estimate
 
-PHP-FPM applications, and applications whose runtime has no estimate of its own, use a memory-based estimate. Laravel Cloud estimates that each worker uses approximately 30 MB of memory and processes one request at a time. Each replica runs between 10 and 1,000 workers, and Laravel Cloud adds replicas once 70% of them are busy:
+PHP-FPM applications, and applications whose runtime has no estimate of its own, use a memory-based estimate. Laravel Cloud estimates that each worker uses approximately 30 MiB of memory and processes one request at a time. Each replica runs between 10 and 1,000 workers, and Laravel Cloud adds replicas once 70% of them are busy:
 
 ```text theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-workers per replica = floor(memory_mb / 30)
+workers per replica = floor(memory_mib / 30)
 requests per replica = floor(workers_per_replica × 0.7)
 ```
 
-For example, a 512 MB PHP-FPM application runs 17 workers per replica, so Laravel Cloud adds replicas when a replica has more than 11 requests in flight.
+For example, a 512 MiB PHP-FPM application runs 17 workers per replica, so Laravel Cloud adds replicas when a replica has more than 11 requests in flight.
 
 #### Octane
 

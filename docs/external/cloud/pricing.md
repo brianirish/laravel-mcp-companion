@@ -554,7 +554,7 @@ Each Cloud environment includes an allowance of [free data transfer](#compute-si
 
 For every second a compute instance is running, Laravel Cloud credits your organization with a proportional amount of data transfer allowance.
 
-For example, a `Flex 1GiB RAM` instance earns 100GB of data transfer allowance per month, which is equivalent to about 0.000041GB (41KB) per second.
+For example, a `Flex 1 GiB RAM` instance earns 100GB of data transfer allowance per month, which is equivalent to about 0.000041GB (41KB) per second.
 
 If multiple instances (replicas) are running in a compute cluster, the data transfer allowance earned per second is multiplied by the number of running instances.
 
@@ -888,7 +888,7 @@ A score tracker for a local pub quiz with around 30 users that runs a few times 
 
 | Line item | Calculation | Monthly est. |
 | - | - | - |
-| Flex 512MB compute | 4 hrs × \$0.00893/hr | \$0.04 |
+| Flex 512 MiB compute | 4 hrs × \$0.00893/hr | \$0.04 |
 | Serverless Postgres compute (0.25 vCPU) | 4 hrs × \$0.106/hr × 0.25 | \$0.11 |
 | Serverless Postgres storage | 0.5 GB × \$0.50/GB | \$0.25 |
 | **Total** | | **\~\$0.40** |
@@ -901,10 +901,10 @@ A content site with a few thousand monthly readers and a newsletter signup. The 
 
 | Line item | Calculation | Monthly est. |
 | - | - | - |
-| Flex 1GB compute | 60 hrs × \$0.01786/hr | \$1.07 |
+| Flex 1 GiB compute | 60 hrs × \$0.01786/hr | \$1.07 |
 | Serverless Postgres compute (0.25 vCPU) | 60 hrs × \$0.106/hr × 0.25 | \$1.59 |
 | Serverless Postgres storage | 5 GB × \$0.50/GB | \$2.50 |
-| Laravel Valkey 250MB (Flex) | 60 hrs × \$0.00893/hr | \$0.54 |
+| Laravel Valkey 250 MiB (Flex) | 60 hrs × \$0.00893/hr | \$0.54 |
 | **Total** | | **\~\$5.70** |
 
 Edge caching keeps compute asleep through the long tail of idle hours. Scale to zero on the database and cache means you pay only when a reader triggers a query.
@@ -915,11 +915,11 @@ A Laravel or Symfony SaaS application with a few hundred monthly users, quiet on
 
 | Line item | Calculation | Monthly est. |
 | - | - | - |
-| Flex 2GB compute (primary) | 365 hrs × \$0.03571/hr | \$13.04 |
-| Flex 2GB compute (autoscaled) | 73 hrs × \$0.03571/hr | \$2.61 |
-| Laravel MySQL Flex 2GB compute | 672 hrs (capped) × \$0.03929/hr | \$26.40 |
-| Laravel MySQL storage | 20 GB × \$0.10/GB | \$2.00 |
-| Laravel Valkey 1GB (Flex) | 365 hrs × \$0.03571/hr | \$13.04 |
+| Flex 2 GiB compute (primary) | 365 hrs × \$0.03571/hr | \$13.04 |
+| Flex 2 GiB compute (autoscaled) | 73 hrs × \$0.03571/hr | \$2.61 |
+| Laravel MySQL Flex 2 GiB compute | 672 hrs (capped) × \$0.03929/hr | \$26.40 |
+| Laravel MySQL storage | 20 GiB × \$0.10/GiB | \$2.00 |
+| Laravel Valkey 1 GiB (Flex) | 365 hrs × \$0.03571/hr | \$13.04 |
 | Managed queue workers (Flex 256 MiB) | \~40 worker-hrs × \$0.00548/hr | \$0.22 |
 | Managed queue operations | \~1M ops × \$1.00/1M | \$1.00 |
 | **Total** | | **\~\$58.30** |
@@ -932,10 +932,10 @@ A Laravel or Symfony ecommerce store or consumer SaaS that runs around the clock
 
 | Line item | Calculation | Monthly est. |
 | - | - | - |
-| Pro 4GB compute | 672 hrs (capped) × \$0.04762/hr × 3 replicas | \$96.00 |
-| Laravel MySQL Pro 4GB compute | 672 hrs (capped) × \$0.07143/hr | \$48.00 |
-| Laravel MySQL storage | 40 GB × \$0.10/GB | \$4.00 |
-| Laravel Valkey 2.5GB (Flex) | 672 hrs (capped) × \$0.07143/hr | \$48.00 |
+| Pro 4 GiB compute | 672 hrs (capped) × \$0.04762/hr × 3 replicas | \$96.00 |
+| Laravel MySQL Pro 4 GiB compute | 672 hrs (capped) × \$0.07143/hr | \$48.00 |
+| Laravel MySQL storage | 40 GiB × \$0.10/GiB | \$4.00 |
+| Laravel Valkey 2.5 GiB (Flex) | 672 hrs (capped) × \$0.07143/hr | \$48.00 |
 | Managed queue workers (Flex 512 MiB) | \~730 worker-hrs × \$0.01096/hr | \$8.00 |
 | Managed queue operations | \~15.5M ops × \$1.00/1M | \$15.50 |
 | **Total** | | **\~\$219.50** |

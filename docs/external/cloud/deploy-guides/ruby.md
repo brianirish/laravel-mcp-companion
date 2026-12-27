@@ -271,15 +271,17 @@ If your application uses Solid Cache, you may keep your existing database cache 
 
 ### Managed queues
 
-Rails applications can run Active Job on Cloud [managed queues](https://laravel.com/cloud/docs/queues) with the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem. Install the gem and set its adapter in `config/environments/production.rb`:
+Rails applications can run Active Job on Cloud [managed queues](https://laravel.com/cloud/docs/queues) with the [`managed_queues`](https://github.com/laravel/managed-queues-rails) gem. Install the gem and set its adapter in `config/environments/production.rb`:
 
 ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-bundle add laravel-cloud-rails
+bundle add managed_queues
 ```
 
 ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-config.active_job.queue_adapter = :cloud
+config.active_job.queue_adapter = :managed_queues
 ```
+
+Applications that already run managed queues with `laravel-cloud-rails` continue to work without changes. If a managed queue is attached and `Gemfile.lock` includes neither gem, the deployment fails.
 
 Cloud runs and scales the queue workers, so you don't configure a background process for them. The [Rails section of the managed queues documentation](https://laravel.com/cloud/docs/queues#connect-your-application) explains how `queue_as` selects a managed queue, how to order and deduplicate jobs on FIFO queues, and how long delays and retry waits can be.
 

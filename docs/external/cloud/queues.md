@@ -2,19 +2,19 @@ Source: https://laravel.com/cloud/docs/queues.md
 
 # Managed Queues
 
-Process Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails jobs with fully managed queues.
+Process Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Ruby on Rails jobs with fully managed queues.
 
 ## Introduction
 
 Background jobs allow your application to defer slow or expensive work, such as sending email, generating PDFs, calling external APIs, or processing media, so that it can respond to web requests quickly.
 
-Managed queues are available for Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails applications. To run custom background processes on any supported runtime, see [Workers](https://laravel.com/cloud/docs/workers).
+Managed queues are available for Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Ruby on Rails applications. To run custom background processes on any supported runtime, see [Workers](https://laravel.com/cloud/docs/workers).
 
 Managed queues isolate background jobs from your web traffic and run them on dedicated workers that scale with the work waiting to be processed. Flex workers scale to zero when idle, so you pay for compute only while jobs run. The Queues dashboard provides metrics, failed-job visibility, and retry controls.
 
 ## Managed queues vs. workers
 
-Managed queues are the preferred choice for all new and existing Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Rails applications. Laravel Cloud provisions and operates the queue infrastructure, so you do not need to manage queue workers or drivers yourself.
+Managed queues are the preferred choice for all new and existing Laravel Rust, Laravel Go, Laravel PHP, Symfony, and Ruby on Rails applications. Laravel Cloud provisions and operates the queue infrastructure, so you do not need to manage queue workers or drivers yourself.
 
 Use [Workers](https://laravel.com/cloud/docs/workers) when your application needs a custom long-running process or must continue using a self-managed queue driver, such as Redis or a database queue. Workers are available for every supported runtime, but you configure the command, process count, autoscaling, and operational behavior yourself.
 
@@ -115,7 +115,7 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 
 **Advanced settings.** Organizations with the advanced managed queues entitlement can override visibility and graceful shutdown timeouts from a queue's **Advanced** tab. Flex queues cannot extend the graceful shutdown timeout beyond 90 seconds. Most applications should use Laravel Cloud's defaults.
 
-**Worker options.** A queue's settings also include its worker's options. Laravel PHP queues offer `--tries`, `--backoff`, `--timeout`, and `--force`, and Rails queues offer `--tries` and `--backoff`. Laravel Rust, Laravel Go, and Symfony applications configure retries and timeouts themselves, so their queues have no worker options.
+**Worker options.** A queue's settings also include its worker's options. Laravel PHP queues offer `--tries`, `--backoff`, `--timeout`, and `--force`, and Ruby on Rails queues offer `--tries` and `--backoff`. With the Ruby on Rails `managed_queues` gem, Laravel Cloud limits `--backoff` to 900 seconds. Laravel Rust, Laravel Go, and Symfony applications configure retries and timeouts themselves, so their queues have no worker options.
 
 ## Connect your application
 
@@ -257,25 +257,27 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 >
 > See the [`laravel/laravel-cloud-symfony` documentation](https://github.com/laravel/laravel-cloud-symfony) for all stamps and configuration options.
 
-> [tab] Rails
+> [tab] Ruby on Rails
 >
 > ### Requirements
 >
-> Rails applications use the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem, which provides a `:cloud` Active Job adapter for Rails 7.1 or newer:
+> Ruby on Rails applications use the [`managed_queues`](https://github.com/laravel/managed-queues-rails) gem, which provides a `:managed_queues` Active Job adapter. The gem requires Ruby 3.3 or newer and Ruby on Rails 7.1 or newer.
+>
+> Install the gem:
 >
 > ```sh theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-> bundle add laravel-cloud-rails
+> bundle add managed_queues
 > ```
 >
 > ### Queue adapter
 >
-> Set the `:cloud` adapter in `config/environments/production.rb`:
+> Set the `:managed_queues` adapter in `config/environments/production.rb`:
 >
 > ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
-> config.active_job.queue_adapter = :cloud
+> config.active_job.queue_adapter = :managed_queues
 > ```
 >
-> Laravel Cloud provides the queue configuration and runs the `bundle exec laravel-cloud queue:work` workers.
+> Laravel Cloud provides the queue configuration and runs the `bundle exec managed-queues work` workers.
 >
 > ### Dispatching jobs
 >
@@ -290,28 +292,35 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 > ProcessReportJob.set(wait: 5.minutes).perform_later(report)
 > ```
 >
-> On a standard queue, a `wait` or `wait_until` delay can be at most 15 minutes. Longer delays raise `LaravelCloud::Queue::InvalidDispatch`. FIFO queues don't support delays. The adapter ignores Active Job's `priority`.
+> On a standard queue, a `wait` or `wait_until` delay can be at most 15 minutes. Longer delays raise `ManagedQueues::InvalidDispatch`. FIFO queues don't support delays. The adapter ignores Active Job's `priority`.
 >
 > ### FIFO and fair queues
 >
-> To set a message group ID or a deduplication ID, include `LaravelCloud::Queue::MessageAttributes`. On a `.fifo` queue, the message group ID controls ordering and the deduplication ID prevents duplicate jobs:
+> To send a job to a FIFO queue, use `fifo_settings`. Jobs with the same `group` run one at a time, in order. Without `group`, all jobs in the queue share one group. SQS drops a job if it accepted another job with the same `dedup_by` value in the last five minutes. Without `dedup_by`, every job is unique.
+>
+> This example sends jobs to the `orders.fifo` queue:
 >
 > ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
 > class ProcessOrderJob < ApplicationJob
->   include LaravelCloud::Queue::MessageAttributes
->
->   queue_as "orders.fifo"
->
->   message_group_id { "customer-#{arguments.first.customer_id}" }
->   message_deduplication_id { "order-#{arguments.first.id}" }
+>   fifo_settings queue: :orders,
+>                 group: -> { "customer-#{arguments.first.customer_id}" },
+>                 dedup_by: -> { "order-#{arguments.first.id}" }
 > end
 > ```
 >
-> On a standard queue, `message_group_id` enables [SQS fair queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html), so a message group with a large backlog doesn't delay jobs in other groups. Deduplication IDs require a FIFO queue.
+> On a standard queue, `fair_group` enables [SQS fair queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html), so a group with a large backlog doesn't delay jobs in other groups:
+>
+> ```ruby theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> class CustomerReportJob < ApplicationJob
+>   queue_as :reports
+>
+>   fair_group { "customer-#{arguments.first.id}" }
+> end
+> ```
 >
 > ### Retries
 >
-> `retry_on` and `discard_on` work as they do with other adapters. A retry wait can be at most 12 hours. All of a job's `retry_on` rules share one attempt count. When a job raises an exception that it doesn't handle, Laravel Cloud records the job as failed in the dashboard.
+> `retry_on` and `discard_on` work as they do with other adapters. A retry wait can be at most 12 hours. On a FIFO queue, all of a job's `retry_on` rules share one attempt count. When a job raises an exception that it doesn't handle, Laravel Cloud records the job as failed in the dashboard.
 >
 > ### Local development
 >
@@ -321,7 +330,15 @@ Laravel Cloud measures queue depth and job duration to add and remove workers. A
 > config.active_job.queue_adapter = :async
 > ```
 >
-> See the [`laravel-cloud-rails` documentation](https://github.com/laravel/laravel-cloud-rails) for all configuration options.
+> See the [`managed_queues` documentation](https://github.com/laravel/managed-queues-rails) for all configuration options.
+>
+> ### Applications that use `laravel-cloud-rails`
+>
+> Applications that run managed queues with the [`laravel-cloud-rails`](https://github.com/laravel/laravel-cloud-rails) gem and its `:cloud` adapter continue to work without changes. Laravel Cloud runs their workers with `bundle exec laravel-cloud queue:work`.
+>
+> If both gems are installed, `config.active_job.queue_adapter` decides which worker runs. Laravel Cloud reads it from the configuration file of your `RAILS_ENV`, which is `config/environments/production.rb` by default, or from `config/application.rb` if that file doesn't set it. Laravel Cloud runs the `laravel-cloud-rails` worker when the adapter is `:cloud`, and the `managed_queues` worker otherwise. Set the adapter to a literal value, because Laravel Cloud doesn't evaluate Ruby expressions.
+>
+> To switch an application from `laravel-cloud-rails` to `managed_queues`, follow the [migration steps](https://github.com/laravel/managed-queues-rails#migrating-from-laravel-cloud-rails) in the `managed_queues` documentation before you change the adapter.
 
 ## Operate managed queues
 
