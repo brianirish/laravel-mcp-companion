@@ -22,5 +22,5 @@
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://docs.vapor.build/llms.txt",
-  "cached_at": 1798350087.8175254
+  "cached_at": 1798439040.3875792
 }

@@ -256,15 +256,6 @@ collectors.route
 This shows the current route and middleware.
 
 
-config/debugbar.php
-
-```php
-    'options' => [
-        'route' => [
-            'label' => true,  // show complete route on bar
-        ],
-    ],
-```
 Exceptions¶
 -----------
 
