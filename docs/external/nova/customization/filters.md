@@ -24,7 +24,7 @@ Nova ships with several filter types; however, sometimes you may need a filter t
 
 Custom filters may be generated using the `nova:custom-filter` Artisan command. By default, all new filters will be placed in the `nova-components` directory of your application. When generating a filter using the `nova:custom-filter` command, the filter name you pass to the command should follow the Composer `vendor/package` format. So, if we were building an age-range filter, we might run the following command:
 
-```php theme={null}
+```shell theme={null}
 php artisan nova:custom-filter acme/age-range
 ```
 
@@ -107,7 +107,7 @@ When Nova generates your filter, `resources/js` and `resources/css` directories 
 
 Your Nova filter's service provider registers your filter's compiled assets so that they will be available to the Nova front-end:
 
-```php app/Providers/NovaServiceProvider.php {16,18} theme={null}
+```php nova-components/AgeRange/src/FilterServiceProvider.php {14,16} theme={null}
 use Laravel\Nova\Nova;
 use Laravel\Nova\Events\ServingNova;
 
@@ -120,14 +120,18 @@ use Laravel\Nova\Events\ServingNova;
  */
 public function boot()
 {
-    parent::boot();
-
     Nova::serving(function (ServingNova $event) {
-        Nova::mix('age-range', __DIR__.'/../dist/mix-manifest.json');
+        Nova::vite('age-range', __DIR__.'/../dist');
 
         Nova::translations(__DIR__.'/../resources/lang/en/age-range.json');
     });
 }
+```
+
+`Nova::vite` registers the assets listed in the `manifest.json` file that Vite writes to your filter's `dist` directory or, while the [Vite development server](#compiling-assets) is running, loads them from the development server. If your filter is compiled using Laravel Mix, register its assets with `Nova::mix` instead:
+
+```php theme={null}
+Nova::mix('age-range', __DIR__.'/../dist');
 ```
 
 > [!NOTE]
@@ -136,18 +140,33 @@ public function boot()
 
 ### Compiling Assets
 
-Your Nova filter contains a `webpack.mix.js` file, which is generated when Nova creates your filter. You may build your filter using the NPM `dev` and `prod` commands:
+Nova compiles your filter's assets using either [Vite](https://vite.dev) or [Laravel Mix](https://laravel-mix.com). When generating a filter, Nova asks which one to use, defaulting to Vite. You may also choose using the `--vite` or `--mix` option. When the command runs without interaction, such as in CI, Vite is used:
 
 ```shell theme={null}
+php artisan nova:custom-filter acme/age-range --vite
+
+php artisan nova:custom-filter acme/age-range --mix
+```
+
+A filter compiled with Vite contains a `vite.config.mjs` file, while a filter compiled with Laravel Mix contains a `webpack.mix.js` file. With Vite, the filter's stylesheet is imported from its JavaScript entry instead of being compiled separately. You may build your filter using the following NPM commands:
+
+```shell Vite theme={null}
+# Start the Vite development server...
+npm run dev
+
+# Compile and minify your assets...
+npm run build
+```
+
+```shell Laravel Mix theme={null}
 # Compile your assets for local development...
 npm run dev
 
 # Compile and minify your assets...
 npm run prod
-```
 
-In addition, you may run the NPM `watch` command to auto-compile your assets when they are changed:
-
-```shell theme={null}
+# Auto-compile your assets when they are changed...
 npm run watch
 ```
+
+While the Vite development server is running, Nova loads your filter's assets from it. Style changes are applied without reloading the page, while other changes reload it unless [Vue DevTools](https://nova.laravel.com/docs/v5/customization/frontend.md#vue-devtools) is enabled. Before deploying your application, stop the development server and run `npm run build`.

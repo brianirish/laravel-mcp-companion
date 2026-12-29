@@ -134,8 +134,10 @@ The `JSON` preset stores repeatables in a `JSON` column in your database. For ex
 
 To use the `JSON` preset, simply invoke the `asJson` method on your `Repeater` field definition:
 
-```php {15} theme={null}
+```php {17} theme={null}
 use App\Nova\Repeaters;
+use Laravel\Nova\Fields\Repeater;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -175,8 +177,10 @@ The `HasMany` preset stores repeatables via Eloquent using a `HasMany` relations
 
 To use the `HasMany` preset, simply invoke the `asHasMany` method on your `Repeater` field definition:
 
-```php {15} theme={null}
+```php {17} theme={null}
 use App\Nova\Repeaters;
+use Laravel\Nova\Fields\Repeater;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -212,8 +216,11 @@ public static $model = \App\Models\LineItem::class;
 
 By default, when editing your repeatables configured with the `HasMany` preset, Nova will delete all of the related items and recreate them every time you save your resource. To instruct Nova to "upsert" the repeatable data instead, you should ensure you have a unique identifier column on your related models. Typically, this will be an auto-incrementing column or a UUID. You may then use the `uniqueField` method to specify which column contains the unique key for the database table:
 
-```php {13,17} theme={null}
+```php {16,20} theme={null}
 use App\Nova\Repeaters;
+use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Repeater;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -239,8 +246,9 @@ public function fields(NovaRequest $request): array
 
 In addition, the `fields` method for the `Repeatable` must contain a field matching the `uniqueField`:
 
-```php {1,13} theme={null}
+```php {1,14} theme={null}
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -262,6 +270,26 @@ public function fields(NovaRequest $request): array
 In this example, we utilized the `ID::hidden` method, which prevents Nova from showing the `ID` field to the user, but still passes its value to Nova when saving or updating the resource.
 
 When used alongside JSON preset, Nova will generate the unique identifier by default (UUID) for each item. You may customize this using [field hydration](https://nova.laravel.com/docs/v5/resources/fields.md#field-hydration) for the related field.
+
+## Ordering Repeatables
+
+When using the `HasMany` preset, you may use the `orderColumn` method to store the position of each repeatable in a column of the related table. Nova will also load the repeatables in that order:
+
+```php {7} theme={null}
+use App\Nova\Repeaters;
+
+// ...
+
+Repeater::make('Line Items')
+	->asHasMany()
+	->orderColumn('sort_order')
+	->uniqueField('uuid')
+	->repeatables([
+		Repeaters\LineItem::make(),
+	]),
+```
+
+Before using this method, you should ensure that the related table contains the column. Without an order column, changes to the order of repeatables that are upserted using a [unique field](#upserting-repeatables-using-unique-fields) are not saved.
 
 ## Repeater Field Capabilities
 

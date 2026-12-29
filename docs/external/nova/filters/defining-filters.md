@@ -188,7 +188,7 @@ If you would like to set the default value of a filter, you may define a `defaul
 /**
  * The default value of the filter.
  *
- * @var array|mixed
+ * @return array|mixed
  */
 public function default()
 {
@@ -208,6 +208,7 @@ To accomplish this, you could pass the name of the filterable column into the fi
 ```php app/Nova/Filters/TimestampFilter.php theme={null}
 namespace App\Nova\Filters;
 
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Laravel\Nova\Filters\DateFilter;
 use Laravel\Nova\Http\Requests\NovaRequest;

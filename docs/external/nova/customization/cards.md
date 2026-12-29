@@ -62,8 +62,9 @@ class Post extends Resource
 
 If you would like to only expose a given card to certain users, you may invoke the `canSee` method when registering your card. The `canSee` method accepts a closure which should return `true` or `false`. The closure will receive the incoming HTTP request:
 
-```php app/Nova/Post.php {13-15} theme={null}
+```php app/Nova/Post.php {14-16} theme={null}
 use Acme\Analytics\Analytics;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -147,31 +148,35 @@ The `Card.vue` file is a single-file Vue component that contains your card's fro
 
 Your Nova card's service provider registers your card's compiled assets so that they will be available to the Nova front-end:
 
-```php nova-components/Analytics/src/CardServiceProvider.php {13,15} theme={null}
+```php nova-components/Analytics/src/CardServiceProvider.php {11,13} theme={null}
 /**
  * Bootstrap any application services.
  */
 public function boot(): void
 {
-    parent::boot();
-
     $this->app->booted(function () {
         $this->routes();
     });
 
     Nova::serving(function (ServingNova $event) {
-        Nova::mix('acme-analytic', __DIR__.'/../dist/mix-manifest.json');
+        Nova::vite('acme-analytic', __DIR__.'/../dist');
 
         Nova::translations(__DIR__.'/../resources/lang/en/card.json');
     });
 }
 ```
 
+`Nova::vite` registers the assets listed in the `manifest.json` file that Vite writes to your card's `dist` directory or, while the [Vite development server](#compiling-assets) is running, loads them from the development server. If your card is compiled using Laravel Mix, register its assets with `Nova::mix` instead:
+
+```php theme={null}
+Nova::mix('acme-analytic', __DIR__.'/../dist');
+```
+
 Alternatively you can also explicitly register `script` and `style` using the following code:
 
 ```diff theme={null}
 Nova::serving(function (ServingNova $event) {
--   Nova::mix('acme-analytic', __DIR__.'/../dist/mix-manifest.json');
+-   Nova::vite('acme-analytic', __DIR__.'/../dist');
 +   Nova::script('acme-analytic', __DIR__.'/../dist/js/card.js');
 +   Nova::style('acme-analytic', __DIR__.'/../dist/css/card.css');
     Nova::translations(__DIR__.'/../resources/lang/en/card.json');
@@ -184,18 +189,33 @@ Nova::serving(function (ServingNova $event) {
 
 ### Compiling Assets
 
-Your Nova resource card contains a `webpack.mix.js` file, which is generated when Nova creates your card. You may build your card using the NPM `dev` and `prod` commands:
+Nova compiles your card's assets using either [Vite](https://vite.dev) or [Laravel Mix](https://laravel-mix.com). When generating a card, Nova asks which one to use, defaulting to Vite. You may also choose using the `--vite` or `--mix` option. When the command runs without interaction, such as in CI, Vite is used:
 
 ```shell theme={null}
+php artisan nova:card acme/analytics --vite
+
+php artisan nova:card acme/analytics --mix
+```
+
+A card compiled with Vite contains a `vite.config.mjs` file, while a card compiled with Laravel Mix contains a `webpack.mix.js` file. With Vite, the card's stylesheet is imported from its JavaScript entry instead of being compiled separately. You may build your card using the following NPM commands:
+
+```shell Vite theme={null}
+# Start the Vite development server...
+npm run dev
+
+# Compile and minify your assets...
+npm run build
+```
+
+```shell Laravel Mix theme={null}
 # Compile your assets for local development...
 npm run dev
 
 # Compile and minify your assets...
 npm run prod
-```
 
-In addition, you may run the NPM `watch` command to auto-compile your assets when they are changed:
-
-```shell theme={null}
+# Auto-compile your assets when they are changed...
 npm run watch
 ```
+
+While the Vite development server is running, Nova loads your card's assets from it. Style changes are applied without reloading the page, while other changes reload it unless [Vue DevTools](https://nova.laravel.com/docs/v5/customization/frontend.md#vue-devtools) is enabled. Before deploying your application, stop the development server and run `npm run build`.

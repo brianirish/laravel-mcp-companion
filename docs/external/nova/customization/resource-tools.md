@@ -36,8 +36,9 @@ Nova resource tools include all of the scaffolding necessary to build your tool.
 
 Nova resource tools may be registered in your resource's `fields` method. This method returns an array of fields and tools available to the resource. To register your resource tool, add your tool to the array of fields returned by this method:
 
-```php app/Nova/~Resource.php {1,16} theme={null}
+```php app/Nova/~Resource.php {1,17} theme={null}
 use Acme\StripeInspector\StripeInspector;
+use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
@@ -61,8 +62,9 @@ public function fields(NovaRequest $request): array
 
 If you would like to only expose a given tool to certain users, you may invoke the `canSee` method when registering your tool. The `canSee` method accepts a closure which should return `true` or `false`. The closure will receive the incoming HTTP request:
 
-```php app/Nova/~Resource.php {1,16-18} theme={null}
+```php app/Nova/~Resource.php {1,17-19} theme={null}
 use Acme\StripeInspector\StripeInspector;
+use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
@@ -121,8 +123,9 @@ const issuesRefunds = this.panel.fields[0].issuesRefunds;
 
 Resource tools also offer the ability to dynamically set options on the tool without a setter method by simple calling the desired option as a method when registering the tool. If called with an argument, it will be set as the option's value:
 
-```php {16} theme={null}
+```php {17} theme={null}
 use Acme\StripeInspector\StripeInspector;
+use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
@@ -168,7 +171,7 @@ The `Tool.vue` file is a single-file Vue component that contains your tool's fro
 
 Your Nova tool's service provider registers your tool's compiled assets so that they will be available to the Nova front-end:
 
-```php nova-components/StripeInspector/src/ToolServiceProvider.php {18} theme={null}
+```php nova-components/StripeInspector/src/ToolServiceProvider.php {16} theme={null}
 use Laravel\Nova\Nova;
 use Laravel\Nova\Events\ServingNova;
 
@@ -179,16 +182,20 @@ use Laravel\Nova\Events\ServingNova;
  */
 public function boot(): void
 {
-    parent::boot();
-
     $this->app->booted(function () {
         $this->routes();
     });
 
     Nova::serving(function (ServingNova $event) {
-        Nova::mix('stripe-inspector', __DIR__.'/../dist/mix-manifest.json');
+        Nova::vite('stripe-inspector', __DIR__.'/../dist');
     });
 }
+```
+
+`Nova::vite` registers the assets listed in the `manifest.json` file that Vite writes to your resource tool's `dist` directory or, while the [Vite development server](#compiling-assets) is running, loads them from the development server. If your resource tool is compiled using Laravel Mix, register its assets with `Nova::mix` instead:
+
+```php theme={null}
+Nova::mix('stripe-inspector', __DIR__.'/../dist');
 ```
 
 > [!NOTE]
@@ -197,18 +204,33 @@ public function boot(): void
 
 ### Compiling Assets
 
-Your Nova resource tool contains a `webpack.mix.js` file, which is generated when Nova creates your tool. You may build your tool using the NPM `dev` and `prod` commands:
+Nova compiles your resource tool's assets using either [Vite](https://vite.dev) or [Laravel Mix](https://laravel-mix.com). When generating a resource tool, Nova asks which one to use, defaulting to Vite. You may also choose using the `--vite` or `--mix` option. When the command runs without interaction, such as in CI, Vite is used:
 
 ```shell theme={null}
+php artisan nova:resource-tool acme/stripe-inspector --vite
+
+php artisan nova:resource-tool acme/stripe-inspector --mix
+```
+
+A resource tool compiled with Vite contains a `vite.config.mjs` file, while a resource tool compiled with Laravel Mix contains a `webpack.mix.js` file. With Vite, the resource tool's stylesheet is imported from its JavaScript entry instead of being compiled separately. You may build your resource tool using the following NPM commands:
+
+```shell Vite theme={null}
+# Start the Vite development server...
+npm run dev
+
+# Compile and minify your assets...
+npm run build
+```
+
+```shell Laravel Mix theme={null}
 # Compile your assets for local development...
 npm run dev
 
 # Compile and minify your assets...
 npm run prod
-```
 
-In addition, you may run the NPM `watch` command to auto-compile your assets when they are changed:
-
-```shell theme={null}
+# Auto-compile your assets when they are changed...
 npm run watch
 ```
+
+While the Vite development server is running, Nova loads your resource tool's assets from it. Style changes are applied without reloading the page, while other changes reload it unless [Vue DevTools](https://nova.laravel.com/docs/v5/customization/frontend.md#vue-devtools) is enabled. Before deploying your application, stop the development server and run `npm run build`.

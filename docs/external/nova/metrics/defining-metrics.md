@@ -270,7 +270,7 @@ public function calculate(NovaRequest $request): ValueResult
 
 To customize the display format of a value result, you may use the `format` method. The format must be one of the formats supported by [Numbro](http://numbrojs.com):
 
-```php Numbro v2.0+ theme={null}
+```php app/Nova/Metrics/~Metric.php theme={null}
 use App\Models\User;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Metrics\ValueResult;
@@ -288,24 +288,6 @@ public function calculate(NovaRequest $request): ValueResult
                     'thousandSeparated' => true,
                     'mantissa' => 2,
                 ]);
-}
-```
-
-```php Numbro < v2.0 theme={null}
-use App\Models\User;
-use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Metrics\ValueResult;
-
-// ...
-
-/**
- * Calculate the value of the metric.
- */
-public function calculate(NovaRequest $request): ValueResult
-{
-    // @see http://numbrojs.com/old-format.html
-    return $this->count($request, User::class)
-                ->format('0,0');
 }
 ```
 
@@ -529,7 +511,7 @@ public function calculate(NovaRequest $request): TrendResult
 
 To customize the display format of a value result, you may use the `format` method. The format must be one of the formats supported by [Numbro](http://numbrojs.com):
 
-```php Numbro v2.0+ theme={null}
+```php app/Nova/Metrics/~Metric.php theme={null}
 use App\Models\User;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Metrics\TrendResult;
@@ -542,29 +524,11 @@ use Laravel\Nova\Metrics\TrendResult;
 public function calculate(NovaRequest $request): TrendResult
 {
     // @see http://numbrojs.com/format.html
-    return $this->count($request, User::class)
+    return $this->countByDays($request, User::class)
                 ->format([
                     'thousandSeparated' => true,
                     'mantissa' => 2,
                 ]);
-}
-```
-
-```php Numbro < v2.0 theme={null}
-use App\Models\User;
-use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Metrics\TrendResult;
-
-// ...
-
-/**
- * Calculate the value of the metric.
- */
-public function calculate(NovaRequest $request): TrendResult
-{
-    // @see http://numbrojs.com/old-format.html
-    return $this->count($request, User::class)
-                ->format('0,0');
 }
 ```
 
@@ -825,6 +789,7 @@ use Laravel\Nova\Metrics\PartitionResult;
  * Calculate the value of the metric.
  */
 public function calculate(NovaRequest $request): PartitionResult
+{
     return $this->result([
         'Group 1' => 100,
         'Group 2' => 200,
@@ -906,7 +871,7 @@ Sometimes you may be tracking progress towards a "goal" you would rather avoid, 
 
 When using the `avoid` method to specify that the metric is something you wish to avoid, Nova will use green to indicate lack of progress towards the "goal", while using yellow to indicate the approaching completion of the "goal":
 
-```php app/Nova/Metrics/~Metric.php {18} theme={null}
+```php app/Nova/Metrics/~Metric.php {19} theme={null}
 use App\Models\User;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Metrics\Progress;
@@ -923,6 +888,7 @@ public function calculate(NovaRequest $request): ProgressResult
         $request, 
         User::class, 
         progress: fn ($query) => $query->where('cancelled_at', '>=', now()->startOfMonth()), 
+        column: 'price',
         target: 2000,
     )->avoid();
 }
@@ -1003,7 +969,7 @@ Table metrics allow you to display custom lists of links along with a list of ac
 
 Table metrics may be generated using the `nova:table` Artisan command. By default, all new metrics will be placed in the `app/Nova/Metrics` directory:
 
-```php theme={null}
+```shell theme={null}
 php artisan nova:table NewReleases
 ```
 
@@ -1168,7 +1134,7 @@ public function cards(NovaRequest $request): array
 {
     return [
         Metrics\RecentUsers::make()
-            ->emptyText('There are no recent users.');
+            ->emptyText('There are no recent users.'),
     ];
 }
 ```

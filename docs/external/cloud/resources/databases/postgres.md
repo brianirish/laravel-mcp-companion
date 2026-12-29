@@ -65,7 +65,7 @@ Environments attach to a database, not to a cluster. When you attach one, you fi
 
 ### Editing and resizing database clusters
 
-To edit your database clusters and adjust their compute and storage settings, navigate to **Organization > Resources > Databases** and click the **...** icon for the database cluster you would like to edit or resize. Then, click **Edit settings**.
+To edit your database clusters and adjust their compute and storage settings, navigate to **Organization > Resources > Databases** and click the **...** icon for the database cluster you would like to edit or resize. Then, click **Edit**.
 
 Changing the compute unit range restarts your cluster's compute and briefly drops existing connections. Autoscaling within the configured range does not restart the compute.
 

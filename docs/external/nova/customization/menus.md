@@ -140,6 +140,12 @@ use App\Nova\Lenses\MostValuableUsers;
 use App\Nova\License;
 use App\Nova\Refund;
 use App\Nova\User;
+use Illuminate\Http\Request;
+use Laravel\Nova\Menu\Menu;
+use Laravel\Nova\Menu\MenuGroup;
+use Laravel\Nova\Menu\MenuItem;
+use Laravel\Nova\Menu\MenuSection;
+use Laravel\Nova\Nova;
 
 // ...
 
@@ -274,7 +280,7 @@ MenuSection::make('New Issues')
 // Passing a Laravel\Nova\Badge instance...
 MenuSection::make('New Issues')
     ->path('/resources/issues/lens/new-issues')
-    ->withBadgeIf(Badge::make('New!', 'info'), fn () => Issue::count() > 0);
+    ->withBadgeIf(Badge::make('New!', 'info'), 'info', fn () => Issue::count() > 0);
 
 // Using a closure to resolve the value...
 MenuSection::make('New Issues')
@@ -304,6 +310,9 @@ Sometimes you may need another logical level between your menu sections and menu
 use App\Nova\Dashboards\Sales;
 use App\Nova\License;
 use App\Nova\Refund;
+use Laravel\Nova\Menu\MenuGroup;
+use Laravel\Nova\Menu\MenuItem;
+use Laravel\Nova\Menu\MenuSection;
 
 // ...
 
@@ -365,7 +374,7 @@ To create a link to a Nova resource with a predefined filter applied, you can us
 ```php theme={null}
 use App\Nova\User;
 use Laravel\Nova\Menu\MenuItem;
-use \App\Nova\Filters\NameFilter;
+use App\Nova\Filters\NameFilter;
 
 // ...
 
@@ -379,8 +388,8 @@ You may also pass multiple filters to a resource menu item. For instance, let's 
 ```php theme={null}
 use App\Nova\User;
 use Laravel\Nova\Menu\MenuItem;
-use \App\Nova\Filters\EmailFilter;
-use \App\Nova\Filters\StatusFilter;
+use App\Nova\Filters\EmailFilter;
+use App\Nova\Filters\StatusFilter;
 
 // ...
 
@@ -480,15 +489,15 @@ use Laravel\Nova\Badge;
 
 // Passing a string directly
 MenuItem::dashboard(Issue::class)
-    ->withBadge('New!', 'info')
+    ->withBadge('New!', 'info'),
 
 // Passing a Laravel\Nova\Badge instance directly
 MenuItem::dashboard(Issue::class)
-    ->withBadge(Badge::make('New!', 'info'))
+    ->withBadge(Badge::make('New!', 'info')),
 
 // Using a closure to resolve the value
 MenuItem::dashboard(Issue::class)
-    ->withBadge(fn() => 13, 'danger')
+    ->withBadge(fn() => 13, 'danger'),
 ```
 
 ### Conditional Badges
@@ -497,21 +506,22 @@ You may also conditionally add badge only if the condition is met.
 
 ```php theme={null}
 use App\Nova\Issue;
+use Laravel\Nova\Badge;
 use Laravel\Nova\Menu\MenuItem;
 
 // ...
 
 // Passing a string directly
 MenuItem::resource(Issue::class)
-    ->withBadgeIf('New!', 'info', fn() => Issue::newModel()->count() > 0)
+    ->withBadgeIf('New!', 'info', fn() => Issue::newModel()->count() > 0),
 
 // Passing a Laravel\Nova\Badge instance directly
 MenuItem::resource(Issue::class)
-    ->withBadgeIf(Badge::make('New!', 'info'), fn() => Issue::newModel()->count() > 0)
+    ->withBadgeIf(Badge::make('New!', 'info'), 'info', fn() => Issue::newModel()->count() > 0),
 
 // Using a closure to resolve the value
 MenuItem::resource(Issue::class)
-    ->withBadgeIf(fn() => 'New!', 'info', fn() => Issue::newModel()->count() > 0)
+    ->withBadgeIf(fn() => 'New!', 'info', fn() => Issue::newModel()->count() > 0),
 ```
 
 ### Authorizing Menu Items

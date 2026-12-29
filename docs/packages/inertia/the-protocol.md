@@ -66,7 +66,7 @@ Symbols: `scrollProps[path].reset`
 ### 10. Deferred and Optional Props (1.6 KB)
 Deferred props load in follow-up partial reloads grouped by request group with deferredProps metadata, while optional props are never announced and only resolve on explicit partial reload requests.
 Subheadings: Rescued Deferred Props
-Mentions: `optional props`, `deferred`, `props`, `optional`, `deferredprops`, `rescuedprops`, `relatedposts`, `deferred component`, `deferred props`, `partial reload`, `client sends`, `partial`, `client`, `component`, `error handling`, `analytics`
+Mentions: `optional props`, `deferred`, `props`, `optional`, `deferredprops`, `rescuedprops`, `relatedposts`, `deferred component`, `deferred props`, `partial reload`, `client sends`, `partial`, `client`, `component`, `analytics`, `error handling`
 Symbols: `deferredProps`, `rescuedProps`
 [Section 10 verbatim](/inertia/docs/the-protocol/sections/10-deferred-and-optional-props.md)
 

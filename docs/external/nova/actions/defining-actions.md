@@ -360,6 +360,7 @@ Next, you may use the `modal` method within your action's `handle` method, which
 
 ```php app/Nova/Actions/~Action.php theme={null}
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Actions\ActionResponse;
 use Laravel\Nova\Fields\ActionFields;
@@ -382,6 +383,21 @@ public function handle(ActionFields $fields, Collection $models): ActionResponse
         'token' => $token,
     ]);
 }
+```
+
+### Disabling the Action Notification
+
+Nova displays a notification after an action is executed. If your response already gives the user feedback, such as by opening a modal, you may hide this notification using the `disableNotification` method:
+
+```php theme={null}
+use Laravel\Nova\Actions\ActionResponse;
+
+// ...
+
+return ActionResponse::modal('api-token-copier', [
+    'message' => 'The API token was generated!',
+    'token' => $token,
+])->disableNotification();
 ```
 
 ## Queued Actions
@@ -470,7 +486,7 @@ class EmailAccountProfile extends Action implements BatchableAction, ShouldQueue
         $batch->then(function (Batch $batch) {
             // All jobs completed successfully...
 
-            $selectedModels = $batch->resourceIds;
+            $selectedModels = $batch->options['resourceIds'];
         })->catch(function (Batch $batch, Throwable $e) {
             // First batch job failure detected...
         })->finally(function (Batch $batch) {

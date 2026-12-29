@@ -87,7 +87,7 @@ public function subtitle()
 
 > [!NOTE]
 >
-> If your subtitle accesses information on a related resource, you should consider adding the related resource to your resource's [eager load array](https://nova.laravel.com/docs/v5/resources/the-basics.md#eager-loadings).
+> If your subtitle accesses information on a related resource, you should consider adding the related resource to your resource's [eager load array](https://nova.laravel.com/docs/v5/resources/the-basics.md#eager-loading).
 
 ## Customization
 
@@ -124,11 +124,16 @@ public function boot(): void
 
 If you are building a [custom field](https://nova.laravel.com/docs/v5/customization/fields.md) that you would like to serve as the "avatar image" / cover art for global search results, your field should implement the `Laravel\Nova\Contracts\Cover` interface. This interface requires you to define a `resolveThumbnailUrl` method, which should return the URL of your desired "cover art":
 
-```php app/Nova/Team.php theme={null}
-namespace App\Nova;
+```php nova-components/ExampleAvatar/src/ExampleAvatar.php theme={null}
+namespace Acme\ExampleAvatar;
 
-class Team extends Resource 
+use Laravel\Nova\Contracts\Cover;
+use Laravel\Nova\Fields\Field;
+
+class ExampleAvatar extends Field implements Cover
 {
+    // ...
+
     /**
      * Resolve the thumbnail URL for the field.
      *

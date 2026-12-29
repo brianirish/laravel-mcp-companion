@@ -174,6 +174,48 @@ php artisan migrate
 
 Once completed, Nova users will be able to access a new **User Security** page from the User Menu. Please refer to Fortify's [two-factor authentication documentation](https://laravel.com/docs/fortify#two-factor-authentication) for more information.
 
+#### Requiring Two Factor Authentication
+
+You may require users to enable two-factor authentication before they can use Nova by enabling the `required` option of the two-factor authentication feature:
+
+```php {15} theme={null}
+use Laravel\Fortify\Features;
+use Laravel\Nova\Nova;
+
+// ...
+
+/**
+ * Register the configurations for Laravel Fortify.
+ */
+protected function fortify(): void
+{
+    Nova::fortify()
+        ->features([
+            Features::updatePasswords(),
+            // Features::emailVerification(),
+            Features::twoFactorAuthentication(['confirm' => true, 'confirmPassword' => true, 'required' => true]),
+        ])
+        ->register();
+}
+```
+
+Users who have not enabled two-factor authentication are redirected to the **User Security** page, and their requests to Nova's API receive a `403` response.
+
+> [!NOTE]
+>
+> Your `User` model must use the `Laravel\Fortify\TwoFactorAuthenticatable` trait. Nova does not enforce the requirement for users that are unable to enable two-factor authentication.
+
+Nova enforces this requirement by adding the `Laravel\Nova\Http\Middleware\EnsureTwoFactorAuthenticationIsEnabled` middleware to the end of its API middleware. If you would like to control when the middleware runs, you may instead add it to the `api_middleware` configuration key in your application's `config/nova.php` configuration file:
+
+```php {4} theme={null}
+'api_middleware' => [
+    'nova',
+    \Laravel\Nova\Http\Middleware\Authenticate::class,
+    \Laravel\Nova\Http\Middleware\EnsureTwoFactorAuthenticationIsEnabled::class,
+    \Laravel\Nova\Http\Middleware\Authorize::class,
+],
+```
+
 ### Enabling Email Verification
 
 Nova also includes support for requiring email verification for newly registered users. To enable this feature, you should uncomment the relevant entry in the `features` configuration item in the `fortify` method of your application's `App\Provider\NovaServiceProvider` class:
