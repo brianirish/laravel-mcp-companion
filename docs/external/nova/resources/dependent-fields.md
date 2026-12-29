@@ -131,7 +131,8 @@ BelongsTo::make('User')
 
 Another common use-case for dependent fields is to set the value of a field based on the value of another field. You can accomplish this using the `setValue` method:
 
-```php {7,10-12} theme={null}
+```php {8,11-13} theme={null}
+use Illuminate\Support\Carbon;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\FormData;
 use Laravel\Nova\Http\Requests\NovaRequest;

@@ -82,6 +82,7 @@ By resolving an implementation of the `Laravel\Nova\Contracts\ImpersonatesUsers`
 ```php routes/web.php theme={null}
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Laravel\Nova\Contracts\ImpersonatesUsers;
 

@@ -24,7 +24,7 @@ Nova ships with a variety of field types; however, sometimes you may need a fiel
 
 Custom fields may be generated using the `nova:field` Artisan command. By default, all new fields will be placed in the `nova-components` directory of your application. When generating a field using the `nova:field` command, the field name you pass to the command should follow the Composer `vendor/package` format. So, if we were building a color-picker field, we might run the following command:
 
-```php theme={null}
+```shell theme={null}
 php artisan nova:field acme/color-picker
 ```
 
@@ -36,8 +36,10 @@ Nova fields include all of the scaffolding necessary to build your field. Each f
 
 Nova fields may be registered in your resource's `fields` method. This method returns an array of fields available to the resource. To register your field, add your field to the array of fields returned by this method:
 
-```php app/Nova/~Resource.php {1,15} theme={null}
+```php app/Nova/~Resource.php {1,17} theme={null}
 use Acme\ColorPicker\ColorPicker;
+use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -202,7 +204,7 @@ fill(formData) {
 
 #### Dependent Form Field
 
-By default, all custom fields will be created such that they use the `FormField` mixin. However, if you are building a [dependent field](https://nova.laravel.com/docs/v5/resources/fields.md#dependent-fields), you should replace `FormField` with `DependentFormField`:
+By default, all custom fields will be created such that they use the `FormField` mixin. However, if you are building a [dependent field](https://nova.laravel.com/docs/v5/resources/dependent-fields.md), you should replace `FormField` with `DependentFormField`:
 
 ```diff nova-components/ColorPicker/resources/js/components/FormField.js theme={null}
 -import { FormField, HandlesValidationErrors } from 'laravel-nova'
@@ -290,7 +292,7 @@ When Nova generates your field, `resources/js` and `resources/css` directories a
 
 Your Nova field's service provider registers your field's compiled assets so that they will be available to the Nova front-end:
 
-```php nova-components/ColorPicker/src/FieldServiceProvider.php {14} theme={null}
+```php nova-components/ColorPicker/src/FieldServiceProvider.php {12} theme={null}
 use Laravel\Nova\Nova;
 use Laravel\Nova\Events\ServingNova;
 
@@ -301,12 +303,16 @@ use Laravel\Nova\Events\ServingNova;
  */
 public function boot(): void
 {
-    parent::boot();
-
     Nova::serving(function (ServingNova $event) {
-        Nova::mix('stripe-inspector', __DIR__.'/../dist/mix-manifest.json');
+        Nova::vite('color-picker', __DIR__.'/../dist');
     });
 }
+```
+
+`Nova::vite` registers the assets listed in the `manifest.json` file that Vite writes to your field's `dist` directory or, while the [Vite development server](#compiling-assets) is running, loads them from the development server. If your field is compiled using Laravel Mix, register its assets with `Nova::mix` instead:
+
+```php theme={null}
+Nova::mix('color-picker', __DIR__.'/../dist');
 ```
 
 > [!NOTE]
@@ -315,25 +321,37 @@ public function boot(): void
 
 ### Compiling Assets
 
-Your Nova field contains a `webpack.mix.js` file, which is generated when Nova creates your field. You may build your field using the NPM `dev` and `prod` commands:
+Nova compiles your field's assets using either [Vite](https://vite.dev) or [Laravel Mix](https://laravel-mix.com). When generating a field, Nova asks which one to use, defaulting to Vite. You may also choose using the `--vite` or `--mix` option. When the command runs without interaction, such as in CI, Vite is used:
 
 ```shell theme={null}
-# Prepare Laravel Nova's dependencies...
-npm run nova:install
+php artisan nova:field acme/color-picker --vite
 
+php artisan nova:field acme/color-picker --mix
+```
+
+A field compiled with Vite contains a `vite.config.mjs` file, while a field compiled with Laravel Mix contains a `webpack.mix.js` file. With Vite, the field's stylesheet is imported from its JavaScript entry instead of being compiled separately. You may build your field using the following NPM commands:
+
+```shell Vite theme={null}
+# Start the Vite development server...
+npm run dev
+
+# Compile and minify your assets...
+npm run build
+```
+
+```shell Laravel Mix theme={null}
 # Compile your assets for local development...
 npm run dev
 
 # Compile and minify your assets...
 npm run prod
-```
 
-In addition, you may run the NPM `watch` command to auto-compile your assets when they are changed:
-
-```shell theme={null}
+# Auto-compile your assets when they are changed...
 npm run watch
 ```
 
+While the Vite development server is running, Nova loads your field's assets from it. Style changes are applied without reloading the page, while other changes reload it unless [Vue DevTools](https://nova.laravel.com/docs/v5/customization/frontend.md#vue-devtools) is enabled. Before deploying your application, stop the development server and run `npm run build`.
+
 > [!NOTE]
 >
-> The `nova:install` NPM command installs the mixins used by Nova's built-in fields for use in your field. Please refer to the [Nova mixins](https://nova.laravel.com/docs/v5/customization/frontend.md#using-nova-mixins) documentation for more information.
+> Your field can use the mixins used by Nova's built-in fields. Please refer to the [Nova mixins](https://nova.laravel.com/docs/v5/customization/frontend.md#using-nova-mixins) documentation for more information.

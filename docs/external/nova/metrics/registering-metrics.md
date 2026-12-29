@@ -95,7 +95,7 @@ use Laravel\Nova\Metrics\TrendResult;
  */
 public function calculate(NovaRequest $request): TrendResult
 {
-    return $this->count(
+    return $this->countByDays(
         $request, 
         Podcast::where('user_id', $request->resourceId)
     );

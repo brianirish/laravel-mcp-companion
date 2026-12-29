@@ -248,7 +248,7 @@ Closure actions allow you to create actions without defining the action as a sep
 
 ```php app/Nova/~Resource.php theme={null}
 use Illuminate\Support\Collection;
-use Laravel\Nova\Actions\Action;;
+use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Http\Requests\NovaRequest;
 

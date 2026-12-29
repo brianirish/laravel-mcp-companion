@@ -127,9 +127,9 @@ Text::make('Email')
 
 Nova also provides several methods that allow you to perform tasks after a resource has been validated, providing the opportunity to perform more custom validation before the resource is persisted to the database:
 
-* [`afterValidation`](#after-validation-method)
-* [`afterCreationValidation`](#after-creation-validation-method)
-* [`afterUpdateValidation`](#after-update-validation-method)
+* [`afterValidation`](#the-aftervalidation-method)
+* [`afterCreationValidation`](#the-aftercreationvalidation-method)
+* [`afterUpdateValidation`](#the-afterupdatevalidation-method)
 
 #### The `afterValidation` Method
 

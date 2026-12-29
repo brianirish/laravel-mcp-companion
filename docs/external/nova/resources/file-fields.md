@@ -56,6 +56,7 @@ To illustrate the default behavior of the `File` field, let's take a look at an 
 
 ```php routes/web.php theme={null}
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 // ...
 
@@ -147,10 +148,11 @@ In addition to displaying a thumbnail preview of the underlying file, an `Avatar
 
 In addition to storing the path to the file within the storage system, you may also instruct Nova to store the original client filename and its size (in bytes). You may accomplish this using the `storeOriginalName` and `storeSize` methods. Each of these methods accept the name of the column you would like to store the file information:
 
-```php {19-20} theme={null}
+```php {20-21} theme={null}
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\File;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ... 
 
@@ -184,6 +186,7 @@ One benefit of storing the original client filename is the ability to create fil
 
 ```php routes/web.php theme={null}
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 // ... 
@@ -346,8 +349,9 @@ When a file is deleted from the Nova administration panel, Nova will automatical
 
 If you would like to override this behavior and provide your own file deletion implementation, you may use the `delete` method. Like the `store` method discussed above, the `delete` method accepts a callable which receives the incoming HTTP request and the model instance associated with the request:
 
-```php {8-20} theme={null}
+```php {9-21} theme={null}
 use Illuminate\Support\Facades\Storage;
+use Laravel\Nova\Fields\File;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
@@ -389,6 +393,7 @@ The invokable object should be a simple PHP class with a single `__invoke` metho
 ```php app/Nova/DeleteAttachment.php theme={null}
 namespace App\Nova;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -404,7 +409,7 @@ class DeleteAttachment
         ?string $path
     ): array {
         if (! $path) {
-            return;
+            return [];
         }
 
         Storage::disk($disk)->delete($path);

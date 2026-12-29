@@ -64,7 +64,7 @@ Date::make('Expired On')
 
 Date::make('Expired On')
     ->min(Carbon::tomorrow())
-    ->max(Carbon::today()->addWeek(1)),
+    ->max(Carbon::today()->addWeek()),
 ```
 
 ### Timezones

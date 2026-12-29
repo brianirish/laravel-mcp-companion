@@ -114,6 +114,7 @@ For `show*` methods, the field will be displayed if the given callback returns `
 
 ```php theme={null}
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -126,6 +127,7 @@ For `hide*` methods, the field will be hidden if the given callback returns `tru
 
 ```php theme={null}
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -165,6 +167,7 @@ Alternatively, you may pass a callback to the `showOnPreview` method:
 
 ```php theme={null}
 use Laravel\Nova\Fields\Markdown;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -242,6 +245,7 @@ The available methods that may be defined for individual display contexts are:
 There are times you may wish to provide a default value to your fields. Nova offers this functionality via the `default` method, which accepts a value or callback. This value will be used as the field's default input value on the resource's creation view:
 
 ```php theme={null}
+use Illuminate\Support\Str;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Text;
 
@@ -658,6 +662,12 @@ use Laravel\Nova\Fields\Code;
 Code::make('Options')->json(),
 ```
 
+If the editor is empty when the form is submitted, `null` will be stored. You may use the `default` method to provide a default value; arrays and objects are encoded as JSON:
+
+```php theme={null}
+Code::make('Options')->json()->default(['theme' => 'dark']),
+```
+
 > [!NOTE]
 >
 > Nova does not automatically apply the `json` validation rule to `Code` fields. This rule must be manually specified during validation if you wish for it to be applied.
@@ -877,6 +887,7 @@ Heading::make('<p class="text-red-500">* All fields are required.</p>')->asHtml(
 The `Hidden` field may be used to pass any value that doesn't need to be changed by the user but is required for saving the resource:
 
 ```php theme={null}
+use Illuminate\Support\Str;
 use Laravel\Nova\Fields\Hidden;
 
 // ...
@@ -1289,7 +1300,7 @@ Select::make('Size')->options(fn () => [
     Size::SMALL => 'Small',
     Size::MEDIUM => 'Medium',
     Size::LARGE => 'Large',
-])),
+]),
 ```
 
 #### Disabled Select Options
@@ -1305,15 +1316,15 @@ use Laravel\Nova\Fields\Select;
 Select::make('Size')
     ->options([
         Size::SMALL => [
-            'label => 'Small',
+            'label' => 'Small',
             'disabled' => true,
         ],
         Size::MEDIUM => [
-            'label => 'Medium',
+            'label' => 'Medium',
             'disabled' => false,
         ],
         Size::LARGE => [
-            'label => 'Large',
+            'label' => 'Large',
             'disabled' => false,
         ],
     ])
@@ -1541,6 +1552,7 @@ To gain more control over how the individual fields in a `Stack` are displayed, 
 In addition to the `Line` field's presentational methods, you may also pass any additional Tailwind classes to the field to customize the appearance of the `Line`:
 
 ```php theme={null}
+use Laravel\Nova\Fields\Line;
 use Laravel\Nova\Fields\Stack;
 
 // ...
@@ -1555,6 +1567,7 @@ Stack::make('Details', [
 In addition to passing `BelongsTo`, `Text`, and `Line` fields to the `Stack` field, you may also pass a closure. The result of the closure will automatically be converted to a `Line` instance:
 
 ```php theme={null}
+use Laravel\Nova\Fields\Line;
 use Laravel\Nova\Fields\Stack;
 
 // ...
@@ -2273,6 +2286,7 @@ By default, Nova displays fields next to their labels on the create / update for
 
 ```php theme={null}
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Trix;
 
 // ...
 
@@ -2285,6 +2299,7 @@ You may indicate that the field should be "full width" using the `fullWidth` met
 
 ```php theme={null}
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Trix;
 
 // ...
 

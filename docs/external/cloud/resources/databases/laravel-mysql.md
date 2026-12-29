@@ -45,7 +45,7 @@ Environments attach to a database, not to a cluster. When attaching, you first c
 
 ### Editing and resizing database clusters
 
-To edit your database clusters and adjust their compute and storage settings, navigate to **Organization > Resources > Databases** and click the **...** icon for the database cluster you would like to edit or resize. Then, click **Edit settings**.
+To edit your database clusters and adjust their compute and storage settings, navigate to **Organization > Resources > Databases** and click the **...** icon for the database cluster you would like to edit or resize. Then, click **Edit**.
 
 Changing the compute size restarts your database cluster. Expect under a minute of downtime while the cluster restarts. Your data is not affected.
 
@@ -215,7 +215,7 @@ The credentials dialog provides the connection details for your database. Use th
 
 ### MySQL public endpoints
 
-Before connecting to a MySQL database cluster, you must enable its public endpoint. From your organization's **Resources** page, navigate to the **Databases** tab and click the **...** icon for the MySQL database cluster you would like to connect to. Then, click **Edit settings** and enable the **Enable public endpoint** toggle.
+Before connecting to a MySQL database cluster, you must enable its public endpoint. From your organization's **Resources** page, navigate to the **Databases** tab and click the **...** icon for the MySQL database cluster you would like to connect to. Then, click **Edit** and enable the **Enable public endpoint** toggle.
 
 After you enable the public endpoint, open the MySQL database cluster page and click **View credentials**. When you are finished interacting with your database from your local machine, you may disable the public endpoint.
 
@@ -300,12 +300,12 @@ A rotation moves through the following stages:
 
 ## Database upgrades
 
-Laravel MySQL database clusters may periodically require an upgrade to stay secure and compatible with our latest features. To check if your cluster requires an upgrade, go to **Organization > Resources > Databases** and click the **...** menu for your database cluster. If an **Upgrade Database** option is present, an upgrade is required.
+Laravel MySQL database clusters may periodically require an upgrade to stay secure and compatible with our latest features. To check if your cluster requires an upgrade, go to **Organization > Resources > Databases** and click the **...** menu for your database cluster. If an **Upgrade available** option is present, an upgrade is required.
 
 To upgrade your database cluster:
 
 1. Click the **...** menu
-2. Select **Upgrade Database**
+2. Select **Upgrade available**
 3. Confirm the upgrade
 
 The upgrade causes several minutes of downtime, depending on the size of your data.
@@ -322,7 +322,7 @@ The window controls when maintenance starts, not when it finishes. If you don't 
 To set your maintenance window:
 
 1. Click the **...** menu
-2. Select **Edit settings**
+2. Select **Edit**
 3. Select **Set time** in your maintenance window dropdown
 4. Select a day and a 30-minute timeslot (UTC)
 

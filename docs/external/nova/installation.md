@@ -29,10 +29,11 @@ agent:
 Laravel Nova has a few minimum requirements you should be aware of before installing:
 
 * Composer 2
-* Laravel Framework 10.x, 11.x, 12.x, or 13.x
+* PHP 8.2+
+* Laravel Framework 12.x or 13.x
 * Inertia.js 2.x
-* Laravel Mix 6.x
-* Node.js (Version 18.x+)
+* Vite 8.x or Laravel Mix 6.x (to compile custom components)
+* Node.js 22.12+ (to compile custom components)
 * NPM 9.x
 
 ## Browser Support
@@ -240,6 +241,23 @@ To customize the color used as the "primary" color within the Nova interface, yo
 ],
 ```
 
+These colors apply to both the light and dark themes. To use different colors for each theme, you may use the `Nova::colors` method:
+
+```php config/nova.php {6-9} theme={null}
+use Laravel\Nova\Nova;
+
+'brand' => [
+    // ...
+
+    'colors' => Nova::colors(
+        light: ['500' => '24, 182, 155'],
+        dark: ['500' => '94, 234, 212'],
+    ),
+],
+```
+
+If you need to read the brand colors in your own code, use the `Nova::brandColors()` and `Nova::brandColors(dark: true)` methods instead of reading the configuration value directly.
+
 ### Customizing Nova's Footer
 
 There are times you may wish to customize Nova's default footer text to include relevant information for your users, such as your application version, IP addresses, or other information. Using the `Nova::footer` method, you may customize the footer text of your Nova installation. Typically, the `footer` method should be called within the `boot` method of your application's `App\Providers\NovaServiceProvider` class:
@@ -422,6 +440,14 @@ public function boot(): void
 ```
 
 The `cspNonce` method accepts a string or a closure that returns a string. Your application's `Content-Security-Policy` header must send the same nonce value.
+
+## Laravel Boost
+
+Nova includes guidelines and a `nova-development` skill for [Laravel Boost](https://laravel.com/docs/boost), which help AI agents build and test your Nova resources, fields, actions, filters, metrics, and custom components. If your application uses Boost, you may install them using the `boost:install` Artisan command:
+
+```shell theme={null}
+php artisan boost:install
+```
 
 ## Error Reporting
 

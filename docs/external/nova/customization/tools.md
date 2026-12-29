@@ -138,7 +138,7 @@ The `Tool.vue` file is a single-file Vue component that contains your tool's fro
 
 Your Nova tool class contains a `boot` method. This method is executed when the tool is registered and available. By default, this method registers your tool's compiled assets so that they will be available to the Nova front-end:
 
-```php nova-components/PriceTracker/src/ToolServiceProvider.php {14} theme={null}
+```php nova-components/PriceTracker/src/ToolServiceProvider.php {12} theme={null}
 use Laravel\Nova\Nova;
 use Laravel\Nova\Events\ServingNova;
 
@@ -149,12 +149,16 @@ use Laravel\Nova\Events\ServingNova;
  */
 public function boot(): void
 {
-    parent::boot();
-
     Nova::serving(function () {
-        Nova::mix('price-tracker', __DIR__.'/../dist/mix-manifest.json');
+        Nova::vite('price-tracker', __DIR__.'/../dist');
     });
 }
+```
+
+`Nova::vite` registers the assets listed in the `manifest.json` file that Vite writes to your tool's `dist` directory or, while the [Vite development server](#compiling-assets) is running, loads them from the development server. If your tool is compiled using Laravel Mix, register its assets with `Nova::mix` instead:
+
+```php theme={null}
+Nova::mix('price-tracker', __DIR__.'/../dist');
 ```
 
 ### JavaScript Bootstrap & Components
@@ -162,28 +166,45 @@ public function boot(): void
 Your component is bootstrapped and Inertia.js components are registered in the `resources/js/tool.js` file. You are free to modify this file or register additional components here as needed:
 
 ```js nova-components/PriceTracker/resources/js/tool.js theme={null}
+import Header from './components/Header'
+
 Nova.booting((Vue, store) => {
-  Vue.component("PriceTrackerHeader", require("./components/Header").default);
+  Vue.component("PriceTrackerHeader", Header);
 });
 ```
 
 ### Compiling Assets
 
-Your Nova tool contains a `webpack.mix.js` file, which is generated when Nova creates your tool. You may build your tool using the NPM `dev` and `prod` commands:
+Nova compiles your tool's assets using either [Vite](https://vite.dev) or [Laravel Mix](https://laravel-mix.com). When generating a tool, Nova asks which one to use, defaulting to Vite. You may also choose using the `--vite` or `--mix` option. When the command runs without interaction, such as in CI, Vite is used:
 
 ```shell theme={null}
+php artisan nova:tool acme/price-tracker --vite
+
+php artisan nova:tool acme/price-tracker --mix
+```
+
+A tool compiled with Vite contains a `vite.config.mjs` file, while a tool compiled with Laravel Mix contains a `webpack.mix.js` file. With Vite, the tool's stylesheet is imported from its JavaScript entry instead of being compiled separately. You may build your tool using the following NPM commands:
+
+```shell Vite theme={null}
+# Start the Vite development server...
+npm run dev
+
+# Compile and minify your assets...
+npm run build
+```
+
+```shell Laravel Mix theme={null}
 # Compile your assets for local development...
 npm run dev
 
 # Compile and minify your assets...
 npm run prod
-```
 
-In addition, you may run the NPM `watch` command to auto-compile your assets when they are changed:
-
-```shell theme={null}
+# Auto-compile your assets when they are changed...
 npm run watch
 ```
+
+While the Vite development server is running, Nova loads your tool's assets from it. Style changes are applied without reloading the page, while other changes reload it unless [Vue DevTools](https://nova.laravel.com/docs/v5/customization/frontend.md#vue-devtools) is enabled. Before deploying your application, stop the development server and run `npm run build`.
 
 ### Vue Page Components & Nova Plugins
 

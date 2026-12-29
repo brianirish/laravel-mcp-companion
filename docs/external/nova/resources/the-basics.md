@@ -76,6 +76,7 @@ There are two approaches to manually registering resources. You may use the `res
 ```php app/Providers/NovaServiceProvider.php theme={null}
 use App\Nova\User;
 use App\Nova\Post;
+use Laravel\Nova\Nova;
 
 // ...
 
@@ -220,7 +221,7 @@ Choosing the `select` option will select the resource row's checkbox. The `ignor
 
 ## Eager Loading
 
-If you routinely need to access a resource's relationships within your fields, [resource title](https://nova.laravel.com/docs/v5/search/global-search.md#title-subtitle-attributes), or [resource subtitle](https://nova.laravel.com/docs/v5/search/global-search.md#title-subtitle-attributes), it may be a good idea to add the relationship to the `with` property of your resource. This property instructs Nova to always eager load the listed relationships when retrieving the resource.
+If you routinely need to access a resource's relationships within your fields, [resource title](https://nova.laravel.com/docs/v5/search/global-search.md#title-%2F-subtitle-attributes), or [resource subtitle](https://nova.laravel.com/docs/v5/search/global-search.md#title-%2F-subtitle-attributes), it may be a good idea to add the relationship to the `with` property of your resource. This property instructs Nova to always eager load the listed relationships when retrieving the resource.
 
 For example, if you access a `Post` resource's `user` relationship within the `Post` resource's `subtitle` method, you should add the `user` relationship to the `Post` resource's `with` property:
 

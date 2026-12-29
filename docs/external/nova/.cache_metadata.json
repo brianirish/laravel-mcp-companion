@@ -38,12 +38,13 @@
     "customization/frontend",
     "customization/assets",
     "customization/localization",
-    "customization/stubs"
+    "customization/stubs",
+    "customization/testing"
   ],
-  "total_sections": 38,
+  "total_sections": 39,
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://nova.laravel.com/docs/llms.txt",
   "version": "v5",
-  "cached_at": 1798439051.3119507
+  "cached_at": 1798527743.5862522
 }

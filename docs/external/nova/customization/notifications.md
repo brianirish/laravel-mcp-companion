@@ -65,7 +65,7 @@ public function via($notifiable)
 /**
  * Get the nova representation of the notification
  * 
- * @return array
+ * @return \Laravel\Nova\Notifications\NovaNotification
  */
 public function toNova()
 {
@@ -85,7 +85,7 @@ When defining a notification action, the `openInNewTab` method may be invoked to
 return (new NovaNotification)
     ->action(
         'Download', URL::remote('https://example.com/report.pdf')
-    )->openInNewTab()
+    )->openInNewTab();
 ```
 
 #### Notification Icons

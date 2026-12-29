@@ -248,6 +248,7 @@ We may add the relationship to our `User` Nova resource like so:
 
 ```php app/Nova/User.php theme={null}
 use Laravel\Nova\Fields\BelongsToMany;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 
@@ -463,8 +464,10 @@ public function books(): BelongsToMany
 
 Next, we can define the Nova relationship that allows duplicate relations using the `allowDuplicateRelations` method:
 
-```php {16} theme={null}
+```php {18} theme={null}
 use Laravel\Nova\Fields\BelongsToMany;
+use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Http\Requests\NovaRequest;
 
 // ...
 

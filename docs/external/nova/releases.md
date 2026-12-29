@@ -83,7 +83,7 @@ Boolean::make('Would you like to leave a comment?', 'comment_boolean')
     ->computed(),
 
 Text::make('Comment')
-    ->hidden()
+    ->hide()
     ->dependsOn('comment_boolean', function (Text $field, NovaRequest $request, FormData $formData) {
         if ($formData->boolean('comment_boolean') === true) {
             $field->show();
@@ -91,7 +91,7 @@ Text::make('Comment')
     }),
 ```
 
-More information on computed fields can be found within the [computed field documentation](https://nova.laravel.com/docs/v5/resources/dependent-fields.md#dependable-computed-fields).
+More information on computed fields can be found within the [computed field documentation](https://nova.laravel.com/docs/v5/resources/fields.md#computed-fields).
 
 ### New `Field::immutable()` method
 
@@ -112,7 +112,7 @@ Further reading is available on the [documentation](https://nova.laravel.com/doc
 ### Other Field Improvements
 
 * [Enums may now be used as `Select::options()`](./resources/fields#using-enum-as-options)
-* [Searchable select filters are now supported](https://nova.laravel.com/docs/v5/filters/registering-filters.md#searchable-select-filter)
+* [Searchable select filters are now supported](https://nova.laravel.com/docs/v5/filters/registering-filters.md#searchable-select-filters)
 * JSON `Repeater` fields are now displayed on the resource detail page
 
 ## Separate Policy Classes for Nova Resources
@@ -142,4 +142,4 @@ class User extends Resource
 }
 ```
 
-Further reading is available on the [Authorization](https://nova.laravel.com/docs/v5/resources/authorization.md#using-separate-policy-class-for-nova-resource) documentation.
+Further reading is available on the [Authorization](https://nova.laravel.com/docs/v5/resources/authorization.md#using-separate-policy-classes-for-nova-resources) documentation.
