@@ -78,7 +78,7 @@ Mentions: `scroll containers`, `containers`, `scroll`, `infinitescroll`, `pagina
 
 ### 13. Programmatic Access (1.7 KB)
 Trigger loading actions with template refs and exposed methods: fetchNext(), fetchPrevious(), hasNext(), and hasPrevious() for programmatic control.
-Mentions: `programmatic access`, `programmatic`, `fetchnext`, `infinitescrollref`, `infinitescroll`, `useref`, `const`, `div`, `script`, `onclick`, `manual`, `import`, `vue`, `svelte`, `react`, `javascript`
+Mentions: `programmatic access`, `programmatic`, `fetchnext`, `infinitescrollref`, `infinitescroll`, `useref`, `const`, `div`, `script`, `onclick`, `manual`, `import`, `vue`, `svelte`, `react`, `fetch`
 Symbols: `fetchNext()`, `fetchPrevious()`, `hasNext()`, `hasPrevious()`
 [Section 13 verbatim](/inertia/docs/infinite-scroll/sections/13-programmatic-access.md)
 

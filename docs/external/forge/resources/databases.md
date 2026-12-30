@@ -22,11 +22,15 @@ When provisioning a new Laravel Forge server that requires a database, you can c
 
 ## Creating servers with databases
 
-During server creation, you can select from several supported database servers:
+During server creation, you can select from several supported database servers. The available versions depend on the server's Ubuntu version:
 
-* MySQL (8.0, 8.4, 9.x)
-* MariaDB (10.11, 11.4)
-* PostgreSQL (13, 14, 15, 16, 17, 18)
+| Database | Ubuntu 24.04 | Ubuntu 26.04 |
+| - | - | - |
+| MySQL | 8.4, 9.x | 8.4 |
+| MariaDB | 10.11, 11.4 | Not available |
+| PostgreSQL | 14, 15, 16, 17, 18 | 14, 15, 16, 17, 18 |
+
+To use MariaDB or MySQL 9.x, set "Server OS" to Ubuntu 24.04 in the advanced settings when creating the server.
 
 Laravel Forge automatically handles the installation process, creating a default `forge` database and user with a securely generated password. Both the database and root passwords are displayed upon server creation for your reference.
 

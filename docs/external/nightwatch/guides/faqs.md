@@ -58,6 +58,14 @@ agent:
 >
 > If your organization requires 1B+ events, please get in [contact with us](https://nightwatch.laravel.com/docs/support.md) and we'll be happy to help you.
 
+> [accordion] Why do my logs show "Ingest failed: No authentication details"?
+>
+> The Nightwatch agent could not authenticate. Look for an earlier
+> `Authentication failed` message, which includes the reason. For example,
+> `403 [Exceeded quota]` means your organization has [used all of its
+> events](https://nightwatch.laravel.com/docs/additional-events.md), and `401 [Invalid environment token]` means the
+> token is incorrect.
+
 ## Setup and integration
 
 > [accordion] Does Nightwatch work with any hosting provider and setup?

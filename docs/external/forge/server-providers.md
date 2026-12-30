@@ -127,7 +127,7 @@ In addition, you may wish to set the token to never expire.
 
 ### Vultr API access
 
-The Vultr server provider requires you to add the [Laravel Forge IP addresses](https://forge.laravel.com/docs/introduction.md#forge-ip-addresses) to an [IP address allow list](https://docs.vultr.com/platform/other/api/manage-api-access-control) so that Forge can communicate with your servers. You should ensure that you do this before provisioning a Vultr server via Forge.
+The Vultr server provider requires you to add the [Laravel Forge IP addresses](https://forge.laravel.com/docs/introduction.md#laravel-forge-ip-addresses) to an [IP address allow list](https://docs.vultr.com/platform/other/api/manage-api-access-control) so that Forge can communicate with your servers. You should ensure that you do this before provisioning a Vultr server via Forge.
 
 ### Hetzner Cloud API access
 
@@ -146,7 +146,7 @@ In addition, you should review the following server requirements:
 * The server **must have** curl installed.
 * Ensure that no firewall or security group is throttling requests to the server. Throttling SSH requests may cause provisioning to fail at the final stage.
 * Some server providers may modify the contents of `/root/.ssh/authorized_keys`. If this applies to your provider, ensure they allow Laravel Forge's public key to access the server.
-* If you restrict SSH access by IP address, consult the [Laravel Forge IP address documentation](https://forge.laravel.com/docs/introduction.md#forge-ip-addresses).
+* If you restrict SSH access by IP address, consult the [Laravel Forge IP address documentation](https://forge.laravel.com/docs/introduction.md#laravel-forge-ip-addresses).
 * If you are protecting your internal network through Network Address Translation (NAT ) and you are mapping public SSH ports to different internal SSH ports, you may let Laravel Forge know about this by checking the **This server is behind a NAT** checkbox. This will show an extra input field, **NAT SSH Port**, that you can use to tell Forge about the SSH port to which SSH traffic is mapped. Forge will use this port to allow traffic into the server via `ufw`. If the internal SSH port is the same as the public SSH port, you **may** leave the **NAT SSH Port** field empty.
 * If you are protecting your server with an antivirus software, make sure it doesn't interfere with Laravel Forge's operations. Antivirus programs may sometimes cause unexpected behavior during provisioning of the server that might result in misconfigurations of database instances or other applications on the server.
 

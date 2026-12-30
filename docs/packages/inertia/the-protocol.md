@@ -27,7 +27,7 @@ Mentions: `inertia responses`, `inertia`, `responses`, `full-page visit`, `xmlht
 
 ### 4. How the Client Handles Responses (1.4 KB)
 Client handles Inertia responses by applying the page object, processes 409 conflicts with location or redirect headers for navigation, and fires exception events for other response types.
-Mentions: `client`, `responses`, `window.location`, `redirect`, `exception`, `inertia`, `redirects`, `event`, `asset version`, `canceling`, `page object`, `request headers`, `asset`, `error page`, `listener`, `therefore`
+Mentions: `client`, `responses`, `window.location`, `redirect`, `exception`, `inertia`, `redirects`, `event`, `asset version`, `page object`, `canceling`, `request headers`, `asset`, `error page`, `listener`, `therefore`
 Symbols: `X-Inertia: true`, `GET`
 [Section 4 verbatim](/inertia/docs/the-protocol/sections/4-how-the-client-handles-responses.md)
 
@@ -110,7 +110,7 @@ Symbols: `PUT`, `PATCH`, `DELETE`, `QUERY`, `GET`, `preserveFragment`
 
 ### 17. Validation Errors (1.1 KB)
 Validation errors appear in errors prop as single messages or arrays keyed by field, with error bag header support for multiple forms and Laravel middleware handling.
-Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `error bag`, `adapters`, `header`, `receives`, `page object`, `inertia`, `overrides`, `client`, `rendered`, `object`, `therefore`
+Mentions: `validation errors`, `error`, `validation`, `bags`, `error bags`, `error bag`, `adapters`, `header`, `receives`, `page object`, `inertia`, `overrides`, `client`, `rendered`, `therefore`, `object`
 [Section 17 verbatim](/inertia/docs/the-protocol/sections/17-validation-errors.md)
 
 ### 18. HTTP Status Codes (2.4 KB)

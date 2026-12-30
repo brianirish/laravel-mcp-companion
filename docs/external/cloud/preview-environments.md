@@ -70,10 +70,20 @@ Automation rules control how Cloud creates, deploys, and cleans up previews. Eac
 > integration. On Bitbucket, Cloud creates previews when a pull request is opened,
 > but not when a closed pull request is reopened.
 
-* **Rule name**: A descriptive name for the automation.
-* **Enable branch filtering**: Only run when the branch name matches a specific pattern.
-* **Auto-deploy on creation**: Automatically deploy the new preview environment when created.
-* **Delete on merge or close**: Automatically delete the preview environment and its resources when the pull request is merged or closed. When disabled, previews remain until you delete them manually.
+* **Automation name**: A descriptive name for the automation.
+* **Filter by branch name**: Only run when the pull request's source branch matches a [filter](#choosing-which-pull-requests-get-previews).
+* **Auto deploy on creation**: Automatically deploy the new preview environment when created.
+* **Auto delete environment and resources**: Automatically delete the preview environment and its resources when the pull request is merged or closed. When disabled, previews remain until you delete them manually.
+
+#### Choosing which pull requests get previews
+
+By default, an automation creates a preview for every pull request opened against the target environment's branch. To limit this, enable **Filter by branch name** and choose whether the pull request's source branch should start with, end with, contain, or match a regular expression. Each option also has an opposite, such as **Doesn't start with**, to exclude branches instead.
+
+For example, **Starts with** `preview/` only creates previews for branches such as `preview/checkout`, while **Doesn't start with** `dependabot/` skips Dependabot's pull requests.
+
+Each automation has one filter. To cover several branch names, use a regular expression and escape any forward slashes, such as `^(feat|fix)\/`. Filters are case-sensitive and must be 3 to 40 characters long.
+
+Automations cannot filter by pull request label or skip an individual pull request.
 
 ### Replication settings
 
@@ -184,7 +194,7 @@ Automations create previews for pull requests opened after the automation exists
 
 When you create an automation, Cloud lists the open pull requests that match its rules. Select the ones you want, and Cloud creates a preview for each one as soon as the automation is created.
 
-Once the environment has at least one preview automation, you may also create a preview for a single pull request. Every preview uses an automation's settings, so you need to [create an automation](#configuring-preview-environments) first. Then navigate to **Settings > Preview environments** and find the pull request in the **Open pull requests** list. Click its menu, then click **Create preview**. You may create a preview for any open pull request, including one that your automations' filters don't match. In that case, choose the automation whose settings the preview should use, and Cloud creates a one-time preview with those settings. These previews work like any other: they redeploy on new commits when push to deploy is enabled, and follow the automation's **Delete on merge or close** setting.
+Once the environment has at least one preview automation, you may also create a preview for a single pull request. Every preview uses an automation's settings, so you need to [create an automation](#configuring-preview-environments) first. Then navigate to **Settings > Preview environments** and find the pull request in the **Open pull requests** list. Click its menu, then click **Create preview**. You may create a preview for any open pull request, including one that your automations' filters don't match. In that case, choose the automation whose settings the preview should use, and Cloud creates a one-time preview with those settings. These previews work like any other: they redeploy on new commits when push to deploy is enabled, and follow the automation's **Auto delete environment and resources** setting.
 
 ## Managing automations
 

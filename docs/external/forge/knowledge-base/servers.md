@@ -147,17 +147,19 @@ touch /tmp/fpmlock 2>/dev/null || true
 
 ## Resetting the Forge user sudo password
 
-Laravel Forge does not store your server's `forge` user sudo password and is therefore unable to reset it for you. To reset the `forge` user sudo password, you'll need to contact your server provider and regain SSH access to your server as the `root` user.
+For Laravel VPS servers, you can [reset the `forge` user sudo password from your server's settings page](https://forge.laravel.com/docs/servers/laravel-vps#sudo-password-reset).
 
-Once you are connected to your server as the `root` user, you should run the `passwd forge` command to redefine the `forge` user sudo password.
+For servers from other providers, Laravel Forge does not store the `forge` user sudo password and is therefore unable to reset it for you. To reset it, you'll need to contact your server provider and regain SSH access to your server as the `root` user.
+
+Once you are connected to your server as the `root` user, you should run the `passwd forge` command to redefine the `forge` user sudo password. Resetting the `root` user's password through your server provider does not change the `forge` user sudo password.
 
 #### DigitalOcean
 
 If your servers are managed by DigitalOcean, the following steps should assist you in resetting the `forge` user's sudo password using Digital Ocean's dashboard.
 
-1. First, on DigitalOcean's dashboard, click on the server name. Then, within the "Access" tab, click on "Reset Root Password". Usually, this operation restarts the server and sends the new `root` user's sudo password to your DigitalOcean account's associated email address.
+1. First, on DigitalOcean's dashboard, click on the server name. Then, within the "Access" tab, click on "Reset Root Password". Usually, this operation restarts the server and sends the new `root` user's password to your DigitalOcean account's associated email address.
 
-2. Next, still on the "Access" tab, click on "Launch Droplet Console" to gain access to your server terminal as the `root` user. During this step, you will be asked to redefine the `root` user's sudo password.
+2. Next, still on the "Access" tab, click on "Launch Droplet Console" to gain access to your server terminal as the `root` user. During this step, you will be asked to redefine the `root` user's password.
 
 3. Finally, execute the `passwd forge` terminal command as the `root` user to redefine the `forge` user's sudo password.
 
@@ -168,7 +170,7 @@ There are several reasons why your server may have a "disconnected" status. We e
 * Verify that the server is powered on via your server provider's dashboard. If the server is powered off, you should restart it using your **provider's dashboard**.
 * Verify that the public IP address of the server is known to Laravel Forge (the public IP address may change between reboots of the actual VPS).
 * Verify that the Laravel Forge generated public key for the server is included in the `/root/.ssh/authorized_keys` and `/home/forge/.ssh/authorized_keys` files. This key is available via the "Settings" tab of your server's Forge management panel.
-* If your server is behind a firewall, make sure you have [allowed Laravel Forge's IP addresses to access the server](https://forge.laravel.com/docs/introduction.md#forge-ip-addresses).
+* If your server is behind a firewall, make sure you have [allowed Laravel Forge's IP addresses to access the server](https://forge.laravel.com/docs/introduction.md#laravel-forge-ip-addresses).
 * If you removed Port 22 from the server's firewall rules, you will need to contact your server provider and ask them to restore the rule. Removing this rule prevents Laravel Forge from accessing your server via SSH.
 * Remove any private keys or other lines that do not contain a valid public key from the `/root/.ssh/authorized_keys` and `/home/forge/.ssh/authorized_keys` files.
 

@@ -58,7 +58,7 @@ In addition, Laravel Forge can assist you in managing [scheduled jobs](https://f
 
 ## Laravel Forge IP addresses
 
-In order to provision and communicate with your servers, Laravel Forge requires SSH access to them. If you have set up your servers to restrict SSH access using IP allow lists, you must allow the following Forge IP addresses:
+In order to provision and communicate with your servers, Laravel Forge requires SSH access to them. If you restrict SSH access (typically port 22) to your servers by IP address, such as with a firewall, security group, or IP allow list, you must allow the following IP addresses that Forge connects from:
 
 * `159.203.150.232`
 * `159.203.150.216`

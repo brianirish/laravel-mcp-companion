@@ -61,6 +61,8 @@ To delete a firewall rule, navigate to your server's "Network" tab. Then, click 
 
 You can restrict port access to specific IP addresses for additional security. The "From IP Address" field accepts multiple addresses as a comma-separated list: `192.168.1.1,192.168.1.2,192.168.1.3`.
 
+If you restrict the SSH rule (typically port 22), you must allow the [Laravel Forge IP addresses](https://forge.laravel.com/docs/introduction.md#laravel-forge-ip-addresses).
+
 ### Allow and deny rules
 
 Configure traffic permissions by selecting allow or deny actions for each rule. Deny rules prevent matching traffic from reaching services and are automatically prioritized above allow rules for proper security enforcement.
