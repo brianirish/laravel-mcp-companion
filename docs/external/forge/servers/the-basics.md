@@ -77,7 +77,9 @@ To archive a server, navigate to the server's overview. Click the Unarchive butt
 
 ### Transferring servers
 
-Servers may be transferred between organizations that you are part of. The receiving organization must also have a [server provider](https://forge.laravel.com/docs/server-providers.md) configured for the server you are transferring. You must have the `server:transfer` permission in both organizations to transfer a server. Laravel VPS servers cannot currently be transferred between organizations.
+Servers may be transferred between organizations that you are part of. If the organizations belong to different user accounts, one of them must be on the Business plan to [invite the other user as a member](https://forge.laravel.com/docs/organizations.md#inviting-new-members). Either the receiving organization invites the server's owner, or the sending organization invites the receiving organization's owner. The invited user then transfers the server.
+
+The receiving organization must also have a [server provider](https://forge.laravel.com/docs/server-providers.md) configured for the server you are transferring. You must have the `server:transfer` permission in both organizations to transfer a server, which the default Owner and Admin roles include. Laravel VPS servers cannot currently be transferred between organizations.
 
 To transfer a server, navigate to the server's overview and click the Settings tab. Locate the Danger zone and click Transfer server. Confirm the organization you wish to transfer the server to. Server transfers are immediate.
 

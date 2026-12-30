@@ -519,7 +519,7 @@ composer require laravel/nightwatch
 
 **2. Connect Nightwatch**
 
-Click the **Connect Nightwatch** button in your environment dashboard.
+Click the "..." button next to the environment's "Deploy" button. Then, click **Connect Nightwatch**.
 
 **3. Enable monitoring**
 
@@ -527,7 +527,7 @@ Toggle **Enable monitoring** to activate Nightwatch for your environment.
 
 **4. Enter your Nightwatch token**
 
-Enter your Nightwatch token, which you can find in your Nightwatch application settings.
+Enter your Nightwatch token, which you can find in your Nightwatch application settings. Click **Update**, then redeploy the environment for the change to take effect.
 
 > [!NOTE]
 >
@@ -543,6 +543,10 @@ LOG_STACK=laravel-cloud-socket,nightwatch
 ```
 
 You can override these variables in your environment variable settings if needed.
+
+To turn off Nightwatch, click the "..." button next to the environment's "Deploy" button, then click **Nightwatch settings**. Turn off **Enable monitoring**, click **Update**, and redeploy the environment.
+
+If your logs show `Ingest failed [0s]: No authentication details`, see the [Nightwatch FAQs](https://nightwatch.laravel.com/docs/guides/faqs#why-do-my-logs-show-ingest-failed-no-authentication-details).
 
 > [!WARNING]
 >

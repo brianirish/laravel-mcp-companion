@@ -48,3 +48,13 @@ We take security very seriously and ensure that we do everything we can to prote
 Security updates are automatically applied to your server on a weekly basis. Laravel Forge accomplishes this by enabling and configuring Ubuntu's automated security update service that is built in to the operating system.
 
 Laravel Forge does not automatically update w software such as PHP or MySQL, as doing so could cause your server to suffer downtime if your application's code is not compatible with the upgrade. However, it is possible to [install new versions](https://forge.laravel.com/docs/servers/php.md#multiple-php-versions) and [patch existing versions of PHP](https://forge.laravel.com/docs/servers/php.md#updating-php-between-patch-releases) manually via the Laravel Forge dashboard.
+
+### Reboot required notices
+
+Some updates, such as a new Linux kernel, only take effect after your server reboots. When Ubuntu reports that a reboot is needed, Laravel Forge shows a "Maintenance required" label and a notice listing the packages that are waiting. Laravel Forge does not reboot the server for you.
+
+To reboot, go to the server's **Overview** tab, click the "..." menu at the top right of the page, and select **Reboot server**. Your sites will be unavailable for a few minutes. If the server is behind a load balancer, reboot one server at a time.
+
+#### Clearing the notice after a reboot
+
+If you reboot from Laravel Forge, it checks the server again once it is back online and clears the notice. If you reboot another way, such as over SSH, with a script, or from your provider's dashboard, the notice can remain until the next daily check. To check sooner, click the "..." menu at the top right of the server's **Overview** tab and select **Refresh status**.

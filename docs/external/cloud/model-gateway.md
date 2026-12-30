@@ -8,7 +8,7 @@ Call models from every major AI provider with a single key and prepaid credits
 
 Laravel Cloud's model gateway gives your applications access to models from Anthropic, OpenAI, Google, Mistral, xAI, and many other providers through one API key. You don't need an account with each provider or a separate bill for each one. Instead, you add credits to your organization once, and every request your applications make through the gateway draws from that balance.
 
-The gateway speaks the Anthropic Messages, OpenAI Chat Completions, OpenAI Responses, and OpenAI Embeddings APIs, so it works with the [Laravel AI SDK](https://laravel.com/docs/ai-sdk) and with any client that already talks to those APIs.
+The gateway speaks the Anthropic Messages, OpenAI Chat Completions, OpenAI Responses, and OpenAI Embeddings APIs, so it works with the [Laravel AI SDK](https://laravel.com/docs/ai-sdk), the Laravel Rust and Laravel Go AI SDKs, and any client that already talks to those APIs.
 
 > [!NOTE]
 >
@@ -59,7 +59,7 @@ The gateway serves these endpoints:
 | `GET /v1/anthropic/v1/models` | Lists Claude models |
 | `GET /v1/openai/v1/models` | Lists every other model |
 
-The **REST API** section of the model gateway's **Overview** page shows the full URL for each format, along with ready-to-copy examples for the Laravel AI SDK and cURL.
+The **REST API** section of the model gateway's **Overview** page shows the full URL for each format, along with ready-to-copy examples for the Laravel PHP, Laravel Rust, and Laravel Go AI SDKs and cURL.
 
 ### Responses API
 
@@ -180,7 +180,7 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 
 ## Configuring your application
 
-> [tab] Laravel AI SDK
+> [tab] Laravel PHP AI SDK
 >
 > The Laravel AI SDK includes a `laravel-cloud` driver, from version 1.5.0. Make sure your application's `config/ai.php` configuration file has a `laravel-cloud` provider:
 >
@@ -200,6 +200,32 @@ Laravel Cloud encrypts the key and masks it in your environment's variables. If 
 > ```
 >
 > The driver picks the API for you: the Messages API for Claude models and the Responses API for every other model. It supports text generation, streaming, tools, structured output, and attachments sent inline. To create embeddings, call the [embeddings endpoint](#embedding-models) directly.
+
+> [tab] Laravel Rust AI SDK
+>
+> The Laravel Rust AI SDK reads your key from the `LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY` environment variable. Specify the `laravel-cloud` provider and a model when prompting:
+>
+> ```rust theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> use laravel::ai;
+>
+> let response = ai::prompt("Hello")
+>     .provider("laravel-cloud")
+>     .model("openai/gpt-5-5")
+>     .await?;
+> ```
+
+> [tab] Laravel Go AI SDK
+>
+> The Laravel Go AI SDK reads your key from the `LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY` environment variable. Specify the `laravel-cloud` provider and a model when prompting:
+>
+> ```go theme={"theme":{"light":"min-light","dark":"material-theme-palenight"}}
+> import "go.laravel.com/ai"
+>
+> res, err := ai.Prompt("Hello").
+>     Provider(ai.Provider("laravel-cloud")).
+>     Model(ai.ModelID("openai/gpt-5-5")).
+>     Run(ctx)
+> ```
 
 > [tab] cURL
 >

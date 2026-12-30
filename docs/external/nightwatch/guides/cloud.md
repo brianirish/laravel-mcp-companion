@@ -38,7 +38,7 @@ composer require laravel/nightwatch
 
 **2. Connect Nightwatch**
 
-Click the **Connect Nightwatch** button in your environment dashboard.
+Click the "..." button next to the environment's "Deploy" button. Then, click **Connect Nightwatch**.
 
 **3. Enable monitoring**
 
