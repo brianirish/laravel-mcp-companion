@@ -47,7 +47,7 @@ We take security very seriously and ensure that we do everything we can to prote
 
 Security updates are automatically applied to your server on a weekly basis. Laravel Forge accomplishes this by enabling and configuring Ubuntu's automated security update service that is built in to the operating system.
 
-Laravel Forge does not automatically update w software such as PHP or MySQL, as doing so could cause your server to suffer downtime if your application's code is not compatible with the upgrade. However, it is possible to [install new versions](https://forge.laravel.com/docs/servers/php.md#multiple-php-versions) and [patch existing versions of PHP](https://forge.laravel.com/docs/servers/php.md#updating-php-between-patch-releases) manually via the Laravel Forge dashboard.
+Laravel Forge does not automatically update software such as PHP or MySQL, as doing so could cause your server to suffer downtime if your application's code is not compatible with the upgrade. However, it is possible to [install new versions](https://forge.laravel.com/docs/servers/php.md#multiple-php-versions) and [patch existing versions of PHP](https://forge.laravel.com/docs/servers/php.md#updating-php-between-patch-releases) manually via the Laravel Forge dashboard.
 
 ### Reboot required notices
 

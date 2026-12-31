@@ -78,6 +78,14 @@ The **Invoice preview** section shows your upcoming invoice for the current bill
 usage charges, discounts, taxes, and any credits applied so far. The **Invoice history** section lists your organization's
 previous invoices, and you may download each invoice and its payment receipt.
 
+We bill your plan's subscription fee in advance, at the start of each billing period, and your usage after the billing period
+ends. Your monthly invoice usually includes both the usage from your previous billing period and the subscription fee for the
+next one.
+
+When you subscribe to a plan or upgrade, we place a temporary hold on your card for the plan's monthly price to verify your
+payment method, and release it immediately. The hold is not a charge and does not appear on your invoices. Your bank decides
+how long the hold shows as pending.
+
 ## General settings
 
 ### Renaming organizations
