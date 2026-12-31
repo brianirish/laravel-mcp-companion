@@ -40,7 +40,7 @@ Add-ons that support all languages work with PHP-FPM, Octane, Node.js, Bun, Deno
 
 | Add-on | What it installs | Languages |
 | - | - | - |
-| **ImageMagick** | The `imagick` PHP extension, so your PHP code can call ImageMagick. The PHP base images already include the ImageMagick command-line tools. | PHP |
+| **ImageMagick** | ImageMagick 7.1.2-36, with the `magick`, `convert`, and `identify` commands, plus Ghostscript for reading PDF files. PHP applications already include ImageMagick and the `imagick` extension. | All |
 | **GnuPG** | GnuPG and the `gnupg` PHP extension, for encryption, decryption, and signing | PHP |
 
 ### Growth

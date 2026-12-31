@@ -275,12 +275,22 @@ On most Laravel Forge servers, the Meilisearch binary is installed at `/usr/loca
 
 ## Upgrading Nginx
 
-The latest version of Nginx is installed by Laravel Forge when a new server is provisioned. However, as your server ages, you may wish to upgrade the installed version of Nginx. You may do so using the following commands:
+Laravel Forge installs the latest mainline version of Nginx from the official `nginx.org` repository when a new server is provisioned. Automatic security updates do not include Nginx, so you should upgrade it manually.
+
+Servers provisioned before approximately April 27, 2026 may still use the `ondrej/nginx` PPA, which no longer receives updates. On these servers, first [check where Nginx was installed from](https://forge.laravel.com/docs/knowledge-base/nginx-to-root.md#step-2-check-where-nginx-was-installed-from) and switch to the `nginx.org` repository if needed.
+
+To upgrade Nginx while keeping your existing configuration files, run the following commands:
 
 ```bash theme={null}
-sudo apt-get install -y --only-upgrade nginx
-sudo nginx -v
-sudo service nginx restart
+sudo apt-get update
+sudo apt-get install --only-upgrade -o Dpkg::Options::=--force-confold nginx
+```
+
+Then, test your configuration. If the test passes, restart Nginx to load the new version:
+
+```bash theme={null}
+sudo nginx -t
+sudo systemctl restart nginx
 ```
 
 > [!WARNING]

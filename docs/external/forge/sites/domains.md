@@ -44,7 +44,11 @@ When adding a custom domain to a site, you can decide how Forge should handle th
 
 * Redirect from `www.` – traffic to `www.example.com` will permanently redirect to `example.com` (recommended).
 * Redirect to `www.` – traffic to `example.com` will permanently redirect to `www.example.com`.
-* No redirects – traffic will only be handled for the exact domain configured.
+* No redirect – traffic will only be handled for the exact domain configured.
+
+To change the redirect later, open the site's **Domains** tab and find the domain without `www.` (e.g., `example.com`). Click the **three-dot button > Edit**, choose an option under **Redirects**, and click **Save**. The **Edit** option is disabled for domains that start with `www.`.
+
+If the domain has a certificate, adding a redirect requires a new certificate that also covers the `www.` subdomain.
 
 ### Wildcard subdomains
 
@@ -64,6 +68,17 @@ Changing the primary domain does not impact your additional custom domains, it i
 >
 > Be sure to use Forge's pre-configured `$FORGE_SITE_PATH` and `$FORGE_RELEASE_DIRECTORY` variables inside of deploy scripts to mitigate these problems.
 
+### Customizing the Nginx configuration
+
+To edit a site's Nginx configuration, open the site's **Domains** tab and click **Edit Nginx configuration** in the top right corner. Under **File**, choose what to edit:
+
+* **General site configuration** – applies to all of the site's domains.
+* A custom domain – applies only to that domain.
+
+When you save, Forge tests the configuration and reloads Nginx. If the test fails, Forge restores the previous version.
+
+Forge keeps your custom directives when you change the site's settings. However, it may update the `listen`, `http2`, `server_name`, `root`, `ssl_certificate`, `ssl_certificate_key`, and `fastcgi_pass` directives when you change domains, certificates, the web directory, or the PHP version. Enabling or disabling Laravel Octane replaces the entire general site configuration, including your changes.
+
 ### Protecting against unconfigured domains
 
 When provisioning your server, Laravel Forge will automatically create a "catch-all" Nginx configuration for your server at `/etc/nginx/sites-available/000-catch-all`.
@@ -76,7 +91,7 @@ Forge manages SSL/TLS certificates on a per-domain basis, allowing you to secure
 
 Certificates are required to serve traffic over HTTPS and are automatically renewed where possible. You can choose between free, automated certificates from Let's Encrypt or provide your own custom certificate.
 
-When an SSL certificate is installed on a domain, Forge automatically configures your server to redirect all HTTP traffic to HTTPS, ensuring your site is always accessed securely.
+When an SSL certificate is installed on a domain, Forge automatically configures your server to redirect all HTTP traffic to HTTPS, ensuring your site is always accessed securely. This redirect cannot be disabled separately. To serve a domain over HTTP, use a domain without an active certificate.
 
 ### Let's Encrypt
 
