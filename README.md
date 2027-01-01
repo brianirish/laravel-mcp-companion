@@ -39,9 +39,9 @@ project open, or where the documentation has to stay on the machine.
 
 - **The framework documentation** for Laravel 6.x through 13.x.
 - **First-party services:** Forge, Vapor, Envoyer, Nova, Cloud, Nightwatch and Herd.
-- **Package documentation:** Livewire, Filament, Inertia, and Spatie's Permission, Media Library
-  and Backup, each for the package's current major version, and the smaller docs of Debugbar and
-  IDE Helper.
+- **Package documentation:** Livewire, Filament, Inertia, Pest, and Spatie's Permission, Media
+  Library and Backup, each for the package's current major version, and the smaller docs of
+  Debugbar and IDE Helper.
 - **Learning material:** an index of Laracasts topics.
 - **A package catalog.** Separate from the documentation above: a hand-written list of
   42 curated packages, saying what each is for, how to install it, what goes with it, and which

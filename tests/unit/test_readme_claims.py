@@ -64,7 +64,7 @@ def test_readme_search_copy_matches_the_actual_contract():
 )
 def test_named_package_ecosystems_are_fetched():
     fetched = {p.name for p in (REPO_ROOT / "docs" / "packages").iterdir() if p.is_dir()}
-    for name in ("spatie", "livewire", "inertia", "filament"):
+    for name in ("spatie", "livewire", "inertia", "filament", "pest"):
         assert name in fetched, f"README names {name} but it is not fetched"
 
 
