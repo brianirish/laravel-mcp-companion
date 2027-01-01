@@ -79,6 +79,21 @@ pytest -m e2e --no-cov
 pytest -m bench --no-cov -s
 ```
 
+### Search ranking
+
+`tests/eval/cases.json` holds 69 questions and the page that answers each. The
+suite scores where that page comes in the results and fails when the scores
+fall below the floors in `tests/eval/test_ranking.py`. Before and after a change
+to ranking, print the table and compare:
+
+```bash
+python -m tests.eval.ranking
+```
+
+Add a case when search gets a real question wrong. Write the expected page from
+where the documentation keeps the subject, not from what search returns today.
+Raise the floors when the scores improve.
+
 ### Manual Testing with MCP Inspector
 The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) provides a visual UI for testing MCP servers.
 
