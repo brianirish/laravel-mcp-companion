@@ -167,7 +167,7 @@ This part is for the curious and for contributors.
 - **The framework docs** come from the `laravel/docs` repository, one branch per version.
 - **Services** are read from the `llms.txt` index each site publishes, as markdown.
 - **Learning material** is read from the Laracasts topic list.
-- **Package docs** are read from the same kind of index where one exists (Filament, Inertia) and
+- **Package docs** are read from the same kind of index where one exists (Filament, Inertia, Pest) and
   from the site's own navigation where it does not (Livewire, Spatie). When a package releases a
   new major version, the sync follows it.
 - **A page that a site has dropped is removed** only when the rest of that source was fetched
