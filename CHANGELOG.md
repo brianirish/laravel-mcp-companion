@@ -19,6 +19,21 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+### Changed
+- **The bundle's icon is the server's own.** The 1.1.0 bundle carried a
+  different drawing from the icon the server sends to clients. It now carries
+  that icon, `laravel_mcp_companion/icon.svg`, drawn as a PNG, so Claude
+  Desktop shows the same one before and after the install. The bundle is
+  6 KB, down from 26.
+
+### Fixed
+- **No `SyntaxWarning` when the server starts.** 1.1.0 printed
+  `SyntaxWarning: invalid escape sequence '\F'` to standard error the first
+  time `docs_updater.py` was compiled, which in the Docker image is every
+  start. It came from a backslash in a docstring and changed nothing the
+  server does. The lint step now rejects an invalid escape sequence, and a
+  test compiles every module with warnings as errors.
+
 ## [1.1.0] - 2027-01-01
 
 Pest's documentation, and a file that installs the server in Claude Desktop.

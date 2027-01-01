@@ -76,7 +76,11 @@ four things:
   bundle's first start needs the network. It asks for one Python, the
   oldest `pyproject.toml` allows, because given a range Claude Desktop's uv
   downloads the newest, and a dependency without a built wheel for it is
-  compiled from source. Its icon is `assets/icon.png`. Everything else in it
+  compiled from source. Its icon is `assets/icon.png`, which is
+  `laravel_mcp_companion/icon.svg`, the icon the server sends to clients,
+  drawn at 512 pixels; if the SVG changes, draw it again with
+  `magick -background none -density 384 laravel_mcp_companion/icon.svg -resize 512x512 -strip PNG32:assets/icon.png`.
+  Everything else in it
   comes from `pyproject.toml`, so there is no version to write for it. The job that
   builds it can only read the repository, and the job that attaches it runs
   none of the repository's code. To attach it to a release by hand:

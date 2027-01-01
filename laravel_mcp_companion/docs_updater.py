@@ -118,7 +118,7 @@ _TERMINAL_OPEN = '<div class="terminal'
 
 
 def terminal_blocks_to_text(content: str) -> str:
-    """Turn a page's sample terminal output from HTML into a code block.
+    r"""Turn a page's sample terminal output from HTML into a code block.
 
     Pest's pages show what a command prints as a block of nested <div> and
     <span>, one <div> for each line of output and a <span> for each colour:
