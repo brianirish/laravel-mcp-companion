@@ -92,7 +92,7 @@ On the first visit to your application, the browser must download and execute yo
 @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.svelte"])
 ```
 
-The `page` variable is available in your root template and contains the [page object](/inertia/docs/the-protocol#the-page-object). / The `.Component` field is available on the `inertia.Root` value passed to your root template. / The `$page` variable is available in your root template and contains the [page object](/inertia/docs/the-protocol#the-page-object).
+The `page` variable is available in your root template and contains the [page object](https://laravel.com/inertia/docs/the-protocol#the-page-object). / The `.Component` field is available on the `inertia.Root` value passed to your root template. / The `$page` variable is available in your root template and contains the [page object](https://laravel.com/inertia/docs/the-protocol#the-page-object).
 
 ### Link Headers
 

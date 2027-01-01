@@ -463,7 +463,7 @@ $response->assertInertia(fn (Assert $page) => $page
 
 ### Testing Partial Reloads
 
-You may use `reload_only` and `reload_except` / `ReloadOnly` and `ReloadExcept` / `reloadOnly` and `reloadExcept` to test how your application responds to [partial reloads](/inertia/docs/partial-reloads). These methods perform a follow-up request and allow you to make assertions against the response.
+You may use `reload_only` and `reload_except` / `ReloadOnly` and `ReloadExcept` / `reloadOnly` and `reloadExcept` to test how your application responds to [partial reloads](https://laravel.com/inertia/docs/partial-reloads). These methods perform a follow-up request and allow you to make assertions against the response.
 
 **Laravel Rust**
 
@@ -512,7 +512,7 @@ Instead of passing a single prop as a string, you may also pass an array of prop
 
 ### Testing Deferred Props
 
-You may use `load_deferred_props` / `LoadDeferredProps` / `loadDeferredProps` to test how your application responds to [deferred props](/inertia/docs/deferred-props). These methods perform a follow-up request to load the deferred props and allow you to make assertions against the response.
+You may use `load_deferred_props` / `LoadDeferredProps` / `loadDeferredProps` to test how your application responds to [deferred props](https://laravel.com/inertia/docs/deferred-props). These methods perform a follow-up request to load the deferred props and allow you to make assertions against the response.
 
 **Laravel Rust**
 
@@ -640,7 +640,7 @@ $response->assertInertia(fn (Assert $page) => $page
 
 ### Testing Flash Data
 
-You may assert against [flash data](/inertia/docs/flash-data) in your Inertia responses using `has_flash`, `flash`, and `missing_flash` / `AssertFlash` and `AssertFlashMissing` / `hasFlash` and `missingFlash`.
+You may assert against [flash data](https://laravel.com/inertia/docs/flash-data) in your Inertia responses using `has_flash`, `flash`, and `missing_flash` / `AssertFlash` and `AssertFlashMissing` / `hasFlash` and `missingFlash`.
 
 **Laravel Rust**
 
@@ -728,7 +728,7 @@ $response->assertRedirect('/dashboard')
 
 ## Disabling SSR During Tests
 
-Your application may have [SSR enabled](/inertia/docs/server-side-rendering) for development and production, but you might not need it during testing. New applications already set `("INERTIA_SSR", "false")` in `src/testing.rs`. / New applications already set `"INERTIA_SSR": "false"` in `tests/tests.go`. / Set `INERTIA_SSR_ENABLED` to `false` in your `phpunit.xml`.
+Your application may have [SSR enabled](https://laravel.com/inertia/docs/server-side-rendering) for development and production, but you might not need it during testing. New applications already set `("INERTIA_SSR", "false")` in `src/testing.rs`. / New applications already set `"INERTIA_SSR": "false"` in `tests/tests.go`. / Set `INERTIA_SSR_ENABLED` to `false` in your `phpunit.xml`.
 
 **Laravel Rust** (`src/testing.rs`)
 

@@ -94,7 +94,7 @@ Nova utilizes the free [Heroicons](https://heroicons.com/) icon set by [Steve Sc
 
 ## Disabling Notifications
 
-If you wish to completely disable notifications inside Nova, you can call the `withoutNotifications` method from your `App/Providers/NovaServiceProvider`:
+If you wish to completely disable notifications inside Nova, you can call the `withoutNotificationCenter` method from your `App\Providers\NovaServiceProvider`:
 
 ```php app/Providers/NovaServiceProvider.php {8} theme={null}
 /**

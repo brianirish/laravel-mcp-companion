@@ -18,4 +18,4 @@ When Inertia makes an XHR visit, the server detects that it's an Inertia visit a
 
 **The end result is a silky smooth single-page experience.**
 
-The [protocol](/inertia/docs/the-protocol) page describes the requests and responses behind this exchange in detail. To bring Inertia to another server-side framework, read the protocol first, then follow the [building an adapter](/inertia/docs/building-an-adapter) guide.
+The [protocol](https://laravel.com/inertia/docs/the-protocol) page describes the requests and responses behind this exchange in detail. To bring Inertia to another server-side framework, read the protocol first, then follow the [building an adapter](https://laravel.com/inertia/docs/building-an-adapter) guide.

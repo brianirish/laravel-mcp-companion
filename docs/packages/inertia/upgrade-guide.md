@@ -2,31 +2,31 @@ Source: https://laravel.com/inertia/docs/3.x/upgrade-guide.md
 
 # Upgrade Guide for v3.0
 
-You can find the legacy docs for Inertia.js v2.0 at [inertiajs.com/docs/v2](/inertia/docs/2.x).
+You can find the legacy docs for Inertia.js v2.0 at [inertiajs.com/docs/v2](https://laravel.com/inertia/docs/2.x).
 
 ## What's New
 
 Inertia.js v3.0 is a major release focused on simplicity and developer experience. Axios has been replaced with a built-in XHR client for a smaller bundle, SSR now works out of the box during development without a separate Node.js server, and the new `@inertiajs/vite` plugin handles page resolution and SSR configuration automatically. This release also introduces standalone HTTP requests via the `useHttp` hook, optimistic updates with automatic rollback, layout props for sharing data between pages and layouts, and improved exception handling.
 
-- [Vite Plugin](/inertia/docs/client-side-setup#installation) — Automatic page resolution, SSR setup, and optional setup/resolve callbacks.
-- [HTTP Requests](/inertia/docs/http-requests) — Make standalone HTTP requests with the `useHttp` hook without triggering page visits.
-- [Optimistic Updates](/inertia/docs/optimistic-updates) — Apply data changes instantly before the server responds, with automatic rollback on failure.
-- [Layout Props](/inertia/docs/layouts#layout-props) — Share dynamic data between pages and persistent layouts with the useLayoutProps hook.
-- [Simplified SSR](/inertia/docs/server-side-rendering) — SSR works automatically in Vite dev mode. No separate Node.js server needed.
-- [Exception Handling](/inertia/docs/error-handling#production) — Render custom Inertia error pages directly from your exception handler, with shared data.
+- [Vite Plugin](https://laravel.com/inertia/docs/client-side-setup#installation) — Automatic page resolution, SSR setup, and optional setup/resolve callbacks.
+- [HTTP Requests](https://laravel.com/inertia/docs/http-requests) — Make standalone HTTP requests with the `useHttp` hook without triggering page visits.
+- [Optimistic Updates](https://laravel.com/inertia/docs/optimistic-updates) — Apply data changes instantly before the server responds, with automatic rollback on failure.
+- [Layout Props](https://laravel.com/inertia/docs/layouts#layout-props) — Share dynamic data between pages and persistent layouts with the useLayoutProps hook.
+- [Simplified SSR](https://laravel.com/inertia/docs/server-side-rendering) — SSR works automatically in Vite dev mode. No separate Node.js server needed.
+- [Exception Handling](https://laravel.com/inertia/docs/error-handling#production) — Render custom Inertia error pages directly from your exception handler, with shared data.
 
 This release also includes several additional improvements:
 
-- [Instant visits](/inertia/docs/instant-visits) that swap to the target component before the server responds
-- [Form component generics](/inertia/docs/typescript#form-component) for type-safe errors and slot props
-- [Disable SSR per-route](/inertia/docs/server-side-rendering#disabling-ssr) via middleware or facade
-- [Improved SSR error messages](/inertia/docs/server-side-rendering#error-handling) with component names, URLs, and actionable hints
-- [Enum support](/inertia/docs/responses) in `Inertia::render()` responses (Laravel PHP)
-- [Page object in resolve callback](/inertia/docs/client-side-setup#manual-setup) for context-aware component resolution
-- [Built-in HTTP interceptors](/inertia/docs/client-side-setup#interceptors) without Axios
-- [Default layout](/inertia/docs/layouts#default-layouts) option in `createInertiaApp`
-- [`preserveErrors`](/inertia/docs/partial-reloads#preserving-errors) option to preserve validation errors during partial reloads
-- [Blade components](/inertia/docs/server-side-setup#setup-root-template) as an alternative to the `@inertia` and `@inertiaHead` directives, with SSR head fallback support (Laravel PHP)
+- [Instant visits](https://laravel.com/inertia/docs/instant-visits) that swap to the target component before the server responds
+- [Form component generics](https://laravel.com/inertia/docs/typescript#form-component) for type-safe errors and slot props
+- [Disable SSR per-route](https://laravel.com/inertia/docs/server-side-rendering#disabling-ssr) via middleware or facade
+- [Improved SSR error messages](https://laravel.com/inertia/docs/server-side-rendering#error-handling) with component names, URLs, and actionable hints
+- [Enum support](https://laravel.com/inertia/docs/responses) in `Inertia::render()` responses (Laravel PHP)
+- [Page object in resolve callback](https://laravel.com/inertia/docs/client-side-setup#manual-setup) for context-aware component resolution
+- [Built-in HTTP interceptors](https://laravel.com/inertia/docs/client-side-setup#interceptors) without Axios
+- [Default layout](https://laravel.com/inertia/docs/layouts#default-layouts) option in `createInertiaApp`
+- [`preserveErrors`](https://laravel.com/inertia/docs/partial-reloads#preserving-errors) option to preserve validation errors during partial reloads
+- [Blade components](https://laravel.com/inertia/docs/server-side-setup#setup-root-template) as an alternative to the `@inertia` and `@inertiaHead` directives, with SSR head fallback support (Laravel PHP)
 
 ## Upgrade Dependencies
 
@@ -94,7 +94,7 @@ The Svelte adapter now requires Svelte 5. Svelte 4 and below are no longer suppo
 
 ### Axios Removed
 
-Inertia no longer ships with or requires Axios. For most applications, this requires no changes. The built-in XHR client supports [interceptors](/inertia/docs/client-side-setup#interceptors) as well, so Axios interceptors may be migrated directly. You may also continue using Axios via the [Axios adapter](/inertia/docs/client-side-setup#using-axios), or provide a fully [custom HTTP client](/inertia/docs/client-side-setup#custom-http-client).
+Inertia no longer ships with or requires Axios. For most applications, this requires no changes. The built-in XHR client supports [interceptors](https://laravel.com/inertia/docs/client-side-setup#interceptors) as well, so Axios interceptors may be migrated directly. You may also continue using Axios via the [Axios adapter](https://laravel.com/inertia/docs/client-side-setup#using-axios), or provide a fully [custom HTTP client](https://laravel.com/inertia/docs/client-side-setup#custom-http-client).
 
 ### `qs` Dependency Removed
 
@@ -168,7 +168,7 @@ router.cancelAll()
 router.cancelAll({ async: false, prefetch: false })
 ```
 
-See the [visit cancellation](/inertia/docs/manual-visits#visit-cancellation) documentation for more details.
+See the [visit cancellation](https://laravel.com/inertia/docs/manual-visits#visit-cancellation) documentation for more details.
 
 ### Future Options Removed
 
@@ -227,7 +227,7 @@ progress.reveal()
 
 The React `<Deferred>` component no longer resets to show the fallback during partial reloads. Previously, the fallback was shown each time a partial reload was triggered. Now the existing content remains visible while new data loads, consistent with the Vue and Svelte behavior.
 
-A new `reloading` slot prop is available across all adapters, allowing you to show a loading indicator during partial reloads while keeping the existing content visible. See the [deferred props](/inertia/docs/deferred-props#reloading) documentation for details.
+A new `reloading` slot prop is available across all adapters, allowing you to show a loading indicator during partial reloads while keeping the existing content visible. See the [deferred props](https://laravel.com/inertia/docs/deferred-props#reloading) documentation for details.
 
 ### Form Processing Reset Timing
 
@@ -321,7 +321,7 @@ The existing directives continue to work and require no changes.
 
 ### SSR in Development
 
-When using the new `@inertiajs/vite` plugin, SSR works automatically during development by simply running `npm run dev`. You no longer need to build your SSR bundle with `vite build --ssr` or start a separate Node.js server with `php artisan inertia:start-ssr` during development. These commands are now only required for [production deployments](/inertia/docs/server-side-rendering#running-the-ssr-server).
+When using the new `@inertiajs/vite` plugin, SSR works automatically during development by simply running `npm run dev`. You no longer need to build your SSR bundle with `vite build --ssr` or start a separate Node.js server with `php artisan inertia:start-ssr` during development. These commands are now only required for [production deployments](https://laravel.com/inertia/docs/server-side-rendering#running-the-ssr-server).
 
 ### Middleware Priority
 
@@ -347,7 +347,7 @@ On the client side, the `only` and `except` options, as well as the `Deferred` a
 router.reload({ only: ['auth.notifications'] })
 ```
 
-Classes implementing the [`ProvidesInertiaProperties`](/inertia/docs/responses#providesinertiaproperties-interface) interface also work at any nesting level.
+Classes implementing the [`ProvidesInertiaProperties`](https://laravel.com/inertia/docs/responses#providesinertiaproperties-interface) interface also work at any nesting level.
 
 ```php
 return Inertia::render('Dashboard', [
@@ -368,4 +368,4 @@ All Inertia packages now ship as ES Modules only. CommonJS `require()` imports a
 
 ### Page Object Changes
 
-The `clearHistory` and `encryptHistory` properties in the [page object](/inertia/docs/the-protocol#the-page-object) are now optional and only included in the response when `true`. Previously, every response included `"clearHistory": false` and `"encryptHistory": false` even when history wasn't being cleared or encrypted.
+The `clearHistory` and `encryptHistory` properties in the [page object](https://laravel.com/inertia/docs/the-protocol#the-page-object) are now optional and only included in the response when `true`. Previously, every response included `"clearHistory": false` and `"encryptHistory": false` even when history wasn't being cleared or encrypted.

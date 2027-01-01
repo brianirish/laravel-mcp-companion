@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/devtools-protocol.md
 
 # DevTools Protocol
 
-This page specifies the Inertia DevTools protocol. The [DevTools](/inertia/docs/devtools) page gives a high-level overview of the feature.
+This page specifies the Inertia DevTools protocol. The [DevTools](https://laravel.com/inertia/docs/devtools) page gives a high-level overview of the feature.
 
 The DevTools extension works with any backend, and any server-side Inertia adapter may integrate with it by implementing this protocol. The Laravel adapter is the reference implementation, and nothing in this specification depends on Laravel.
 
@@ -57,13 +57,13 @@ The extension sends the following request headers. Each header is optional.
 
 - **`X-Inertia-Devtools-Parent`** (`string`): The id of the entry that started the batch, stored as `__meta.batchId`. The adapter stores the value unchanged. The client handles grouping.
 
-- **`X-Inertia-Devtools-Deferred`** (`string`): Set to `1` on the follow-up request for [deferred props](/inertia/docs/deferred-props). The request is otherwise identical to a [partial reload](/inertia/docs/partial-reloads), so the client marks it with this header.
+- **`X-Inertia-Devtools-Deferred`** (`string`): Set to `1` on the follow-up request for [deferred props](https://laravel.com/inertia/docs/deferred-props). The request is otherwise identical to a [partial reload](https://laravel.com/inertia/docs/partial-reloads), so the client marks it with this header.
 
-- **`X-Inertia-Devtools-Poll`** (`string`): Set to `1` on a [polling](/inertia/docs/polling) request. A polling request is otherwise identical to a partial reload as well.
+- **`X-Inertia-Devtools-Poll`** (`string`): Set to `1` on a [polling](https://laravel.com/inertia/docs/polling) request. A polling request is otherwise identical to a partial reload as well.
 
 The adapter sets the following response header.
 
-- **`X-Inertia-Devtools-Parent-Out`** (`string`): The id of the batch root. The batch root is the `batchId` of the request, or the entry's own `id` when the request starts a batch. The client sends this value as `X-Inertia-Devtools-Parent` on its next follow-up request, such as a partial reload, a deferred props request, or a polling request. Every follow-up request then points at the root, which keeps the batch flat. A full navigation sends no parent header and starts a new batch, so a redirect and its target appear as separate roots. A [prefetch](/inertia/docs/prefetching) response returns its own `id` instead. The user may never visit a prefetched page, so a prefetch must not change the batch root for other requests.
+- **`X-Inertia-Devtools-Parent-Out`** (`string`): The id of the batch root. The batch root is the `batchId` of the request, or the entry's own `id` when the request starts a batch. The client sends this value as `X-Inertia-Devtools-Parent` on its next follow-up request, such as a partial reload, a deferred props request, or a polling request. Every follow-up request then points at the root, which keeps the batch flat. A full navigation sends no parent header and starts a new batch, so a redirect and its target appear as separate roots. A [prefetch](https://laravel.com/inertia/docs/prefetching) response returns its own `id` instead. The user may never visit a prefetched page, so a prefetch must not change the batch root for other requests.
 
 The adapter sets this header on every response. Without it, the client uses the response's `X-Inertia-Devtools-Id` as the next parent. Each follow-up request then attaches to the previous response instead of the batch root.
 
@@ -208,12 +208,12 @@ http: {
 Every field is optional. Source locations are `{ file: string, line: number }`.
 
 - **`inertiaType`** (`'always' | 'defer' | 'optional' | 'merge' | 'scroll' | 'once'`)
-- **`shared`** (`boolean`): Whether the prop path matches a top-level [shared](/inertia/docs/shared-data) key. A page prop with the same key overrides the shared value, but the Laravel adapter still marks the path as shared.
+- **`shared`** (`boolean`): Whether the prop path matches a top-level [shared](https://laravel.com/inertia/docs/shared-data) key. A page prop with the same key overrides the shared value, but the Laravel adapter still marks the path as shared.
 - **`deferGroup`** (`string`)
 - **`reset`** (`boolean`)
-- **`once`** (`boolean`): Set for a [once prop](/inertia/docs/once-props). The client reuses its value on later visits until the value expires or the server refreshes it.
-- **`live`** (`boolean`): Set for a [live prop](/inertia/docs/live-props). The client refreshes it whenever one of its broadcast events arrives.
-- **`mergeDirection`** (`'append' | 'prepend'`): How a [merge](/inertia/docs/merging-props) or [scroll](/inertia/docs/infinite-scroll) prop combines with existing client data.
+- **`once`** (`boolean`): Set for a [once prop](https://laravel.com/inertia/docs/once-props). The client reuses its value on later visits until the value expires or the server refreshes it.
+- **`live`** (`boolean`): Set for a [live prop](https://laravel.com/inertia/docs/live-props). The client refreshes it whenever one of its broadcast events arrives.
+- **`mergeDirection`** (`'append' | 'prepend'`): How a [merge](https://laravel.com/inertia/docs/merging-props) or [scroll](https://laravel.com/inertia/docs/infinite-scroll) prop combines with existing client data.
 - **`deepMerge`** (`boolean`): Set alongside `mergeDirection` for a deep merge.
 - **`rescued`** (`boolean`): Set for a deferred prop that threw and that the adapter rescued. The prop has no value in this response.
 - **`renderSource`** (`{ file, line }`)
@@ -243,7 +243,7 @@ The adapter derives the request type from the request headers, including the two
 
 | Order | Condition | Request type |
 | --- | --- | --- |
-| 1 | The [Precognition](/inertia/docs/forms#precognition) header is present | `precognition` |
+| 1 | The [Precognition](https://laravel.com/inertia/docs/forms#precognition) header is present | `precognition` |
 | 2 | Not an Inertia request, and the adapter rendered an Inertia page | `initial` |
 | 3 | Not an Inertia request, and the adapter rendered no Inertia page | `http` |
 | 4 | `X-Inertia-Devtools-Deferred` is present | `deferred` |

@@ -239,7 +239,7 @@ router.post("/users", data, {
 
 ## Global Flash Event
 
-You may use the global `flash` event to handle flash data in a central location, such as a layout component. For more information on events, see the [events documentation](/inertia/docs/events).
+You may use the global `flash` event to handle flash data in a central location, such as a layout component. For more information on events, see the [events documentation](https://laravel.com/inertia/docs/events).
 
 **Vue**
 
@@ -281,7 +281,7 @@ router.on("flash", (event) => {
 > Event listeners registered inside components should be cleaned up when the
 >   component unmounts to prevent them from accumulating and firing multiple
 >   times. This is especially important in non-persistent layouts. See [removing
->   event listeners](/inertia/docs/events#removing-listeners) for more information.
+>   event listeners](https://laravel.com/inertia/docs/events#removing-listeners) for more information.
 
 Native browser events are also supported.
 
@@ -373,8 +373,8 @@ router.flash(() => ({}));
 
 ## TypeScript
 
-You may configure the flash data type globally using [TypeScript's declaration merging](/inertia/docs/typescript#flash-data).
+You may configure the flash data type globally using [TypeScript's declaration merging](https://laravel.com/inertia/docs/typescript#flash-data).
 
 ## Testing
 
-For information on testing flash data, see the [testing documentation](/inertia/docs/testing#testing-flash-data).
+For information on testing flash data, see the [testing documentation](https://laravel.com/inertia/docs/testing#testing-flash-data).

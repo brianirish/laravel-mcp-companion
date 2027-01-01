@@ -6,7 +6,7 @@ Troubleshoot and fix 502 bad gateway errors in apps running on Laravel Cloud.
 
 When you visit your website on Laravel Cloud, a `502 Gateway Error` means that Cloudflare could not reach your application. Laravel Cloud uses Cloudflare in its networking layer. This error can happen when the instance serving your application becomes unresponsive. Common causes include the following.
 
-### Your environment may be under-provisioned
+## Your environment may be under-provisioned
 
 Depending on what your application does, it may consume more memory than your compute instance has available. When your application attempts to allocate more memory than is available, the pod running your application crashes and needs to reboot.
 
@@ -22,7 +22,7 @@ Common sources of high RAM usage include:
 
 ***
 
-### Laravel Horizon may be configured improperly
+## Laravel Horizon may be configured improperly
 
 If you use Laravel Horizon to manage your Redis-backed queues, be mindful of how Horizon spawns workers. The number of workers directly affects your application's memory usage.
 

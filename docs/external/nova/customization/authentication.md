@@ -18,7 +18,7 @@ agent:
 
 Nova utilizes [Laravel Fortify](https://laravel.com/docs/fortify) and offers two-factor authentication, email address verification, and password confirmation. By default, these features are not enabled but can be enabled with just a few changes to your application's `app/Providers/NovaServiceProvider.php` file.
 
-### Using Nova as Your Application's Default Login
+## Using Nova as Your Application's Default Login
 
 Sometimes you might want to use Nova as the default authentication UI for your application. To accomplish this, you should enable Nova's authentication and password reset routes within the `routes` method of your application's `App\Providers\NovaServiceProvider` class:
 
@@ -35,7 +35,7 @@ protected function routes(): void
 }
 ```
 
-### Using Custom Authentication Routes
+## Using Custom Authentication Routes
 
 Alternatively, you can disable Nova's authentication and password reset routes and instead provide Nova with your application's own authentication route paths. This will instruct Nova where to redirect unauthenticated users:
 
@@ -58,7 +58,7 @@ protected function routes(): void
 }
 ```
 
-### Enabling Passkey Authentication
+## Enabling Passkey Authentication
 
 To allow your users to authenticate with passkey authentication, you will need to update your application's `User` model and `App\Providers\NovaServiceProvider` service provider.
 
@@ -115,7 +115,7 @@ php artisan migrate
 
 Once completed, Nova users will be able to access a new **User Security** page from the User Menu. Please refer to Fortify's [passkey authentication documentation](https://laravel.com/docs/fortify#passkeys) for more information.
 
-### Enabling Two Factor Authentication
+## Enabling Two Factor Authentication
 
 To allow your users to authenticate with two-factor authentication, you will need to update your application's `User` model and `App\Providers\NovaServiceProvider` service provider.
 
@@ -174,7 +174,7 @@ php artisan migrate
 
 Once completed, Nova users will be able to access a new **User Security** page from the User Menu. Please refer to Fortify's [two-factor authentication documentation](https://laravel.com/docs/fortify#two-factor-authentication) for more information.
 
-#### Requiring Two Factor Authentication
+### Requiring Two Factor Authentication
 
 You may require users to enable two-factor authentication before they can use Nova by enabling the `required` option of the two-factor authentication feature:
 
@@ -216,7 +216,7 @@ Nova enforces this requirement by adding the `Laravel\Nova\Http\Middleware\Ensur
 ],
 ```
 
-### Enabling Email Verification
+## Enabling Email Verification
 
 Nova also includes support for requiring email verification for newly registered users. To enable this feature, you should uncomment the relevant entry in the `features` configuration item in the `fortify` method of your application's `App\Provider\NovaServiceProvider` class:
 

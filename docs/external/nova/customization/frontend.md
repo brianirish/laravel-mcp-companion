@@ -18,7 +18,7 @@ agent:
 
 When building custom Nova tools, resource tools, cards, and fields, you may use a variety of helpers that are globally available to your JavaScript components.
 
-### Nova Requests
+## Nova Requests
 
 You may use the `Nova.request()` method to make XHR requests to backend routes provided by your application or custom tools, cards, and fields. The `Nova.request()` method is powered by [Axios](https://github.com/axios/axios) and offers the same API. However, the `Nova.request()` method configures its own instance of Axios that has pre-configured interceptors to properly handle and redirect on `401`, `403`, and `500` level HTTP server responses:
 
@@ -28,7 +28,7 @@ Nova.request().get('/nova-vendor/stripe-inspector/endpoint').then(response => {
 })
 ```
 
-### Manual Navigation
+## Manual Navigation
 
 The global `Nova` JavaScript object offers a `visit` method that may be invoked to navigate to other URLs within your Nova dashboard:
 
@@ -48,7 +48,7 @@ Nova.visit(`/resources/users/${userId}`, {
 })
 ```
 
-### Event Bus
+## Event Bus
 
 The global `Nova` JavaScript object may be used as an event bus by your custom components. The bus provides the following methods, which correspond to and have the same behavior as the event methods provided by [tiny-emitter](https://www.npmjs.com/package/tiny-emitter):
 
@@ -59,7 +59,7 @@ Nova.$off(event, callback)
 Nova.$emit(event, [...args])
 ```
 
-### Notifications
+## Notifications
 
 You may display toast notification to users of your custom frontend components by calling the `success`, `error`, `info`, or `warning` methods on the global `Nova` object:
 
@@ -68,7 +68,7 @@ Nova.success('It worked!')
 Nova.error('It failed!')
 ```
 
-### Shortcuts
+## Shortcuts
 
 Nova provides two convenience methods for managing keyboard shortcuts, powered by [Mousetrap](https://craig.is/killing/mice). You may use these methods within your custom components to register and unregister shortcuts:
 
@@ -95,7 +95,7 @@ Nova.disableShortcut('ctrl+k')
 Nova.disableShortcut(['ctrl+k', 'command+k'])
 ```
 
-### Global Variables
+## Global Variables
 
 The global `Nova` JavaScript object's `config` method allows you to get the current Nova `base` path and `userId` configuration values:
 
@@ -135,11 +135,11 @@ Once the variable has been provided to Nova via the `provideToScript` method, yo
 const driver = Nova.config('mail_driver');
 ```
 
-### Localizations
+## Localizations
 
 Localization strings can be passed to the frontend via your `NovaServiceProvider`. To learn more, please consult the [full custom localization documentation](https://nova.laravel.com/docs/v5/customization/localization.md#frontend).
 
-### Using Nova Mixins
+## Using Nova Mixins
 
 Custom Nova tools, resource tools, cards, and other custom packages that are being developed within a `nova-components` directory of a Laravel application can utilize `laravel-nova` mixins using [Nova Devtool](https://github.com/laravel/nova-devtool) 1.12 or later. Nova Devtool provides a Vite plugin and a Laravel Mix extension, each installed from your component's `vendor` directory as the `laravel-nova-devtool` package, along with the bundler and its dependencies:
 
@@ -188,7 +188,7 @@ mix
 >
 > Laravel Nova's assets are built using **lockfile** version `3` and require NPM 9+.
 
-### Vue DevTools
+## Vue DevTools
 
 The following feature require the `laravel/nova-devtool` Composer package to be installed:
 

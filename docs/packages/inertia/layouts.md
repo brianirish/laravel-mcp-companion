@@ -506,7 +506,7 @@ export default Profile
 <h1>Profile</h1>
 ```
 
-The callback receives the page's props and may return any valid layout format: a single component, a tuple with static props, an array for nested layouts, or a named layout object. TypeScript users may use the [`LayoutCallback`](/inertia/docs/typescript#layout-callbacks) type for type safety.
+The callback receives the page's props and may return any valid layout format: a single component, a tuple with static props, an array for nested layouts, or a named layout object. TypeScript users may use the [`LayoutCallback`](https://laravel.com/inertia/docs/typescript#layout-callbacks) type for type safety.
 
 #### Returning Props Only
 
@@ -559,7 +559,7 @@ Dashboard.layout = { title: 'Dashboard', showSidebar: true }
 
 ### Dynamic Props
 
-You may also update layout props dynamically from any page component using the `setLayoutProps` function. TypeScript users may [type these props](/inertia/docs/typescript#layout-props) globally.
+You may also update layout props dynamically from any page component using the `setLayoutProps` function. TypeScript users may [type these props](https://laravel.com/inertia/docs/typescript#layout-props) globally.
 
 **Vue**
 

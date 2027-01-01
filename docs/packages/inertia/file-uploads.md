@@ -134,7 +134,7 @@ return (
 </form>
 ```
 
-This example uses the [Inertia form helper](/inertia/docs/forms#form-helper) for convenience, since the form helper provides easy access to the current upload progress. However, you are free to submit your forms using [manual Inertia visits](/inertia/docs/manual-visits) as well.
+This example uses the [Inertia form helper](https://laravel.com/inertia/docs/forms#form-helper) for convenience, since the form helper provides easy access to the current upload progress. However, you are free to submit your forms using [manual Inertia visits](https://laravel.com/inertia/docs/manual-visits) as well.
 
 ## Multipart Limitations
 

@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/client-side-setup.md
 
 # Client-Side Setup
 
-Once you have your [server-side framework configured](/inertia/docs/server-side-setup), you then need to set up your client-side framework. Inertia currently provides support for React, Vue, and Svelte.
+Once you have your [server-side framework configured](https://laravel.com/inertia/docs/server-side-setup), you then need to set up your client-side framework. Inertia currently provides support for React, Vue, and Svelte.
 
 ## Prerequisites
 
@@ -219,7 +219,7 @@ createInertiaApp({
 |---|---|
 | `path` | The directory to search for page components. |
 | `extension` | A string or array of file extensions (e.g., `'.tsx'` or `['.tsx', '.jsx']`). Defaults to your framework's extension. |
-| `lazy` | Whether to lazy-load page components. Defaults to `true`. See [code splitting](/inertia/docs/code-splitting). |
+| `lazy` | Whether to lazy-load page components. Defaults to `true`. See [code splitting](https://laravel.com/inertia/docs/code-splitting). |
 | `transform` | A callback that receives the page name and page object, returning a transformed name. |
 
 ## Customizing the App
@@ -391,10 +391,10 @@ Adjust the list to match your installed tools. See Vite's [server.watch](https:/
 
 ## Manual Setup
 
-If you prefer not to use the Vite plugin, you may provide the `resolve` and `setup` callbacks manually. The `resolve` callback tells Inertia how to load a page component and receives the component name and the full [page object](/inertia/docs/the-protocol). The `setup` callback initializes the client-side framework.
+If you prefer not to use the Vite plugin, you may provide the `resolve` and `setup` callbacks manually. The `resolve` callback tells Inertia how to load a page component and receives the component name and the full [page object](https://laravel.com/inertia/docs/the-protocol). The `setup` callback initializes the client-side framework.
 
 > [!NOTE]
-> A manual `setup` callback prevents the Vite plugin from auto-generating [SSR](/inertia/docs/server-side-rendering) handling. You should create a [separate SSR entry point](/inertia/docs/server-side-rendering#ssr-entry-point) and update your app to use [client-side hydration](/inertia/docs/server-side-rendering#client-side-hydration).
+> A manual `setup` callback prevents the Vite plugin from auto-generating [SSR](https://laravel.com/inertia/docs/server-side-rendering) handling. You should create a [separate SSR entry point](https://laravel.com/inertia/docs/server-side-rendering#ssr-entry-point) and update your app to use [client-side hydration](https://laravel.com/inertia/docs/server-side-rendering#client-side-hydration).
 
 **Vue**
 
@@ -449,7 +449,7 @@ createInertiaApp({
 })
 ```
 
-By default, page components are lazy-loaded, splitting each page into its own bundle. To eagerly bundle all pages into a single file instead, see the [code splitting](/inertia/docs/code-splitting) documentation.
+By default, page components are lazy-loaded, splitting each page into its own bundle. To eagerly bundle all pages into a single file instead, see the [code splitting](https://laravel.com/inertia/docs/code-splitting) documentation.
 
 **Laravel PHP:**
 
@@ -501,7 +501,7 @@ createInertiaApp({
 })
 ```
 
-The `renderPage` function renders the current page with its [persistent layouts](/inertia/docs/layouts#persistent-layouts) and [layout props](/inertia/docs/layouts#layout-props).
+The `renderPage` function renders the current page with its [persistent layouts](https://laravel.com/inertia/docs/layouts#persistent-layouts) and [layout props](https://laravel.com/inertia/docs/layouts#layout-props).
 
 ## Configuring Defaults
 
@@ -530,7 +530,7 @@ createInertiaApp({
 });
 ```
 
-The `visitOptions` callback receives the target URL and the current visit options, and should return an object with any options you want to override. For more details on the available configuration options, see the [forms](/inertia/docs/forms#form-errors), [prefetching](/inertia/docs/prefetching), and [manual visits](/inertia/docs/manual-visits#global-visit-options) documentation.
+The `visitOptions` callback receives the target URL and the current visit options, and should return an object with any options you want to override. For more details on the available configuration options, see the [forms](https://laravel.com/inertia/docs/forms#form-errors), [prefetching](https://laravel.com/inertia/docs/prefetching), and [manual visits](https://laravel.com/inertia/docs/manual-visits#global-visit-options) documentation.
 
 ### Updating Configuration at Runtime
 
@@ -601,11 +601,11 @@ createInertiaApp({
 });
 ```
 
-If you change the `id` of the root element, be sure to update it [server-side](/inertia/docs/server-side-setup#root-template) as well.
+If you change the `id` of the root element, be sure to update it [server-side](https://laravel.com/inertia/docs/server-side-setup#root-template) as well.
 
 ## Content Security Policy
 
-For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()`. The nonce is applied to the inline styles Inertia injects for the [progress bar](/inertia/docs/progress-indicators) and the [error modal](/inertia/docs/error-handling), allowing them through your CSP.
+For applications using a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) that restricts inline styles, you may pass a `nonce` to `createInertiaApp()`. The nonce is applied to the inline styles Inertia injects for the [progress bar](https://laravel.com/inertia/docs/progress-indicators) and the [error modal](https://laravel.com/inertia/docs/error-handling), allowing them through your CSP.
 
 ```js
 createInertiaApp({

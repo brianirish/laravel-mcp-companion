@@ -84,15 +84,15 @@ Next, create your `resources/views/app.html` / `resources/views/app.html` / `res
 
 **Laravel Rust:**
 
-For React applications, `{{ vite_react_refresh() }}` enables Fast Refresh in development, and passing the current page component to `{{ vite(...) }}` [preloads the initial page](/inertia/docs/code-splitting#preloading-the-initial-page).
+For React applications, `{{ vite_react_refresh() }}` enables Fast Refresh in development, and passing the current page component to `{{ vite(...) }}` [preloads the initial page](https://laravel.com/inertia/docs/code-splitting#preloading-the-initial-page).
 
 **Laravel Go:**
 
-For React applications, `{{viteReactRefresh}}` enables Fast Refresh in development, and passing the current page component to `{{vite ...}}` [preloads the initial page](/inertia/docs/code-splitting#preloading-the-initial-page).
+For React applications, `{{viteReactRefresh}}` enables Fast Refresh in development, and passing the current page component to `{{vite ...}}` [preloads the initial page](https://laravel.com/inertia/docs/code-splitting#preloading-the-initial-page).
 
 **Laravel PHP:**
 
-For React applications, it's recommended to include the `@viteReactRefresh` directive before the `@vite` directive to enable Fast Refresh in development, and you may pass the current page component to `@vite` to [preload the initial page](/inertia/docs/code-splitting#preloading-the-initial-page).
+For React applications, it's recommended to include the `@viteReactRefresh` directive before the `@vite` directive to enable Fast Refresh in development, and you may pass the current page component to `@vite` to [preload the initial page](https://laravel.com/inertia/docs/code-splitting#preloading-the-initial-page).
 
 By default, Inertia renders a `<div>` element with an `id` of `app` as the mounting point for your JavaScript application. You may customize the `id` via `HandleInertiaRequests::configure` / the `RootID` field of `inertia.Middleware` / the `<x-inertia::app>` component.
 
@@ -122,11 +122,11 @@ m.Web.Append(inertia.Middleware{
 <x-inertia::app id="custom-app-id" />
 ```
 
-If you change the `id` of the root element, be sure to update it [client-side](/inertia/docs/client-side-setup#defining-a-root-element) as well.
+If you change the `id` of the root element, be sure to update it [client-side](https://laravel.com/inertia/docs/client-side-setup#defining-a-root-element) as well.
 
 **Laravel PHP:**
 
-The `<x-inertia::head>` component also accepts [fallback content](/inertia/docs/title-and-meta#ssr-fallback) via its slot for managing head elements when [SSR](/inertia/docs/server-side-rendering) is not active.
+The `<x-inertia::head>` component also accepts [fallback content](https://laravel.com/inertia/docs/title-and-meta#ssr-fallback) via its slot for managing head elements when [SSR](https://laravel.com/inertia/docs/server-side-rendering) is not active.
 
 By default, Inertia assumes your root template is named `app` (`resources/views/app.html` / `resources/views/app.html` / `resources/views/app.blade.php`). You may change this by overriding `root_view` on `HandleInertiaRequests` / via the `RootView` field of `inertia.Middleware` / using `Inertia::setRootView()`.
 
@@ -244,11 +244,11 @@ use App\Http\Middleware\HandleInertiaRequests;
 })
 ```
 
-This middleware provides a `version()` method for setting your [asset version](/inertia/docs/asset-versioning), as well as a `share()` method for defining [shared data](/inertia/docs/shared-data). / a `Version` field for setting your [asset version](/inertia/docs/asset-versioning), as well as a `Share` field for defining [shared data](/inertia/docs/shared-data). / a `version()` method for setting your [asset version](/inertia/docs/asset-versioning), as well as a `share()` method for defining [shared data](/inertia/docs/shared-data).
+This middleware provides a `version()` method for setting your [asset version](https://laravel.com/inertia/docs/asset-versioning), as well as a `share()` method for defining [shared data](https://laravel.com/inertia/docs/shared-data). / a `Version` field for setting your [asset version](https://laravel.com/inertia/docs/asset-versioning), as well as a `Share` field for defining [shared data](https://laravel.com/inertia/docs/shared-data). / a `version()` method for setting your [asset version](https://laravel.com/inertia/docs/asset-versioning), as well as a `share()` method for defining [shared data](https://laravel.com/inertia/docs/shared-data).
 
 ### 4. Create your first response
 
-That's it, you're ready to start creating Inertia [pages](/inertia/docs/pages) and rendering them via [responses](/inertia/docs/responses).
+That's it, you're ready to start creating Inertia [pages](https://laravel.com/inertia/docs/pages) and rendering them via [responses](https://laravel.com/inertia/docs/responses).
 
 **Laravel Rust**
 
@@ -308,7 +308,7 @@ class EventsController extends Controller
 
 ## Blade Directives
 
-In Laravel PHP, prior to v3, Inertia used `@inertiaHead` and `@inertia` Blade directives to render head and body content. These directives are still supported but do not offer SSR head [fallback content](/inertia/docs/title-and-meta#ssr-fallback). The Blade components above are recommended for new Laravel PHP applications.
+In Laravel PHP, prior to v3, Inertia used `@inertiaHead` and `@inertia` Blade directives to render head and body content. These directives are still supported but do not offer SSR head [fallback content](https://laravel.com/inertia/docs/title-and-meta#ssr-fallback). The Blade components above are recommended for new Laravel PHP applications.
 
 ```blade
 <html>
@@ -326,7 +326,7 @@ You may customize the root element `id` by passing a value to the directive: `@i
 
 ## Other Frameworks
 
-Inertia works with any server-side framework that implements the [Inertia protocol](/inertia/docs/the-protocol). You may use one of the community adapters or build your own.
+Inertia works with any server-side framework that implements the [Inertia protocol](https://laravel.com/inertia/docs/the-protocol). You may use one of the community adapters or build your own.
 
-- [Community Adapters](/inertia/docs/community-adapters) — Adapters for Rails, Django, Phoenix, Symfony, and more.
-- [Building an Adapter](/inertia/docs/building-an-adapter) — Bring Inertia to a framework that doesn't have an adapter yet.
+- [Community Adapters](https://laravel.com/inertia/docs/community-adapters) — Adapters for Rails, Django, Phoenix, Symfony, and more.
+- [Building an Adapter](https://laravel.com/inertia/docs/building-an-adapter) — Bring Inertia to a framework that doesn't have an adapter yet.

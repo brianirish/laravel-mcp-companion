@@ -157,7 +157,7 @@ import { Link } from '@inertiajs/svelte'
 
 ## Global Configuration
 
-You may enable view transitions globally for all visits by configuring the `visitOptions` callback when [initializing your Inertia app](/inertia/docs/client-side-setup#configuring-defaults).
+You may enable view transitions globally for all visits by configuring the `visitOptions` callback when [initializing your Inertia app](https://laravel.com/inertia/docs/client-side-setup#configuring-defaults).
 
 **Vue**
 

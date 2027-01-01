@@ -4,7 +4,7 @@ Source: https://laravel.com/inertia/docs/3.x/polling.md
 
 ## Poll Helper
 
-Polling your server for new information on the current page is common, so Inertia provides a helper to reduce boilerplate. It automatically stops polling when the page is unmounted. For data your server already broadcasts, [live props](/inertia/docs/live-props) refresh a prop the moment its event fires instead of on an interval.
+Polling your server for new information on the current page is common, so Inertia provides a helper to reduce boilerplate. It automatically stops polling when the page is unmounted. For data your server already broadcasts, [live props](https://laravel.com/inertia/docs/live-props) refresh a prop the moment its event fires instead of on an interval.
 
 The only required argument is the polling interval in milliseconds.
 

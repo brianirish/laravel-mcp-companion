@@ -66,7 +66,7 @@ export default function Welcome({ user }) {
 ```
 
 Given the page above, you can render the page by returning an [Inertia
-  response](/inertia/docs/responses) from a controller, handler, or route. In this
+  response](https://laravel.com/inertia/docs/responses) from a controller, handler, or route. In this
   example, let's assume this page is stored at 
   `resources/js/Pages/User/Show.vue`
   `resources/js/Pages/User/Show.jsx`
@@ -131,7 +131,7 @@ You may set the `inertia.ensure_pages_exist` configuration option to `true`, and
 
 ## Transforming Component Names
 
-Sometimes you may wish to transform component names. This may be done on the client side using the [`pages.transform`](/inertia/docs/client-side-setup#pages-shorthand) option, or on the server using the `Inertia::transformComponentUsing()` method.
+Sometimes you may wish to transform component names. This may be done on the client side using the [`pages.transform`](https://laravel.com/inertia/docs/client-side-setup#pages-shorthand) option, or on the server using the `Inertia::transformComponentUsing()` method.
 
 **Laravel PHP:**
 
@@ -147,4 +147,4 @@ Inertia::transformComponentUsing(function (string $name): string {
 
 ## Layouts
 
-Most applications share common UI elements across pages. Inertia provides persistent layouts that survive page navigations, along with layout props for passing dynamic data between pages and their layouts. Visit the [layouts documentation](/inertia/docs/layouts) to learn more.
+Most applications share common UI elements across pages. Inertia provides persistent layouts that survive page navigations, along with layout props for passing dynamic data between pages and their layouts. Visit the [layouts documentation](https://laravel.com/inertia/docs/layouts) to learn more.

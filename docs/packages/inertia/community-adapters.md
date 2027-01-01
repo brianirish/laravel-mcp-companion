@@ -2,9 +2,9 @@ Source: https://laravel.com/inertia/docs/3.x/community-adapters.md
 
 # Community Adapters
 
-The [Inertia protocol](/inertia/docs/the-protocol) is framework-agnostic, so Inertia isn't limited to Laravel. The community maintains adapters for many other frameworks, such as Rails, Django, and Phoenix.
+The [Inertia protocol](https://laravel.com/inertia/docs/the-protocol) is framework-agnostic, so Inertia isn't limited to Laravel. The community maintains adapters for many other frameworks, such as Rails, Django, and Phoenix.
 
-The official [Laravel](https://laravel.com/) adapters (for Laravel Rust, Laravel Go, and Laravel PHP) are the [reference implementations](/inertia/docs/building-an-adapter#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel Rust, Laravel Go, and Laravel PHP. Each community adapter has its own documentation for installation and framework-specific APIs.
+The official [Laravel](https://laravel.com/) adapters (for Laravel Rust, Laravel Go, and Laravel PHP) are the [reference implementations](https://laravel.com/inertia/docs/building-an-adapter#the-reference-implementation) of the protocol, so the examples in this documentation use Laravel Rust, Laravel Go, and Laravel PHP. Each community adapter has its own documentation for installation and framework-specific APIs.
 
 > [!NOTE]
 > The Inertia core team does not maintain community adapters. Support for newer protocol features varies from adapter to adapter.
@@ -56,9 +56,9 @@ A partial adapter implements the core protocol but lacks some newer features, su
 
 To list your adapter on this page, open a pull request against the [documentation repository](https://github.com/inertiajs/docs). Before you open the pull request, make sure that your adapter meets these requirements:
 
-- It implements the [protocol](/inertia/docs/the-protocol) for a supported Inertia version.
+- It implements the [protocol](https://laravel.com/inertia/docs/the-protocol) for a supported Inertia version.
 - It documents its installation, root template, and shared data APIs.
 - It states which Inertia version and protocol features it supports.
 - It has an active maintainer and a release on its language's package registry.
 
-The [building an adapter](/inertia/docs/building-an-adapter) guide lists the features of a complete adapter.
+The [building an adapter](https://laravel.com/inertia/docs/building-an-adapter) guide lists the features of a complete adapter.

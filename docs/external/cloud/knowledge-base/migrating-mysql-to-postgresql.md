@@ -8,7 +8,7 @@ If you're moving to Laravel Cloud and prefer PostgreSQL, you can migrate from My
 
 [**Laravel MySQL** Flex sizes can also scale to zero](https://laravel.com/cloud/docs/resources/databases/laravel-mysql#scale-to-zero), so you no longer need to switch database engines to get a database that sleeps when idle.
 
-### Migrating your data
+## Migrating your data
 
 To move from MySQL to Postgres, you need to:
 
@@ -19,7 +19,7 @@ pgloader is designed specifically to convert MySQL databases to Postgres and han
 
 If you need more guidance, our database partner, **Neon**, has a helpful step-by-step guide: [Migrate from MySQL to Neon Postgres](https://neon.tech/docs/import/migrate-mysql).
 
-### Application implementation considerations
+## Application implementation considerations
 
 Keep in mind that although Postgres is very similar to MySQL, it is generally stricter in certain field definitions and usage. The following table lists common considerations that may be relevant to your application.
 

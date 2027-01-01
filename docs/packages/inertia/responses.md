@@ -4,7 +4,7 @@ Source: https://laravel.com/inertia/docs/3.x/responses.md
 
 ## Creating Responses
 
-Creating an Inertia response is simple. To get started, invoke `inertia::render()` / `inertia.Render()` / `Inertia::render()` within your controller or route handler, providing both the name of the [JavaScript page component](/inertia/docs/pages) that you wish to render, as well as any properties (data) for the page.
+Creating an Inertia response is simple. To get started, invoke `inertia::render()` / `inertia.Render()` / `Inertia::render()` within your controller or route handler, providing both the name of the [JavaScript page component](https://laravel.com/inertia/docs/pages) that you wish to render, as well as any properties (data) for the page.
 
 In the example below, we will pass a single property (`event`) which contains four attributes (`id`, `title`, `start_date` and `description`) to the `Event/Show` page component.
 
@@ -232,7 +232,7 @@ Any JSON-serializable value may be passed in `inertia.Props`, and private model 
 
 Arrayable objects like Eloquent models and collections are automatically converted using their `toArray()` method, and Responsable objects like API resources and JSON responses are resolved through their `toResponse()` method.
 
-Integers outside JavaScript's safe range lose precision in the browser. You may preserve them as native `BigInt` values using [big integer support](/inertia/docs/big-integers).
+Integers outside JavaScript's safe range lose precision in the browser. You may preserve them as native `BigInt` values using [big integer support](https://laravel.com/inertia/docs/big-integers).
 
 ## `ProvidesInertiaProperty` Interface
 

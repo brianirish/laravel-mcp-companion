@@ -527,7 +527,7 @@ The `success` event is not cancelable.
 
 ## Flash
 
-The `flash` event fires when [flash data](/inertia/docs/flash-data) is received from the server. This is useful for displaying toast notifications or handling temporary data in a central location.
+The `flash` event fires when [flash data](https://laravel.com/inertia/docs/flash-data) is received from the server. This is useful for displaying toast notifications or handling temporary data in a central location.
 
 **Vue**
 
@@ -605,7 +605,7 @@ The `error` event is not cancelable.
 
 ## HTTP Exception
 
-The `httpException` event fires when a non-Inertia response is received from the server, such as an HTML or JSON response. A valid Inertia response has the `X-Inertia` header set to `true` and a JSON payload containing [the page object](/inertia/docs/the-protocol#the-page-object).
+The `httpException` event fires when a non-Inertia response is received from the server, such as an HTML or JSON response. A valid Inertia response has the `X-Inertia` header set to `true` and a JSON payload containing [the page object](https://laravel.com/inertia/docs/the-protocol#the-page-object).
 
 This event is fired for all response types, including `200`, `400`, and `500` response codes.
 
@@ -752,7 +752,7 @@ router.on("networkError", (event) => {
 });
 ```
 
-This event will _not_ fire for XHR requests that receive `400`- and `500`-level responses or for non-Inertia responses, as these situations are handled in other ways by Inertia. Please consult the [error handling documentation](/inertia/docs/error-handling) for more information.
+This event will _not_ fire for XHR requests that receive `400`- and `500`-level responses or for non-Inertia responses, as these situations are handled in other ways by Inertia. Please consult the [error handling documentation](https://laravel.com/inertia/docs/error-handling) for more information.
 
 ## Finish
 
@@ -837,7 +837,7 @@ The `navigate` event is not cancelable.
 
 `v3.6.0+`
 
-The `location` event fires whenever Inertia is about to force a full-page navigation, either because the [asset version](/inertia/docs/asset-versioning) changed or because the server returned a location redirect (`inertia::location()` / `inertia.Location()` / `Inertia::location()`). The event detail includes a `versionChange` boolean so you may tell an automatic asset version change apart from a manual redirect.
+The `location` event fires whenever Inertia is about to force a full-page navigation, either because the [asset version](https://laravel.com/inertia/docs/asset-versioning) changed or because the server returned a location redirect (`inertia::location()` / `inertia.Location()` / `Inertia::location()`). The event detail includes a `versionChange` boolean so you may tell an automatic asset version change apart from a manual redirect.
 
 **Vue**
 
@@ -987,7 +987,7 @@ The `prefetched` event is not cancelable.
 
 ## Live
 
-The `live` event fires whenever a broadcast event is about to refresh a [live prop](/inertia/docs/live-props). The event detail includes the props that are about to be refreshed, the channel the broadcast arrived on, the broadcast event name, and its payload.
+The `live` event fires whenever a broadcast event is about to refresh a [live prop](https://laravel.com/inertia/docs/live-props). The event detail includes the props that are about to be refreshed, the channel the broadcast arrived on, the broadcast event name, and its payload.
 
 **Vue**
 
@@ -1023,4 +1023,4 @@ The `live` event is cancelable, allowing you to hold back the update and let the
 
 ## Event Callbacks
 
-In addition to the global events described throughout this page, Inertia also provides a number of [event callbacks](/inertia/docs/manual-visits#event-callbacks) that fire when you manually make Inertia visits.
+In addition to the global events described throughout this page, Inertia also provides a number of [event callbacks](https://laravel.com/inertia/docs/manual-visits#event-callbacks) that fire when you manually make Inertia visits.
