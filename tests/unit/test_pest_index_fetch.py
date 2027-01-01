@@ -146,6 +146,33 @@ class TestTerminalOutput:
 
         assert time.monotonic() - started < 2
 
+    def test_a_block_of_nothing_but_spacer_rows_is_quick(self):
+        """Blank rows were popped off the front of a list one at a time."""
+        import time
+
+        page = '<div class="terminal">' + '<div class="l">&nbsp;</div>' * 300_000 + "</div>"
+        started = time.monotonic()
+        converted = terminal_blocks_to_text(page)
+
+        assert time.monotonic() - started < 3
+        assert converted == "```text\n\n```"
+
+    def test_a_page_that_opens_with_many_quoted_lines_is_quick(self, fetcher, monkeypatch):
+        """The banner a page opens with was dropped the same way."""
+        import time
+
+        body = b">\n" * 400_000 + _page("Installation")
+        started = time.monotonic()
+        _fetch(fetcher, monkeypatch, pages={
+            "docs/installation/llms.txt": body,
+            "docs/expectations/llms.txt": _page("Expectations"),
+            "docs/arch-testing/llms.txt": _page("Architecture Testing"),
+        })
+
+        assert time.monotonic() - started < 5
+        saved = (fetcher.get_package_cache_path("pest") / "installation.md").read_text()
+        assert saved.startswith("Source: https://pestphp.com/docs/installation/llms.txt\n\n# Installation")
+
     def test_a_fetched_page_is_saved_without_the_markup(self, fetcher, monkeypatch):
         body = _page("Skipping Tests") + f"\n\n{TERMINAL}\n".encode()
         _fetch(fetcher, monkeypatch, pages={

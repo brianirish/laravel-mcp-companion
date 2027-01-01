@@ -151,13 +151,12 @@ def terminal_blocks_to_text(content: str) -> str:
         if end == -1:
             break
         rows = html.unescape(_ANY_TAG.sub("", content[start:end].replace("</div>", "\n"))).replace("\xa0", " ")
-        lines = [line.rstrip() for line in rows.split("\n")]
-        while lines and not lines[0]:
-            lines.pop(0)
-        while lines and not lines[-1]:
-            lines.pop()
+        # Blank rows at either end are dropped with one strip. Popping them
+        # off the front one at a time moves the whole list each time, and a
+        # block of nothing but spacer rows would take quadratic time.
+        output = "\n".join(line.rstrip() for line in rows.split("\n")).strip("\n")
         parts.append(content[position:start])
-        parts.append("```text\n" + "\n".join(lines) + "\n```")
+        parts.append("```text\n" + output + "\n```")
         position = end
     parts.append(content[position:])
     return "".join(parts)
@@ -573,10 +572,14 @@ def fetch_llms_index_docs(
             page = exported[url] if url in exported else fetch(url).decode('utf-8')
 
             # Strip the leading "> ..." documentation-index banner.
+            # One slice, not a pop for each line: a page of nothing but
+            # blank or quoted lines would otherwise take quadratic time.
             lines = page.splitlines()
-            while lines and (lines[0].startswith(">") or not lines[0].strip()):
-                lines.pop(0)
-            content = remove_image_references(terminal_blocks_to_text("\n".join(lines))).strip()
+            first = next(
+                (i for i, line in enumerate(lines) if line.strip() and not line.startswith(">")),
+                len(lines),
+            )
+            content = remove_image_references(terminal_blocks_to_text("\n".join(lines[first:]))).strip()
             if len(content) < 100:
                 logger.warning(f"{name} page {section} too thin, skipping")
                 continue
