@@ -74,8 +74,10 @@ four things:
   client to install that version from PyPI with uv and start it. So the
   workflow waits for the PyPI package before it attaches the file, and the
   bundle's first start needs the network. Everything in it comes from
-  `pyproject.toml`, so there is no version to write for it. To attach it to
-  a release by hand: `gh workflow run publish-mcpb.yml -f tag=vX.Y.Z`.
+  `pyproject.toml`, so there is no version to write for it. The job that
+  builds it can only read the repository, and the job that attaches it runs
+  none of the repository's code. To attach it to a release by hand:
+  `gh workflow run publish-mcpb.yml -f tag=vX.Y.Z`.
 
 The workflows name every action by commit. Dependabot opens a pull request,
 weekly, when an action or the Docker base image has a newer version.

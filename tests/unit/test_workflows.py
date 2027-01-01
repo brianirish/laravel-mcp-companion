@@ -265,26 +265,37 @@ class TestBundlePublish:
     def test_refuses_a_tag_that_is_not_the_project_version(self):
         assert "does not match pyproject.toml version" in text("publish-mcpb.yml")
 
+    def test_checks_out_the_tag_by_its_full_name(self):
+        # A bare "v1.1.0" also matches a branch of that name.
+        steps = load("publish-mcpb.yml")["jobs"]["build"]["steps"]
+        checkout = next(step for step in steps if "actions/checkout" in step.get("uses", ""))
+
+        assert checkout["with"]["ref"].startswith("refs/tags/")
+
     def test_waits_for_the_pypi_package_before_attaching(self):
         # The bundle installs this version from PyPI. Attached sooner, it
         # would be a download that cannot start.
-        steps = load("publish-mcpb.yml")["jobs"]["bundle"]["steps"]
-        names = [step["name"] for step in steps]
+        steps = load("publish-mcpb.yml")["jobs"]["attach"]["steps"]
         wait = next(i for i, step in enumerate(steps) if "https://pypi.org/pypi/laravel-mcp-companion/" in step.get("run", ""))
         attach = next(i for i, step in enumerate(steps) if "gh release upload" in step.get("run", ""))
 
-        assert wait < attach, names
+        assert wait < attach, [step["name"] for step in steps]
 
-    def test_only_the_step_that_attaches_holds_the_token(self):
+    def test_the_job_that_runs_the_repository_can_only_read_it(self):
         workflow = load("publish-mcpb.yml")
-        assert workflow["permissions"] == {}
-        assert workflow["jobs"]["bundle"]["permissions"] == {"contents": "write"}
 
-        holders = [
-            step["name"] for step in workflow["jobs"]["bundle"]["steps"]
-            if "github.token" in str(step.get("env", {})) or "github.token" in str(step.get("with", {}))
-        ]
-        assert holders == ["Attach the bundle to the release"]
+        assert workflow["permissions"] == {}
+        assert workflow["jobs"]["build"]["permissions"] == {"contents": "read"}
+        assert "github.token" not in str(workflow["jobs"]["build"])
+
+    def test_the_job_that_can_write_runs_nothing_from_the_repository(self):
+        job = load("publish-mcpb.yml")["jobs"]["attach"]
+
+        assert job["permissions"] == {"contents": "write"}
+        assert job["needs"] == "build"
+        assert not [step for step in job["steps"] if "actions/checkout" in step.get("uses", "")]
+        scripts = "\n".join(step.get("run", "") for step in job["steps"])
+        assert "python" not in scripts and "scripts/" not in scripts
 
     def test_installs_nothing_to_build_the_bundle(self):
         scripts = run_scripts(load("publish-mcpb.yml"))
