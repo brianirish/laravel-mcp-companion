@@ -19,6 +19,14 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+### Fixed
+- **No `SyntaxWarning` when the server starts.** 1.1.0 printed
+  `SyntaxWarning: invalid escape sequence '\F'` to standard error the first
+  time `docs_updater.py` was compiled, which in the Docker image is every
+  start. It came from a backslash in a docstring and changed nothing the
+  server does. The lint step now rejects an invalid escape sequence, and a
+  test compiles every module with warnings as errors.
+
 ## [1.1.0] - 2027-01-01
 
 Pest's documentation, and a file that installs the server in Claude Desktop.
