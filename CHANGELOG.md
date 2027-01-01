@@ -19,6 +19,11 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+## [1.1.1] - 2027-01-01
+
+Two corrections to 1.1.0. The tools, their arguments and their results are
+unchanged, and `tests/protocol/contract.json` is the one 1.0.0 shipped.
+
 ### Changed
 - **The bundle's icon is the server's own.** The 1.1.0 bundle carried a
   different drawing from the icon the server sends to clients. It now carries
@@ -881,7 +886,8 @@ failing without any signal, and CI itself had not run since 2026-08-04.
 - Startup reads the supported-version list from cache with a 24-hour TTL, and
   all network calls have timeouts.
 
-[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0-rc1...v1.0.0
