@@ -80,8 +80,8 @@ claude mcp add laravel-mcp-companion -- docker run --rm -i ghcr.io/brianirish/la
 
 **Claude Desktop:** download the `.mcpb` file from the
 [latest release](https://github.com/brianirish/laravel-mcp-companion/releases/latest) and open
-it. Claude Desktop installs the server from PyPI the first time it starts, which needs the
-network and takes about a minute.
+it. Claude Desktop then installs the server from PyPI, which needs the network and takes
+under a minute.
 
 **Most other MCP clients, and Claude Desktop without the bundle:** add one of these to the
 client's MCP configuration, then restart it.

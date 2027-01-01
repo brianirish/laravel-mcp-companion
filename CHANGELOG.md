@@ -36,9 +36,9 @@ The twelve tools, their arguments and their results are unchanged:
 - **A bundle for Claude Desktop.** Each release, from this one, has a
   `laravel-mcp-companion-X.Y.Z.mcpb` file attached. Opening it in Claude
   Desktop installs the server with no configuration file to edit. The bundle
-  is a few kilobytes: it has Claude Desktop install that version from PyPI
-  with uv, so the first start needs the network. `scripts/build_mcpb.py`
-  builds it.
+  is 28 KB, most of it an icon: it has Claude Desktop install that version
+  from PyPI with uv, on Python 3.12, so installing needs the network.
+  `scripts/build_mcpb.py` builds it.
 
 ### Changed
 - **Pages read from a site's index are tidied as they are saved.** A link to
