@@ -15,7 +15,8 @@ files:
     manifest.json    what the server is and how to start it
     pyproject.toml   one dependency: this version of the package on PyPI
     src/server.py    calls the package's own entry point
-    icon.png         what the client shows beside the name (assets/icon.png)
+    icon.png         what the client shows beside the name: assets/icon.png,
+                     which is the server's own icon.svg drawn as a PNG
 
 The manifest's server type is "uv": the client runs `uv run`, which installs
 the package from PyPI the first time, with the documentation that version
