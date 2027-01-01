@@ -1,0 +1,103 @@
+# Builds the Claude Desktop bundle for a version tag and attaches it to that
+# tag's GitHub release, as laravel-mcp-companion-X.Y.Z.mcpb.
+#
+# The bundle is three small files written by scripts/build_mcpb.py. It holds
+# no code and no documentation: it tells the client to install this version
+# of the package from PyPI and start it. So it is attached only once PyPI has
+# that version, and the step below waits for the PyPI workflow, which runs on
+# the same tag and waits for a maintainer's approval.
+#
+# Publishing a GitHub release is what creates the tag, so the release is
+# there to attach to. workflow_dispatch attaches the bundle to a release
+# that already exists, when this workflow failed after the tag was up.
+#
+# docs-YYYY-MM-DD tags are documentation syncs, not releases; "v*" never
+# matches them.
+
+name: Publish bundle
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach the bundle to (e.g. v1.1.0)"
+        required: true
+        type: string
+
+# Nothing by default; the job below asks for what it needs.
+permissions: {}
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      # To attach the file to the release. The token is given to the last
+      # step only; the steps that run the repository's code do not have it.
+      contents: write
+
+    steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          DISPATCH_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "${DISPATCH_TAG}" ]; then
+            TAG="${DISPATCH_TAG}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          case "${TAG}" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::'${TAG}' is not a vX.Y.Z release tag"; exit 1 ;;
+          esac
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+
+      - name: Checkout the tagged code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          persist-credentials: false
+
+      - name: Check the tag is the project version
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          # A release candidate is tagged v1.0.0-rc1 and versioned 1.0.0rc1.
+          if [ "v${VERSION}" != "${TAG/-/}" ]; then
+            echo "::error::tag ${TAG} does not match pyproject.toml version ${VERSION}"
+            exit 1
+          fi
+
+      - name: Build the bundle
+        run: |
+          # The script uses the standard library only, so nothing is installed.
+          python3 scripts/build_mcpb.py --out dist
+          unzip -l dist/*.mcpb
+
+      - name: Wait for the package the PyPI workflow uploads on this tag
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          # PyPI writes a release candidate as 1.0.0rc1, the tag as v1.0.0-rc1.
+          VERSION="${TAG#v}"
+          URL="https://pypi.org/pypi/laravel-mcp-companion/${VERSION/-/}/json"
+          echo "Waiting for ${URL}"
+          for attempt in $(seq 1 60); do
+            if curl -fsS -o /dev/null "${URL}" 2>/dev/null; then
+              echo "Package found after ${attempt} checks"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::${URL} never appeared; did the PyPI workflow succeed?"
+          exit 1
+
+      - name: Attach the bundle to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: gh release upload "${TAG}" dist/*.mcpb --clobber --repo "${GITHUB_REPOSITORY}"

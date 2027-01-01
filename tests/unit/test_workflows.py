@@ -256,6 +256,41 @@ class TestPyPIPublish:
         assert publish["with"]["skip-existing"] == "${{ github.event_name == 'workflow_dispatch' }}"
 
 
+class TestBundlePublish:
+    def test_a_version_tag_attaches_the_bundle_and_it_can_be_run_by_hand(self):
+        found = triggers(load("publish-mcpb.yml"))
+        assert found["push"]["tags"] == ["v*"]
+        assert "tag" in found["workflow_dispatch"]["inputs"]
+
+    def test_refuses_a_tag_that_is_not_the_project_version(self):
+        assert "does not match pyproject.toml version" in text("publish-mcpb.yml")
+
+    def test_waits_for_the_pypi_package_before_attaching(self):
+        # The bundle installs this version from PyPI. Attached sooner, it
+        # would be a download that cannot start.
+        steps = load("publish-mcpb.yml")["jobs"]["bundle"]["steps"]
+        names = [step["name"] for step in steps]
+        wait = next(i for i, step in enumerate(steps) if "https://pypi.org/pypi/laravel-mcp-companion/" in step.get("run", ""))
+        attach = next(i for i, step in enumerate(steps) if "gh release upload" in step.get("run", ""))
+
+        assert wait < attach, names
+
+    def test_only_the_step_that_attaches_holds_the_token(self):
+        workflow = load("publish-mcpb.yml")
+        assert workflow["permissions"] == {}
+        assert workflow["jobs"]["bundle"]["permissions"] == {"contents": "write"}
+
+        holders = [
+            step["name"] for step in workflow["jobs"]["bundle"]["steps"]
+            if "github.token" in str(step.get("env", {})) or "github.token" in str(step.get("with", {}))
+        ]
+        assert holders == ["Attach the bundle to the release"]
+
+    def test_installs_nothing_to_build_the_bundle(self):
+        scripts = run_scripts(load("publish-mcpb.yml"))
+        assert "pip install" not in scripts and "npm " not in scripts
+
+
 class TestRegistryPublish:
     def test_waits_for_the_pypi_package_it_lists(self):
         # The registry checks that each package it is given exists. The PyPI

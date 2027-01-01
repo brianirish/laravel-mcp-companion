@@ -19,6 +19,14 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+### Added
+- **A bundle for Claude Desktop.** From the next release, each release has a
+  `laravel-mcp-companion-X.Y.Z.mcpb` file attached. Opening it in Claude
+  Desktop installs the server with no configuration file to edit. The bundle
+  is a few kilobytes: it has Claude Desktop install that version from PyPI
+  with uv, so the first start needs the network. `scripts/build_mcpb.py`
+  builds it.
+
 ### Changed
 - **CodeQL runs from a workflow in the repository**, `codeql.yaml`, and no
   longer from GitHub's default setup. The rulesets on `main` wait for its
