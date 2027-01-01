@@ -2,7 +2,7 @@ Source: https://pestphp.com/docs/writing-tests/llms.txt
 
 # Writing Tests
 
-In this section, we will provide a brief overview of how to write tests using Pest. After [installing Pest](/docs/installation), you will find the following files and folders in your project:
+In this section, we will provide a brief overview of how to write tests using Pest. After [installing Pest](https://pestphp.com/docs/installation), you will find the following files and folders in your project:
 
 ```plain
 ├── 📂 tests
@@ -15,7 +15,7 @@ In this section, we will provide a brief overview of how to write tests using Pe
 ├── phpunit.xml
 ```
 
-The `tests` folder serves as the main directory where all your test files will reside. Within this folder, you will find two sub-folders, `Unit` and `Feature`, which house your unit and feature tests, respectively. The `TestCase.php` file is where you may define common functionality or setup that you want to use across all your tests. Lastly, the `Pest.php` file is where you may [configure your test suite](/docs/configuring-tests).
+The `tests` folder serves as the main directory where all your test files will reside. Within this folder, you will find two sub-folders, `Unit` and `Feature`, which house your unit and feature tests, respectively. The `TestCase.php` file is where you may define common functionality or setup that you want to use across all your tests. Lastly, the `Pest.php` file is where you may [configure your test suite](https://pestphp.com/docs/configuring-tests).
 
 Additionally, a `phpunit.xml` file can be found in the root of your project, and is used to configure PHPUnit's various options when running tests. Note that Pest is built on top of PHPUnit, which means that all the options offered by PHPUnit may also be used in Pest. Therefore, any customization or configuration that you do with the `phpunit.xml` file will also apply to your Pest tests.
 
@@ -89,7 +89,7 @@ As you may have noticed in our previous examples, we made use of Pest's expectat
 
 For instance, in our previous example, we used `expect($result)->toBe(3)` to ensure that the value of `$result` is equal to `3`. Pest's expectation API provides a variety of other assertion functions that you may use to test the behavior of your code, such as `toBeTrue()`, `toBeFalse()`, and `toContain()`.
 
-By using the expectation API, you may write concise and readable assertions that make it clear what your code is doing and how it should behave. In the [next section](/docs/expectations), we will cover some of the most commonly used assertion functions in Pest's expectation API.
+By using the expectation API, you may write concise and readable assertions that make it clear what your code is doing and how it should behave. In the [next section](https://pestphp.com/docs/expectations), we will cover some of the most commonly used assertion functions in Pest's expectation API.
 
 ## Assertion API
 
@@ -107,4 +107,4 @@ You may find the full documentation for PHPUnit's assertion API on the PHPUnit w
 
 ---
 
-Continue to our next section for more information on how to use the Expectation API: [Expectations →](/docs/expectations)
+Continue to our next section for more information on how to use the Expectation API: [Expectations →](https://pestphp.com/docs/expectations)

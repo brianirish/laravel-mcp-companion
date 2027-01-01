@@ -2,7 +2,7 @@ Source: https://pestphp.com/docs/announcing-stressless/llms.txt
 
 # Announcing Stressless
 
-We are thrilled to announce the release of a brand new plugin for Pest PHP: **[Stressless](/docs/stress-testing)**.
+We are thrilled to announce the release of a brand new plugin for Pest PHP: **[Stressless](https://pestphp.com/docs/stress-testing)**.
 
 It's a fresh new addition to the Pest PHP family, and it brings the power of stress testing to the PHP ecosystem. It integrates seamlessly with Pest PHP, combining the power of stress testing with the simplicity and elegance of Pest's Expectation API.
 
@@ -38,8 +38,8 @@ test('black friday', function () {
 });
 ```
 
-Check our documentation to get started with Stress Testing / Stressless: **[Stress Testing →](/docs/stress-testing)**. We hope you enjoy this new addition to the Pest PHP family!
+Check our documentation to get started with Stress Testing / Stressless: **[Stress Testing →](https://pestphp.com/docs/stress-testing)**. We hope you enjoy this new addition to the Pest PHP family!
 
 ---
 
-If you're considering a testing framework for your next project, here's why you should give Pest a try: [Why Pest →](/docs/why-pest)
+If you're considering a testing framework for your next project, here's why you should give Pest a try: [Why Pest →](https://pestphp.com/docs/why-pest)

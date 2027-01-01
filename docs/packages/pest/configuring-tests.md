@@ -2,7 +2,7 @@ Source: https://pestphp.com/docs/configuring-tests/llms.txt
 
 # Configuring Tests
 
-The `Pest.php` file is a configuration file used to define your test suite setup. This file is located in the `tests` directory of your project and is automatically loaded by Pest when you run your tests. Although you may define [Global Hooks](/docs/global-hooks) or [Custom Expectations](/docs/custom-expectations) within this file, its primary purpose is to specify the base test class used across your test suite.
+The `Pest.php` file is a configuration file used to define your test suite setup. This file is located in the `tests` directory of your project and is automatically loaded by Pest when you run your tests. Although you may define [Global Hooks](https://pestphp.com/docs/global-hooks) or [Custom Expectations](https://pestphp.com/docs/custom-expectations) within this file, its primary purpose is to specify the base test class used across your test suite.
 
 When using Pest, the `$this` variable available within the closures you provide to test functions is bound to a specific test case class, which is typically `PHPUnit\Framework\TestCase`. This ensures that test cases written in Pest's functional style may access the underlying assertion API of PHPUnit, simplifying collaboration with other developers who are more familiar with the PHPUnit testing framework:
 
@@ -93,4 +93,4 @@ it('has home', function () {
 
 ---
 
-Next, one of the features available to you when configuring your test suite is the ability to group folders. Once in place, this feature allows you to filter the tests you execute using the `--group` option: [Grouping Tests](/docs/grouping-tests)
+Next, one of the features available to you when configuring your test suite is the ability to group folders. Once in place, this feature allows you to filter the tests you execute using the `--group` option: [Grouping Tests](https://pestphp.com/docs/grouping-tests)

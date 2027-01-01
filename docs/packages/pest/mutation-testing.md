@@ -146,12 +146,12 @@ To ensure comprehensive testing and maintain testing quality, you should set min
 ```
 
 ```text
-Mutations:   88 untested, 45 tested
+Mutations:   88 untested ,  45 tested
 Score:       33.83%
 Duration:    7.23s
 Parallel:    10 processes
 
-  FAIL  Mutation score below expected: 33.8 %. Minimum: 40.0 %.
+  FAIL  Mutation score below expected: 33.8 % . Minimum: 40.0 % .
 ```
 
 <a name="options-and-modifiers"></a>
@@ -338,4 +338,4 @@ Stop mutation testing execution upon the first untested mutation:
 
 ---
 
-As you can see, Pest's mutation testing feature is a powerful tool for improving the quality of your test suite. Next, let's explore how the Tia Engine speeds up your suite by re-running only the tests affected by your latest changes: [Tia Engine](/docs/tia)
+As you can see, Pest's mutation testing feature is a powerful tool for improving the quality of your test suite. Next, let's explore how the Tia Engine speeds up your suite by re-running only the tests affected by your latest changes: [Tia Engine](https://pestphp.com/docs/tia)

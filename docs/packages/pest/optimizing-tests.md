@@ -48,9 +48,9 @@ Duration:   11.68s
 
 
 Top 10 slowest tests:
-Tests\Feature\UserTest > create user6.27s
-Tests\Feature\OrderTest > create order4.91s
-Tests\Feature\ProductTest > create product0.24s
+Tests\Feature\UserTest > create user  6.27s
+Tests\Feature\OrderTest > create order  4.91s
+Tests\Feature\ProductTest > create product  0.24s
 ...
 (98.88% of 11.68s) 11.55s
 ```
@@ -77,7 +77,7 @@ Then, commit `tests/.pest/shards.json` to your repository. When `--shard` is use
 
 If you add new test files before updating `shards.json`, your tests will still run — new files are distributed evenly across shards while known files remain time-balanced. Pest will display a warning reminding you to run `--update-shards`.
 
-For more details on configuring sharding in CI, including GitHub Actions examples, see [Continuous Integration - Sharding Your Tests](/docs/continuous-integration#sharding-your-tests).
+For more details on configuring sharding in CI, including GitHub Actions examples, see [Continuous Integration - Sharding Your Tests](https://pestphp.com/docs/continuous-integration#sharding-your-tests).
 
 ## Compact Printer
 
@@ -86,14 +86,14 @@ If you are working with a large number of tests, it can be helpful to concentrat
 ```text
 → ./vendor/bin/pest --compact
 
-⨯ ·············································································
+⨯  ·············································································
 ·······································
 
   FAILED  Tests\Unit\ExampleTest > that true is true
   Failed asserting that true is false.
 
 at tests/Unit/ExampleTest.php:4
-1 <?php
+ 1  <?php
 ```
 
 Furthermore, since the `--compact` printer produces simpler output, test speed may improve by a few milliseconds, as there is less input/output required for each test.
@@ -109,4 +109,4 @@ pest()->printer()->compact();
 
 ---
 
-Now that you have learned how to speed up your test suite, let's move on to Continuous Integration: [Continuous Integration](/docs/continuous-integration)
+Now that you have learned how to speed up your test suite, let's move on to Continuous Integration: [Continuous Integration](https://pestphp.com/docs/continuous-integration)

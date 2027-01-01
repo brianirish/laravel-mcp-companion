@@ -23,7 +23,7 @@ it('works')
 
 The technique of removing the closure and chaining the methods of the test body directly onto the `test()` or `it()` functions is commonly referred to as "Higher Order Testing". This approach can significantly simplify the code of your test suite.
 
-This technique may also be combined with the [expectation API](/docs/expectations). Let's look at a test where the expectation API is used to verify that a user was created with the correct name:
+This technique may also be combined with the [expectation API](https://pestphp.com/docs/expectations). Let's look at a test where the expectation API is used to verify that a user was created with the correct name:
 
 ```php
 it('has a name', function () {
@@ -110,7 +110,7 @@ expect(['Dan', 'Luke', 'Nuno'])
     ->{0}->toBe('Dan');
 ```
 
-Higher Order Expectations may be used with all [Expectations](/docs/expectations), and you may even create further Higher Order Expectations within closures:
+Higher Order Expectations may be used with all [Expectations](https://pestphp.com/docs/expectations), and you may even create further Higher Order Expectations within closures:
 
 ```php
 expect(['name' => 'Nuno', 'projects' => ['Pest', 'OpenAI', 'Laravel Zero']])
@@ -142,4 +142,4 @@ expect($user)
 
 ---
 
-Although higher order testing may appear complicated at first, it is a technique that can significantly simplify your test suite's code. In the next section, we will discuss Pest's community video resources: [Video Resources](/docs/video-resources)
+Although higher order testing may appear complicated at first, it is a technique that can significantly simplify your test suite's code. In the next section, we will discuss Pest's community video resources: [Video Resources](https://pestphp.com/docs/video-resources)

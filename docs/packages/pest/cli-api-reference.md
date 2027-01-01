@@ -167,4 +167,4 @@ In the preceding chapters of the Pest documentation, we have covered numerous CL
 
 ---
 
-In this chapter, you found a complete list of CLI options provided by Pest. In the subsequent documentation, we will explore the topic of test dependencies: [Test Dependencies](/docs/test-dependencies)
+In this chapter, you found a complete list of CLI options provided by Pest. In the subsequent documentation, we will explore the topic of test dependencies: [Test Dependencies](https://pestphp.com/docs/test-dependencies)

@@ -95,7 +95,7 @@ test('plugin example', function () {
 
 ## Adding Custom Expectations
 
-Custom expectations may be incorporated into your plugin's `Autoload.php` file. For information on how to build custom expectations, please refer to the documentation on [Custom Expectations](/docs/custom-expectations).
+Custom expectations may be incorporated into your plugin's `Autoload.php` file. For information on how to build custom expectations, please refer to the documentation on [Custom Expectations](https://pestphp.com/docs/custom-expectations).
 
 ## Adding Arch Presets
 
@@ -120,4 +120,4 @@ pest()->preset('silex', function (array $userNamespaces) {
 
 ---
 
-As you can see, crafting plugins for Pest can serve as a helpful starting point for your open-source endeavors. In the next chapter, we will explore the concept of "Higher Order Testing": [Higher Order Testing](/docs/higher-order-testing)
+As you can see, crafting plugins for Pest can serve as a helpful starting point for your open-source endeavors. In the next chapter, we will explore the concept of "Higher Order Testing": [Higher Order Testing](https://pestphp.com/docs/higher-order-testing)

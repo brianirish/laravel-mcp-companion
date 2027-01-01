@@ -10,7 +10,13 @@ import json
 
 import pytest
 
-from laravel_mcp_companion.docs_updater import ALLOWED_FETCH_HOSTS, CommunityPackageFetcher, terminal_blocks_to_text
+from laravel_mcp_companion.docs_updater import (
+    ALLOWED_FETCH_HOSTS,
+    CommunityPackageFetcher,
+    absolute_links,
+    promote_headings,
+    terminal_blocks_to_text,
+)
 from tests.conftest import load_fixture, urlopen_returning
 
 INDEX = """# Pest
@@ -100,7 +106,7 @@ class TestPestFromItsIndex:
         assert "llms" not in saved and "llms-full" not in saved
 
     def test_a_redirect_to_the_site_is_allowed(self):
-        assert "pestphp.com" in ALLOWED_FETCH_HOSTS
+        assert {"pestphp.com"} <= ALLOWED_FETCH_HOSTS
 
 
 TERMINAL = ('<div class="terminal not-prose"><div class="l">&nbsp;&nbsp;<span class="chip warn">WARN</span>'
@@ -117,7 +123,7 @@ class TestTerminalOutput:
         page = f"Run it:\n\n{TERMINAL}\n\nThen read on."
 
         assert terminal_blocks_to_text(page) == (
-            "Run it:\n\n```text\n  WARN  Tests\\Feature\\HomepageTest\n\n  - it has home0.01s\n```\n\nThen read on."
+            "Run it:\n\n```text\n  WARN  Tests\\Feature\\HomepageTest\n\n  - it has home 0.01s\n```\n\nThen read on."
         )
 
     def test_every_block_on_a_page_is_converted(self):
@@ -184,3 +190,75 @@ class TestTerminalOutput:
         saved = (fetcher.get_package_cache_path("pest") / "installation.md").read_text()
         assert "```text\n  WARN  Tests\\Feature\\HomepageTest" in saved
         assert "<div" not in saved
+
+    def test_fields_side_by_side_in_a_row_are_kept_apart(self):
+        """The site spaces them with CSS, so the markup has nothing between."""
+        row = ('<div class="terminal not-prose"><div class="l row"><span class="white">app/Actions/DeleteUser.php</span>'
+               '<span class="lead"></span><span class="yellow">pr18 67%</span></div></div>')
+
+        assert terminal_blocks_to_text(row) == "```text\napp/Actions/DeleteUser.php  pr18 67%\n```"
+
+
+class TestLinksToTheSite:
+    def test_a_link_by_path_is_pointed_at_the_site(self):
+        page = "See [Hooks](/docs/hooks) and [Datasets](/docs/datasets#bound)."
+
+        assert absolute_links(page, "https://pestphp.com") == (
+            "See [Hooks](https://pestphp.com/docs/hooks) and [Datasets](https://pestphp.com/docs/datasets#bound)."
+        )
+
+    def test_a_link_that_names_a_host_is_left_alone(self):
+        page = "[PHP](https://php.net/releases/), [CDN](//cdn.example.com/x), [top](#installation), [here](hooks)"
+
+        assert absolute_links(page, "https://pestphp.com") == page
+
+    def test_a_fetched_page_is_saved_with_its_links_pointed_at_the_site(self, fetcher, monkeypatch):
+        body = _page("Installation") + b"\n\nNext, read about [Writing Tests](/docs/writing-tests).\n"
+        _fetch(fetcher, monkeypatch, pages={
+            "docs/installation/llms.txt": body,
+            "docs/expectations/llms.txt": _page("Expectations"),
+            "docs/arch-testing/llms.txt": _page("Architecture Testing"),
+        })
+
+        saved = (fetcher.get_package_cache_path("pest") / "installation.md").read_text()
+        assert "[Writing Tests](https://pestphp.com/docs/writing-tests)" in saved
+
+
+class TestHeadingLevels:
+    """Search splits a page into sections at its ## headings."""
+
+    def test_a_page_with_only_third_level_headings_has_them_raised(self):
+        page = "# Expectations\n\nIntro.\n\n### `toBe()`\n\nText.\n\n#### Note\n\nMore.\n\n### `toBeArray()`\n\nText.\n"
+
+        assert promote_headings(page) == (
+            "# Expectations\n\nIntro.\n\n## `toBe()`\n\nText.\n\n### Note\n\nMore.\n\n## `toBeArray()`\n\nText.\n"
+        )
+
+    def test_a_page_that_has_a_second_level_heading_is_left_alone(self):
+        page = "# Datasets\n\n## Bound Datasets\n\n### An Aside\n\nText.\n"
+
+        assert promote_headings(page) == page
+
+    def test_a_page_with_no_third_level_heading_is_left_alone(self):
+        page = "# Why Pest\n\nOne long page.\n\n#### A Small Note\n"
+
+        assert promote_headings(page) == page
+
+    def test_a_line_in_a_code_block_is_not_a_heading(self):
+        page = "# Setup\n\n```bash\n## not a heading\n### nor this\n```\n\n### Real\n\nText.\n"
+
+        assert promote_headings(page) == "# Setup\n\n```bash\n## not a heading\n### nor this\n```\n\n## Real\n\nText.\n"
+
+    def test_a_fetched_page_is_split_where_its_entries_are(self, fetcher, monkeypatch):
+        body = b"# Expectations\n\n" + b"".join(
+            f"### `{name}()`\n\nThis expectation checks the value. More detail follows here.\n\n".encode()
+            for name in ("toBe", "toBeArray", "toBeEmpty")
+        )
+        _fetch(fetcher, monkeypatch, pages={
+            "docs/installation/llms.txt": _page("Installation"),
+            "docs/expectations/llms.txt": body,
+            "docs/arch-testing/llms.txt": _page("Architecture Testing"),
+        })
+
+        saved = (fetcher.get_package_cache_path("pest") / "expectations.md").read_text()
+        assert saved.count("\n## `") == 3 and "\n### `" not in saved

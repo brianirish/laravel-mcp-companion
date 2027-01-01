@@ -254,4 +254,4 @@ The same limit applies to `SplFileObject::fread()`. Excluding a file with a glob
 
 ---
 
-Now that you've learned how to use the Tia Engine to speed up your test suite, let's explore how to automatically modernize and refactor your test code with Rector: [Rector](/docs/rector)
+Now that you've learned how to use the Tia Engine to speed up your test suite, let's explore how to automatically modernize and refactor your test code with Rector: [Rector](https://pestphp.com/docs/rector)

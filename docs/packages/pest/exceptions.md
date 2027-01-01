@@ -42,7 +42,7 @@ it('throws exception', function () {
 })->throwsUnless(fn() => DB::getDriverName() === 'mysql', Exception::class, 'Only MySQL is supported.');
 ```
 
-You may also verify that a given closure throws one or more exceptions using the [`toThrow()`](/docs/expectations#expect-toThrow) method of the expectation API:
+You may also verify that a given closure throws one or more exceptions using the [`toThrow()`](https://pestphp.com/docs/expectations#expect-toThrow) method of the expectation API:
 
 ```php
 it('throws exception', function () {
@@ -96,4 +96,4 @@ it('fails in an unexpected way', function () {
 
 ---
 
-Now that you know how to write tests that assert exceptions, the next step is to explore test filtering, which allows you to run specific tests based on criteria such as the test name, dirty files, and more: [Filtering Tests →](/docs/filtering-tests)
+Now that you know how to write tests that assert exceptions, the next step is to explore test filtering, which allows you to run specific tests based on criteria such as the test name, dirty files, and more: [Filtering Tests →](https://pestphp.com/docs/filtering-tests)

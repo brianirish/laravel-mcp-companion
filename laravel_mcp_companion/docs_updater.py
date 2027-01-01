@@ -127,8 +127,9 @@ def terminal_blocks_to_text(content: str) -> str:
         class="chip warn">WARN</span>&nbsp;&nbsp;Tests\Feature\HomeTest</div></div>
 
     Read as text that is mostly tags. This keeps the output, one line for
-    each inner <div>, inside a fenced block, and drops the markup. A block
-    that is never closed is left as it is.
+    each inner <div>, inside a fenced block, and drops the markup. Fields
+    that sit side by side in a row are separated by a space. A block that is
+    never closed is left as it is.
 
     Each block is found and closed by walking the <div> tags once, so the
     time taken grows with the length of the page and no faster.
@@ -150,7 +151,11 @@ def terminal_blocks_to_text(content: str) -> str:
                 break
         if end == -1:
             break
-        rows = html.unescape(_ANY_TAG.sub("", content[start:end].replace("</div>", "\n"))).replace("\xa0", " ")
+        # A row's fields are <span>s with nothing between them: the page
+        # spaces them with CSS. Without a space of their own, a file name
+        # runs into the figure beside it.
+        block = content[start:end].replace("</span><span", "</span> <span").replace("</div>", "\n")
+        rows = html.unescape(_ANY_TAG.sub("", block)).replace("\xa0", " ")
         # Blank rows at either end are dropped with one strip. Popping them
         # off the front one at a time moves the whole list each time, and a
         # block of nothing but spacer rows would take quadratic time.
@@ -160,6 +165,55 @@ def terminal_blocks_to_text(content: str) -> str:
         position = end
     parts.append(content[position:])
     return "".join(parts)
+
+
+_ROOT_RELATIVE_LINK = re.compile(r"\]\(/(?=[^/)])")
+_HEADING = re.compile(r"(#{1,6})\s")
+
+
+def absolute_links(content: str, origin: str) -> str:
+    """Point a page's links to its own site at that site.
+
+    A page links to its neighbours by path, `[Hooks](/docs/hooks)`. Read
+    from here that path leads nowhere: a client resolves it against whatever
+    it is showing. `origin` is the site, "https://pestphp.com". A link that
+    names a host, or begins with `//`, is left alone.
+    """
+    return _ROOT_RELATIVE_LINK.sub(lambda _: f"]({origin}/", content)
+
+
+def promote_headings(content: str) -> str:
+    """Raise every heading a level when a page has none at the second level.
+
+    Search splits a page into sections at its `##` headings, and a section
+    is what is ranked and read. A page written with a title and `###`
+    headings only, as Pest's list of ninety expectations is, would be one
+    section of the whole page: a question about one expectation is scored
+    against all of them and answered with all of them.
+
+    A page that has a `##` heading is left as it is, as is one with no
+    `###`. Lines inside a fenced code block are not headings.
+    """
+    lines = content.split("\n")
+    headings: List[tuple[int, int]] = []
+    in_fence = False
+    for number, line in enumerate(lines):
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = _HEADING.match(line)
+        if match:
+            headings.append((number, len(match.group(1))))
+
+    levels = {level for _, level in headings}
+    if 2 in levels or 3 not in levels:
+        return content
+    for number, level in headings:
+        if level >= 3:
+            lines[number] = lines[number][1:]
+    return "\n".join(lines)
 
 
 def remove_image_references(content: str) -> str:
@@ -563,6 +617,7 @@ def fetch_llms_index_docs(
 
     fetched_sections: List[str] = []
     budget = SourceBudget(name)
+    site = "/".join(page_prefix.split("/")[:3])
     for section, url in pages.items():
         page_file = target_dir / f"{section}.md"
         if not is_within_directory(target_dir, page_file):
@@ -580,6 +635,7 @@ def fetch_llms_index_docs(
                 len(lines),
             )
             content = remove_image_references(terminal_blocks_to_text("\n".join(lines[first:]))).strip()
+            content = promote_headings(absolute_links(content, site))
             if len(content) < 100:
                 logger.warning(f"{name} page {section} too thin, skipping")
                 continue

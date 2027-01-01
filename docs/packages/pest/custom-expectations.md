@@ -48,7 +48,7 @@ test('numeric ranges', function () {
 });
 ```
 
-Sometimes you may need to trigger a test failure within your custom expectation. To do so, use the `test()` method in combination with the [`fail()`](/docs/exceptions) method:
+Sometimes you may need to trigger a test failure within your custom expectation. To do so, use the `test()` method in combination with the [`fail()`](https://pestphp.com/docs/exceptions) method:
 
 ```php
 // Pest.php or Expectations.php
@@ -120,4 +120,4 @@ expect()->pipe('toBe', function (Closure $next, mixed $expected) {
 
 ---
 
-As demonstrated, creating custom expectations can significantly simplify your code by eliminating the need to duplicate the logic to verify that your tests are behaving as anticipated. Next, let's explore how to isolate the code under test by mocking its dependencies: [Mocking](/docs/mocking)
+As demonstrated, creating custom expectations can significantly simplify your code by eliminating the need to duplicate the logic to verify that your tests are behaving as anticipated. Next, let's explore how to isolate the code under test by mocking its dependencies: [Mocking](https://pestphp.com/docs/mocking)

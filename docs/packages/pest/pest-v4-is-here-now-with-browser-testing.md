@@ -10,7 +10,7 @@ Source: https://pestphp.com/docs/pest-v4-is-here-now-with-browser-testing/llms.t
 
 # Pest v4 Is Here — Now with Browser Testing
 
-Today, we are thrilled to announce the release of **Pest v4**, bringing our biggest testing upgrade yet: powerful **[Browser Testing](/docs/browser-testing)**. Pest's new browser testing features let you write elegant, maintainable browser tests — with first-class support for Laravel's testing API and the ability to run tests in parallel. For the first time, this is browser testing that feels as good as writing unit tests.
+Today, we are thrilled to announce the release of **Pest v4**, bringing our biggest testing upgrade yet: powerful **[Browser Testing](https://pestphp.com/docs/browser-testing)**. Pest's new browser testing features let you write elegant, maintainable browser tests — with first-class support for Laravel's testing API and the ability to run tests in parallel. For the first time, this is browser testing that feels as good as writing unit tests.
 
 Here is the creator of Pest, [Nuno Maduro](https://twitter.com/enunomaduro), demoing the new browser testing features in Pest v4 at Laracon US:
 
@@ -88,7 +88,7 @@ $pages = visit(['/', '/about', '/contact']);
 $pages->assertScreenshotMatches();
 ```
 
-This is only a glimpse of what Browser Testing in Pest v4 can do. You may find out more about the new features below, and check out the [Browser Testing documentation](/docs/browser-testing) for a complete guide on how to get started.
+This is only a glimpse of what Browser Testing in Pest v4 can do. You may find out more about the new features below, and check out the [Browser Testing documentation](https://pestphp.com/docs/browser-testing) for a complete guide on how to get started.
 
 ## Test Sharding
 
@@ -163,24 +163,24 @@ Once the plugin is required, you may use the `--profanity` option to generate a 
 ```
 
 ```text
-app/Providers/AppServiceProvider.phpOK
-app/Models/User.phpOK
-app/Http/Requests/Auth/LoginRequest.phpOK
-app/Http/Requests/ProfileUpdateRequest.phppr20(shit)
-app/Http/Controllers/Controller.phpOK
-app/Http/Controllers/Auth/NewPasswordController.phpOK
-app/Http/Controllers/Auth/EmailVerificationPromptController.phpOK
-app/Http/Controllers/Auth/VerifyEmailController.phpOK
-app/Http/Controllers/Auth/PasswordResetLinkController.phpOK
-app/Http/Controllers/Auth/PasswordController.phppr18(dogshit)
-app/Http/Controllers/Auth/EmailVerificationNotificationController.phpOK
-app/Http/Controllers/Auth/AuthenticatedSessionController.phpOK
-app/Http/Controllers/Auth/RegisteredUserController.phpOK
-app/Http/Controllers/Auth/ConfirmablePasswordController.phpOK
-app/Http/Controllers/ProfileController.phppr19(fuck), pr46(shit)
-app/View/Components/GuestLayout.phpOK
-app/View/Components/AppLayout.phpOK
-app/Console/Commands/ListUsersCommand.phppr36(bastard)
+app/Providers/AppServiceProvider.php  OK
+app/Models/User.php  OK
+app/Http/Requests/Auth/LoginRequest.php  OK
+app/Http/Requests/ProfileUpdateRequest.php  pr20(shit)
+app/Http/Controllers/Controller.php  OK
+app/Http/Controllers/Auth/NewPasswordController.php  OK
+app/Http/Controllers/Auth/EmailVerificationPromptController.php  OK
+app/Http/Controllers/Auth/VerifyEmailController.php  OK
+app/Http/Controllers/Auth/PasswordResetLinkController.php  OK
+app/Http/Controllers/Auth/PasswordController.php  pr18(dogshit)
+app/Http/Controllers/Auth/EmailVerificationNotificationController.php  OK
+app/Http/Controllers/Auth/AuthenticatedSessionController.php  OK
+app/Http/Controllers/Auth/RegisteredUserController.php  OK
+app/Http/Controllers/Auth/ConfirmablePasswordController.php  OK
+app/Http/Controllers/ProfileController.php  pr19(fuck), pr46(shit)
+app/View/Components/GuestLayout.php  OK
+app/View/Components/AppLayout.php  OK
+app/Console/Commands/ListUsersCommand.php  pr36(bastard)
 
   ERROR  Found 5 instances of profanity in 4 files
 ```
@@ -189,7 +189,7 @@ If any of your files contain profanity, they will be highlighted in red and disp
 
 For example, `pr31(f*ck)` means that the word "fuck" was found on line 31.
 
-To learn more about the Profanity plugin and how to configure it, check out the [Profanity documentation](/docs/profanity).
+To learn more about the Profanity plugin and how to configure it, check out the [Profanity documentation](https://pestphp.com/docs/profanity).
 
 ## Skip Locally or On CI
 
@@ -217,10 +217,10 @@ Pest v4 is built on top of PHPUnit 12, which means you get all the latest featur
 
 ## Thanks To You, Pest v4 Is Here!
 
-There has never been a better time to dive into testing and start using Pest. If you are ready to get started with Pest v4 right away, check out our [installation guide](/docs/installation) for step-by-step instructions. And if you are currently using an earlier version of Pest, we have you covered with detailed upgrade instructions in our [upgrade guide](/docs/upgrade-guide).
+There has never been a better time to dive into testing and start using Pest. If you are ready to get started with Pest v4 right away, check out our [installation guide](https://pestphp.com/docs/installation) for step-by-step instructions. And if you are currently using an earlier version of Pest, we have you covered with detailed upgrade instructions in our [upgrade guide](https://pestphp.com/docs/upgrade-guide).
 
 Thank you for your continued support and feedback. We can't wait to see what you build with Pest v4!
 
 ---
 
-Thank you for reading about Pest v4's new features! Want to get started with Pest? You can find the installation guide in the next section of the documentation: [Installation →](/docs/installation)
+Thank you for reading about Pest v4's new features! Want to get started with Pest? You can find the installation guide in the next section of the documentation: [Installation →](https://pestphp.com/docs/installation)

@@ -23,7 +23,7 @@ For most suites, upgrading from Pest 4 is a one-line change in your application'
 +    "pestphp/pest": "^5.0",
 ```
 
-All other Pest maintained plugins should be updated to version `^5.0` as well. Note that Pest 5 requires **PHP 8.4** or greater. For the complete list of changes, check out the [upgrade guide](/docs/upgrade-guide).
+All other Pest maintained plugins should be updated to version `^5.0` as well. Note that Pest 5 requires **PHP 8.4** or greater. For the complete list of changes, check out the [upgrade guide](https://pestphp.com/docs/upgrade-guide).
 
 <a name="test-impact-analysis"></a>
 ## Tia Engine
@@ -47,7 +47,7 @@ Duration: 3.92s
 
 A replay isn't a shortcut that skips work — each cached test stores everything it produced, including the exact lines and branches it covered, so a replayed run reports the same code coverage as a full run. And the dependency tree understands your whole stack: a migration change re-runs only the tests that queried that table, editing a shared JS component walks Vite's module graph to find every Inertia page that imports it, and a comment-only edit or formatter pass re-runs nothing at all. Pest detects Laravel, Symfony, Livewire, Inertia, and browser assets automatically via Composer.
 
-The Tia Engine is built for local development, so you should keep `--tia` out of the command that runs your test suite on CI — your pipeline should always execute the full suite against a clean checkout. The one exception is a dedicated workflow that records the baseline once per merge to `main`, so every developer downloads the result and starts replaying immediately. To learn more, check out the [Tia Engine documentation](/docs/tia).
+The Tia Engine is built for local development, so you should keep `--tia` out of the command that runs your test suite on CI — your pipeline should always execute the full suite against a clean checkout. The one exception is a dedicated workflow that records the baseline once per merge to `main`, so every developer downloads the result and starts replaying immediately. To learn more, check out the [Tia Engine documentation](https://pestphp.com/docs/tia).
 
 <a name="the-agent"></a>
 ## The Agent Plugin
@@ -68,7 +68,7 @@ The plugin adds the `--agent` option to Pest, which runs a snippet inside a full
 ./vendor/bin/pest --agent='$user = \App\Models\User::factory()->create(); $this->actingAs($user)->get("/dashboard")->assertOk();'
 ```
 
-With the [Browser Testing](/docs/browser-testing) plugin installed, your agent may also drive a real browser **and** assert the side effects it triggered — submit a contact form, then assert the mail was sent — all in a single probe:
+With the [Browser Testing](https://pestphp.com/docs/browser-testing) plugin installed, your agent may also drive a real browser **and** assert the side effects it triggered — submit a contact form, then assert the mail was sent — all in a single probe:
 
 ```bash
 ./vendor/bin/pest --agent='visit("/")->assertSee("Welcome");'
@@ -76,7 +76,7 @@ With the [Browser Testing](/docs/browser-testing) plugin installed, your agent m
 
 This is where the Agent plugin pulls ahead of browser-only agent tools like Vercel's agent browser: those tools can confirm the UI *looks* right, but never that the job was queued, the mail was sent, or the row was written. The Agent plugin runs inside your real test suite, so a passing check means the whole flow — front to back — actually works.
 
-To learn more, including how to teach your agent to use the plugin via [Laravel Boost](https://github.com/laravel/boost), check out the [Agent documentation](/docs/agent).
+To learn more, including how to teach your agent to use the plugin via [Laravel Boost](https://github.com/laravel/boost), check out the [Agent documentation](https://pestphp.com/docs/agent).
 
 <a name="evals"></a>
 ## Evals
@@ -112,7 +112,7 @@ Because each eval calls a real model, evals are skipped on a regular test run �
 ./vendor/bin/pest --evals    # real model, all scorers active
 ```
 
-There's far more you can score: assert an agent resists prompt injection with `toBeSafe()`, check factual accuracy with `toBeFactual()`, verify an agent called the right tools in the right order with `toFollowTrajectory()`, sample the same prompt multiple times with `repeat()`, and even write your own custom scorers. To learn more, check out the [Evals documentation](/docs/evals).
+There's far more you can score: assert an agent resists prompt injection with `toBeSafe()`, check factual accuracy with `toBeFactual()`, verify an agent called the right tools in the right order with `toFollowTrajectory()`, sample the same prompt multiple times with `repeat()`, and even write your own custom scorers. To learn more, check out the [Evals documentation](https://pestphp.com/docs/evals).
 
 <a name="first-party-phpstan-plugin"></a>
 ## First-Party PHPStan Plugin
@@ -141,7 +141,7 @@ Now the type flowing through an `expect()` chain is fully understood — includi
 expect(10)->toStartWith('1'); // int can never satisfy toStartWith()
 ```
 
-On top of type inference, the plugin adds Pest-aware rules: static test closures, `$this` in `beforeAll()`, duplicate test descriptions, invalid `throws()` and `covers()` references, and more. To learn more, check out the [PHPStan documentation](/docs/phpstan).
+On top of type inference, the plugin adds Pest-aware rules: static test closures, `$this` in `beforeAll()`, duplicate test descriptions, invalid `throws()` and `covers()` references, and more. To learn more, check out the [PHPStan documentation](https://pestphp.com/docs/phpstan).
 
 <a name="automated-refactoring-with-rector"></a>
 ## Automated Refactoring With Rector
@@ -179,7 +179,7 @@ With this set, dozens of rules convert raw PHP assertions into Pest's expressive
 +    ->toHaveKey('id');
 ```
 
-You may preview the changes with `vendor/bin/rector process --dry-run` before applying them. There are sets for coding style and version upgrades — 60 rules in total. To learn more, check out the [Rector documentation](/docs/rector).
+You may preview the changes with `vendor/bin/rector process --dry-run` before applying them. There are sets for coding style and version upgrades — 60 rules in total. To learn more, check out the [Rector documentation](https://pestphp.com/docs/rector).
 
 <a name="time-balanced-sharding"></a>
 ## Time-Balanced Sharding
@@ -200,7 +200,7 @@ Then, commit `tests/.pest/shards.json` to your repository. When `--shard` is use
 ./vendor/bin/pest --shard=1/4
 ```
 
-If you add new test files before updating the timings, your tests still run — new files are distributed evenly while known files remain time-balanced, and Pest reminds you to refresh the data. To learn more, check out [Optimizing Tests](/docs/optimizing-tests#test-sharding) and [Continuous Integration](/docs/continuous-integration#sharding-your-tests).
+If you add new test files before updating the timings, your tests still run — new files are distributed evenly while known files remain time-balanced, and Pest reminds you to refresh the data. To learn more, check out [Optimizing Tests](https://pestphp.com/docs/optimizing-tests#test-sharding) and [Continuous Integration](https://pestphp.com/docs/continuous-integration#sharding-your-tests).
 
 <a name="new-expectations"></a>
 ## New Expectations
@@ -220,7 +220,7 @@ expect('Zm9vYmFy')->toBeBase64();
 expect('deadbeef')->toBeHexadecimal();
 ```
 
-Of course, each of these expectations may be negated with `not`. To explore the full set of available matchers, check out the [Expectations documentation](/docs/expectations).
+Of course, each of these expectations may be negated with `not`. To explore the full set of available matchers, check out the [Expectations documentation](https://pestphp.com/docs/expectations).
 
 <a name="on-top-of-php-84--phpunit-13"></a>
 ## On Top of PHP 8.4 & PHPUnit 13
@@ -229,10 +229,10 @@ Pest 5 requires **PHP 8.4** and is built on top of **PHPUnit 13**, so you get al
 
 ### Thanks To You, Pest 5 Is Here!
 
-There's never been a better time to dive into testing and start using Pest. If you're ready to get started with Pest 5 right away, check out our [installation guide](/docs/installation), and if you're currently using an earlier version of Pest, we've got you covered with our [upgrade guide](/docs/upgrade-guide).
+There's never been a better time to dive into testing and start using Pest. If you're ready to get started with Pest 5 right away, check out our [installation guide](https://pestphp.com/docs/installation), and if you're currently using an earlier version of Pest, we've got you covered with our [upgrade guide](https://pestphp.com/docs/upgrade-guide).
 
 Thank you for your continued support and feedback. We can't wait to see what you build with Pest 5!
 
 ---
 
-Thank you for reading about Pest 5's new features! Want to get started with Pest? You can find the installation guide in the next section of the documentation: [Installation →](/docs/installation)
+Thank you for reading about Pest 5's new features! Want to get started with Pest? You can find the installation guide in the next section of the documentation: [Installation →](https://pestphp.com/docs/installation)

@@ -43,7 +43,7 @@ Once you have created your `tests.yml` file, commit and push the `tests.yml` fil
 
 ### Using Browser Testing with GitHub Actions
 
-Sometimes you may wish to use [Browser Testing](/docs/browser-testing) with GitHub Actions. To do so, be sure to add a step that installs [Playwright](https://playwright.dev/docs/ci#github-actions) before running your tests. Here is an example:
+Sometimes you may wish to use [Browser Testing](https://pestphp.com/docs/browser-testing) with GitHub Actions. To do so, be sure to add a step that installs [Playwright](https://playwright.dev/docs/ci#github-actions) before running your tests. Here is an example:
 
 ```yaml
     - uses: actions/setup-node@v4
@@ -62,7 +62,7 @@ Sometimes you may wish to use [Browser Testing](/docs/browser-testing) with GitH
 
 > **Note:** Be sure to run your browser tests in parallel to speed up execution time. You may do this by adding the `--parallel` flag to the Pest command.
 
-When a browser test fails, you will likely want to see what happened on the page. To do so, you may add the `--trace` flag to the Pest command, and upload the [screenshots and traces](/docs/browser-testing#trace) of the failed tests as an artifact:
+When a browser test fails, you will likely want to see what happened on the page. To do so, you may add the `--trace` flag to the Pest command, and upload the [screenshots and traces](https://pestphp.com/docs/browser-testing#trace) of the failed tests as an artifact:
 
 ```yaml
     - name: Run Browser Tests
@@ -196,7 +196,7 @@ Once you have created your `.chipperci.yml` file, commit and push the `.chipperc
 
 ## The Tia Engine And CI
 
-The [Tia Engine](/docs/tia) re-runs only the tests affected by your latest changes, which makes it a wonderful companion while you work locally. On CI, however, you should not pass the `--tia` flag to the command that runs your test suite:
+The [Tia Engine](https://pestphp.com/docs/tia) re-runs only the tests affected by your latest changes, which makes it a wonderful companion while you work locally. On CI, however, you should not pass the `--tia` flag to the command that runs your test suite:
 
 ```bash
 ./vendor/bin/pest --ci        # runs the full suite on every commit
@@ -210,7 +210,7 @@ Your pipeline is the place where every test runs against a clean checkout, so it
         run: ./vendor/bin/pest --parallel --tia --coverage --fresh
 ```
 
-For the complete workflow, including how to upload the recorded baseline as an artifact, see [Sharing The Baseline From CI](/docs/tia#sharing-the-baseline-from-ci).
+For the complete workflow, including how to upload the recorded baseline as an artifact, see [Sharing The Baseline From CI](https://pestphp.com/docs/tia#sharing-the-baseline-from-ci).
 
 > **Note:** If you enable TIA in your `tests/Pest.php` file, you should use `pest()->tia()->locally()` rather than `always()`, so that TIA is skipped whenever you run Pest with the `--ci` flag.
 
@@ -367,8 +367,8 @@ jobs:
         run: ./vendor/bin/pest --shards-coverage --min=90
 ```
 
-In this example, each shard stores its coverage, and the `coverage` job fails when the merged total is below 90%. Of course, the `coverage` job should check out your code and install your dependencies, as the `tests` job does. For more details, see [Test Coverage - Sharded Coverage](/docs/test-coverage#sharded-coverage).
+In this example, each shard stores its coverage, and the `coverage` job fails when the merged total is below 90%. Of course, the `coverage` job should check out your code and install your dependencies, as the `tests` job does. For more details, see [Test Coverage - Sharded Coverage](https://pestphp.com/docs/test-coverage#sharded-coverage).
 
 ---
 
-With Continuous Integration in place, your project is set up to keep its codebase stable on every commit. Next, let's take a deeper dive into Pest's concepts by exploring its test configuration capabilities: [Configuring Pest →](/docs/configuring-tests)
+With Continuous Integration in place, your project is set up to keep its codebase stable on every commit. Next, let's take a deeper dive into Pest's concepts by exploring its test configuration capabilities: [Configuring Pest →](https://pestphp.com/docs/configuring-tests)

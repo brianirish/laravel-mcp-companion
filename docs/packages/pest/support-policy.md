@@ -24,4 +24,4 @@ As maintainers of testing frameworks, we take breaking changes very seriously. O
 
 ---
 
-In the next chapter, we will explore the process of upgrading between major versions via our upgrade guide: [Upgrade Guide →](/docs/upgrade-guide)
+In the next chapter, we will explore the process of upgrading between major versions via our upgrade guide: [Upgrade Guide →](https://pestphp.com/docs/upgrade-guide)

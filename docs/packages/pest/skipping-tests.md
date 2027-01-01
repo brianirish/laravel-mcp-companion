@@ -93,4 +93,4 @@ it('has home', function () {
 
 ---
 
-As your codebase expands, you may wish to improve the speed of your test suite. To help you with that, we offer detailed documentation on optimizing your suite: [Optimizing Tests](/docs/optimizing-tests)
+As your codebase expands, you may wish to improve the speed of your test suite. To help you with that, we offer detailed documentation on optimizing your suite: [Optimizing Tests](https://pestphp.com/docs/optimizing-tests)

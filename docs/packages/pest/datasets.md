@@ -256,4 +256,4 @@ it('can repeat a test', function () {
 
 ---
 
-Now that you are comfortable using datasets in your tests, the next step is to learn how to test for exceptions, verifying that your code behaves correctly and throws the appropriate exceptions when it encounters unexpected or erroneous input: [Exceptions →](/docs/exceptions)
+Now that you are comfortable using datasets in your tests, the next step is to learn how to test for exceptions, verifying that your code behaves correctly and throws the appropriate exceptions when it encounters unexpected or erroneous input: [Exceptions →](https://pestphp.com/docs/exceptions)

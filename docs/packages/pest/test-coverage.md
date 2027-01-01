@@ -34,13 +34,13 @@ Duration:   0.12s
 Coverage:   59.4%
 
 
-Console/Kernel16 / 66.7%
-Exceptions/Handler100.0%
-Http/Controllers/Controller100.0%
-Http/Kernel100.0%
-Http/Middleware/Authenticate0.0%
-Http/Middleware/EncryptCookies100.0%
-Http/Middleware/PreventRequestsDuringMaintenance100.0%
+Console/Kernel  16 / 66.7%
+Exceptions/Handler  100.0%
+Http/Controllers/Controller  100.0%
+Http/Kernel  100.0%
+Http/Middleware/Authenticate  0.0%
+Http/Middleware/EncryptCookies  100.0%
+Http/Middleware/PreventRequestsDuringMaintenance  100.0%
 ```
 
 If there are any uncovered lines in your current test suite, they will be highlighted in red and displayed using their respective line numbers. Multiple uncovered lines will be displayed with two dots (`..`) between them. For instance, if there is missing coverage between lines 52 and 60, you will see `52..60` in red, rather than a single line number.
@@ -54,14 +54,14 @@ To ensure comprehensive testing and maintain code quality, it is helpful to set 
 ```
 
 ```text
-Providers/AppServiceProvider100.0%
-Providers/AuthServiceProvider100.0%
-Providers/BroadcastServiceProvider0.0%
-Providers/EventServiceProvider100.0%
-Providers/RouteServiceProvider45 / 90.9%
+Providers/AppServiceProvider  100.0%
+Providers/AuthServiceProvider  100.0%
+Providers/BroadcastServiceProvider  0.0%
+Providers/EventServiceProvider  100.0%
+Providers/RouteServiceProvider  45 / 90.9%
 Total: 59.4 %
 
-  FAIL  Code coverage below expected: 59.4 %. Minimum: 90.0 %.
+  FAIL  Code coverage below expected: 59.4 % . Minimum: 90.0 %.
 ```
 
 Alternatively, you may use the `--exactly` option to enforce that the coverage results match the specified value exactly:
@@ -87,7 +87,7 @@ This option may be combined with `--min` or `--exactly` for threshold enforcemen
 <a name="sharded-coverage"></a>
 ## Sharded Coverage
 
-When you [shard your tests](/docs/continuous-integration#sharding-your-tests) across multiple CI jobs, each shard only runs a portion of your test suite, so the coverage of a single shard says very little about your project. Thankfully, Pest may store the coverage of each shard and merge everything into one report afterwards.
+When you [shard your tests](https://pestphp.com/docs/continuous-integration#sharding-your-tests) across multiple CI jobs, each shard only runs a portion of your test suite, so the coverage of a single shard says very little about your project. Thankfully, Pest may store the coverage of each shard and merge everything into one report afterwards.
 
 To get started, run each shard using the `--coverage` option:
 
@@ -144,4 +144,4 @@ Pest supports a variety of code coverage report formats:
 
 ---
 
-In this chapter, we've discussed test coverage and how it helps you determine the percentage of your application that is actually tested. In the following chapter, we will dive into Pest's Type Coverage Plugin: [Type Coverage](/docs/type-coverage)
+In this chapter, we've discussed test coverage and how it helps you determine the percentage of your application that is actually tested. In the following chapter, we will dive into Pest's Type Coverage Plugin: [Type Coverage](https://pestphp.com/docs/type-coverage)

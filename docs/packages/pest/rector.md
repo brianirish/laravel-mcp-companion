@@ -774,4 +774,4 @@ This rule converts `uses()` and `pest()->uses()` to `pest()->extend()` for class
 
 ---
 
-Now that you know how to automate refactoring your test suite, let's look at how Pest's PHPStan plugin brings accurate static analysis to your tests: [PHPStan →](/docs/phpstan)
+Now that you know how to automate refactoring your test suite, let's look at how Pest's PHPStan plugin brings accurate static analysis to your tests: [PHPStan →](https://pestphp.com/docs/phpstan)

@@ -142,4 +142,4 @@ describe('contacts', function () {
 
 ---
 
-Next, let's explore how Pest can scan your codebase for profanity, helping you keep your tests and their output professional: [Profanity](/docs/profanity)
+Next, let's explore how Pest can scan your codebase for profanity, helping you keep your tests and their output professional: [Profanity](https://pestphp.com/docs/profanity)

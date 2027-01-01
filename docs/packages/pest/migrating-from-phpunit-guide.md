@@ -62,4 +62,4 @@ While most of your tests will be converted automatically, and you should be able
 
 ---
 
-Of course, this particular chapter is only for those who are migrating from PHPUnit. Next, let's learn how you may contribute to the growth of Pest: [Community Guide](/docs/community-guide)
+Of course, this particular chapter is only for those who are migrating from PHPUnit. Next, let's learn how you may contribute to the growth of Pest: [Community Guide](https://pestphp.com/docs/community-guide)

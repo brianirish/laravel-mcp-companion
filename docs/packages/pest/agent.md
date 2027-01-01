@@ -18,7 +18,7 @@ Your agent receives a definitive pass or fail instead of a hopeful guess, with t
 
 > **Note:** The snippet is wrapped in single quotes. Single quotes tell the shell to pass everything through to PHP untouched, so `$variables` and `\App` class names need no escaping — with double outer quotes, your shell would interpolate `$user` to an empty string before PHP ever sees it. Within the snippet, you may use double quotes for PHP string literals.
 
-The plugin is not specific to the browser. It verifies *any* code your test suite can reach — backend behavior, queued jobs, mail, notifications, and more — with nothing beyond a standard Pest install. That said, it truly shines once the [Browser Testing](/docs/browser-testing) plugin is installed, because your agent may then drive a real browser *and* assert the side effects it triggers, all in a single command.
+The plugin is not specific to the browser. It verifies *any* code your test suite can reach — backend behavior, queued jobs, mail, notifications, and more — with nothing beyond a standard Pest install. That said, it truly shines once the [Browser Testing](https://pestphp.com/docs/browser-testing) plugin is installed, because your agent may then drive a real browser *and* assert the side effects it triggers, all in a single command.
 
 ## Getting Started
 
@@ -28,7 +28,7 @@ To get started with the Agent plugin, require it via Composer:
 composer require pestphp/pest-plugin-agent --dev
 ```
 
-The plugin adds the `--agent` option to Pest. This alone is enough to verify backend behavior. However, to also verify frontend behavior — visiting pages, screenshots, clicks, responsive checks — you should install the [Browser Testing](/docs/browser-testing) plugin as well. It is optional, yet highly recommended, as it is where the Agent plugin truly shines:
+The plugin adds the `--agent` option to Pest. This alone is enough to verify backend behavior. However, to also verify frontend behavior — visiting pages, screenshots, clicks, responsive checks — you should install the [Browser Testing](https://pestphp.com/docs/browser-testing) plugin as well. It is optional, yet highly recommended, as it is where the Agent plugin truly shines:
 
 ```bash
 composer require pestphp/pest-plugin-browser --dev
@@ -131,11 +131,11 @@ In addition, it may run health checks for JavaScript errors, accessibility issue
 ./vendor/bin/pest --agent='visit("/")->assertNoAccessibilityIssues();'
 ```
 
-For the complete browser API, see the [Browser Testing](/docs/browser-testing) documentation.
+For the complete browser API, see the [Browser Testing](https://pestphp.com/docs/browser-testing) documentation.
 
 ## Combining Frontend and Backend
 
-This is where the Agent plugin truly shines, and the reason the [Browser Testing](/docs/browser-testing) plugin is so highly recommended. Because the browser and your application live in the same probe, your agent may drive the UI and then assert the side effect it produced — the exact end-to-end confidence a browser-only tool can never provide:
+This is where the Agent plugin truly shines, and the reason the [Browser Testing](https://pestphp.com/docs/browser-testing) plugin is so highly recommended. Because the browser and your application live in the same probe, your agent may drive the UI and then assert the side effect it produced — the exact end-to-end confidence a browser-only tool can never provide:
 
 ```bash
 ./vendor/bin/pest --agent='\Illuminate\Support\Facades\Mail::fake(); visit("/contact")->type("email", "test@example.com")->type("message", "Hello")->press("Send")->assertSee("Message sent"); \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\ContactForm::class);'
@@ -171,4 +171,4 @@ When the behavior deserves a lasting regression guard, write a real test in `tes
 
 ---
 
-Next, let's dive into architectural testing and how it can help you evaluate the overall design of your application and catch potential flaws before they become significant issues: [Architecture Testing](/docs/arch-testing)
+Next, let's dive into architectural testing and how it can help you evaluate the overall design of your application and catch potential flaws before they become significant issues: [Architecture Testing](https://pestphp.com/docs/arch-testing)

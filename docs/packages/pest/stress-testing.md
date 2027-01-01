@@ -329,4 +329,4 @@ $result->testRun()->duration();
 
 ---
 
-In this chapter, we've seen how to use Pest's Stress Testing plugin (also known as Stressless) to stress test a given URL and set expectations on the result. Next, let's explore how to evaluate the quality of LLM agents and AI-generated output directly from your test suite: [Evals](/docs/evals)
+In this chapter, we've seen how to use Pest's Stress Testing plugin (also known as Stressless) to stress test a given URL and set expectations on the result. Next, let's explore how to evaluate the quality of LLM agents and AI-generated output directly from your test suite: [Evals](https://pestphp.com/docs/evals)

@@ -21,18 +21,18 @@ Once you have required the plugin, you may use the `--type-coverage` option to g
 Unlike code coverage, type coverage does not require you to write any tests. Instead, it analyzes your codebase and generates a report of your type coverage. This report will display a list of files along with their corresponding type coverage results.
 
 ```text
-app/Actions/Fortify/ResetUserPassword.php100%
-app/Actions/Fortify/CreateNewUser.php100%
-app/Actions/Jetstream/DeleteUser.phppr18 67%
-app/Actions/Jetstream/InviteTeamMember.phppa80 97%
-app/Actions/Jetstream/RemoveTeamMember.php100%
-app/Actions/Jetstream/DeleteTeam.php100%
-app/Actions/Jetstream/AddTeamMember.phppa73 97%
-app/Actions/Jetstream/UpdateTeamName.php100%
-app/Actions/Jetstream/CreateTeam.php100%
-app/View/Components/GuestLayout.php100%
-app/View/Components/AppLayout.php100%
-app/Console/Kernel.php100%
+app/Actions/Fortify/ResetUserPassword.php  100%
+app/Actions/Fortify/CreateNewUser.php  100%
+app/Actions/Jetstream/DeleteUser.php  pr18 67%
+app/Actions/Jetstream/InviteTeamMember.php  pa80 97%
+app/Actions/Jetstream/RemoveTeamMember.php  100%
+app/Actions/Jetstream/DeleteTeam.php  100%
+app/Actions/Jetstream/AddTeamMember.php  pa73 97%
+app/Actions/Jetstream/UpdateTeamName.php  100%
+app/Actions/Jetstream/CreateTeam.php  100%
+app/View/Components/GuestLayout.php  100%
+app/View/Components/AppLayout.php  100%
+app/Console/Kernel.php  100%
 Total: 98.2 %
 ```
 
@@ -77,4 +77,4 @@ In addition, Pest supports reporting your type coverage to a specific file:
 
 ---
 
-In this chapter, we have discussed Pest's Type Coverage plugin and how you may use it to measure the percentage of code that is covered by type declarations. In the following chapter, we explain how you may use mutation testing to improve the quality of your tests: [Mutation Testing →](/docs/mutation-testing)
+In this chapter, we have discussed Pest's Type Coverage plugin and how you may use it to measure the percentage of code that is covered by type declarations. In the following chapter, we explain how you may use mutation testing to improve the quality of your tests: [Mutation Testing →](https://pestphp.com/docs/mutation-testing)

@@ -20,7 +20,7 @@ pest()->beforeEach(function () {
 });
 ```
 
-In fact, any of the hooks mentioned in the [Hooks](/docs/hooks) documentation may also be used within your `Pest.php` configuration file:
+In fact, any of the hooks mentioned in the [Hooks](https://pestphp.com/docs/hooks) documentation may also be used within your `Pest.php` configuration file:
 
 ```php
 pest()->extend(TestCase::class)->beforeAll(function () {
@@ -38,4 +38,4 @@ Any `before*` hooks defined in the `Pest.php` configuration file will run prior 
 
 ---
 
-Next, let's look at how to reduce duplication across your test suite by extracting reusable logic into custom helper functions: [Custom Helpers](/docs/custom-helpers)
+Next, let's look at how to reduce duplication across your test suite by extracting reusable logic into custom helper functions: [Custom Helpers](https://pestphp.com/docs/custom-helpers)

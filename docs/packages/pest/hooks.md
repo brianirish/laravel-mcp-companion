@@ -129,4 +129,4 @@ As with the `beforeAll()` hook, the `$this` variable is not available in the `af
 
 ---
 
-Once you have mastered using hooks to set up preconditions and clean-up actions for your tests, we are ready to discuss "Datasets", which allow you to run the same test with different inputs or parameters. Datasets let you thoroughly test your code under a variety of conditions and edge cases, helping you identify and fix bugs that may not be immediately obvious: [Datasets →](/docs/datasets)
+Once you have mastered using hooks to set up preconditions and clean-up actions for your tests, we are ready to discuss "Datasets", which allow you to run the same test with different inputs or parameters. Datasets let you thoroughly test your code under a variety of conditions and edge cases, helping you identify and fix bugs that may not be immediately obvious: [Datasets →](https://pestphp.com/docs/datasets)

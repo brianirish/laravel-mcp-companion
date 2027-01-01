@@ -186,7 +186,7 @@ The Global Assertions Plugin is archived and should be removed from your depende
 -    "pestphp/pest-plugin-global-assertions": "^1.0.0",
 ```
 
-If you relied on the Global Assertions Plugin, you may access the same underlying assertions using the `$this` variable. Alternatively, you may migrate to the [Expectation API](/docs/expectations):
+If you relied on the Global Assertions Plugin, you may access the same underlying assertions using the `$this` variable. Alternatively, you may migrate to the [Expectation API](https://pestphp.com/docs/expectations):
 
 ```diff
 test('sum', function () {
@@ -270,8 +270,8 @@ If you are utilizing "bound" datasets and binding a single dataset argument, you
 
 > **Likelihood Of Impact**: Very Low
 
-Although we previously documented in Pest 1 that datasets should only be declared using the `dataset` function in the `tests/Pest.php` or `tests/Datasets.php` files, you could actually declare datasets in any test file within your test suite. However, in Pest 2, with the introduction of [scoped datasets](/docs/datasets#content-scoped-datasets), datasets declared in a test file can only be utilized within that same test file. Therefore, if you have a dataset that needs to be accessible globally, please ensure that it is placed in either the `tests/Pest.php` or `tests/Datasets.php` files.
+Although we previously documented in Pest 1 that datasets should only be declared using the `dataset` function in the `tests/Pest.php` or `tests/Datasets.php` files, you could actually declare datasets in any test file within your test suite. However, in Pest 2, with the introduction of [scoped datasets](https://pestphp.com/docs/datasets#content-scoped-datasets), datasets declared in a test file can only be utilized within that same test file. Therefore, if you have a dataset that needs to be accessible globally, please ensure that it is placed in either the `tests/Pest.php` or `tests/Datasets.php` files.
 
 ---
 
-This concludes the Pest 2 upgrade guide. In the next chapter, we'll cover how you may migrate your tests from PHPUnit to Pest: [Migrating From PHPUnit](/docs/migrating-from-phpunit-guide)
+This concludes the Pest 2 upgrade guide. In the next chapter, we'll cover how you may migrate your tests from PHPUnit to Pest: [Migrating From PHPUnit](https://pestphp.com/docs/migrating-from-phpunit-guide)

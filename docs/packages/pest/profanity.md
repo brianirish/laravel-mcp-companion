@@ -21,24 +21,24 @@ Once the plugin is installed, you may use the `--profanity` option to generate a
 The Profanity plugin does not require you to write any tests. Instead, it analyzes your codebase and generates a report of your profanity. This report will display a list of files and their corresponding profanity results:
 
 ```text
-app/Providers/AppServiceProvider.phpOK
-app/Models/User.phpOK
-app/Http/Requests/Auth/LoginRequest.phpOK
-app/Http/Requests/ProfileUpdateRequest.phppr20(shit)
-app/Http/Controllers/Controller.phpOK
-app/Http/Controllers/Auth/NewPasswordController.phpOK
-app/Http/Controllers/Auth/EmailVerificationPromptController.phpOK
-app/Http/Controllers/Auth/VerifyEmailController.phpOK
-app/Http/Controllers/Auth/PasswordResetLinkController.phpOK
-app/Http/Controllers/Auth/PasswordController.phppr18(dogshit)
-app/Http/Controllers/Auth/EmailVerificationNotificationController.phpOK
-app/Http/Controllers/Auth/AuthenticatedSessionController.phpOK
-app/Http/Controllers/Auth/RegisteredUserController.phpOK
-app/Http/Controllers/Auth/ConfirmablePasswordController.phpOK
-app/Http/Controllers/ProfileController.phppr19(fuck), pr46(shit)
-app/View/Components/GuestLayout.phpOK
-app/View/Components/AppLayout.phpOK
-app/Console/Commands/ListUsersCommand.phppr36(bastard)
+app/Providers/AppServiceProvider.php  OK
+app/Models/User.php  OK
+app/Http/Requests/Auth/LoginRequest.php  OK
+app/Http/Requests/ProfileUpdateRequest.php  pr20(shit)
+app/Http/Controllers/Controller.php  OK
+app/Http/Controllers/Auth/NewPasswordController.php  OK
+app/Http/Controllers/Auth/EmailVerificationPromptController.php  OK
+app/Http/Controllers/Auth/VerifyEmailController.php  OK
+app/Http/Controllers/Auth/PasswordResetLinkController.php  OK
+app/Http/Controllers/Auth/PasswordController.php  pr18(dogshit)
+app/Http/Controllers/Auth/EmailVerificationNotificationController.php  OK
+app/Http/Controllers/Auth/AuthenticatedSessionController.php  OK
+app/Http/Controllers/Auth/RegisteredUserController.php  OK
+app/Http/Controllers/Auth/ConfirmablePasswordController.php  OK
+app/Http/Controllers/ProfileController.php  pr19(fuck), pr46(shit)
+app/View/Components/GuestLayout.php  OK
+app/View/Components/AppLayout.php  OK
+app/Console/Commands/ListUsersCommand.php  pr36(bastard)
 
   ERROR  Found 5 instances of profanity in 4 files
 ```
@@ -105,4 +105,4 @@ const string Fuck; // @pest-ignore-profanity
 
 ---
 
-In this chapter, we have discussed Pest's Profanity plugin and how it helps you maintain a professional codebase. In the next chapter, we will explore the additional CLI options that Pest provides: [CLI API Reference](/docs/cli-api-reference)
+In this chapter, we have discussed Pest's Profanity plugin and how it helps you maintain a professional codebase. In the next chapter, we will explore the additional CLI options that Pest provides: [CLI API Reference](https://pestphp.com/docs/cli-api-reference)

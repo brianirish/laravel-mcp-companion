@@ -85,7 +85,7 @@ The value's type continues to flow through the entire expectation API, including
 
 ### Higher Order Expectations
 
-[Higher order expectations](/docs/higher-order-testing) are fully typed as well. When you access a property or call a method on an expectation, the plugin resolves its type from the underlying value — and after each assertion, the chain returns to the original value, exactly as it does at runtime:
+[Higher order expectations](https://pestphp.com/docs/higher-order-testing) are fully typed as well. When you access a property or call a method on an expectation, the plugin resolves its type from the underlying value — and after each assertion, the chain returns to the original value, exactly as it does at runtime:
 
 ```php
 expect($user)
@@ -227,4 +227,4 @@ Reports `coversClass()`, `coversTrait()`, and `coversFunction()` calls that refe
 
 ---
 
-In this chapter, we have discussed how Pest's PHPStan plugin brings accurate static analysis to your test suite. In the following chapter, we explore the wider ecosystem of plugins that can enhance your Pest experience: [Plugins →](/docs/plugins)
+In this chapter, we have discussed how Pest's PHPStan plugin brings accurate static analysis to your test suite. In the following chapter, we explore the wider ecosystem of plugins that can enhance your Pest experience: [Plugins →](https://pestphp.com/docs/plugins)

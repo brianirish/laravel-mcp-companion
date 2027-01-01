@@ -136,7 +136,7 @@ In addition to the individual expectations, the expectation API also provides se
 </div>
 
 <a name="expect-toBe"></a>
-### `toBe()`
+## `toBe()`
 
 This expectation ensures that both `$value` and `$expected` share the same type and value.
 
@@ -149,7 +149,7 @@ expect(new StdClass())->not->toBe(new StdClass());
 ```
 
 <a name="expect-toBeBetween"></a>
-### `toBeBetween()`
+## `toBeBetween()`
 
 This expectation ensures that `$value` is between two values. It works with `int`, `float`, and `DateTime`:
 
@@ -165,7 +165,7 @@ expect($expectationDate)->toBeBetween($oldestDate, $latestDate);
 ```
 
 <a name="expect-toBeEmpty"></a>
-### `toBeEmpty()`
+## `toBeEmpty()`
 
 This expectation ensures that `$value` is empty:
 
@@ -176,7 +176,7 @@ expect(null)->toBeEmpty();
 ```
 
 <a name="expect-toBeTrue"></a>
-### `toBeTrue()`
+## `toBeTrue()`
 
 This expectation ensures that `$value` is true:
 
@@ -185,7 +185,7 @@ expect($isPublished)->toBeTrue();
 ```
 
 <a name="expect-toBeTruthy"></a>
-### `toBeTruthy()`
+## `toBeTruthy()`
 
 This expectation ensures that `$value` is truthy:
 
@@ -195,7 +195,7 @@ expect('1')->toBeTruthy();
 ```
 
 <a name="expect-toBeFalse"></a>
-### `toBeFalse()`
+## `toBeFalse()`
 
 This expectation ensures that `$value` is false:
 
@@ -204,7 +204,7 @@ expect($isPublished)->toBeFalse();
 ```
 
 <a name="expect-toBeFalsy"></a>
-### `toBeFalsy()`
+## `toBeFalsy()`
 
 This expectation ensures that `$value` is falsy:
 
@@ -214,7 +214,7 @@ expect('')->toBeFalsy();
 ```
 
 <a name="expect-toBeGreaterThan"></a>
-### `toBeGreaterThan($expected)`
+## `toBeGreaterThan($expected)`
 
 This expectation ensures that `$value` is greater than `$expected`:
 
@@ -223,7 +223,7 @@ expect($count)->toBeGreaterThan(20);
 ```
 
 <a name="expect-toBeGreaterThanOrEqual"></a>
-### `toBeGreaterThanOrEqual($expected)`
+## `toBeGreaterThanOrEqual($expected)`
 
 This expectation ensures that `$value` is greater than or equal to `$expected`:
 
@@ -232,7 +232,7 @@ expect($count)->toBeGreaterThanOrEqual(21);
 ```
 
 <a name="expect-toBeLessThan"></a>
-### `toBeLessThan($expected)`
+## `toBeLessThan($expected)`
 
 This expectation ensures that `$value` is less than `$expected`:
 
@@ -241,7 +241,7 @@ expect($count)->toBeLessThan(3);
 ```
 
 <a name="expect-toBeLessThanOrEqual"></a>
-### `toBeLessThanOrEqual($expected)`
+## `toBeLessThanOrEqual($expected)`
 
 This expectation ensures that `$value` is less than or equal to `$expected`:
 
@@ -250,7 +250,7 @@ expect($count)->toBeLessThanOrEqual(2);
 ```
 
 <a name="expect-toContain"></a>
-### `toContain($needles)`
+## `toContain($needles)`
 
 This expectation ensures that all the given needles are elements of the `$value`:
 
@@ -261,7 +261,7 @@ expect([1, 2, 3, 4])->toContain(2, 4);
 ```
 
 <a name="expect-toContainEqual"></a>
-### `toContainEqual($needles)`
+## `toContainEqual($needles)`
 
 This expectation ensures that all the given needles are elements (in terms of equality) of the `$value`:
 
@@ -271,7 +271,7 @@ expect([1, 2, 3])->toContainEqual('1', '2');
 ```
 
 <a name="expect-toContainOnlyInstancesOf"></a>
-### `toContainOnlyInstancesOf($class)`
+## `toContainOnlyInstancesOf($class)`
 
 This expectation ensures that `$value` contains only instances of `$class`:
 
@@ -282,7 +282,7 @@ expect($dates)->toContainOnlyInstancesOf(DateTime::class);
 ```
 
 <a name="expect-toHaveCount"></a>
-### `toHaveCount(int $count)`
+## `toHaveCount(int $count)`
 
 This expectation ensures that the `$count` provided matches the number of elements in an iterable `$value`:
 
@@ -291,7 +291,7 @@ expect(['Nuno', 'Luke', 'Alex', 'Dan'])->toHaveCount(4);
 ```
 
 <a name="expect-toHaveProperty"></a>
-### `toHaveProperty(string $name, $value = null)`
+## `toHaveProperty(string $name, $value = null)`
 
 This expectation ensures that `$value` has a property named `$name`.
 
@@ -304,7 +304,7 @@ expect($user)->toHaveProperty('is_active', 'true');
 ```
 
 <a name="expect-toHaveProperties"></a>
-### `toHaveProperties(iterable $name)`
+## `toHaveProperties(iterable $name)`
 
 This expectation ensures that `$value` has property names matching all the names contained in `$names`:
 
@@ -322,7 +322,7 @@ expect($user)->toHaveProperties([
 ```
 
 <a name="expect-toMatchArray"></a>
-### `toMatchArray($array)`
+## `toMatchArray($array)`
 
 This expectation ensures that the `$value` array matches the given `$array` subset:
 
@@ -341,7 +341,7 @@ expect($user)->toMatchArray([
 ```
 
 <a name="expect-toMatchObject"></a>
-### `toMatchObject($object)`
+## `toMatchObject($object)`
 
 This expectation ensures that the `$value` object matches a subset of the properties of a given `$object`:
 
@@ -358,7 +358,7 @@ expect($user)->toMatchObject([
 ```
 
 <a name="expect-toMatchXmlSchema"></a>
-### `toMatchXmlSchema($schema)`
+## `toMatchXmlSchema($schema)`
 
 This expectation ensures that the `$value` XML is valid against the XSD file at the given `$schema` path. The `$value` may be an XML string or a `DOMDocument` instance:
 
@@ -378,7 +378,7 @@ If the XML does not match the schema, the failure will list each violation toget
 > **Note:** Pest never loads a schema from the network. If your schema imports a remote schema, you should place a copy of that file, using the same file name, in the same directory as your schema.
 
 <a name="expect-toEqual"></a>
-### `toEqual($expected)`
+## `toEqual($expected)`
 
 This expectation ensures that `$value` and `$expected` have the same value:
 
@@ -389,7 +389,7 @@ expect(new StdClass())->toEqual(new StdClass());
 ```
 
 <a name="expect-toEqualCanonicalizing"></a>
-### `toEqualCanonicalizing($expected)`
+## `toEqualCanonicalizing($expected)`
 
 This expectation ensures that `$value` and `$expected` have the same values, no matter what order the elements are given in:
 
@@ -402,7 +402,7 @@ expect($usersAsc)->not->toEqual($usersDesc);
 ```
 
 <a name="expect-toEqualWithDelta"></a>
-### `toEqualWithDelta($expected, float $delta)`
+## `toEqualWithDelta($expected, float $delta)`
 
 This expectation ensures that the absolute difference between `$value` and `$expected` is lower than `$delta`:
 
@@ -414,7 +414,7 @@ expect(14)->toEqualWithDelta(10, 0.1); // Fail
 ```
 
 <a name="expect-toBeIn"></a>
-### `toBeIn()`
+## `toBeIn()`
 
 This expectation ensures that `$value` is one of the given values:
 
@@ -423,7 +423,7 @@ expect($newUser->status)->toBeIn(['pending', 'new', 'active']);
 ```
 
 <a name="expect-toBeInfinite"></a>
-### `toBeInfinite()`
+## `toBeInfinite()`
 
 This expectation ensures that `$value` is infinite:
 
@@ -432,7 +432,7 @@ expect(log(0))->toBeInfinite();
 ```
 
 <a name="expect-toBeInstanceOf"></a>
-### `toBeInstanceOf($class)`
+## `toBeInstanceOf($class)`
 
 This expectation ensures that `$value` is an instance of `$class`:
 
@@ -441,7 +441,7 @@ expect($user)->toBeInstanceOf(User::class);
 ```
 
 <a name="expect-toBeArray"></a>
-### `toBeArray()`
+## `toBeArray()`
 
 This expectation ensures that `$value` is an array:
 
@@ -450,7 +450,7 @@ expect(['Pest','PHP','Laravel'])->toBeArray();
 ```
 
 <a name="expect-toBeBool"></a>
-### `toBeBool()`
+## `toBeBool()`
 
 This expectation ensures that `$value` is of type bool:
 
@@ -459,7 +459,7 @@ expect($isActive)->toBeBool();
 ```
 
 <a name="expect-toBeCallable"></a>
-### `toBeCallable()`
+## `toBeCallable()`
 
 This expectation ensures that `$value` is of type callable:
 
@@ -470,7 +470,7 @@ expect($myFunction)->toBeCallable();
 ```
 
 <a name="expect-toBeFile"></a>
-### `toBeFile()`
+## `toBeFile()`
 
 This expectation ensures that the string `$value` is an existing file:
 
@@ -479,7 +479,7 @@ expect('/tmp/some-file.tmp')->toBeFile();
 ```
 
 <a name="expect-toBeFloat"></a>
-### `toBeFloat()`
+## `toBeFloat()`
 
 This expectation ensures that `$value` is of type float:
 
@@ -488,7 +488,7 @@ expect($height)->toBeFloat();
 ```
 
 <a name="expect-toBeInt"></a>
-### `toBeInt()`
+## `toBeInt()`
 
 This expectation ensures that `$value` is of type integer:
 
@@ -497,7 +497,7 @@ expect($count)->toBeInt();
 ```
 
 <a name="expect-toBeIterable"></a>
-### `toBeIterable()`
+## `toBeIterable()`
 
 This expectation ensures that `$value` is of type iterable:
 
@@ -506,7 +506,7 @@ expect($array)->toBeIterable();
 ```
 
 <a name="expect-toBeNumeric"></a>
-### `toBeNumeric()`
+## `toBeNumeric()`
 
 This expectation ensures that `$value` is of type numeric:
 
@@ -517,7 +517,7 @@ expect('10')->toBeNumeric();
 ```
 
 <a name="expect-toBeDigits"></a>
-### `toBeDigits()`
+## `toBeDigits()`
 
 This expectation ensures that `$value` contains only digits:
 
@@ -530,7 +530,7 @@ expect('0.123')->not->toBeDigits();
 ```
 
 <a name="expect-toBeObject"></a>
-### `toBeObject()`
+## `toBeObject()`
 
 This expectation ensures that `$value` is of type object:
 
@@ -541,7 +541,7 @@ expect($object)->toBeObject();
 ```
 
 <a name="expect-toBeResource"></a>
-### `toBeResource()`
+## `toBeResource()`
 
 This expectation ensures that `$value` is of type resource:
 
@@ -552,7 +552,7 @@ expect($handle)->toBeResource();
 ```
 
 <a name="expect-toBeScalar"></a>
-### `toBeScalar()`
+## `toBeScalar()`
 
 This expectation ensures that `$value` is of type scalar:
 
@@ -565,7 +565,7 @@ expect([1, '1'])->not->toBeScalar();
 ```
 
 <a name="expect-toBeString"></a>
-### `toBeString()`
+## `toBeString()`
 
 This expectation ensures that `$value` is of type string:
 
@@ -574,7 +574,7 @@ expect($string)->toBeString();
 ```
 
 <a name="expect-toBeJson"></a>
-### `toBeJson()`
+## `toBeJson()`
 
 This expectation ensures that `$value` is a JSON string:
 
@@ -583,7 +583,7 @@ expect('{"hello":"world"}')->toBeJson();
 ```
 
 <a name="expect-toBeNan"></a>
-### `toBeNan()`
+## `toBeNan()`
 
 This expectation ensures that `$value` is not a number (NaN):
 
@@ -592,7 +592,7 @@ expect(sqrt(-1))->toBeNan();
 ```
 
 <a name="expect-toBeNull"></a>
-### `toBeNull()`
+## `toBeNull()`
 
 This expectation ensures that `$value` is null:
 
@@ -601,7 +601,7 @@ expect(null)->toBeNull();
 ```
 
 <a name="expect-toHaveKey"></a>
-### `toHaveKey(string $key)`
+## `toHaveKey(string $key)`
 
 This expectation ensures that `$value` contains the provided `$key`:
 
@@ -613,7 +613,7 @@ expect(['user' => ['name' => 'Nuno', 'surname' => 'Maduro']])->toHaveKey('user.n
 ```
 
 <a name="expect-toHaveKeys"></a>
-### `toHaveKeys(array $keys)`
+## `toHaveKeys(array $keys)`
 
 This expectation ensures that `$value` contains the provided `$keys`:
 
@@ -623,7 +623,7 @@ expect(['message' => ['from' => 'Nuno', 'to' => 'Luke'] ])->toHaveKeys(['message
 ```
 
 <a name="expect-toHaveLength"></a>
-### `toHaveLength(int $number)`
+## `toHaveLength(int $number)`
 
 This expectation ensures that the provided `$number` matches the length of a string `$value` or the number of elements in an iterable `$value`:
 
@@ -633,7 +633,7 @@ expect(['Nuno', 'Maduro'])->toHaveLength(2);
 ```
 
 <a name="expect-toBeDirectory"></a>
-### `toBeDirectory()`
+## `toBeDirectory()`
 
 This expectation ensures that the string `$value` is a directory:
 
@@ -642,7 +642,7 @@ expect('/tmp')->toBeDirectory();
 ```
 
 <a name="expect-toBeReadableDirectory"></a>
-### `toBeReadableDirectory()`
+## `toBeReadableDirectory()`
 
 This expectation ensures that the string `$value` is a directory and that it is readable:
 
@@ -651,7 +651,7 @@ expect('/tmp')->toBeReadableDirectory();
 ```
 
 <a name="expect-toBeReadableFile"></a>
-### `toBeReadableFile()`
+## `toBeReadableFile()`
 
 This expectation ensures that the string `$value` is a file and that it is readable:
 
@@ -660,7 +660,7 @@ expect('/tmp/some-file.tmp')->toBeReadableFile();
 ```
 
 <a name="expect-toBeWritableDirectory"></a>
-### `toBeWritableDirectory()`
+## `toBeWritableDirectory()`
 
 This expectation ensures that the string `$value` is a directory and that it is writable:
 
@@ -669,7 +669,7 @@ expect('/tmp')->toBeWritableDirectory();
 ```
 
 <a name="expect-toBeWritableFile"></a>
-### `toBeWritableFile()`
+## `toBeWritableFile()`
 
 This expectation ensures that the string `$value` is a file and that it is writable:
 
@@ -678,7 +678,7 @@ expect('/tmp/some-file.tmp')->toBeWritableFile();
 ```
 
 <a name="expect-toStartWith"></a>
-### `toStartWith(string $expected)`
+## `toStartWith(string $expected)`
 
 This expectation ensures that `$value` starts with the provided string:
 
@@ -687,7 +687,7 @@ expect('Hello World')->toStartWith('Hello');
 ```
 
 <a name="expect-toThrow"></a>
-### `toThrow()`
+## `toThrow()`
 
 This expectation ensures that a closure throws a specific exception class, exception message, or both:
 
@@ -699,7 +699,7 @@ expect(fn() => throw new Exception('Something happened.'))->toThrow(new Exceptio
 ```
 
 <a name="expect-toMatch"></a>
-### `toMatch(string $expression)`
+## `toMatch(string $expression)`
 
 This expectation ensures that `$value` matches a regular expression:
 
@@ -708,7 +708,7 @@ expect('Hello World')->toMatch('/^hello wo.*$/i');
 ```
 
 <a name="expect-toEndWith"></a>
-### `toEndWith(string $expected)`
+## `toEndWith(string $expected)`
 
 This expectation ensures that `$value` ends with the provided string:
 
@@ -717,7 +717,7 @@ expect('Hello World')->toEndWith('World');
 ```
 
 <a name="expect-toMatchConstraint"></a>
-### `toMatchConstraint(Constraint $constraint)`
+## `toMatchConstraint(Constraint $constraint)`
 
 This expectation ensures that `$value` matches a specified PHPUnit constraint:
 
@@ -728,7 +728,7 @@ expect(true)->toMatchConstraint(new IsTrue());
 ```
 
 <a name="expect-toBeUppercase"></a>
-### `toBeUppercase(string $expected)`
+## `toBeUppercase(string $expected)`
 
 This expectation ensures that `$value` is uppercase:
 
@@ -737,7 +737,7 @@ expect('PESTPHP')->toBeUppercase();
 ```
 
 <a name="expect-toBeLowercase"></a>
-### `toBeLowercase(string $expected)`
+## `toBeLowercase(string $expected)`
 
 This expectation ensures that `$value` is lowercase:
 
@@ -746,7 +746,7 @@ expect('pestphp')->toBeLowercase();
 ```
 
 <a name="expect-toBeAlpha"></a>
-### `toBeAlpha(string $expected)`
+## `toBeAlpha(string $expected)`
 
 This expectation ensures that `$value` only contains alpha characters:
 
@@ -755,7 +755,7 @@ expect('pestphp')->toBeAlpha();
 ```
 
 <a name="expect-toBeAlphaNumeric"></a>
-### `toBeAlphaNumeric(string $expected)`
+## `toBeAlphaNumeric(string $expected)`
 
 This expectation ensures that `$value` only contains alphanumeric characters:
 
@@ -764,7 +764,7 @@ expect('pestPHP123')->toBeAlphaNumeric();
 ```
 
 <a name="expect-toBeSnakeCase"></a>
-### `toBeSnakeCase()`
+## `toBeSnakeCase()`
 
 This expectation ensures that `$value` only contains string in snake_case format:
 
@@ -773,7 +773,7 @@ expect('snake_case')->toBeSnakeCase();
 ```
 
 <a name="expect-toBeKebabCase"></a>
-### `toBeKebabCase()`
+## `toBeKebabCase()`
 
 This expectation ensures that `$value` only contains string in kebab-case format:
 
@@ -782,7 +782,7 @@ expect('kebab-case')->toBeKebabCase();
 ```
 
 <a name="expect-toBeCamelCase"></a>
-### `toBeCamelCase()`
+## `toBeCamelCase()`
 
 This expectation ensures that `$value` only contains string in camelCase format:
 
@@ -791,7 +791,7 @@ expect('camelCase')->toBeCamelCase();
 ```
 
 <a name="expect-toBeStudlyCase"></a>
-### `toBeStudlyCase()`
+## `toBeStudlyCase()`
 
 This expectation ensures that `$value` only contains string in StudlyCase format:
 
@@ -800,7 +800,7 @@ expect('StudlyCase')->toBeStudlyCase();
 ```
 
 <a name="expect-toHaveSnakeCaseKeys"></a>
-### `toHaveSnakeCaseKeys()`
+## `toHaveSnakeCaseKeys()`
 
 This expectation ensures that `$value` only contains an array with keys in snake_case format:
 
@@ -809,7 +809,7 @@ expect(['snake_case' => 'abc123'])->toHaveSnakeCaseKeys();
 ```
 
 <a name="expect-toHaveKebabCaseKeys"></a>
-### `toHaveKebabCaseKeys()`
+## `toHaveKebabCaseKeys()`
 
 This expectation ensures that `$value` only contains an array with keys in kebab-case format:
 
@@ -818,7 +818,7 @@ expect(['kebab-case' => 'abc123'])->toHaveKebabCaseKeys();
 ```
 
 <a name="expect-toHaveCamelCaseKeys"></a>
-### `toHaveCamelCaseKeys()`
+## `toHaveCamelCaseKeys()`
 
 This expectation ensures that `$value` only contains an array with keys in camelCase format:
 
@@ -827,7 +827,7 @@ expect(['camelCase' => 'abc123'])->toHaveCamelCaseKeys();
 ```
 
 <a name="expect-toHaveStudlyCaseKeys"></a>
-### `toHaveStudlyCaseKeys()`
+## `toHaveStudlyCaseKeys()`
 
 This expectation ensures that `$value` only contains an array with keys in StudlyCase format:
 
@@ -836,7 +836,7 @@ expect(['StudlyCase' => 'abc123'])->toHaveStudlyCaseKeys();
 ```
 
 <a name="expect-toHaveSameSize"></a>
-### `toHaveSameSize()`
+## `toHaveSameSize()`
 
 This expectation ensures that the size of `$value` and the provided iterable are the same:
 
@@ -845,7 +845,7 @@ expect(['foo', 'bar'])->toHaveSameSize(['baz', 'bazz']);
 ```
 
 <a name="expect-toBeEmail"></a>
-### `toBeEmail()`
+## `toBeEmail()`
 
 This expectation ensures that `$value` is a valid email address:
 
@@ -854,7 +854,7 @@ expect('user@example.com')->toBeEmail();
 ```
 
 <a name="expect-toBeUrl"></a>
-### `toBeUrl()`
+## `toBeUrl()`
 
 This expectation ensures that `$value` is a URL:
 
@@ -863,7 +863,7 @@ expect('https://pestphp.com/')->toBeUrl();
 ```
 
 <a name="expect-toBeUuid"></a>
-### `toBeUuid()`
+## `toBeUuid()`
 
 This expectation ensures that `$value` is a UUID:
 
@@ -872,7 +872,7 @@ expect('ca0a8228-cdf6-41db-b34b-c2f31485796c')->toBeUuid();
 ```
 
 <a name="expect-toBeUlid"></a>
-### `toBeUlid()`
+## `toBeUlid()`
 
 This expectation ensures that `$value` is a ULID:
 
@@ -881,7 +881,7 @@ expect('01ARZ3NDEKTSV4RRFFQ69G5FAV')->toBeUlid();
 ```
 
 <a name="expect-toBeBase64"></a>
-### `toBeBase64()`
+## `toBeBase64()`
 
 This expectation ensures that `$value` is a valid base64-encoded string:
 
@@ -890,7 +890,7 @@ expect('Zm9vYmFy')->toBeBase64();
 ```
 
 <a name="expect-toBeDomain"></a>
-### `toBeDomain()`
+## `toBeDomain()`
 
 This expectation ensures that `$value` is a valid domain name:
 
@@ -899,7 +899,7 @@ expect('example.com')->toBeDomain();
 ```
 
 <a name="expect-toBeHexadecimal"></a>
-### `toBeHexadecimal()`
+## `toBeHexadecimal()`
 
 This expectation ensures that `$value` is a valid hexadecimal string:
 
@@ -908,7 +908,7 @@ expect('deadbeef')->toBeHexadecimal();
 ```
 
 <a name="expect-toBeHostname"></a>
-### `toBeHostname()`
+## `toBeHostname()`
 
 This expectation ensures that `$value` is a valid hostname:
 
@@ -917,7 +917,7 @@ expect('example.com')->toBeHostname();
 ```
 
 <a name="expect-toBeIpAddress"></a>
-### `toBeIpAddress()`
+## `toBeIpAddress()`
 
 This expectation ensures that `$value` is a valid IP address:
 
@@ -926,7 +926,7 @@ expect('192.168.1.1')->toBeIpAddress();
 ```
 
 <a name="expect-toBeMacAddress"></a>
-### `toBeMacAddress()`
+## `toBeMacAddress()`
 
 This expectation ensures that `$value` is a valid MAC address:
 
@@ -935,7 +935,7 @@ expect('00:1a:2b:3c:4d:5e')->toBeMacAddress();
 ```
 
 <a name="expect-and"></a>
-### `and($value)`
+## `and($value)`
 
 The `and()` modifier allows you to pass a new `$value`, enabling you to chain multiple expectations in a single test:
 
@@ -945,7 +945,7 @@ expect($id)->toBe(14)
 ```
 
 <a name="expect-dd"></a>
-### `dd()`
+## `dd()`
 
 The `dd()` modifier allows you to dump the current expectation `$value` and stop code execution. This can be helpful for debugging, allowing you to inspect the current state of the `$value` at a particular point in your test:
 
@@ -958,7 +958,7 @@ expect([1, 2])->sequence(
 ```
 
 <a name="expect-ddWhen"></a>
-### `ddWhen($condition)`
+## `ddWhen($condition)`
 
 The `ddWhen()` modifier allows you to dump the current expectation `$value` and stop code execution when the given `$condition` is truthy:
 
@@ -969,7 +969,7 @@ expect([1, 2])->each(
 ```
 
 <a name="expect-ddUnless"></a>
-### `ddUnless($condition)`
+## `ddUnless($condition)`
 
 The `ddUnless()` modifier allows you to dump the current expectation `$value` and stop code execution when the given `$condition` is falsy:
 
@@ -980,7 +980,7 @@ expect([1, 2])->each(
 ```
 
 <a name="expect-each"></a>
-### `each()`
+## `each()`
 
 The `each()` modifier allows you to create an expectation on each item of the given iterable. It works by iterating over the iterable and applying the expectation to each item:
 
@@ -992,7 +992,7 @@ expect([1, 2, 3])->each(fn ($number, $key) => $number->toEqual($key + 1));
 ```
 
 <a name="expect-json"></a>
-### `json()`
+## `json()`
 
 The `json()` modifier decodes the current expectation `$value` from JSON to an array:
 
@@ -1007,7 +1007,7 @@ expect('not-a-json')->json(); //Fails
 ```
 
 <a name="match"></a>
-### `match()`
+## `match()`
 
 The `match()` modifier executes the closure associated with the first array key that matches the value of the first argument given to the method:
 
@@ -1032,7 +1032,7 @@ expect($user->default_language)
 ```
 
 <a name="expect-not"></a>
-### `not`
+## `not`
 
 The `not` modifier allows you to invert the subsequent expectation:
 
@@ -1042,7 +1042,7 @@ expect(true)->not->toBeFalse();
 ```
 
 <a name="expect-ray"></a>
-### `ray()`
+## `ray()`
 
 The `ray()` modifier allows you to debug the current `$value` with [myray.app](https://myray.app/):
 
@@ -1055,7 +1055,7 @@ expect([1, 2])->sequence(
 ```
 
 <a name="expect-sequence"></a>
-### `sequence()`
+## `sequence()`
 
 The `sequence()` modifier allows you to specify a sequential set of expectations for a single iterable:
 
@@ -1084,7 +1084,7 @@ expect(['foo', 'bar', 'baz'])->sequence('foo', 'bar', 'baz');
 ```
 
 <a name="when"></a>
-### `when()`
+## `when()`
 
 The `when()` modifier runs the provided callback when the first argument passed to the method evaluates to true:
 
@@ -1095,7 +1095,7 @@ expect($user)
 ```
 
 <a name="unless"></a>
-### `unless()`
+## `unless()`
 
 The `unless()` modifier runs the provided callback when the first argument passed to the method evaluates to false:
 
@@ -1107,4 +1107,4 @@ expect($user)
 
 ---
 
-Now that you know how to write expectations, the next section covers hooks: helpful functions such as `beforeEach()` and `afterEach()` that you may use to set up preconditions and cleanup actions for your tests: [Hooks →](/docs/hooks)
+Now that you know how to write expectations, the next section covers hooks: helpful functions such as `beforeEach()` and `afterEach()` that you may use to set up preconditions and cleanup actions for your tests: [Hooks →](https://pestphp.com/docs/hooks)

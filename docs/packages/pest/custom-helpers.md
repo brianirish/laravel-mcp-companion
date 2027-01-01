@@ -24,7 +24,7 @@ it('can manage users', function () {
 })
 ```
 
-> **Note:** If your helper creates a custom expectation, you should write a dedicated [custom expectation](/docs/custom-expectations) instead.
+> **Note:** If your helper creates a custom expectation, you should write a dedicated [custom expectation](https://pestphp.com/docs/custom-expectations) instead.
 
 If your test helpers are used throughout your test suite, you may define them within the `tests/Pest.php` or `tests/Helpers.php` files. Alternatively, you may create a `tests/Helpers` directory to house your own helper files. All of these options will be automatically loaded by Pest:
 
@@ -83,4 +83,4 @@ it('may buy a book', function () {
 
 ---
 
-In this section, we explored creating custom helpers. Digging deeper, you may even want to generate a custom expectation. Let's jump into that topic in the next chapter: [Custom Expectations](/docs/custom-expectations)
+In this section, we explored creating custom helpers. Digging deeper, you may even want to generate a custom expectation. Let's jump into that topic in the next chapter: [Custom Expectations](https://pestphp.com/docs/custom-expectations)

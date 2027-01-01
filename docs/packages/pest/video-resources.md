@@ -77,4 +77,4 @@ Here, you will find links to Pest courses created by individual producers and ma
 
 ---
 
-We trust that you have found this chapter helpful. In the next chapter, you will find comprehensive details regarding Pest's support policy: [Support Policy →](/docs/support-policy)
+We trust that you have found this chapter helpful. In the next chapter, you will find comprehensive details regarding Pest's support policy: [Support Policy →](https://pestphp.com/docs/support-policy)

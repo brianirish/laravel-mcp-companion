@@ -544,4 +544,4 @@ To inspect the input, output, reasoning, and score behind each assertion, run in
 
 ---
 
-Now that you know how to evaluate AI agents with Pest, let's explore how to measure how much of your code your tests actually exercise: [Test Coverage](/docs/test-coverage)
+Now that you know how to evaluate AI agents with Pest, let's explore how to measure how much of your code your tests actually exercise: [Test Coverage](https://pestphp.com/docs/test-coverage)

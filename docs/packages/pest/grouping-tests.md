@@ -12,7 +12,7 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 ```
 
-As mentioned in the [Filtering Tests](/docs/filtering-tests) documentation, you may use the `--group` option to run the tests belonging to a specific group:
+As mentioned in the [Filtering Tests](https://pestphp.com/docs/filtering-tests) documentation, you may use the `--group` option to run the tests belonging to a specific group:
 
 ```bash
 ./vendor/bin/pest --group=feature
@@ -56,4 +56,4 @@ it('has home', function () {
 
 ---
 
-When setting up a test suite, you may need to share common hooks between different folders and groups. In such cases, Global Hooks can prove helpful: [Global Hooks](/docs/global-hooks)
+When setting up a test suite, you may need to share common hooks between different folders and groups. In such cases, Global Hooks can prove helpful: [Global Hooks](https://pestphp.com/docs/global-hooks)

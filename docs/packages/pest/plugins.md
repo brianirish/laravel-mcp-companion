@@ -4,7 +4,7 @@ Source: https://pestphp.com/docs/plugins/llms.txt
 
 In this section, we will discuss the official and community-developed plugins that we endorse. Plugins primarily offer namespaced functions, console commands, custom expectations, and additional command-line options that augment the default Pest experience.
 
-If you are a plugin developer, please consult our [documentation on creating plugins](/docs/creating-plugins) for more information on building your own Pest plugins.
+If you are a plugin developer, please consult our [documentation on creating plugins](https://pestphp.com/docs/creating-plugins) for more information on building your own Pest plugins.
 
 The following plugins are maintained by the Pest team:
 
@@ -150,4 +150,4 @@ it('can be decremented', function () {
 
 ---
 
-In this section, we have seen how plugins can enhance your Pest experience. Next, let's see how you may manage your team's tasks and responsibilities using Pest: [Team Management](/docs/team-management)
+In this section, we have seen how plugins can enhance your Pest experience. Next, let's see how you may manage your team's tasks and responsibilities using Pest: [Team Management](https://pestphp.com/docs/team-management)

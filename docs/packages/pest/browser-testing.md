@@ -1206,7 +1206,7 @@ Sometimes you may wish to debug your browser tests. Pest provides a convenient w
 ./vendor/bin/pest --debug
 ```
 
-Alternatively, you may use the `debug()` method in your test. It will limit execution to this test (like using [`only()`](/docs/filtering-tests#only)), pause the execution, and open the browser window:
+Alternatively, you may use the `debug()` method in your test. It will limit execution to this test (like using [`only()`](https://pestphp.com/docs/filtering-tests#only)), pause the execution, and open the browser window:
 
 ```php
 $page->debug();
@@ -1312,4 +1312,4 @@ Pest will also list the traces of the failed tests on the job's summary page. On
 
 ---
 
-Now, let's look at how the Agent plugin gives your AI coding agents a single command to verify a change actually works — running inside your full test suite, and, with this plugin installed, driving a real browser too: [Agent →](/docs/agent)
+Now, let's look at how the Agent plugin gives your AI coding agents a single command to verify a change actually works — running inside your full test suite, and, with this plugin installed, driving a real browser too: [Agent →](https://pestphp.com/docs/agent)

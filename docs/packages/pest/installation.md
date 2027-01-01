@@ -40,10 +40,10 @@ Tests:      2 passed (2 assertions)
 Duration:   0.09s
 ```
 
-If you are planning on using browser testing, you may install the `pest-plugin-browser` package to get started with browser testing in Pest. For more information, check out the [Browser Testing](/docs/browser-testing) documentation.
+If you are planning on using browser testing, you may install the `pest-plugin-browser` package to get started with browser testing in Pest. For more information, check out the [Browser Testing](https://pestphp.com/docs/browser-testing) documentation.
 
-Optionally, if you are migrating from PHPUnit, you may use the `pest-plugin-drift` package to automatically convert your PHPUnit tests to Pest. For more information, check out the [Migrating from PHPUnit](/docs/migrating-from-phpunit-guide) guide.
+Optionally, if you are migrating from PHPUnit, you may use the `pest-plugin-drift` package to automatically convert your PHPUnit tests to Pest. For more information, check out the [Migrating from PHPUnit](https://pestphp.com/docs/migrating-from-phpunit-guide) guide.
 
 ---
 
-After the installation process is finished, you may enhance your developer experience while working with Pest by configuring your editor: [Editor Setup →](/docs/editor-setup). If you are migrating from PHPUnit, check out the [Migration Guide →](/docs/migrating-from-phpunit-guide).
+After the installation process is finished, you may enhance your developer experience while working with Pest by configuring your editor: [Editor Setup →](https://pestphp.com/docs/editor-setup). If you are migrating from PHPUnit, check out the [Migration Guide →](https://pestphp.com/docs/migrating-from-phpunit-guide).

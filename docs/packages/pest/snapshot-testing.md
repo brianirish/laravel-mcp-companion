@@ -32,7 +32,7 @@ Of course, you may "rebuild" the snapshots at any time by using the `--update-sn
 
 ## Handling Dynamic Data
 
-Sometimes, the expected value may contain dynamic data that you cannot control, such as CSRF tokens in a form. In those cases, you may use [Expectation Pipes](/docs/custom-expectations#content-pipe-expectations) to replace that data. Here is an example:
+Sometimes, the expected value may contain dynamic data that you cannot control, such as CSRF tokens in a form. In those cases, you may use [Expectation Pipes](https://pestphp.com/docs/custom-expectations#content-pipe-expectations) to replace that data. Here is an example:
 
 ```php
 expect()->pipe('toMatchSnapshot', function (Closure $next) {
@@ -50,4 +50,4 @@ expect()->pipe('toMatchSnapshot', function (Closure $next) {
 
 ---
 
-In this chapter, we've seen how powerful snapshot testing can be. Next, let's explore browser testing and how Pest can drive a real browser to test your application's user interface: [Browser Testing](/docs/browser-testing)
+In this chapter, we've seen how powerful snapshot testing can be. Next, let's explore browser testing and how Pest can drive a real browser to test your application's user interface: [Browser Testing](https://pestphp.com/docs/browser-testing)

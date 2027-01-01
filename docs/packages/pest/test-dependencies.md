@@ -116,4 +116,4 @@ test('d', function ($testA, $testC, $testB) {
 
 ---
 
-While test dependencies are uncommon, they can be helpful for optimizing your tests and minimizing the need to recreate resources repeatedly. In the next chapter, we will explore how you may create plugins: [Creating Plugins](/docs/creating-plugins)
+While test dependencies are uncommon, they can be helpful for optimizing your tests and minimizing the need to recreate resources repeatedly. In the next chapter, we will explore how you may create plugins: [Creating Plugins](https://pestphp.com/docs/creating-plugins)
