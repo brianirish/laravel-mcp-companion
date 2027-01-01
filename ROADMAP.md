@@ -18,7 +18,7 @@ features and not as the point of the project.
 
 ---
 
-## Current Version: v1.0.1
+## Current Version: v1.1.0
 
 ### What it does today
 - **Framework documentation** for Laravel 6.x through 13.x, with version comparison
@@ -30,7 +30,8 @@ features and not as the point of the project.
 - **A nightly sync** with a health report for every source
 - **A Python package on PyPI** (`uvx laravel-mcp-companion`) as well as the Docker image, both
   carrying the documentation; the image is built for amd64 and arm64
-- **Install links** for Cursor and VS Code in the README
+- **Install links** for Cursor and VS Code in the README, and a bundle that installs it in
+  Claude Desktop
 
 ---
 
@@ -262,9 +263,9 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 - [x] Version checks and the release steps carry a release candidate
 - [x] Two security reviews of the code, the dependencies, the image and the workflows (2026-11-23 and 2026-12-07); what they found is fixed and listed in the changelog
 - [ ] A patch release on an older line once a newer tag exists; the version check rejects it today. Needed for the first security fix to 1.x after a 2.0
-- [x] Pest's own documentation as a source, read from the index its site publishes (on `main`, for 1.1.0)
+- [x] Pest's own documentation as a source, read from the index its site publishes (1.1.0)
 - [x] A persistent, user-writable location for documentation updates on a `pip` install
-- [x] An evaluation set for search ranking: 69 questions with known answers in `tests/eval/`, scored in CI (on `main`, for 1.1.0)
+- [x] An evaluation set for search ranking: 69 questions with known answers in `tests/eval/`, scored in CI (1.1.0)
 
 ---
 
@@ -273,6 +274,16 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 
 - [x] Inertia's documentation is read from laravel.com, where it moved on about 9 December
 - [x] A documentation index may link its pages relatively
+
+---
+
+## ✅ v1.1.0 - Pest, and a bundle for Claude Desktop (COMPLETED)
+**Released: December 2026. No change to the tools**
+
+- [x] Pest's documentation as a package source
+- [x] A `.mcpb` bundle attached to each release, which installs the server in Claude Desktop
+- [x] Search ranking scored against 69 questions with known answers
+- [x] CodeQL run from a workflow in the repository, after GitHub's default setup stopped starting on the nightly pull requests
 
 ---
 
