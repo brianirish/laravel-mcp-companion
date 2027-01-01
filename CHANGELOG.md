@@ -19,7 +19,7 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-31
+## [1.1.0] - 2027-01-01
 
 Pest's documentation, and a file that installs the server in Claude Desktop.
 The twelve tools, their arguments and their results are unchanged:
