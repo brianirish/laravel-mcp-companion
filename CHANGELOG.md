@@ -27,6 +27,12 @@ docs-only commit and contains no code change.
   by the nightly sync. The catalog entry for Pest now links to its
   installation page and not to the framework's testing page. Sample terminal
   output, which the site serves as HTML, is saved as plain code blocks.
+- **A bundle for Claude Desktop.** From the next release, each release has a
+  `laravel-mcp-companion-X.Y.Z.mcpb` file attached. Opening it in Claude
+  Desktop installs the server with no configuration file to edit. The bundle
+  is a few kilobytes: it has Claude Desktop install that version from PyPI
+  with uv, so the first start needs the network. `scripts/build_mcpb.py`
+  builds it.
 
 ### Changed
 - **CodeQL runs from a workflow in the repository**, `codeql.yaml`, and no

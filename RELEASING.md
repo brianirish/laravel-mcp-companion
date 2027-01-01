@@ -12,6 +12,7 @@ Builds run in GitHub Actions. The workflows are in `.github/workflows/`:
 | Release image | `release.yaml` | a `vX.Y.Z` or `docs-*` tag |
 | Publish to MCP Registry | `publish-mcp.yml` | a `vX.Y.Z` tag |
 | Publish to PyPI | `publish-pypi.yml` | a `vX.Y.Z` tag |
+| Publish bundle | `publish-mcpb.yml` | a `vX.Y.Z` tag |
 | Docs sync watch | `docs-sync-watch.yml` | a schedule, daily |
 
 Each can also be started from the Actions tab, or with `gh workflow run`.
@@ -40,7 +41,7 @@ changes anything but regular files under `docs/`.
 ## The image, the registry entry and the PyPI package
 
 Publishing a GitHub release creates a `vX.Y.Z` tag on `main`. The tag starts
-three things:
+four things:
 
 - **The Docker image.** The Release image workflow builds
   `ghcr.io/brianirish/laravel-mcp-companion:vX.Y.Z` for amd64 and arm64, and
@@ -66,6 +67,17 @@ three things:
   It runs a named release of the registry's `mcp-publisher`, checked against
   a digest. If the registry stops accepting that release, the workflow file
   says how to move to a newer one.
+
+- **The Claude Desktop bundle.** `.github/workflows/publish-mcpb.yml` runs
+  `scripts/build_mcpb.py` and attaches `laravel-mcp-companion-X.Y.Z.mcpb` to
+  the release. The bundle holds no code and no documentation: it tells the
+  client to install that version from PyPI with uv and start it. So the
+  workflow waits for the PyPI package before it attaches the file, and the
+  bundle's first start needs the network. Everything in it comes from
+  `pyproject.toml`, so there is no version to write for it. The job that
+  builds it can only read the repository, and the job that attaches it runs
+  none of the repository's code. To attach it to a release by hand:
+  `gh workflow run publish-mcpb.yml -f tag=vX.Y.Z`.
 
 The workflows name every action by commit. Dependabot opens a pull request,
 weekly, when an action or the Docker base image has a newer version.
@@ -104,7 +116,7 @@ it.
 3. **Merge it** once CI passes.
 4. **Publish the GitHub release** for `vX.Y.Z` targeting `main`, with notes
    taken from the changelog.
-5. **Check** that the Release image, PyPI and registry workflows succeeded,
+5. **Check** that the Release image, PyPI, registry and bundle workflows succeeded,
    and that `docker run --rm ghcr.io/brianirish/laravel-mcp-companion:vX.Y.Z --help`
    and `uvx laravel-mcp-companion@X.Y.Z --help` work. The registry lists the
    new version as its latest when this prints it:
