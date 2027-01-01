@@ -7,6 +7,7 @@ from pyproject.toml, and these tests hold it to that.
 
 import importlib.util
 import json
+import struct
 import tomllib
 import zipfile
 from pathlib import Path
@@ -54,8 +55,21 @@ class TestTheManifest:
     def test_uv_server_type_needs_manifest_version_0_4(self, builder, project):
         assert builder.build_manifest(project)["manifest_version"] == "0.4"
 
-    def test_asks_for_the_python_the_package_asks_for(self, builder, project):
-        assert builder.build_manifest(project)["compatibility"]["runtimes"]["python"] == project["requires-python"]
+    def test_asks_for_one_python_and_not_for_that_or_newer(self, builder, project):
+        """Given a range, uv downloads the newest Python, where a dependency
+        may have no built wheel yet and is compiled from source."""
+        assert project["requires-python"] == ">=3.12"
+        assert builder.bundle_python(project) == "3.12"
+        assert builder.build_manifest(project)["compatibility"]["runtimes"]["python"] == ">=3.12,<3.13"
+
+    def test_a_requirement_it_cannot_read_stops_the_build(self, builder):
+        with pytest.raises(ValueError):
+            builder.bundle_python({"requires-python": "~=3.12"})
+
+    def test_names_an_icon_that_is_in_the_bundle(self, builder, project, tmp_path):
+        manifest = builder.build_manifest(project)
+
+        assert manifest["icon"] in zipfile.ZipFile(builder.write_bundle(tmp_path)).namelist()
 
     def test_names_only_tools_the_server_has(self, builder, project):
         contract = json.loads((REPO_ROOT / "tests" / "protocol" / "contract.json").read_text(encoding="utf-8"))
@@ -69,8 +83,16 @@ class TestTheManifest:
 
 
 class TestTheBundle:
-    def test_holds_three_files_and_nothing_else(self, bundle):
-        assert sorted(bundle.namelist()) == ["manifest.json", "pyproject.toml", "src/server.py"]
+    def test_holds_four_files_and_nothing_else(self, bundle):
+        assert sorted(bundle.namelist()) == ["icon.png", "manifest.json", "pyproject.toml", "src/server.py"]
+
+    def test_the_icon_is_a_square_png_of_512_pixels(self, bundle):
+        data = bundle.read("icon.png")
+        width, height = struct.unpack(">II", data[16:24])
+
+        assert data[:8] == b"\x89PNG\r\n\x1a\n"
+        assert (width, height) == (512, 512)
+        assert len(data) < 100_000
 
     def test_is_named_for_the_version(self, builder, project, tmp_path):
         assert builder.write_bundle(tmp_path).name == f"laravel-mcp-companion-{project['version']}.mcpb"
@@ -79,7 +101,7 @@ class TestTheBundle:
         inner = tomllib.loads(bundle.read("pyproject.toml").decode())["project"]
 
         assert inner["dependencies"] == [f"laravel-mcp-companion=={project['version']}"]
-        assert inner["requires-python"] == project["requires-python"]
+        assert inner["requires-python"] == "==3.12.*"
         assert inner["name"] != project["name"], "the bundle must not shadow the package it installs"
 
     def test_the_entry_point_calls_the_entry_point_the_package_has(self, bundle, project):
