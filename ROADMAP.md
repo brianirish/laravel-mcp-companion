@@ -264,7 +264,7 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 - [ ] A patch release on an older line once a newer tag exists; the version check rejects it today. Needed for the first security fix to 1.x after a 2.0
 - [ ] Pest's own documentation as a source (its site publishes an index; the fetcher reads a different index format)
 - [x] A persistent, user-writable location for documentation updates on a `pip` install
-- [ ] An evaluation set for search ranking; today it is checked against a handful of queries
+- [x] An evaluation set for search ranking: 69 questions with known answers in `tests/eval/`, scored in CI (on `main`, for 1.1.0)
 
 ---
 
