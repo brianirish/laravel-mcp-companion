@@ -19,6 +19,12 @@ docs-only commit and contains no code change.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+Pest's documentation, and a file that installs the server in Claude Desktop.
+The twelve tools, their arguments and their results are unchanged:
+`tests/protocol/contract.json` is the one 1.0.0 shipped.
+
 ### Added
 - **Pest's documentation.** The 48 pages of pestphp.com's documentation are
   held with the other package docs, searched by `search_laravel_docs` and
@@ -27,14 +33,24 @@ docs-only commit and contains no code change.
   by the nightly sync. The catalog entry for Pest now links to its
   installation page and not to the framework's testing page. Sample terminal
   output, which the site serves as HTML, is saved as plain code blocks.
-- **A bundle for Claude Desktop.** From the next release, each release has a
+- **A bundle for Claude Desktop.** Each release, from this one, has a
   `laravel-mcp-companion-X.Y.Z.mcpb` file attached. Opening it in Claude
   Desktop installs the server with no configuration file to edit. The bundle
-  is a few kilobytes: it has Claude Desktop install that version from PyPI
-  with uv, so the first start needs the network. `scripts/build_mcpb.py`
-  builds it.
+  is 28 KB, most of it an icon: it has Claude Desktop install that version
+  from PyPI with uv, on Python 3.12, so installing needs the network.
+  `scripts/build_mcpb.py` builds it.
 
 ### Changed
+- **Pages read from a site's index are tidied as they are saved.** A link to
+  the same site by path (`/docs/hooks`) now names the site, so it leads
+  somewhere from a client. A page with a title and `###` headings only has
+  its headings raised a level, because search splits a page at `##` and such
+  a page was one section: Pest's list of ninety expectations was ranked and
+  read as a single 29 KB section. This applies to every source read from an
+  index, so Inertia's links and a few of Nova's pages changed with it.
+- **Search ranking is scored in CI** against 69 questions with known
+  answers, in `tests/eval/`. The right page is the first result for 67% of
+  them and in the first three for 83%. A change that lowers the scores fails.
 - **CodeQL runs from a workflow in the repository**, `codeql.yaml`, and no
   longer from GitHub's default setup. The rulesets on `main` wait for its
   result on every pull request, and from 22 December default setup stopped
@@ -850,7 +866,8 @@ failing without any signal, and CI itself had not run since 2026-08-04.
 - Startup reads the supported-version list from cache with a 24-hour TTL, and
   all network calls have timeouts.
 
-[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/brianirish/laravel-mcp-companion/compare/v1.0.0-rc1...v1.0.0
 [1.0.0-rc1]: https://github.com/brianirish/laravel-mcp-companion/compare/v0.15.1...v1.0.0-rc1

@@ -78,8 +78,13 @@ claude mcp add laravel-mcp-companion -- uvx laravel-mcp-companion
 claude mcp add laravel-mcp-companion -- docker run --rm -i ghcr.io/brianirish/laravel-mcp-companion:latest
 ```
 
-**Claude Desktop, and most other MCP clients:** add one of these to the client's MCP
-configuration, then restart it.
+**Claude Desktop:** download the `.mcpb` file from the
+[latest release](https://github.com/brianirish/laravel-mcp-companion/releases/latest) and open
+it. Claude Desktop then installs the server from PyPI, which needs the network and takes
+under a minute.
+
+**Most other MCP clients, and Claude Desktop without the bundle:** add one of these to the
+client's MCP configuration, then restart it.
 
 With uv:
 
@@ -113,7 +118,7 @@ With Docker:
 Then ask your assistant *"how current are your Laravel docs?"*. It should answer with a date and a
 list of sources.
 
-## Features (v1.0.1)
+## Features (v1.1.0)
 
 Twelve tools. [API.md](API.md) documents every argument and result field.
 
@@ -140,7 +145,7 @@ Twelve tools. [API.md](API.md) documents every argument and result field.
 - **Results a program can use.** Every tool returns a JSON object matching a declared schema, as
   well as text for the model. A failure is an error with a `code` to branch on.
 - **A stable surface.** The tools are recorded in a contract file that a test enforces.
-  [VERSIONING.md](VERSIONING.md) says what 1.0 will promise; the two tools marked *experimental*
+  [VERSIONING.md](VERSIONING.md) says what a version number promises; the two tools marked *experimental*
   are outside it.
 
 By default a client is shown four tools, not twelve: the first two above, and two helpers that
