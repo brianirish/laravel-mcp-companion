@@ -278,7 +278,7 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 ---
 
 ## ✅ v1.1.0 - Pest, and a bundle for Claude Desktop (COMPLETED)
-**Released: December 2026. No change to the tools**
+**Released: January 2027. No change to the tools**
 
 - [x] Pest's documentation as a package source
 - [x] A `.mcpb` bundle attached to each release, which installs the server in Claude Desktop
