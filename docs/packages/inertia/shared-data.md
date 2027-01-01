@@ -8,7 +8,7 @@ Sometimes you need to access specific pieces of data on numerous pages within yo
 
 All of Inertia's server-side adapters provide a method to make shared data available for every request. This is typically done outside of your controllers. Shared data is automatically merged with the page props provided in your controller.
 
-In Laravel applications, this is typically handled by the `HandleInertiaRequests` middleware / the `Share` function on `inertia.Middleware` / the `HandleInertiaRequests` middleware configured during [server-side setup](/inertia/docs/server-side-setup#middleware).
+In Laravel applications, this is typically handled by the `HandleInertiaRequests` middleware / the `Share` function on `inertia.Middleware` / the `HandleInertiaRequests` middleware configured during [server-side setup](https://laravel.com/inertia/docs/server-side-setup#middleware).
 
 **Laravel Rust**
 
@@ -147,7 +147,7 @@ Page props and shared data are merged together, so be sure to namespace your sha
 
 ## Sharing Once Props
 
-You may share data that is resolved only once and remembered by the client across subsequent navigations using [once props](/inertia/docs/once-props).
+You may share data that is resolved only once and remembered by the client across subsequent navigations using [once props](https://laravel.com/inertia/docs/once-props).
 
 **Laravel Rust**
 
@@ -294,8 +294,8 @@ export default function Layout({ children }) {
 
 ## TypeScript
 
-You may configure the shared props type globally using [TypeScript's declaration merging](/inertia/docs/typescript#shared-page-props).
+You may configure the shared props type globally using [TypeScript's declaration merging](https://laravel.com/inertia/docs/typescript#shared-page-props).
 
 ## Flash Data
 
-For one-time notifications like toast messages or success alerts, you may use [flash data](/inertia/docs/flash-data). Unlike shared data, flash data is not persisted in the browser's history state, so it won't reappear when navigating through history.
+For one-time notifications like toast messages or success alerts, you may use [flash data](https://laravel.com/inertia/docs/flash-data). Unlike shared data, flash data is not persisted in the browser's history state, so it won't reappear when navigating through history.

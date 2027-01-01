@@ -4,7 +4,7 @@ Source: https://laravel.com/inertia/docs/3.x/live-props.md
 
 Sometimes you may wish to keep a prop in sync with your server without any user interaction. Live props listen for your broadcast events and refresh the props those events affect, making them ideal for order statuses, unread counts, or dashboard metrics.
 
-Live props are refreshed using [partial reloads](/inertia/docs/partial-reloads), so the client receives whatever your controller returns at that moment. Events may also [carry the new values](#broadcasting-values) themselves.
+Live props are refreshed using [partial reloads](https://laravel.com/inertia/docs/partial-reloads), so the client receives whatever your controller returns at that moment. Events may also [carry the new values](#broadcasting-values) themselves.
 
 ## Creating Live Props
 
@@ -69,7 +69,7 @@ return Inertia::render('Orders/Show', [
 
 Inertia reads the channels from the event's `broadcast_on()` / `BroadcastOn()` / `broadcastOn()` method, and the client reloads the `order` prop whenever the event is broadcast.
 
-Live props may be combined with [deferred](/inertia/docs/deferred-props), [once](/inertia/docs/once-props), [optional](/inertia/docs/partial-reloads#lazy-data-evaluation), and always props. An optional live prop is only refreshed after the page has loaded it. [Merge props](/inertia/docs/merging-props) may not be live.
+Live props may be combined with [deferred](https://laravel.com/inertia/docs/deferred-props), [once](https://laravel.com/inertia/docs/once-props), [optional](https://laravel.com/inertia/docs/partial-reloads#lazy-data-evaluation), and always props. An optional live prop is only refreshed after the page has loaded it. [Merge props](https://laravel.com/inertia/docs/merging-props) may not be live.
 
 **Laravel Rust**
 
@@ -616,11 +616,11 @@ export default () => {
 </div>
 ```
 
-The hook also returns a `loaded` value, which is useful for live props that are also [deferred](/inertia/docs/deferred-props).
+The hook also returns a `loaded` value, which is useful for live props that are also [deferred](https://laravel.com/inertia/docs/deferred-props).
 
 ## Live Events
 
-Inertia fires a cancelable [`live` event](/inertia/docs/events#live) before updating a live prop. Returning `false` skips the update, allowing you to show a "New data available" button instead. You may apply the update later using `router.reload({ only: event.detail.props })`.
+Inertia fires a cancelable [`live` event](https://laravel.com/inertia/docs/events#live) before updating a live prop. Returning `false` skips the update, allowing you to show a "New data available" button instead. You may apply the update later using `router.reload({ only: event.detail.props })`.
 
 ```js
 router.on("live", (event) => {

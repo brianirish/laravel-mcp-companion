@@ -6,7 +6,7 @@ Source: https://laravel.com/inertia/docs/3.x/validation.md
 
 Handling server-side validation errors in Inertia works differently than a classic XHR-driven form that requires you to catch the validation errors from `422` responses and manually update the form's error state - because Inertia never receives `422` responses. Instead, Inertia operates much more like a standard full page form submission. Here's how:
 
-First, you [submit your form using Inertia](/inertia/docs/forms). If there are server-side validation errors, you don't return those errors as a `422` JSON response. Instead, you redirect (server-side) the user back to the form page they were previously on, flashing the validation errors in the session. Some frameworks, such as Laravel, do this automatically.
+First, you [submit your form using Inertia](https://laravel.com/inertia/docs/forms). If there are server-side validation errors, you don't return those errors as a `422` JSON response. Instead, you redirect (server-side) the user back to the form page they were previously on, flashing the validation errors in the session. Some frameworks, such as Laravel, do this automatically.
 
 Next, any time these validation errors are present in the session, they automatically get shared with Inertia, making them available client-side as page props which you can display in your form. Since props are reactive, they are automatically shown when the form submission completes.
 
@@ -205,19 +205,19 @@ When enabled, each field will contain an array of error strings instead of a sin
 {/each}
 ```
 
-You may [configure TypeScript](/inertia/docs/typescript#error-values) to expect arrays instead of strings.
+You may [configure TypeScript](https://laravel.com/inertia/docs/typescript#error-values) to expect arrays instead of strings.
 
 ## Repopulating Input
 
 While handling errors in Inertia is similar to full page form submissions, Inertia offers even more benefits. In fact, you don't even need to manually repopulate old form input data.
 
-When validation errors occur, the user is typically redirected back to the form page they were previously on. And, by default, Inertia automatically preserves the [component state](/inertia/docs/manual-visits#state-preservation) for `post`, `put`, `patch`, `delete`, and `query` requests. Therefore, all the old form input data remains exactly as it was when the user submitted the form.
+When validation errors occur, the user is typically redirected back to the form page they were previously on. And, by default, Inertia automatically preserves the [component state](https://laravel.com/inertia/docs/manual-visits#state-preservation) for `post`, `put`, `patch`, `delete`, and `query` requests. Therefore, all the old form input data remains exactly as it was when the user submitted the form.
 
 So, the only work remaining is to display any validation errors using the `errors` prop.
 
 ## Error Bags
 
-If you're using the [form helper](/inertia/docs/forms#form-helper), it's not necessary to use error bags since validation errors are automatically scoped to the form object making the request.
+If you're using the [form helper](https://laravel.com/inertia/docs/forms#form-helper), it's not necessary to use error bags since validation errors are automatically scoped to the form object making the request.
 
 For pages that have more than one form, it's possible to encounter conflicts when displaying validation errors if two forms share the same field names. For example, imagine a "create company" form and a "create user" form that both have a `name` field. Since both forms will be displaying the `page.props.errors.name` validation error, generating a validation error for the `name` field in either form will cause the error to appear in both forms.
 

@@ -47,7 +47,7 @@ If you accept the risks of running migrations in a production environment, pass 
 > php bin/console doctrine:schema:update --no-interaction --force
 > ```
 
-### Customizing your `APP_ENV`
+## Customizing your `APP_ENV`
 
 If you are working on a non-production environment, consider overriding the `APP_ENV` variable in your environment's [custom environment variables](https://laravel.com/cloud/docs/environments#environment-variables) to match the environment's purpose. Non-production environments do not trigger the production warning.
 

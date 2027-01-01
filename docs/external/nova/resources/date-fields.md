@@ -28,9 +28,9 @@ Date::make('Birthday'),
 DateTime::make('Created At'),
 ```
 
-### Options
+## Options
 
-#### Steps
+### Steps
 
 By default, Nova will set a minimum "step" of 1 day for `Date` fields and 1 second for `DateTime` fields. You may modify the "step" value for both of these fields by providing an integer or `Carbon\CarbonInterval` to the field's `step` methods:
 
@@ -48,7 +48,7 @@ DateTime::make('Published At')->step(60),
 DateTime::make('Published At')->step(CarbonInterval::minutes(1)),
 ```
 
-#### Minimum and Maximum Values
+### Minimum and Maximum Values
 
 Sometimes you may wish to explicitly define minimum and maximum values for `Date` or `DateTime` fields. This can be done by passing a valid date expression, a date format supported by `strtotime`, or an instance of `Carbon\CarbonInterface` to the `min` and `max` methods of these fields:
 
@@ -67,11 +67,11 @@ Date::make('Expired On')
     ->max(Carbon::today()->addWeek()),
 ```
 
-### Timezones
+## Timezones
 
 By default, Nova users will always see dates presented in your application's "server-side" timezone as defined by the `timezone` configuration option in your application's `config/app.php` configuration file.
 
-#### Customizing the Timezone
+### Customizing the Timezone
 
 Sometimes you may wish to explicitly define the Nova user's timezone instead of using the application's timezone configuration. For example, perhaps your application allows users to select their own timezone so that they always see consistent date timezones even when traveling around the world.
 

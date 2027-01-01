@@ -235,7 +235,7 @@ return [
 ];
 ```
 
-Prefetch requests and [partial reloads](/inertia/docs/partial-reloads) are excluded, since deferred props, polling, and infinite scroll requests aren't navigations the user came from. Overriding the `shouldStoreCurrentUrl()` method in your `HandleInertiaRequests` middleware allows you to customize which visits are stored.
+Prefetch requests and [partial reloads](https://laravel.com/inertia/docs/partial-reloads) are excluded, since deferred props, polling, and infinite scroll requests aren't navigations the user came from. Overriding the `shouldStoreCurrentUrl()` method in your `HandleInertiaRequests` middleware allows you to customize which visits are stored.
 
 ```php
 use Illuminate\Http\Request;

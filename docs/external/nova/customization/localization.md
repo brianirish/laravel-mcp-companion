@@ -16,13 +16,13 @@ agent:
 
 > Learn how to localize your Nova application.
 
-### Overview
+## Overview
 
 Nova may be fully localized using Laravel's [localization services](https://laravel.com/docs/localization). After running the `nova:install` command during installation. Your application will contain a `lang/vendor/nova` translation directory.
 
 Within this directory, you may customize the `en.json` file or create a new JSON translation file for your language. In addition, the `en` directory contains a few additional validation translation lines that are utilized by Nova.
 
-#### Creating New Localization Files
+### Creating New Localization Files
 
 To quickly create a new translation file for your language, you may execute the `nova:translate` Artisan command. This command will simply copy the default `en.json` translation file, allowing you to begin translating the strings into your own language:
 
@@ -30,7 +30,7 @@ To quickly create a new translation file for your language, you may execute the 
 php artisan nova:translate es
 ```
 
-#### User Locale Overrides
+### User Locale Overrides
 
 Laravel Nova frontend libraries, including the browser, Numbro.js, Luxon, and other libraries will utilize the locale value available via `app()->getLocale()` by default. However, if your application is only using ISO 639-1 language codes (`en`), you may wish to consider migrating your languages to IETF language tags (`en-US`, `en-GB`) for wider support across the various frontend libraries used by Nova.
 
@@ -54,7 +54,7 @@ public function boot(): void
 }
 ```
 
-### Resources
+## Resources
 
 Resource names may be localized by overriding the `label` and `singularLabel` methods on the resource class:
 
@@ -104,7 +104,7 @@ public static function updateButtonLabel()
 }
 ```
 
-### Fields
+## Fields
 
 Field names may be localized when you attach the field to your resource. The first argument to all fields is its display name, which you may customize. For example, you might localize the title of an email address field like so:
 
@@ -116,7 +116,7 @@ use Laravel\Nova\Fields\Text;
 Text::make(__('Email Address'), 'email_address'),
 ```
 
-### Relationships
+## Relationships
 
 Relationship field names may be customized by localizing the first argument passed to their field definition. The second and third arguments to Nova relationship fields are the relationship method name and the related Nova resource, respectively:
 
@@ -153,7 +153,7 @@ public static function singularLabel()
 }
 ```
 
-### Filters
+## Filters
 
 Filter names may be localized by overriding the `name` method on the filter class:
 
@@ -169,7 +169,7 @@ public function name()
 }
 ```
 
-### Lenses
+## Lenses
 
 Lens names may be localized by overriding the `name` method on the lens class:
 
@@ -185,7 +185,7 @@ public function name()
 }
 ```
 
-### Actions
+## Actions
 
 Action names may be localized by overriding the `name` method on the action class:
 
@@ -201,7 +201,7 @@ public function name()
 }
 ```
 
-### Metrics
+## Metrics
 
 Metric names may be localized by overriding the `name` method on the metric class:
 
@@ -217,7 +217,7 @@ public function name()
 }
 ```
 
-### Frontend
+## Frontend
 
 To propagate your localizations to the frontend, you should call the `Nova::translations` method within your `NovaServiceProvider`:
 

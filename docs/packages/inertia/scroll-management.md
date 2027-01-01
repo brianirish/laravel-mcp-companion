@@ -94,7 +94,7 @@ router.post("/users", data, {
 });
 ```
 
-When using an [Inertia link](/inertia/docs/links), you can preserve the scroll position using the `preserveScroll` prop.
+When using an [Inertia link](https://laravel.com/inertia/docs/links), you can preserve the scroll position using the `preserveScroll` prop.
 
 **Vue**
 
@@ -140,4 +140,4 @@ In these situations, you must tell Inertia which scrollable elements to manage b
 
 [Text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) allow you to link directly to specific text on a page using a special URL syntax like `#:~:text=term`. However, the browser removes the fragment directive before any JavaScript runs, so text fragments only work if the targeted text is present in the initial HTML response.
 
-To use text fragments with your Inertia pages, enable [server-side rendering](/inertia/docs/server-side-rendering).
+To use text fragments with your Inertia pages, enable [server-side rendering](https://laravel.com/inertia/docs/server-side-rendering).

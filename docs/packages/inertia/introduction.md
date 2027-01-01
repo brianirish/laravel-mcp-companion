@@ -10,7 +10,7 @@ Inertia has no client-side routing, nor does it require an API. Simply build con
 
 ## Not a Framework
 
-Inertia isn't a framework, nor is it a replacement for your existing server-side or client-side frameworks. Rather, it's designed to work with them. Think of Inertia as glue that connects the two. Inertia does this via adapters. We currently have three official client-side adapters (React, Vue, and Svelte) and official server-side adapters for Laravel (Rust, Go, and PHP), Rails, Phoenix, and Django, along with many [community adapters](/inertia/docs/community-adapters) for other server-side frameworks.
+Inertia isn't a framework, nor is it a replacement for your existing server-side or client-side frameworks. Rather, it's designed to work with them. Think of Inertia as glue that connects the two. Inertia does this via adapters. We currently have three official client-side adapters (React, Vue, and Svelte) and official server-side adapters for Laravel (Rust, Go, and PHP), Rails, Phoenix, and Django, along with many [community adapters](https://laravel.com/inertia/docs/community-adapters) for other server-side frameworks.
 
 ## Support Policy
 
@@ -25,4 +25,4 @@ Inertia.js follows the same support policy as [Laravel](https://laravel.com/docs
 
 ## Next Steps
 
-Want to learn a bit more before diving in? Check out the [who is it for](/inertia/docs/who-is-it-for) and [how it works](/inertia/docs/how-it-works) pages. Or, if you're ready to get started, jump right into the [installation instructions](/inertia/docs/server-side-setup).
+Want to learn a bit more before diving in? Check out the [who is it for](https://laravel.com/inertia/docs/who-is-it-for) and [how it works](https://laravel.com/inertia/docs/how-it-works) pages. Or, if you're ready to get started, jump right into the [installation instructions](https://laravel.com/inertia/docs/server-side-setup).

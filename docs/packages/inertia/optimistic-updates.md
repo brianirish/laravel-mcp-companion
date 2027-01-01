@@ -181,7 +181,7 @@ function save() {
 
 ## HTTP Requests
 
-The [`useHttp`](/inertia/docs/http-requests) hook supports optimistic updates as well. Since HTTP requests don't interact with Inertia's page props, the optimistic callback receives and updates the form's own data. On failure, the form data is reverted to its pre-request state.
+The [`useHttp`](https://laravel.com/inertia/docs/http-requests) hook supports optimistic updates as well. Since HTTP requests don't interact with Inertia's page props, the optimistic callback receives and updates the form's own data. On failure, the form data is reverted to its pre-request state.
 
 **Vue**
 

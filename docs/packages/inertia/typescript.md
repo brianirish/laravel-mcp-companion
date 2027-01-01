@@ -55,7 +55,7 @@ declare module "@inertiajs/core" {
 
 ### Shared Page Props
 
-The `sharedPageProps` option defines the type of data that is [shared](/inertia/docs/shared-data) with every page in your application. With this configuration, `page.props.auth` and `page.props.appName` will be properly typed everywhere.
+The `sharedPageProps` option defines the type of data that is [shared](https://laravel.com/inertia/docs/shared-data) with every page in your application. With this configuration, `page.props.auth` and `page.props.appName` will be properly typed everywhere.
 
 ```ts
 sharedPageProps: {
@@ -66,7 +66,7 @@ sharedPageProps: {
 
 ### Flash Data
 
-The `flashDataType` option defines the type of [flash data](/inertia/docs/flash-data) in your application.
+The `flashDataType` option defines the type of [flash data](https://laravel.com/inertia/docs/flash-data) in your application.
 
 ```ts
 flashDataType: {
@@ -76,7 +76,7 @@ flashDataType: {
 
 ### Error Values
 
-By default, validation error values are typed as `string`. You may configure TypeScript to expect arrays instead for [multiple errors per field](/inertia/docs/validation#multiple-errors-per-field).
+By default, validation error values are typed as `string`. You may configure TypeScript to expect arrays instead for [multiple errors per field](https://laravel.com/inertia/docs/validation#multiple-errors-per-field).
 
 ```ts
 errorValueType: string[]
@@ -210,7 +210,7 @@ export default function Posts() {
 
 ## Form Helper
 
-The [form helper](/inertia/docs/forms#form-helper) accepts a generic type parameter for type-safe form data and error handling. This provides autocomplete for form fields and errors, and prevents typos in field names.
+The [form helper](https://laravel.com/inertia/docs/forms#form-helper) accepts a generic type parameter for type-safe form data and error handling. This provides autocomplete for form fields and errors, and prevents typos in field names.
 
 **Vue**
 
@@ -395,7 +395,7 @@ const form = useFormContext<UserForm>();
 
 ## HTTP Helper
 
-The [`useHttp`](/inertia/docs/http-requests) hook accepts two generic type parameters: the form data type and an optional default response type.
+The [`useHttp`](https://laravel.com/inertia/docs/http-requests) hook accepts two generic type parameters: the form data type and an optional default response type.
 
 ```ts
 import { useHttp } from "@inertiajs/react";
@@ -415,7 +415,7 @@ const http = useHttp<UserForm, UserResponse>({ name: "", email: "" });
 
 ## Layout Callbacks
 
-The `LayoutCallback` type provides type safety for [layout callbacks](/inertia/docs/layouts#callback-props). The callback receives the page's props (typed via your global `sharedPageProps` configuration) and should return a valid layout definition.
+The `LayoutCallback` type provides type safety for [layout callbacks](https://laravel.com/inertia/docs/layouts#callback-props). The callback receives the page's props (typed via your global `sharedPageProps` configuration) and should return a valid layout definition.
 
 **React**
 
@@ -520,7 +520,7 @@ export default function Users() {
 
 ## Restoring State
 
-The `router.restore()` method accepts a generic for typing state restored from [history](/inertia/docs/remembering-state#manually-saving-state).
+The `router.restore()` method accepts a generic for typing state restored from [history](https://laravel.com/inertia/docs/remembering-state#manually-saving-state).
 
 ```ts
 import { router } from "@inertiajs/react";
@@ -568,7 +568,7 @@ router.flash<{ paymentError: string }>({ paymentError: "Card declined" });
 
 ## Client-Side Visits
 
-The `router.push()` and `router.replace()` methods accept a generic for typing [client-side visit](/inertia/docs/manual-visits#client-side-visits) props.
+The `router.push()` and `router.replace()` methods accept a generic for typing [client-side visit](https://laravel.com/inertia/docs/manual-visits#client-side-visits) props.
 
 ```ts
 import { router } from "@inertiajs/react";

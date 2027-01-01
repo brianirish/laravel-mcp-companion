@@ -4,7 +4,7 @@ Source: https://laravel.com/inertia/docs/3.x/instant-visits.md
 
 Sometimes you may wish to navigate to a new page without waiting for the server to respond. Instant visits allow Inertia to immediately swap to the target page component while the server request happens in the background. Once the server responds, the real props are merged in.
 
-Unlike [client-side visits](/inertia/docs/manual-visits#client-side-visits), which update the page entirely on the client without making a server request, instant visits still make a full server request. The difference is that the user sees the target page right away instead of waiting for the response.
+Unlike [client-side visits](https://laravel.com/inertia/docs/manual-visits#client-side-visits), which update the page entirely on the client without making a server request, instant visits still make a full server request. The difference is that the user sees the target page right away instead of waiting for the response.
 
 ## Basic Usage
 
@@ -40,7 +40,7 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 When clicked, Inertia immediately renders the `Dashboard` component while the server request fires in the background. The full props are merged in when the response arrives.
 
-The target component must be able to render without its page-specific props, as only [shared props](/inertia/docs/shared-data) are available on the intermediate page. You may use optional chaining or conditional rendering to handle missing props.
+The target component must be able to render without its page-specific props, as only [shared props](https://laravel.com/inertia/docs/shared-data) are available on the intermediate page. You may use optional chaining or conditional rendering to handle missing props.
 
 Programmatic instant visits work the same way via the `component` option on `router.visit()`.
 

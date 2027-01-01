@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/manual-visits.md
 
 # Manual Visits
 
-In addition to [creating links](/inertia/docs/links), it's also possible to manually make Inertia visits or requests programmatically via JavaScript. This is accomplished via the `router.visit()` method.
+In addition to [creating links](https://laravel.com/inertia/docs/links), it's also possible to manually make Inertia visits or requests programmatically via JavaScript. This is accomplished via the `router.visit()` method.
 
 **Vue**
 
@@ -249,7 +249,7 @@ router.query("/products", {
 
 As with other non-`GET` visits, `QUERY` visits [preserve component state](#state-preservation) by default. The data isn't part of the URL, so refreshing the page or sharing its link loses the filters. `GET` remains the better choice for filters that users should be able to bookmark or share.
 
-Inertia remembers the request body of a page rendered by a `QUERY` visit and resends it on reloads, [partial reloads](/inertia/docs/partial-reloads), [polling](/inertia/docs/polling), [deferred props](/inertia/docs/deferred-props), and [infinite scroll](/inertia/docs/infinite-scroll) requests, so these keep returning the filtered results. Any `data` passed to `router.reload()` is merged into the remembered body.
+Inertia remembers the request body of a page rendered by a `QUERY` visit and resends it on reloads, [partial reloads](https://laravel.com/inertia/docs/partial-reloads), [polling](https://laravel.com/inertia/docs/polling), [deferred props](https://laravel.com/inertia/docs/deferred-props), and [infinite scroll](https://laravel.com/inertia/docs/infinite-scroll) requests, so these keep returning the filtered results. Any `data` passed to `router.reload()` is merged into the remembered body.
 
 ## Wayfinder
 
@@ -442,7 +442,7 @@ The headers Inertia uses internally to communicate its state to the server take 
 
 ## Global Visit Options
 
-You may configure a `visitOptions` callback when [initializing your Inertia app](/inertia/docs/client-side-setup#configuring-defaults) to modify visit options globally for every request. The callback receives the target URL and the current visit options, and should return an object with any options you want to override.
+You may configure a `visitOptions` callback when [initializing your Inertia app](https://laravel.com/inertia/docs/client-side-setup#configuring-defaults) to modify visit options globally for every request. The callback receives the target URL and the current visit options, and should return an object with any options you want to override.
 
 **Vue**
 
@@ -540,7 +540,7 @@ router.post("/companies", data, {
 });
 ```
 
-For more information on uploading files, check out the dedicated [file uploads](/inertia/docs/file-uploads) documentation.
+For more information on uploading files, check out the dedicated [file uploads](https://laravel.com/inertia/docs/file-uploads) documentation.
 
 ## Browser History
 
@@ -638,7 +638,7 @@ router.push({
 
 All of the parameters are optional. By default, all passed parameters (except `errorBag`) will be merged with the current page. This means you are responsible for overriding the current page's URL, component, and props.
 
-If you need access to the current page's props, you may pass a function to the `props` option. This function receives the current props (including any [once props](/inertia/docs/once-props)) and should return the new props.
+If you need access to the current page's props, you may pass a function to the `props` option. This function receives the current props (including any [once props](https://laravel.com/inertia/docs/once-props)) and should return the new props.
 
 **Vue**
 
@@ -676,7 +676,7 @@ router.replace({
 });
 ```
 
-The function also receives [once props](/inertia/docs/once-props) as a second argument. This is useful when you want to replace all regular props while still preserving once props.
+The function also receives [once props](https://laravel.com/inertia/docs/once-props) as a second argument. This is useful when you want to replace all regular props while still preserving once props.
 
 **Vue**
 
@@ -903,7 +903,7 @@ router.post("/users", data, {
 
 ## Scroll Preservation
 
-When navigating between pages, Inertia mimics default browser behavior by automatically resetting the scroll position of the document body (as well as any [scroll regions](/inertia/docs/scroll-management#scroll-regions) you've defined) back to the top of the page.
+When navigating between pages, Inertia mimics default browser behavior by automatically resetting the scroll position of the document body (as well as any [scroll regions](https://laravel.com/inertia/docs/scroll-management#scroll-regions) you've defined) back to the top of the page.
 
 You can disable this behavior by setting the `preserveScroll` option to `true`.
 
@@ -989,7 +989,7 @@ router.post("/users", data, {
 });
 ```
 
-For more information regarding this feature, please consult the [scroll management](/inertia/docs/scroll-management) documentation.
+For more information regarding this feature, please consult the [scroll management](https://laravel.com/inertia/docs/scroll-management) documentation.
 
 ## Partial Reloads
 
@@ -1019,11 +1019,11 @@ import { router } from "@inertiajs/svelte";
 router.get("/users", { search: "John" }, { only: ["users"] });
 ```
 
-For more information on this feature, please consult the [partial reloads](/inertia/docs/partial-reloads) documentation.
+For more information on this feature, please consult the [partial reloads](https://laravel.com/inertia/docs/partial-reloads) documentation.
 
 ## View Transitions
 
-You may enable [View transitions](/inertia/docs/view-transitions) for a visit by setting the `viewTransition` option to `true`. This will use the browser's View Transitions API to animate the page transition.
+You may enable [View transitions](https://laravel.com/inertia/docs/view-transitions) for a visit by setting the `viewTransition` option to `true`. This will use the browser's View Transitions API to animate the page transition.
 
 **Vue**
 
@@ -1140,7 +1140,7 @@ The `onCancel()` and `onFinish()` event callbacks will be executed when a visit 
 
 ## Event Callbacks
 
-In addition to Inertia's [global events](/inertia/docs/events), Inertia also provides a number of per-visit event callbacks.
+In addition to Inertia's [global events](https://laravel.com/inertia/docs/events), Inertia also provides a number of per-visit event callbacks.
 
 **Vue**
 
@@ -1202,7 +1202,7 @@ router.post("/users", data, {
 });
 ```
 
-Returning `false` from the `onBefore()` callback will cause the visit to be canceled. Returning `false` from `onHttpException()` or `onNetworkError()` will prevent the corresponding [global event](/inertia/docs/events) from being fired and its default behavior.
+Returning `false` from the `onBefore()` callback will cause the visit to be canceled. Returning `false` from `onHttpException()` or `onNetworkError()` will prevent the corresponding [global event](https://laravel.com/inertia/docs/events) from being fired and its default behavior.
 
 **Vue**
 

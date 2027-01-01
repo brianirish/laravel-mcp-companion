@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/links.md
 
 # Links
 
-To create links to other pages within an Inertia app, you will typically use the Inertia `<Link>` component. This component is a light wrapper around a standard anchor `<a>` link that intercepts click events and prevents full page reloads. This is [how Inertia provides a single-page app experience](/inertia/docs/how-it-works) once your application has been loaded.
+To create links to other pages within an Inertia app, you will typically use the Inertia `<Link>` component. This component is a light wrapper around a standard anchor `<a>` link that intercepts click events and prevents full page reloads. This is [how Inertia provides a single-page app experience](https://laravel.com/inertia/docs/how-it-works) once your application has been loaded.
 
 ## Creating Links
 
@@ -106,7 +106,7 @@ import { inertia, Link } from '@inertiajs/svelte'
 
 `v3.10.0+`
 
-Links using the `query` method send their [data](#data) in the request body instead of the query string. See the [QUERY method](/inertia/docs/manual-visits#query-method) documentation for more information.
+Links using the `query` method send their [data](#data) in the request body instead of the query string. See the [QUERY method](https://laravel.com/inertia/docs/manual-visits#query-method) documentation for more information.
 
 **Vue**
 
@@ -331,7 +331,7 @@ import { inertia, Link } from '@inertiajs/svelte'
 <Link href="/" preserveScroll>Home</Link>
 ```
 
-For more information on managing scroll position, check out the documentation on [scroll management](/inertia/docs/scroll-management).
+For more information on managing scroll position, check out the documentation on [scroll management](https://laravel.com/inertia/docs/scroll-management).
 
 ## Partial Reloads
 
@@ -365,11 +365,11 @@ import { inertia, Link } from '@inertiajs/svelte'
 <Link href="/users?active=true" only={['users']}>Show active</Link>
 ```
 
-For more information on this topic, check out the complete documentation on [partial reloads](/inertia/docs/partial-reloads).
+For more information on this topic, check out the complete documentation on [partial reloads](https://laravel.com/inertia/docs/partial-reloads).
 
 ## View Transitions
 
-You may enable [View transitions](/inertia/docs/view-transitions) for a link by setting the `viewTransition` prop to `true`. This will use the browser's View Transitions API to animate the page transition.
+You may enable [View transitions](https://laravel.com/inertia/docs/view-transitions) for a link by setting the `viewTransition` prop to `true`. This will use the browser's View Transitions API to animate the page transition.
 
 **Vue**
 

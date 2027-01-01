@@ -152,7 +152,7 @@ const form = useRemember(
 
 ## Form Helper
 
-If you're using the [Inertia form helper](/inertia/docs/forms#form-helper), you can pass a unique form key as the first argument when instantiating your form. This will cause the form data and errors to automatically be remembered.
+If you're using the [Inertia form helper](https://laravel.com/inertia/docs/forms#form-helper), you can pass a unique form key as the first argument when instantiating your form. This will cause the form data and errors to automatically be remembered.
 
 **Vue**
 
@@ -181,7 +181,7 @@ const form = useForm("CreateUser", data);
 const form = useForm(`EditUser:${user.id}`, data);
 ```
 
-You may [exclude specific fields](/inertia/docs/forms#excluding-fields) from being remembered using the `dontRemember()` method. This is useful for sensitive fields like passwords that should not be stored in history state.
+You may [exclude specific fields](https://laravel.com/inertia/docs/forms#excluding-fields) from being remembered using the `dontRemember()` method. This is useful for sensitive fields like passwords that should not be stored in history state.
 
 ## Manually Saving State
 

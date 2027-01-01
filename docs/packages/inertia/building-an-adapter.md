@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/building-an-adapter.md
 
 # Building an Adapter
 
-Inertia speaks plain HTTP and JSON, so you may bring it to any server-side framework by writing an adapter that implements the [Inertia protocol](/inertia/docs/the-protocol). Before you start, check the [community adapters](/inertia/docs/community-adapters) to see whether your framework already has one.
+Inertia speaks plain HTTP and JSON, so you may bring it to any server-side framework by writing an adapter that implements the [Inertia protocol](https://laravel.com/inertia/docs/the-protocol). Before you start, check the [community adapters](https://laravel.com/inertia/docs/community-adapters) to see whether your framework already has one.
 
 This page outlines how an adapter is structured and which practices to follow, while the protocol specifies every header and field mentioned here.
 
@@ -25,7 +25,7 @@ The adapter's [test suite](https://github.com/inertiajs/inertia-laravel/tree/3.x
 
 A basic Inertia application needs a render function, a root template helper, and a middleware from your adapter.
 
-The render function accepts a component name and props, builds the [page object](/inertia/docs/the-protocol#the-page-object), and returns either an [HTML response](/inertia/docs/the-protocol#html-responses) or an [Inertia response](/inertia/docs/the-protocol#inertia-responses). A minimal version looks like this.
+The render function accepts a component name and props, builds the [page object](https://laravel.com/inertia/docs/the-protocol#the-page-object), and returns either an [HTML response](https://laravel.com/inertia/docs/the-protocol#html-responses) or an [Inertia response](https://laravel.com/inertia/docs/the-protocol#inertia-responses). A minimal version looks like this.
 
 ```php
 public function toResponse($request)
@@ -47,31 +47,31 @@ public function toResponse($request)
 
 Prop types such as deferred and merge props add their own metadata fields to the page object. You may add those [later](#additional-features).
 
-The root template helper renders the page object script and the root element into the application's layout, like the Laravel adapter's `<x-inertia::app>` and `<x-inertia::head>` Blade components. These helpers also print the output of [server-side rendering](/inertia/docs/the-protocol#server-side-rendering).
+The root template helper renders the page object script and the root element into the application's layout, like the Laravel adapter's `<x-inertia::app>` and `<x-inertia::head>` Blade components. These helpers also print the output of [server-side rendering](https://laravel.com/inertia/docs/the-protocol#server-side-rendering).
 
 The middleware handles most cross-cutting protocol behavior. The Laravel adapter's [`Middleware::handle()`](https://github.com/inertiajs/inertia-laravel/blob/3.x/src/Middleware.php) method does the following:
 
 - Sets the `Vary: X-Inertia` header on every response.
-- Returns a `409` on an [asset version](/inertia/docs/the-protocol#asset-versioning) mismatch for Inertia `GET` requests.
-- Converts a `302` [redirect](/inertia/docs/the-protocol#redirects) after a `PUT`, `PATCH`, `DELETE`, or `QUERY` request into a `303`.
+- Returns a `409` on an [asset version](https://laravel.com/inertia/docs/the-protocol#asset-versioning) mismatch for Inertia `GET` requests.
+- Converts a `302` [redirect](https://laravel.com/inertia/docs/the-protocol#redirects) after a `PUT`, `PATCH`, `DELETE`, or `QUERY` request into a `303`.
 - Converts a redirect to a URL fragment into an `X-Inertia-Redirect` response.
 - Redirects back when a controller returns an empty `200 OK` response.
 - Reflashes the session's flash data on redirects and version mismatches.
-- Registers [shared data](/inertia/docs/shared-data), including the [validation errors](/inertia/docs/the-protocol#validation-errors) from the session.
+- Registers [shared data](https://laravel.com/inertia/docs/shared-data), including the [validation errors](https://laravel.com/inertia/docs/the-protocol#validation-errors) from the session.
 
-Your adapter also needs to handle [partial reloads](/inertia/docs/the-protocol#partial-reloads). Apply the partial reload filters before invoking any prop closures, so excluded props never run their queries.
+Your adapter also needs to handle [partial reloads](https://laravel.com/inertia/docs/the-protocol#partial-reloads). Apply the partial reload filters before invoking any prop closures, so excluded props never run their queries.
 
 ### Verifying Your Adapter
 
 Unit tests confirm that your adapter emits the right headers and page objects, but not that the official client accepts them. Build a small application with one of the official client-side adapters and check the following:
 
 1. The first page load renders the page component.
-2. Clicking a [`<Link>`](/inertia/docs/links) swaps the component without a full page reload.
+2. Clicking a [`<Link>`](https://laravel.com/inertia/docs/links) swaps the component without a full page reload.
 3. Submitting a form with invalid data redirects back and shows the validation errors.
-4. A [partial reload](/inertia/docs/partial-reloads) returns only the requested props and the `errors` prop.
+4. A [partial reload](https://laravel.com/inertia/docs/partial-reloads) returns only the requested props and the `errors` prop.
 5. Changing the asset version makes the next visit reload the full page.
 
-For broader coverage, you may port the controllers of the [demo application](/inertia/docs/demo-application) to your framework and run its Vue frontend against your adapter. Its pages cover most of the features in this documentation, including forms, prefetching, deferred props, and error handling.
+For broader coverage, you may port the controllers of the [demo application](https://laravel.com/inertia/docs/demo-application) to your framework and run its Vue frontend against your adapter. Its pages cover most of the features in this documentation, including forms, prefetching, deferred props, and error handling.
 
 ## Additional Features
 
@@ -79,21 +79,21 @@ Once the basics work, you may add any of the following features.
 
 | Feature | Laravel PHP API | Specification |
 | :--- | :--- | :--- |
-| Optional and deferred props | `Inertia::optional()`, `Inertia::defer()` | [Deferred and optional props](/inertia/docs/the-protocol#deferred-and-optional-props) |
-| Always props | `Inertia::always()` | [Always props](/inertia/docs/the-protocol#always-props) |
-| Rescued deferred props | `Inertia::defer(..., rescue: true)` | [Rescued deferred props](/inertia/docs/the-protocol#rescued-deferred-props) |
-| Merge props | `Inertia::merge()`, `Inertia::deepMerge()` | [Merging props](/inertia/docs/the-protocol#merging-props) |
-| Once props | `Inertia::once()` | [Once props](/inertia/docs/the-protocol#once-props) |
-| Infinite scroll | `Inertia::scroll()` | [Infinite scroll](/inertia/docs/the-protocol#infinite-scroll) |
-| Live props | `Inertia::live()` | [Live props](/inertia/docs/the-protocol#live-props) |
-| External redirects | `Inertia::location()` | [Redirects](/inertia/docs/the-protocol#redirects) |
-| Flash data | `Inertia::flash()` | [The page object](/inertia/docs/the-protocol#the-page-object) |
-| History encryption | `Inertia::encryptHistory()` | [The page object](/inertia/docs/the-protocol#the-page-object) |
-| Server-side rendering | | [Server-side rendering](/inertia/docs/the-protocol#server-side-rendering) |
-| Big integers | `preserveBigIntegers()` | [The page object](/inertia/docs/the-protocol#the-page-object) |
-| Precognition | | [Request headers](/inertia/docs/the-protocol#request-headers) |
-| Testing helpers | `assertInertia()` | [Testing](/inertia/docs/testing#endpoint-tests) |
-| DevTools | | [DevTools protocol](/inertia/docs/devtools-protocol) |
+| Optional and deferred props | `Inertia::optional()`, `Inertia::defer()` | [Deferred and optional props](https://laravel.com/inertia/docs/the-protocol#deferred-and-optional-props) |
+| Always props | `Inertia::always()` | [Always props](https://laravel.com/inertia/docs/the-protocol#always-props) |
+| Rescued deferred props | `Inertia::defer(..., rescue: true)` | [Rescued deferred props](https://laravel.com/inertia/docs/the-protocol#rescued-deferred-props) |
+| Merge props | `Inertia::merge()`, `Inertia::deepMerge()` | [Merging props](https://laravel.com/inertia/docs/the-protocol#merging-props) |
+| Once props | `Inertia::once()` | [Once props](https://laravel.com/inertia/docs/the-protocol#once-props) |
+| Infinite scroll | `Inertia::scroll()` | [Infinite scroll](https://laravel.com/inertia/docs/the-protocol#infinite-scroll) |
+| Live props | `Inertia::live()` | [Live props](https://laravel.com/inertia/docs/the-protocol#live-props) |
+| External redirects | `Inertia::location()` | [Redirects](https://laravel.com/inertia/docs/the-protocol#redirects) |
+| Flash data | `Inertia::flash()` | [The page object](https://laravel.com/inertia/docs/the-protocol#the-page-object) |
+| History encryption | `Inertia::encryptHistory()` | [The page object](https://laravel.com/inertia/docs/the-protocol#the-page-object) |
+| Server-side rendering | | [Server-side rendering](https://laravel.com/inertia/docs/the-protocol#server-side-rendering) |
+| Big integers | `preserveBigIntegers()` | [The page object](https://laravel.com/inertia/docs/the-protocol#the-page-object) |
+| Precognition | | [Request headers](https://laravel.com/inertia/docs/the-protocol#request-headers) |
+| Testing helpers | `assertInertia()` | [Testing](https://laravel.com/inertia/docs/testing#endpoint-tests) |
+| DevTools | | [DevTools protocol](https://laravel.com/inertia/docs/devtools-protocol) |
 
 ## Best Practices
 
@@ -115,7 +115,7 @@ Encode the `errors` prop and each error bag as JSON objects, even when they are 
 
 ### Render Error Pages Through Inertia
 
-Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like Laravel Rust's `HandleInertiaRequests::error_page()` method, Laravel Go's `inertia.Middleware.ErrorPage` field, or Laravel PHP's [`Inertia::handleExceptionsUsing()`](/inertia/docs/error-handling) method.
+Exceptions such as `404` and `500` errors are often rendered outside your middleware, so they lose shared data. Provide a way to render them as Inertia responses with the middleware's shared data, like Laravel Rust's `HandleInertiaRequests::error_page()` method, Laravel Go's `inertia.Middleware.ErrorPage` field, or Laravel PHP's [`Inertia::handleExceptionsUsing()`](https://laravel.com/inertia/docs/error-handling) method.
 
 ### Run Post-Response Work for Client Redirects
 
@@ -123,4 +123,4 @@ A `409` for an external redirect or a fragment redirect is a successful request,
 
 ### Document Your Coverage
 
-Users assume that every feature in this documentation works with your adapter. State which Inertia version your adapter targets and which protocol features it implements, and review the [Laravel adapter's releases](https://github.com/inertiajs/inertia-laravel/releases) to keep it current. Once your adapter is ready, you may [list it](/inertia/docs/community-adapters#listing-your-adapter) on the community adapters page.
+Users assume that every feature in this documentation works with your adapter. State which Inertia version your adapter targets and which protocol features it implements, and review the [Laravel adapter's releases](https://github.com/inertiajs/inertia-laravel/releases) to keep it current. Once your adapter is ready, you may [list it](https://laravel.com/inertia/docs/community-adapters#listing-your-adapter) on the community adapters page.

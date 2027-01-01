@@ -147,7 +147,7 @@ export default function Show({ id }) {
 <!-- User 900719925474099988 -->
 ```
 
-Integers within the safe range are left as regular numbers, so only the values that need it become a `BigInt`. The same prop may therefore arrive as a number or a `BigInt`, depending on its value. [Flash data](/inertia/docs/flash-data) receives the same treatment as props.
+Integers within the safe range are left as regular numbers, so only the values that need it become a `BigInt`. The same prop may therefore arrive as a number or a `BigInt`, depending on its value. [Flash data](https://laravel.com/inertia/docs/flash-data) receives the same treatment as props.
 
 Markers are only revived on pages that enable big integer support, so applications that already send their own `{"$bigint": "..."}` objects continue to receive them as plain objects everywhere else.
 
@@ -167,7 +167,7 @@ Arrays, plain objects, Eloquent models, collections, API resources, and values i
 
 ## Submitting Big Integers
 
-A `BigInt` submitted through the router, a form, or [Precognition](/inertia/docs/forms#precognition) is sent as its digits, the same way form data and query strings send numbers. Your controller or handler receives a numeric value, which validation handles as usual.
+A `BigInt` submitted through the router, a form, or [Precognition](https://laravel.com/inertia/docs/forms#precognition) is sent as its digits, the same way form data and query strings send numbers. Your controller or handler receives a numeric value, which validation handles as usual.
 
 ```js
 router.post("/orders", { id: props.order.id });
@@ -228,11 +228,11 @@ public function store(Request $request)
 }
 ```
 
-The [`useHttp`](/inertia/docs/http-requests) hook does not handle `BigInt` values, since it is commonly used to call third-party APIs. Convert those values to a string before sending them.
+The [`useHttp`](https://laravel.com/inertia/docs/http-requests) hook does not handle `BigInt` values, since it is commonly used to call third-party APIs. Convert those values to a string before sending them.
 
 ## Testing
 
-Inertia's [testing helpers](/inertia/docs/testing#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response. / In tests, big integers are encoded as `{"$bigint": "..."}` marker objects in the page payload, so you may assert against the marker with `AssertProp`. / Inertia's [testing helpers](/inertia/docs/testing#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response.
+Inertia's [testing helpers](https://laravel.com/inertia/docs/testing#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response. / In tests, big integers are encoded as `{"$bigint": "..."}` marker objects in the page payload, so you may assert against the marker with `AssertProp`. / Inertia's [testing helpers](https://laravel.com/inertia/docs/testing#endpoint-tests) turn markers back into integers, so you may assert against the same values you passed to the response.
 
 **Laravel Rust**
 

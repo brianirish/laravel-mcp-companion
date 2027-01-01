@@ -130,7 +130,7 @@ http.query(url, options)
 http.submit(method, url, options)
 ```
 
-Each method returns a `Promise` that resolves with the parsed JSON response data. TypeScript users may [type the request data and response](/inertia/docs/typescript#http-helper).
+Each method returns a `Promise` that resolves with the parsed JSON response data. TypeScript users may [type the request data and response](https://laravel.com/inertia/docs/typescript#http-helper).
 
 ### Pre-binding the Endpoint
 
@@ -332,7 +332,7 @@ const http = useHttp({
 // http.errors.name === ['Name is required.', 'Name must be at least 3 characters.']
 ```
 
-The same method is available on the [`useForm`](/inertia/docs/forms#options-2) helper and the [`<Form>`](/inertia/docs/forms#options) component.
+The same method is available on the [`useForm`](https://laravel.com/inertia/docs/forms#options-2) helper and the [`<Form>`](https://laravel.com/inertia/docs/forms#options) component.
 
 ## File Uploads
 
@@ -428,7 +428,7 @@ http.cancel()
 
 ## Optimistic Updates
 
-The `useHttp` hook supports [optimistic updates](/inertia/docs/optimistic-updates) via the `optimistic()` method. The callback receives the current data and should return a partial update to apply immediately.
+The `useHttp` hook supports [optimistic updates](https://laravel.com/inertia/docs/optimistic-updates) via the `optimistic()` method. The callback receives the current data and should return a partial update to apply immediately.
 
 **Vue**
 
@@ -553,7 +553,7 @@ const http = useHttp({
 }).withPrecognition('post', '/api/users')
 ```
 
-Once enabled, the `validate()`, `touch()`, `touched()`, `valid()`, and `invalid()` methods become available, working identically to [form precognition](/inertia/docs/forms#precognition-1).
+Once enabled, the `validate()`, `touch()`, `touched()`, `valid()`, and `invalid()` methods become available, working identically to [form precognition](https://laravel.com/inertia/docs/forms#precognition-1).
 
 ## History State
 

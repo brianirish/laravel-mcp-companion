@@ -52,7 +52,7 @@ router.post("/users", {
 });
 ```
 
-You can even use Inertia's [shared data](/inertia/docs/shared-data) functionality to automatically include the `csrf_token` with each response.
+You can even use Inertia's [shared data](https://laravel.com/inertia/docs/shared-data) functionality to automatically include the `csrf_token` with each response.
 
 A better approach is to use Inertia's built-in XSRF token handling. Inertia's HTTP client automatically checks for the existence of an `XSRF-TOKEN` cookie and, when present, includes the token in an `X-XSRF-TOKEN` header for every request it makes.
 
@@ -76,7 +76,7 @@ When a CSRF token mismatch occurs, your server-side framework will likely return
 
 [Video](https://raw.githubusercontent.com/inertiajs/docs/refs/heads/main/mp4/csrf-mismatch-modal.mp4)
 
-Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](/inertia/docs/shared-data#flash-messages) with Inertia for this to work.
+Obviously, this isn't a great user experience. A better way to handle these errors is to return a redirect back to the previous page, along with a flash message that the page expired. This will result in a valid Inertia response with the flash message available as a prop which you can then display to the user. Of course, you'll need to share your [flash messages](https://laravel.com/inertia/docs/shared-data#flash-messages) with Inertia for this to work.
 
 When using Laravel, you may modify your application's exception handler to automatically redirect the user back to the page they were previously on while flashing a message to the session. To accomplish this, register a `respond` callback in `src/app.rs` / `Respond` function in `bootstrap/app.go` / `respond` callback in `bootstrap/app.php`.
 

@@ -16,7 +16,7 @@ npm run build:ssr
 
 ## Vite Plugin Setup
 
-The recommended way to configure SSR is with the [`@inertiajs/vite` plugin](/inertia/docs/client-side-setup#installation). This approach handles SSR configuration automatically, including development mode SSR without a separate Node.js server.
+The recommended way to configure SSR is with the [`@inertiajs/vite` plugin](https://laravel.com/inertia/docs/client-side-setup#installation). This approach handles SSR configuration automatically, including development mode SSR without a separate Node.js server.
 
 ### 1. Install the Vite plugin
 
@@ -162,9 +162,9 @@ inertia({
 
 ## Manual Setup
 
-The Vite plugin reuses your `app.js` entry point for SSR by default, so no separate file is needed. Most customizations may be handled using the [`withApp` callback](/inertia/docs/client-side-setup#customizing-the-app).
+The Vite plugin reuses your `app.js` entry point for SSR by default, so no separate file is needed. Most customizations may be handled using the [`withApp` callback](https://laravel.com/inertia/docs/client-side-setup#customizing-the-app).
 
-For more control, such as providing a [manual `setup` callback](/inertia/docs/client-side-setup#manual-setup), you may create a separate `resources/js/ssr.js` entry point and update your `app.js` to use [client-side hydration](#client-side-hydration).
+For more control, such as providing a [manual `setup` callback](https://laravel.com/inertia/docs/client-side-setup#manual-setup), you may create a separate `resources/js/ssr.js` entry point and update your `app.js` to use [client-side hydration](#client-side-hydration).
 
 ### SSR Entry Point
 
@@ -626,7 +626,7 @@ INERTIA_SSR=false
 
 **Laravel PHP:**
 
-You may also prevent the adapter from dispatching SSR requests programmatically using the `Inertia::disableSsr()` method. This is useful when you want to keep SSR in your build but [disable it during tests](/inertia/docs/testing#disabling-ssr-during-tests) or in specific environments.
+You may also prevent the adapter from dispatching SSR requests programmatically using the `Inertia::disableSsr()` method. This is useful when you want to keep SSR in your build but [disable it during tests](https://laravel.com/inertia/docs/testing#disabling-ssr-during-tests) or in specific environments.
 
 ```php Laravel PHP icon="php"
 use Inertia\Inertia;

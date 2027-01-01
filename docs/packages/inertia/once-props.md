@@ -2,7 +2,7 @@ Source: https://laravel.com/inertia/docs/3.x/once-props.md
 
 # Once Props
 
-Some data rarely changes, is expensive to compute, or is simply large. Rather than including this data in every response, you may use once props. These props are remembered by the client and reused on subsequent pages that include the same prop. This makes them ideal for [shared data](/inertia/docs/shared-data).
+Some data rarely changes, is expensive to compute, or is simply large. Rather than including this data in every response, you may use once props. These props are remembered by the client and reused on subsequent pages that include the same prop. This makes them ideal for [shared data](https://laravel.com/inertia/docs/shared-data).
 
 ## Creating Once Props
 
@@ -115,7 +115,7 @@ return Inertia::render('Billing', [
 
 ## Refreshing from the Client
 
-You may refresh a once prop from the client-side using a [partial reload](/inertia/docs/partial-reloads). The server will always resolve a once prop when explicitly requested.
+You may refresh a once prop from the client-side using a [partial reload](https://laravel.com/inertia/docs/partial-reloads). The server will always resolve a once prop when explicitly requested.
 
 **Vue**
 
@@ -354,13 +354,13 @@ class HandleInertiaRequests extends Middleware
 
 ## Prefetching
 
-Once props are compatible with [prefetching](/inertia/docs/prefetching). The client automatically includes any remembered once props in prefetched responses, so navigating to a prefetched page will already have the once props available.
+Once props are compatible with [prefetching](https://laravel.com/inertia/docs/prefetching). The client automatically includes any remembered once props in prefetched responses, so navigating to a prefetched page will already have the once props available.
 
 Prefetched pages containing an expired once prop will be invalidated from the cache.
 
 ## Combining with Other Prop Types
 
-The `once()` / `Once()` / `once()` modifier may be chained onto [deferred](/inertia/docs/deferred-props), [merge](/inertia/docs/merging-props), and [optional](/inertia/docs/partial-reloads#lazy-data-evaluation) props.
+The `once()` / `Once()` / `once()` modifier may be chained onto [deferred](https://laravel.com/inertia/docs/deferred-props), [merge](https://laravel.com/inertia/docs/merging-props), and [optional](https://laravel.com/inertia/docs/partial-reloads#lazy-data-evaluation) props.
 
 **Laravel Rust**
 

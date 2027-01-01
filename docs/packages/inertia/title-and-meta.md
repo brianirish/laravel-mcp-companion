@@ -80,7 +80,7 @@ createInertiaApp({
 });
 ```
 
-The callback also receives the current [page object](/inertia/docs/pages) as its second argument, which you may use to build titles from the page's props.
+The callback also receives the current [page object](https://laravel.com/inertia/docs/pages) as its second argument, which you may use to build titles from the page's props.
 
 ```js
 createInertiaApp({
@@ -292,11 +292,11 @@ import AppHead from './AppHead'
 
 ## Server-Side Head Elements
 
-You may wish to include default head elements like `<title>` or `<meta>` tags in your root template. This creates two challenges: preventing duplicates when [SSR](/inertia/docs/server-side-rendering) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
+You may wish to include default head elements like `<title>` or `<meta>` tags in your root template. This creates two challenges: preventing duplicates when [SSR](https://laravel.com/inertia/docs/server-side-rendering) is active, and ensuring the client-side `<Head>` component may replace them during navigation.
 
 ### SSR Fallback
 
-In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](/inertia/docs/server-side-rendering) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
+In Laravel PHP, the `<x-inertia::head>` Blade component accepts fallback content via its slot. This content is only rendered in the initial HTML when [SSR](https://laravel.com/inertia/docs/server-side-rendering) is not active. When SSR is active, the `<Head>` component already provides these elements as part of the server-rendered response, so the fallback is skipped.
 
 ```blade
 <head>

@@ -6,7 +6,7 @@ Inertia supports prefetching data for pages that are likely to be visited next. 
 
 ## Link Prefetching
 
-To prefetch data for a page, you can add the `prefetch` prop to the Inertia link component. By default, Inertia will prefetch the data for the page when the user hovers over the link for more than 75ms. You may customize this hover delay by setting the `prefetch.hoverDelay` option in your [application defaults](/inertia/docs/client-side-setup#configuring-defaults).
+To prefetch data for a page, you can add the `prefetch` prop to the Inertia link component. By default, Inertia will prefetch the data for the page when the user hovers over the link for more than 75ms. You may customize this hover delay by setting the `prefetch.hoverDelay` option in your [application defaults](https://laravel.com/inertia/docs/client-side-setup#configuring-defaults).
 
 **Vue**
 
@@ -34,7 +34,7 @@ import { inertia } from '@inertiajs/svelte'
 <a href="/users" use:inertia={{ prefetch: true }}>Users</a>
 ```
 
-By default, data is cached for 30 seconds before being evicted. You may customize this default value by setting the `prefetch.cacheFor` option in your [application defaults](/inertia/docs/client-side-setup#configuring-defaults). You may also customize the cache duration on a per-link basis by passing a `cacheFor` prop to the `Link` component.
+By default, data is cached for 30 seconds before being evicted. You may customize this default value by setting the `prefetch.cacheFor` option in your [application defaults](https://laravel.com/inertia/docs/client-side-setup#configuring-defaults). You may also customize the cache duration on a per-link basis by passing a `cacheFor` prop to the `Link` component.
 
 **Vue**
 
@@ -154,7 +154,7 @@ import { inertia } from '@inertiajs/svelte'
 
 `v3.10.0+`
 
-[`QUERY` requests](/inertia/docs/manual-visits#query-method) are safe, so links using the `query` method may be prefetched as well. Prefetched responses are cached per request body, so links to the same URL with different data are cached separately.
+[`QUERY` requests](https://laravel.com/inertia/docs/manual-visits#query-method) are safe, so links using the `query` method may be prefetched as well. Prefetched responses are cached per request body, so links to the same URL with different data are cached separately.
 
 **Vue**
 

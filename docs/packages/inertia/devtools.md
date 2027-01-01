@@ -29,7 +29,7 @@ Open your browser's DevTools on your Inertia app and select the "Inertia" panel.
 
 ## The Timeline
 
-Every Inertia request is listed in the timeline on the left, with a live indicator while it is in flight. You may filter by method, request type, or status, or search by URL and component. Request types include full visits, [partial reloads](/inertia/docs/partial-reloads), [deferred prop loads](/inertia/docs/deferred-props), [polls](/inertia/docs/polling), [prefetches](/inertia/docs/prefetching), and [Precognition validation](/inertia/docs/forms#precognition). Related requests are grouped rather than listed separately, so a page visit and its follow-up requests appear together. The grouping is determined on the client because only the browser can distinguish a poll from a full navigation or know whether a prefetch was served from cache.
+Every Inertia request is listed in the timeline on the left, with a live indicator while it is in flight. You may filter by method, request type, or status, or search by URL and component. Request types include full visits, [partial reloads](https://laravel.com/inertia/docs/partial-reloads), [deferred prop loads](https://laravel.com/inertia/docs/deferred-props), [polls](https://laravel.com/inertia/docs/polling), [prefetches](https://laravel.com/inertia/docs/prefetching), and [Precognition validation](https://laravel.com/inertia/docs/forms#precognition). Related requests are grouped rather than listed separately, so a page visit and its follow-up requests appear together. The grouping is determined on the client because only the browser can distinguish a poll from a full navigation or know whether a prefetch was served from cache.
 
 
 ## Inspecting a Request
@@ -42,7 +42,7 @@ The **Page** tab shows the full page state after Inertia has handled the respons
 
 ## Client-Side Events
 
-Some interactions never reach the server, so the Network tab shows nothing for them. The extension records them as their own timeline entries: [Client Side Visits](/inertia/docs/manual-visits#client-side-visits) and requests served from the [prefetch](/inertia/docs/prefetching) cache.
+Some interactions never reach the server, so the Network tab shows nothing for them. The extension records them as their own timeline entries: [Client Side Visits](https://laravel.com/inertia/docs/manual-visits#client-side-visits) and requests served from the [prefetch](https://laravel.com/inertia/docs/prefetching) cache.
 
 ## Editor Links
 
@@ -50,7 +50,7 @@ File references throughout the panel link directly to your editor. You may use t
 
 ## How It Works
 
-DevTools consists of two pieces that split the work across each request. The server adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](/inertia/docs/devtools-protocol) that any server adapter may implement, with the Laravel PHP adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
+DevTools consists of two pieces that split the work across each request. The server adapter records the server side as the response is prepared, while the browser extension captures the client side, and the two are paired into a single timeline entry. They communicate over a [documented protocol](https://laravel.com/inertia/docs/devtools-protocol) that any server adapter may implement, with the Laravel PHP adapter serving as the reference implementation. Entries are stored locally over the same origin, so nothing is sent to a remote service and no account or cloud sync is required.
 
 ## Enabling DevTools
 

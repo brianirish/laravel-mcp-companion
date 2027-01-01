@@ -338,4 +338,4 @@ return Inertia::render('Users/Index', [
 ]);
 ```
 
-For more information on once props, see the [once props](/inertia/docs/once-props) documentation.
+For more information on once props, see the [once props](https://laravel.com/inertia/docs/once-props) documentation.
