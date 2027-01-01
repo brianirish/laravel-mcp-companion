@@ -112,6 +112,110 @@ def remove_social_media_lines(content: str) -> str:
     return '\n'.join(filtered)
 
 
+_DIV_TAG = re.compile(r"</?div\b[^<>]*>")
+_ANY_TAG = re.compile(r"<[^<>]*>")
+_TERMINAL_OPEN = '<div class="terminal'
+
+
+def terminal_blocks_to_text(content: str) -> str:
+    """Turn a page's sample terminal output from HTML into a code block.
+
+    Pest's pages show what a command prints as a block of nested <div> and
+    <span>, one <div> for each line of output and a <span> for each colour:
+
+        <div class="terminal not-prose"><div class="l">&nbsp;&nbsp;<span
+        class="chip warn">WARN</span>&nbsp;&nbsp;Tests\Feature\HomeTest</div></div>
+
+    Read as text that is mostly tags. This keeps the output, one line for
+    each inner <div>, inside a fenced block, and drops the markup. Fields
+    that sit side by side in a row are separated by a space. A block that is
+    never closed is left as it is.
+
+    Each block is found and closed by walking the <div> tags once, so the
+    time taken grows with the length of the page and no faster.
+    """
+    import html
+
+    parts: List[str] = []
+    position = 0
+    while True:
+        start = content.find(_TERMINAL_OPEN, position)
+        if start == -1:
+            break
+        depth = 0
+        end = -1
+        for tag in _DIV_TAG.finditer(content, start):
+            depth += -1 if tag.group().startswith("</") else 1
+            if depth == 0:
+                end = tag.end()
+                break
+        if end == -1:
+            break
+        # A row's fields are <span>s with nothing between them: the page
+        # spaces them with CSS. Without a space of their own, a file name
+        # runs into the figure beside it.
+        block = content[start:end].replace("</span><span", "</span> <span").replace("</div>", "\n")
+        rows = html.unescape(_ANY_TAG.sub("", block)).replace("\xa0", " ")
+        # Blank rows at either end are dropped with one strip. Popping them
+        # off the front one at a time moves the whole list each time, and a
+        # block of nothing but spacer rows would take quadratic time.
+        output = "\n".join(line.rstrip() for line in rows.split("\n")).strip("\n")
+        parts.append(content[position:start])
+        parts.append("```text\n" + output + "\n```")
+        position = end
+    parts.append(content[position:])
+    return "".join(parts)
+
+
+_ROOT_RELATIVE_LINK = re.compile(r"\]\(/(?=[^/)])")
+_HEADING = re.compile(r"(#{1,6})\s")
+
+
+def absolute_links(content: str, origin: str) -> str:
+    """Point a page's links to its own site at that site.
+
+    A page links to its neighbours by path, `[Hooks](/docs/hooks)`. Read
+    from here that path leads nowhere: a client resolves it against whatever
+    it is showing. `origin` is the site, "https://pestphp.com". A link that
+    names a host, or begins with `//`, is left alone.
+    """
+    return _ROOT_RELATIVE_LINK.sub(lambda _: f"]({origin}/", content)
+
+
+def promote_headings(content: str) -> str:
+    """Raise every heading a level when a page has none at the second level.
+
+    Search splits a page into sections at its `##` headings, and a section
+    is what is ranked and read. A page written with a title and `###`
+    headings only, as Pest's list of ninety expectations is, would be one
+    section of the whole page: a question about one expectation is scored
+    against all of them and answered with all of them.
+
+    A page that has a `##` heading is left as it is, as is one with no
+    `###`. Lines inside a fenced code block are not headings.
+    """
+    lines = content.split("\n")
+    headings: List[tuple[int, int]] = []
+    in_fence = False
+    for number, line in enumerate(lines):
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = _HEADING.match(line)
+        if match:
+            headings.append((number, len(match.group(1))))
+
+    levels = {level for _, level in headings}
+    if 2 in levels or 3 not in levels:
+        return content
+    for number, level in headings:
+        if level >= 3:
+            lines[number] = lines[number][1:]
+    return "\n".join(lines)
+
+
 def remove_image_references(content: str) -> str:
     """
     Remove markdown image references from scraped content.
@@ -208,7 +312,7 @@ ALLOWED_FETCH_HOSTS = frozenset({
     "api.github.com", "github.com", "codeload.github.com", "raw.githubusercontent.com",
     "laravel.com", "docs.vapor.build", "docs.envoyer.io", "nova.laravel.com",
     "nightwatch.laravel.com", "herd.laravel.com",
-    "spatie.be", "livewire.laravel.com", "filamentphp.com",
+    "spatie.be", "livewire.laravel.com", "filamentphp.com", "pestphp.com",
     "laraveldebugbar.com", "laracasts.com",
 })
 
@@ -371,6 +475,7 @@ def fetch_llms_index_docs(
     layout: str = "basename",
     full_url: Optional[str] = None,
     exclude_paths: Sequence[str] = (),
+    page_suffix: str = ".md",
 ) -> Optional[Dict[str, Any]]:
     """Save every page listed in a site's llms.txt index, as markdown.
 
@@ -407,6 +512,11 @@ def fetch_llms_index_docs(
     that are not wanted ("api/"). Pages under them are not fetched, not kept
     and not counted.
 
+    `page_suffix` is what every page address in the index ends with. Most
+    sites serve a page as markdown at `<page>.md`. Pest serves it at
+    `<page>/llms.txt`, so its suffix is "/llms.txt" and the page's name is
+    what comes before it. Saved files end in ".md" either way.
+
     Returns None when the index cannot be read or lists no usable page.
     Otherwise a dict: `sections`, the pages saved, in index order and without
     ".md"; `total`, how many the index listed; `version`, the major fetched or
@@ -424,17 +534,18 @@ def fetch_llms_index_docs(
     # and following arbitrary URLs from it would let a compromised page turn
     # the fetcher into a generic downloader. Resolving first also means a
     # "//host/..." or "../" link is judged by where it really points.
-    page_path = re.compile(r"[A-Za-z0-9/._-]+\.md")
+    suffix = re.escape(page_suffix)
+    page_path = re.compile(r"[A-Za-z0-9/._-]+" + suffix)
     page_urls = list(dict.fromkeys(
         url for url in (
             urllib.parse.urljoin(index_url, link)
-            for link in re.findall(r"\(([^()\s]+\.md)\)", index_text)
+            for link in re.findall(r"\(([^()\s]+" + suffix + r")\)", index_text)
         )
         if url.startswith(page_prefix) and page_path.fullmatch(url[len(page_prefix):])
     ))
 
     def path_of(url: str) -> str:
-        return url[len(page_prefix):-len(".md")]
+        return url[len(page_prefix):-len(page_suffix)]
 
     # The path becomes a file path, so it gets the same checks as any other
     # name parsed out of a remote page.
@@ -506,6 +617,7 @@ def fetch_llms_index_docs(
 
     fetched_sections: List[str] = []
     budget = SourceBudget(name)
+    site = "/".join(page_prefix.split("/")[:3])
     for section, url in pages.items():
         page_file = target_dir / f"{section}.md"
         if not is_within_directory(target_dir, page_file):
@@ -515,10 +627,15 @@ def fetch_llms_index_docs(
             page = exported[url] if url in exported else fetch(url).decode('utf-8')
 
             # Strip the leading "> ..." documentation-index banner.
+            # One slice, not a pop for each line: a page of nothing but
+            # blank or quoted lines would otherwise take quadratic time.
             lines = page.splitlines()
-            while lines and (lines[0].startswith(">") or not lines[0].strip()):
-                lines.pop(0)
-            content = remove_image_references("\n".join(lines)).strip()
+            first = next(
+                (i for i, line in enumerate(lines) if line.strip() and not line.startswith(">")),
+                len(lines),
+            )
+            content = remove_image_references(terminal_blocks_to_text("\n".join(lines[first:]))).strip()
+            content = promote_headings(absolute_links(content, site))
             if len(content) < 100:
                 logger.warning(f"{name} page {section} too thin, skipping")
                 continue
@@ -1645,6 +1762,19 @@ class CommunityPackageFetcher:
                 # would collide.
                 "llms_filenames": "path",
             },
+            "pest": {
+                "name": "Pest",
+                "type": DocumentationSourceType.COMMUNITY_PACKAGE,
+                "base_url": "https://pestphp.com/docs",
+                # The index is at the site root, not under /docs/, and lists
+                # each page as /docs/<page>/llms.txt: markdown, with the
+                # page's name before the final segment and not in it. It
+                # lists the current major only and carries no version.
+                "llms_index": "https://pestphp.com/llms.txt",
+                "llms_page_prefix": "https://pestphp.com/docs/",
+                "llms_page_suffix": "/llms.txt",
+                "llms_filenames": "basename",
+            },
             "debugbar": {
                 "name": "Laravel Debugbar",
                 "type": DocumentationSourceType.COMMUNITY_PACKAGE,
@@ -1726,7 +1856,7 @@ class CommunityPackageFetcher:
         Fetch documentation for a community package.
         
         Args:
-            package: Package name (spatie, livewire, inertia, filament)
+            package: Package name (spatie, livewire, inertia, filament, pest, ...)
             force: Force refresh even if cache is valid
             
         Returns:
@@ -1753,6 +1883,8 @@ class CommunityPackageFetcher:
                 return self._fetch_inertia_docs(package_config)
             elif package == "filament":
                 return self._fetch_filament_docs(package_config)
+            elif package == "pest":
+                return self._fetch_llms_index_docs("pest", package_config)
             elif package == "debugbar":
                 return self._fetch_debugbar_docs(package_config)
             elif package == "ide-helper":
@@ -2006,6 +2138,7 @@ class CommunityPackageFetcher:
             target_dir=self.get_package_cache_path(package),
             fetch=fetch,
             layout="flat" if config.get("llms_filenames") == "path" else "basename",
+            page_suffix=config.get("llms_page_suffix", ".md"),
         )
         if not result or not result["sections"]:
             return False

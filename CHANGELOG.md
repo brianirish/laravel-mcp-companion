@@ -20,6 +20,13 @@ docs-only commit and contains no code change.
 ## [Unreleased]
 
 ### Added
+- **Pest's documentation.** The 48 pages of pestphp.com's documentation are
+  held with the other package docs, searched by `search_laravel_docs` and
+  read through `laravel-package://pest/<page>.md`. They are read from the
+  index the site publishes, so a new page or a new major version is picked up
+  by the nightly sync. The catalog entry for Pest now links to its
+  installation page and not to the framework's testing page. Sample terminal
+  output, which the site serves as HTML, is saved as plain code blocks.
 - **A bundle for Claude Desktop.** From the next release, each release has a
   `laravel-mcp-companion-X.Y.Z.mcpb` file attached. Opening it in Claude
   Desktop installs the server with no configuration file to edit. The bundle

@@ -412,7 +412,7 @@ PACKAGE_CATALOG: Dict[str, Dict[str, Any]] = {
             "Adopting the test style Laravel's own documentation leads with"
         ],
         "installation": "composer require pestphp/pest --dev --with-all-dependencies",
-        "documentation_link": "laravel://testing.md"
+        "documentation_link": "laravel-package://pest/installation.md"
     },
     "laravel/dusk": {
         "name": "Laravel Dusk",

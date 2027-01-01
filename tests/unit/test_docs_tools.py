@@ -178,7 +178,7 @@ class TestInfoForEveryOtherSource:
         names = {s["name"] for s in docs_info(docs, runtime_version="12.x")["sources"]}
 
         assert {"forge", "vapor", "envoyer", "nova", "cloud", "nightwatch", "herd", "livewire", "filament",
-                "inertia", "spatie/laravel-permission", "laracasts-index"} <= names
+                "inertia", "pest", "spatie/laravel-permission", "laracasts-index"} <= names
 
 
 class TestCompare:

@@ -367,7 +367,7 @@ reading orders and a topic index."""
 
     return f"""Laravel's documentation, held locally: the framework docs for Laravel \
 {', '.join(SUPPORTED_VERSIONS)}, the first-party services (Forge, Vapor, Envoyer, Nova, \
-Cloud, Nightwatch, Herd) and widely used packages (Livewire, Filament, Inertia, Spatie).
+Cloud, Nightwatch, Herd) and widely used packages (Livewire, Filament, Inertia, Pest, Spatie).
 
 {workflow}
 

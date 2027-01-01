@@ -23,7 +23,7 @@ features and not as the point of the project.
 ### What it does today
 - **Framework documentation** for Laravel 6.x through 13.x, with version comparison
 - **First-party services:** Forge, Vapor, Envoyer, Nova, Cloud, Nightwatch and Herd
-- **Package documentation:** Livewire, Filament, Inertia and Spatie, each on its current major
+- **Package documentation:** Livewire, Filament, Inertia, Pest and Spatie, each on its current major
 - **Ranked section search** across all of it, and section-level reads
 - **A curated catalog** of 42 packages, with legacy ones flagged
 - **Twelve tools** with declared output schemas, structured errors and a recorded contract
@@ -262,9 +262,9 @@ The full list is in [RELEASING.md](RELEASING.md#conditions-for-tagging-100). In 
 - [x] Version checks and the release steps carry a release candidate
 - [x] Two security reviews of the code, the dependencies, the image and the workflows (2026-11-23 and 2026-12-07); what they found is fixed and listed in the changelog
 - [ ] A patch release on an older line once a newer tag exists; the version check rejects it today. Needed for the first security fix to 1.x after a 2.0
-- [ ] Pest's own documentation as a source (its site publishes an index; the fetcher reads a different index format)
+- [x] Pest's own documentation as a source, read from the index its site publishes (on `main`, for 1.1.0)
 - [x] A persistent, user-writable location for documentation updates on a `pip` install
-- [ ] An evaluation set for search ranking; today it is checked against a handful of queries
+- [x] An evaluation set for search ranking: 69 questions with known answers in `tests/eval/`, scored in CI (on `main`, for 1.1.0)
 
 ---
 
