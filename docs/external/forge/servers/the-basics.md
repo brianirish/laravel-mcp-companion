@@ -41,6 +41,15 @@ The server's Settings tab can be used to update important details of a server, i
 
 If your server's IP address changes, you should inform Laravel Forge so that it can remain connected and continue to manage your server. To update the IP address of a server, navigate to the Settings tab and update the IP Address field under the Server Settings section.
 
+### Moving or recreating a server at your provider
+
+If you move a server to another project or account at your provider:
+
+1. [Connect the new project or account](https://forge.laravel.com/docs/server-providers.md#connecting-server-providers) to Laravel Forge.
+2. In the server's Settings tab, select it under Provider Credential and click Save.
+
+If you recreate a server, such as from a snapshot, it gets a new provider ID. Forge uses this ID for actions such as rebooting or deleting the server, so they may stop working once it changes. Update its [IP address](#ip-addresses) and Provider Credential if they changed, then [contact support](https://forge.laravel.com/docs/support.md) with the server's name or Forge dashboard URL, and its new provider ID.
+
 ### Resizing Laravel VPS servers
 
 Laravel VPS servers can be resized to a different specification. To resize a Laravel VPS server, navigate to your server's settings page. Then, select a new server size from the "Size" dropdown. Click "Save" to save the new settings. When resizing a server, you will be prompted to confirm the action. Once confirmed, the server will be resized, which may take a few minutes to complete.

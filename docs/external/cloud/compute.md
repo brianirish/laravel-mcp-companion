@@ -127,7 +127,7 @@ For example, a 512 MiB PHP-FPM application runs 17 workers per replica, so Larav
 
 #### Octane
 
-When your App cluster runs [Laravel Octane](#laravel-octane), each Octane worker processes one request at a time, and Laravel Cloud adds replicas once every worker is busy. By default, each replica runs a third of the PHP-FPM worker count, so a 512 MB replica runs 5 Octane workers.
+When your App cluster runs [Laravel Octane](#laravel-octane), each Octane worker processes one request at a time, and Laravel Cloud adds replicas once every worker is busy. By default, each replica runs a third of the PHP-FPM worker count, so a 512 MiB replica runs 5 Octane workers.
 
 To change the number of Octane workers, set the `LARAVEL_CLOUD_OCTANE_WORKERS` environment variable. Laravel Cloud caps the value at one less than the PHP-FPM worker count for the instance size.
 

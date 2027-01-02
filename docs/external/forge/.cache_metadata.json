@@ -12,6 +12,7 @@
     "ssh",
     "recipes",
     "notifications",
+    "two-factor-authentication",
     "api",
     "servers/the-basics",
     "servers/types",
@@ -66,9 +67,9 @@
     "api-reference/filtering",
     "api-reference/relationships"
   ],
-  "total_sections": 64,
+  "total_sections": 65,
   "success_rate": 1.0,
   "discovery_method": "llms-index",
   "index_url": "https://laravel.com/forge/docs/llms.txt",
-  "cached_at": 1798774604.8534052
+  "cached_at": 1798869992.9775658
 }

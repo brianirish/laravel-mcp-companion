@@ -46,5 +46,5 @@
   "discovery_method": "llms-index",
   "index_url": "https://nova.laravel.com/docs/llms.txt",
   "version": "v5",
-  "cached_at": 1798774613.377801
+  "cached_at": 1798870010.2666366
 }

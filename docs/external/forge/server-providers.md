@@ -131,7 +131,7 @@ The Vultr server provider requires you to add the [Laravel Forge IP addresses](h
 
 ### Hetzner Cloud API access
 
-Hetzner API tokens are specific to a Hetzner Project. If you utilize Hetzner Projects, you should ensure that Laravel Forge has an API token for each Hetzner Project.
+Hetzner API tokens are specific to a Hetzner Project. If you utilize Hetzner Projects, you should ensure that Laravel Forge has an API token for each Hetzner Project. If you move a server to another project, [update its provider credential](https://forge.laravel.com/docs/servers/the-basics.md#moving-or-recreating-a-server-at-your-provider).
 
 ## Bring your own server
 
