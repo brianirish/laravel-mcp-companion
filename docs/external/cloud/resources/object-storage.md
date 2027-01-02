@@ -183,6 +183,17 @@ To change the default bucket, find another bucket's card in your environment's i
 
 Each access key is either "Read and write" or "Read only". You choose the permission when you create the key from the bucket's **Access keys** section, and you cannot change it afterward. If you need a key with a different permission, create a new access key.
 
+### Replacing an access key
+
+To rotate a bucket's credentials, replace its access key with a new one:
+
+1. In the bucket's **Access keys** section, click **New access key**.
+2. On your environment's canvas, detach the bucket, then attach it again with the new key and the same disk name or variable prefix.
+3. Redeploy the environment.
+4. Once nothing uses the old key, delete it.
+
+Your files stay in the bucket, and the old key works until you delete it. If several environments use the old key, repeat steps 2 and 3 for each one.
+
 ### From your local machine
 
 To connect to your bucket from your local machine using a Cloudflare R2-compatible bucket management client like [Cyberduck](https://cyberduck.io/):

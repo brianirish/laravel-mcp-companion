@@ -160,6 +160,16 @@ To connect to your database from your local machine using a database management 
 
 The credentials dialog provides the connection details for your database. Use the **Open in database client** button in the **Deeplink** field to open your database in your local machine's default database management client, if you have one installed.
 
+### Rotating the database password
+
+**Serverless Postgres** passwords can be reset by our support team. The new password replaces the current one immediately, so expect a brief interruption until each attached environment is redeployed. To schedule a reset, [contact support](https://laravel.com/cloud/docs/support) and include:
+
+* The name of the database cluster
+* The environments attached to its databases, and whether you want support to redeploy them for you
+* The date, time, and time zone you prefer, ideally when your application has low traffic
+
+Each new deployment receives the new password in its [environment variables](#from-your-application). Update anything else that connects to the database, such as a database client on your local machine or variables you set yourself, with the new password from **View credentials**.
+
 ### Postgres SSL connections
 
 Neon, which powers Laravel Serverless Postgres, uses the [public ISRG Root X1 certificate](https://neon.tech/docs/connect/connect-securely#location-of-system-root-certificates) issued by Let's Encrypt. So you can create an SSL connection to your Postgres cluster using the [appropriate CA certificate](https://neon.tech/docs/connect/connect-securely#location-of-system-root-certificates:~:text=etc/security/cacerts-,macOS,-%3A) for your operating system. If you are using macOS, this certificate should already be at `/etc/ssl/cert.pem`.

@@ -16,7 +16,7 @@ Symbols: `inertia::scroll_with()`, `inertia::scroll()`, `inertia.Scroll()`, `sim
 
 ### 2. Client-Side (1.4 KB)
 Use the InfiniteScroll component in Vue, React, and Svelte to automatically load additional pages via intersection observers, merging new data with existing content instead of replacing it.
-Mentions: `client-side`, `infinitescroll`, `observers`, `div`, `script`, `component`, `svelte`, `import`, `vue`, `scroll`, `replacing`, `detect`, `script setup`, `export default`, `props`, `react`
+Mentions: `client-side`, `infinitescroll`, `observers`, `div`, `script`, `component`, `svelte`, `import`, `vue`, `scroll`, `detect`, `replacing`, `script setup`, `export default`, `props`, `react`
 Symbols: `<InfiniteScroll>`
 [Section 2 verbatim](https://laravel.com/inertia/docs/infinite-scroll/sections/2-client-side.md)
 
